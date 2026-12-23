@@ -1,0 +1,13 @@
+partdown 2
+part "Lever cover" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by laser then bend then weld then coat
+  or made by shear then bend then weld
+  // why: a rolled strip that closes the slot between the angle plates all along the lever's swing, so fingers are kept out
+  sketch plan on yz {
+    band = path([-263.452, -38.152], arc([226.632, -139.643], through: [0, -266.2]), line([224.930, -138.594]), arc([-261.473, -37.865], through: [0, -264.2]))
+  }
+  cover = extrude(plan, 59.6, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

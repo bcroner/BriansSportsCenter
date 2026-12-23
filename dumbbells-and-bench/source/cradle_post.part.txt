@@ -1,0 +1,14 @@
+partdown 2
+part "Lock release post" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5c6066"
+  made by laser then weld then coat
+  or made by waterjet then weld
+  param t: length = 4 "Sheet thickness"
+  // why: these posts lift the lock teeth just into the V part of the notches, so in the cradle the dial turns with a click
+  sketch post_plan on yz {
+    blade = polygon([[-26, 10], [26, 10], [6, 50], [6, 98.7], [-6, 98.7], [-6, 50]])
+  }
+  post = extrude(post_plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

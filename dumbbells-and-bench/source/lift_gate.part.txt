@@ -1,0 +1,15 @@
+partdown 2
+part "Lift gate" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5c6066"
+  made by laser then weld then coat
+  or made by waterjet then weld
+  param t: length = 3 "Sheet thickness"
+  // why: holds the gate pin behind the dial. The pin blocks the bar from lifting while the dial is between two weights
+  sketch plan on yz {
+    blade = polygon([[-24, 10], [24, 10], [10, 60], [10, 131], [-10, 131], [-10, 60]], corner: [0, 0, 6, 3, 3, 6])
+    outline = blade - circle(d: 4, center: [0, 125])
+  }
+  gate = extrude(plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

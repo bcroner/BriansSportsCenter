@@ -1,0 +1,10 @@
+partdown 2
+part "Retaining ring" {
+  bought
+  designation "DIN 471 retaining ring for 12 mm shaft"
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  sketch plan on xy { outline = circle(d: 18) - circle(d: 11.6) - rect(5, 10, center: [0, -8]) }
+  clip = extrude(plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

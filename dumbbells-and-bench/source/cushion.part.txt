@@ -1,0 +1,19 @@
+partdown 2
+part "Pad cushion" {
+  bought
+  designation "Firm foam pad, vinyl covered, {width} x {length} x {thick}"
+  material "Rebond foam, vinyl covered" (density: 0.00013 g/mm3)
+  color "#6b6e73"
+  param width: length = 270 in 240..320 "Width"
+  param length: length = 870 "Length"
+  param thick: length = 42 "Thickness"
+  param corner: length = 45 "Corner radius"
+  sketch plan on xy { outline = rect(width, length, center: [0, length / 2], corner: corner) }
+  foam = extrude(plan, thick)
+  soft_top = fillet(edges(foam.end, foam.sides), 16)
+  // Two sewn seams run along the pad
+  sketch seam_plan on foam.end { seams = repeat(rect(2, length - 110, center: [0, length / 2]), at: [[-62, 0], [62, 0]]) }
+  seams = cut(seam_plan, depth: 1.5)
+  color seams.floor "#ff6a13"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

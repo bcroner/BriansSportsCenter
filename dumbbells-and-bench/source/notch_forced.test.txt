@@ -1,0 +1,43 @@
+{
+ "title": "Notch forced round",
+ "format": "2.127",
+ "target": 1.5,
+ "body": "left.wheel_r",
+ "dependsOn": [
+  "left.yoke_r",
+  "left.dial_r"
+ ],
+ "partMaterial": "7075-T6",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "others": "d17bcngf2166136261:155qd,1hsb4,24pvv,2oo0e,2u60a,34kmh,3gi4r,4k6s3,593qj,5gu83,6dptf,79mc0,7pbbb,7xkuy,ajsiy,aum9t,axvkq,bfugp,cbcwa eenif yrg60 0.184 898000 260 191 0 0,czyni,docxy,ezkw0,fnzsq,h2zen,h8u4c,heqig,hex1h,jmjpr,jui1l,kjl90,koeoj,mqyj3,n9hkq,n9jjm,nkvge,o1isn,o7ztq,oog3p,p6dbk,pjrla,q2jpv,q6mpg,qcbbe,qqivm ksxdi i8iye 0.0894 282000 260 191 -0.3 0.6,r1yfq,sdxnv,so56d,t9om4,tc0am,tw4aw,uojy0,v3e92,xhrnn",
+  "touchedWhenRun": [0.48,1],
+  "ranOn": "d17bcngf2166136261z 462939189 1972152198 [0,-0.383,0.924] 4258878027 24"
+ },
+ "partBox": [
+  [-4.5,-29.87,-29.87],
+  [8,29.87,29.87]
+ ],
+ "partUp": [0,-0.383,0.924],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Shaft",
+   "faces": [
+    "hub flat [0,0.87,-0.5] from [-4.5,-8.14,0] to [8,-4.07,7.05] 0t7z-lpm3-115-@ea29",
+    "hub flat [0,-0.87,0.5] from [-4.5,4.07,-7.05] to [8,7.05,-1.89] 0t7z-lpm3-115-@qwus"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "15 N m on one tooth",
+   "faces": [
+    "wheel flat [0,-1,0.09] from [2,1.37,25.2] to [6,1.61,28] 0t7z-d8t5-100-3g2w-0x0o-@73wa"
+   ],
+   "newtons": [0,556,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Guard hoop" {
+  material "Acetal" (density: 0.00141 g/mm3)
+  color "#2f3338"
+  made by machine
+  or made by waterjet
+  param thick: length = 6.5 "Thickness"
+  // why: the hoop stands proud of the dial, so a dumbbell stood on a thigh is meant to rest on this and not on the dial
+  sketch plan on yz { outline = circle(r: 63) - circle(r: 53) }
+  hoop = extrude(plan, thick)
+  soft_rim = fillet(edges(hoop.end, hoop.sides), 2)
+  screws = hole(hoop.end, at: [[-52, 26], [52, 26], [-41, -41], [41, -41]], d: 4.3, countersink_d: 8.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

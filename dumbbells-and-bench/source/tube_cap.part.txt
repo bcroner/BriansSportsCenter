@@ -1,0 +1,16 @@
+partdown 2
+part "Tube cap" {
+  bought
+  designation "Plastic insert for {w} x {h} x {t} tube"
+  material "PE-HD" (density: 0.00095 g/mm3)
+  color "#77797c"
+  param w: length = 60 "Width"
+  param h: length = 40 "Height"
+  param t: length = 3 "Tube wall"
+  param plug_l: length = 14 "Plug length"
+  sketch plan on xz { outline = rect(w, h, corner: 4) }
+  lid = extrude(plan, 3)
+  sketch plug_plan on xz { outline = rect(w - 2 * t - 0.6, h - 2 * t - 0.6, corner: 2) }
+  plug = extrude(plug_plan, plug_l, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

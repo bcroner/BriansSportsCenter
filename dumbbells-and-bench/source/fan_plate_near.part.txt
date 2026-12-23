@@ -1,0 +1,52 @@
+partdown 2
+part "Angle plate, knob side" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by laser then drill then weld then coat
+  or made by waterjet then drill then weld
+  param thick: length = 8 in 6..12 "Thickness"
+  param hinge_z: length = 345 "Hinge height"
+  let pin_places = [[-188.405, -131.923],[-162.635, -162.635],[-131.923, -188.405],[-20.046, -229.125],[39.939, -226.506],[97.202, -208.451],[188.405, -131.923]]
+
+  // why: the plate is left solid, because an opening beside the moving lever could shear a finger
+  // why: its top edge is cut low, so at the lowest decline the back's cross bar stays over 25 mm above it and can't crush a finger
+  // Hinge boss, sector with the seven stops, seat horn and foot, in one plate
+  sketch plan on yz(0) {
+    boss = circle(d: 68)
+    sector = circle(r: 268) & polygon([[-34, 5], [8, 5], [42, -70], [105, -96], [165, -100], [235, -106], [272, -106], [272, -300], [-272, -300], [-272, -36], [-212, -36], [-212, 18], [-100, 18]])
+    foot = rect(270, 120, center: [0, -265], corner: 6)
+    // why: the back pad's lower end swings through here on its way to vertical
+    pad_sweep = circle(r: 122) & polygon([[-130, 130], [-34.5, 130], [-34.5, -62], [-36, -76], [-130, -76]])
+    bore = circle(d: 25.2)
+    pins = repeat(circle(d: 20.5), at: pin_places)
+    stop_bolt = circle(d: 12.2, center: [-140.2, -53.3])
+    // why: the pin's thin neck rides in this slot, so a pulled knob frees the back but the pin stays captive
+    neck_slot = path([-184.104, -128.911], arc([184.104, -128.911], through: [0.000, -224.750]), line([192.706, -134.934]), arc([-192.706, -134.934], through: [0.000, -235.250]))
+    outline = boss + sector + foot - pad_sweep - bore - pins - stop_bolt - neck_slot
+  }
+  plate = extrude(plan, thick)
+  // Bevelled mouths guide the pin in from this side
+  sketch mouth_plan on plate.end { mouths = repeat(circle(d: 24), at: pin_places) }
+  mouths = cut(mouth_plan, depth: 1.75, draft: 45 deg)
+
+  // Back angles in degrees, beside each stop
+  sketch label_plan on plate.end {
+    t0 = text("-20", height: 10, font: bold, at: [-157.28, -115.13], align: center)
+    t1 = text("-10", height: 10, font: bold, at: [-135.76, -140.76], align: center)
+    t2 = text("0", height: 10, font: bold, at: [-110.13, -162.28], align: center)
+    t3 = text("30", height: 10, font: bold, at: [-16.73, -196.27], align: center)
+    t4 = text("45", height: 10, font: bold, at: [33.34, -194.08], align: center)
+    t5 = text("60", height: 10, font: bold, at: [81.14, -179.01], align: center)
+    t6 = text("90", height: 10, font: bold, at: [157.28, -115.13], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6)
+  // Load limit and pin check, on the side where the knob is worked
+  sketch limit_plan on plate.end {
+    limit_1 = text("MAX 300 kg WITH LIFTER", height: 9, font: bold, at: [0, -257], align: center)
+    limit_2 = text("PIN HOME = NO RED", height: 9, font: bold, at: [0, -272], align: center)
+  }
+  limits = cut(limit_plan, depth: 0.6)
+  color limits.floor "#ff6a13"
+  color labels.floor "#ff6a13"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

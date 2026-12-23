@@ -1,0 +1,14 @@
+partdown 2
+part "End collar" {
+  bought
+  designation "Clamp-type shaft collar, {bore} bore, {outer} outside"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#ff6a13"
+  param bore: length = 25 "Bore"
+  param outer: length = 40 "Outside"
+  param length: length = 8 "Length"
+  sketch plan on xy { outline = circle(d: outer) - circle(d: bore + 0.1) }
+  ring_body = extrude(plan, length)
+  rim = chamfer(edges(ring_body.end, ring_body.sides), 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

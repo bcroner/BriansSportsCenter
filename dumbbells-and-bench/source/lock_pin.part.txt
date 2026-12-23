@@ -1,0 +1,16 @@
+partdown 2
+part "Locking pin" {
+  material "42CrMo4 steel, quenched" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 750 MPa)
+  color "#c9ccd0"
+  made by turn then thread then heat_treat then grind
+  or made by machine
+  param d: length = 20 "Pin diameter"
+  param neck_d: length = 10 "Neck diameter"
+  param lead: length = 5 in 2..6 "Tapered tip length"
+  // why: the long taper draws the back into line, so the pin goes home from about 0.8 degrees off
+  sketch half on xz {
+    outline = polygon([[-43, 0], [-43, d / 2 - 3.5], [-43 + lead, d / 2], [-7, d / 2], [-7, neck_d / 2], [42, neck_d / 2], [42, 0]])
+  }
+  pin = revolve(half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

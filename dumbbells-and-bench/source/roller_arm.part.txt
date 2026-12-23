@@ -1,0 +1,14 @@
+partdown 2
+part "Roller arm" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by saw then drill then coat
+  or made by laser then coat
+  param length: length = 150 "Length"
+  sketch plan on xz { outline = rect(40, 40, corner: 5) - rect(33, 33, corner: 2) }
+  // Runs along -Y from its origin
+  tube = extrude(plan, length)
+  axle_hole = hole(tube.right, at: [-125, 0], d: 25.3)
+  pin_hole = hole(tube.top, at: [0, -30], d: 10.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

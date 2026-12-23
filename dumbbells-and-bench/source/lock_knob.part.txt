@@ -1,0 +1,17 @@
+partdown 2
+part "Pull knob" {
+  material "42CrMo4 steel, quenched" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 750 MPa)
+  color "#ff6a13"
+  made by turn then thread then coat
+  or made by machine
+  // The shoulder locks the near plate as the pin locks the far one. Its taper lets it find the hole
+  sketch shoulder_half on xz { outline = polygon([[29.8, 5.05], [29.8, 7.5], [33, 10], [39.2, 10], [39.2, 5.05]]) }
+  shoulder = revolve(shoulder_half, axis: x)
+  // why: the flange sits 1 mm off the plate when home, so a half-seated pin leaves a wide gap with red showing
+  sketch grip_half on xz {
+    outline = polygon([[39, 0.01], [39, 23], [44, 23], [47, 17], [54, 17], [57, 24], [66, 24], [69, 21], [69, 0.01]]) - rect(8, 10.1, center: [38.2, 0])
+  }
+  grip = revolve(grip_half, axis: x)
+  color shoulder.sides "#d40000"
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

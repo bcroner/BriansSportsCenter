@@ -1,0 +1,14 @@
+partdown 2
+part "Guide bar" {
+  material "7075-T6"
+  color "#c9ccd0"
+  made by saw then turn then thread
+  or made by turn, material "C45 steel" (density: 0.00785 g/mm3)
+  param length: length = 123.5 "Length"
+  param d: length = 12 "Diameter"
+  sketch plan on yz { rod = circle(d: d) }
+  bar = extrude(plan, length)
+  // Drilled through to save weight, then tapped M6 at both ends
+  bore = hole(bar.end, at: [0, 0], thread: "M6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

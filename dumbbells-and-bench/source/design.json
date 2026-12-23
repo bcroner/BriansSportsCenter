@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T10:30:00Z"
+ },
+ "title": "Adjustable dumbbells and bench",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Dial a weight, lift it, set the bench"
+  },
+  {
+   "title": "Build it",
+   "about": "Cut list, welding and assembly"
+  },
+  {
+   "title": "Test drop",
+   "about": "Estimate a dumbbell drop onto a mat"
+  },
+  {
+   "title": "Compare costs",
+   "about": "Estimate steel and parts for one set"
+  }
+ ]
+}

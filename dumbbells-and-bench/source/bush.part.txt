@@ -1,0 +1,13 @@
+partdown 2
+part "Plain bush" {
+  bought
+  designation "Polymer plain bush {inner} x {outer} x {length}"
+  material "Acetal" (density: 0.00141 g/mm3)
+  color "#e4e2da"
+  param inner: length = 20 "Bore"
+  param outer: length = 24 "Outside"
+  param length: length = 4 "Length"
+  sketch plan on yz { outline = circle(d: outer - 0.02) - circle(d: inner + 0.1) }
+  bush = extrude(plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

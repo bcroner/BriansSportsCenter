@@ -1,0 +1,11 @@
+partdown 2
+part "Ankle roller" {
+  bought
+  designation "Foam roller 90 x 175, 25 bore"
+  material "NBR foam" (density: 0.00009 g/mm3)
+  color "#6b6e73"
+  sketch plan on xy { outline = circle(d: 90) - circle(d: 25.4) }
+  foam = extrude(plan, 175)
+  soft = fillet(edges(foam.start + foam.end, foam.side(outline.rim)), 12)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

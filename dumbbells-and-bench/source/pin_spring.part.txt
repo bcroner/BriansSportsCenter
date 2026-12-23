@@ -1,0 +1,10 @@
+partdown 2
+part "Pin spring" {
+  bought
+  designation "Compression spring 1.6 wire, 16 outside, 43 long, 6.5 active coils"
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#a4a8ad"
+  // why: about 40 N fitted and 87 N pulled, so it is meant to push the pin home against the weight of the back. Drawn at its fitted length
+  coil = tube(along: helix(d: 14.4, pitch: 4.4, turns: 6.5, about: place(origin: [-6, 0, 0], z: [1, 0, 0], x: [0, 1, 0])), d: 1.6)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

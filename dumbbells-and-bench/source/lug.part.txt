@@ -1,0 +1,14 @@
+partdown 2
+part "Lift lug" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#a4a8ad"
+  made by saw then turn then weld
+  or made by turn
+  // why: the selector ring lifts the plate by this pin, so it runs right through the plate and is plug welded behind
+  param plate_t: length = 40 in 2.5..40 "Plate thickness"
+  param d: length = 7 "Diameter"
+  param stand: length = 3.9 "Height above the plate"
+  sketch plan on yz { rod = circle(d: d, center: [0, -38]) }
+  pin = extrude(plan, plate_t + stand)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Lock nut" {
+  bought
+  designation "ISO 10511 M12 thin lock nut"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  sketch plan on xy { outline = ngon(6, across: 18) - circle(d: 12.1) }
+  nut = extrude(plan, 8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

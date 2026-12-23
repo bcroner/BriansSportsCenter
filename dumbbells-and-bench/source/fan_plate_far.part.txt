@@ -1,0 +1,31 @@
+partdown 2
+part "Angle plate, far side" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by laser then drill then weld then coat
+  or made by waterjet then drill then weld
+  param thick: length = 8 in 6..12 "Thickness"
+  param hinge_z: length = 345 "Hinge height"
+  let pin_places = [[-188.405, -131.923],[-162.635, -162.635],[-131.923, -188.405],[-20.046, -229.125],[39.939, -226.506],[97.202, -208.451],[188.405, -131.923]]
+
+  // why: the plate is left solid, because an opening beside the moving lever could shear a finger
+  // why: its top edge is cut low, so at the lowest decline the back's cross bar stays over 25 mm above it and can't crush a finger
+  // Hinge boss, sector with the seven stops, seat horn and foot, in one plate
+  sketch plan on yz(0) {
+    boss = circle(d: 68)
+    sector = circle(r: 268) & polygon([[-34, 5], [8, 5], [42, -70], [105, -96], [165, -100], [235, -106], [272, -106], [272, -300], [-272, -300], [-272, -36], [-212, -36], [-212, 18], [-100, 18]])
+    foot = rect(270, 120, center: [0, -265], corner: 6)
+    // why: the back pad's lower end swings through here on its way to vertical
+    pad_sweep = circle(r: 122) & polygon([[-130, 130], [-34.5, 130], [-34.5, -62], [-36, -76], [-130, -76]])
+    bore = circle(d: 25.2)
+    pins = repeat(circle(d: 20.5), at: pin_places)
+    stop_bolt = circle(d: 12.2, center: [-140.2, -53.3])
+    outline = boss + sector + foot - pad_sweep - bore - pins - stop_bolt
+  }
+  plate = extrude(plan, thick)
+  // Bevelled mouths guide the pin in from this side
+  sketch mouth_plan on plate.end { mouths = repeat(circle(d: 24), at: pin_places) }
+  mouths = cut(mouth_plan, depth: 1.75, draft: 45 deg)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

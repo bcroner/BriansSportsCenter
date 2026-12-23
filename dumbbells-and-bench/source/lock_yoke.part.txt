@@ -1,0 +1,20 @@
+partdown 2
+part "Lock yoke" {
+  material "7075-T6"
+  color "#ff6a13"
+  made by laser then coat
+  or made by waterjet
+  // why: the tooth's sides are only 5 deg off straight, so forcing the dial round can't push it out; only the cradle's post lifts it
+  sketch plan on yz {
+    ring_shape = slot(from: [0, -3], to: [0, 3], width: 80) - slot(from: [0, -4], to: [0, 1], width: 67)
+    stem = rect(13, 26, center: [0, -51])
+    top_tab = rect(13, 20, center: [0, 50], corner: [3, 3, 0, 0])
+    tooth = path([-7.6, 36], line([-7.6, 33.7]), line([-5.22, 33.7]), arc([-1.72, 30.2], center: [-5.22, 30.2], way: cw), line([-1.53, 28]), line([-1.3, 25.7]), line([-0.95, 25.4]), line([0.95, 25.4]), line([1.3, 25.7]), line([1.53, 28]), line([1.72, 30.2]), arc([5.22, 33.7], center: [5.22, 30.2], way: cw), line([7.6, 33.7]), line([7.6, 36]))
+    // Springs sit in these slots under the screws, and push the yoke down into the wheel
+    slots = repeat(slot(from: [0, -10], to: [0, 0], width: 6.2), at: [[0, 53], [0, -48]])
+    outline = (ring_shape + stem + top_tab + tooth) - slots
+  }
+  yoke = extrude(plan, 4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

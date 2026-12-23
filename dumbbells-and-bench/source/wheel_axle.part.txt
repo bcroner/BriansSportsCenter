@@ -1,0 +1,16 @@
+partdown 2
+part "Wheel axle" {
+  material "C45 steel" (density: 0.00785 g/mm3)
+  color "#c9ccd0"
+  made by saw then turn
+  or made by turn
+  param d: length = 12 "Diameter"
+  param length: length = 48 "Length"
+  sketch plan on xy { rod = circle(d: d) }
+  bar = extrude(plan, length, both: true)
+  // Grooves for a retaining ring outside each bracket plate
+  sketch groove_half on xz { groove = rect(4, 1.1, center: [d / 2 + 1.75, 19.95]) }
+  groove_top = cut(groove_half, axis: y)
+  groove_low = mirror(groove_top, across: xy)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

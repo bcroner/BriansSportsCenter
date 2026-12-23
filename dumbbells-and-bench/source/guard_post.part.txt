@@ -1,0 +1,16 @@
+partdown 2
+part "Guard post" {
+  material "7075-T6"
+  color "#c9ccd0"
+  made by turn then thread
+  or made by turn, material "303 stainless" (density: 0.008 g/mm3)
+  // 1 has an M6 stud that screws into a guide bar. 0 is tapped M4 at both ends
+  param stud: count = 0 in 0..1 "M6 stud"
+  param length: length = 19 "Length"
+  sketch plan on yz { rod = circle(d: 10) }
+  body = extrude(plan, length)
+  sketch stud_plan on yz { rod = circle(d: 6) }
+  stud_end = extrude(stud_plan, 0.01 + 15 * stud, down: true)
+  bore = hole(body.end, at: [0, 0], thread: "M4", depth: 11)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

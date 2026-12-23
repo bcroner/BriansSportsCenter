@@ -1,0 +1,20 @@
+partdown 2
+part "Pad board" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#b89a6e"
+  made by cnc_router then drill
+  or made by laser
+  param width: length = 270 in 240..320 "Width"
+  param length: length = 870 "Length"
+  param thick: length = 18 "Thickness"
+  param corner: length = 45 "Corner radius"
+  param bolts_1: length = 150 "First bolt row"
+  param bolts_2: length = 440 "Second bolt row"
+  param bolts_3: length = 715 "Third bolt row"
+  sketch plan on xy {
+    pad = rect(width, length, center: [0, length / 2], corner: corner)
+    outline = pad - repeat(circle(d: 8.2), at: [[-85, bolts_1], [85, bolts_1], [-85, bolts_2], [85, bolts_2], [-85, bolts_3], [85, bolts_3]])
+  }
+  board = extrude(plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

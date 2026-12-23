@@ -1,0 +1,29 @@
+partdown 2
+part "Cradle pan" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5c6066"
+  made by laser then weld then coat
+  or made by waterjet then weld
+  param length: length = 410 "Length"
+  param width: length = 190 "Width"
+  param t: length = 4 "Sheet thickness"
+  param axis_z: length = 160 "Height of the handle's axis"
+
+  // The pan, opened in the middle to save weight
+  sketch pan_plan on xy(6) {
+    outline = rect(length, width, corner: 14) - rect(110, 130, corner: 10)
+  }
+  pan = extrude(pan_plan, t)
+
+  // Instructions on the front edge, where the user stands
+  sketch words_plan on pan.end {
+    line_1 = text("TURN DIAL IN CRADLE ONLY", height: 5, font: bold, at: [0, -74], align: center)
+    line_2 = text("CLICK, THEN LIFT", height: 5, font: bold, at: [0, -82], align: center)
+    line_3 = text("DO NOT DROP", height: 5, font: bold, at: [0, -90], align: center)
+  }
+  words = cut(words_plan, depth: 0.5)
+  color words.floor "#ff6a13"
+  frame feet = place(origin: [0, 0, 6], z: [0, 0, -1])
+  frame rail = place(origin: [0, 0, axis_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

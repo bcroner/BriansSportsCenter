@@ -1,0 +1,17 @@
+partdown 2
+part "Steel tube" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by saw then weld then coat
+  or made by laser then weld then coat
+  param w: length = 60 "Width"
+  param h: length = 60 "Height"
+  param t: length = 4 "Wall"
+  param length: length = 1000 "Cut length"
+  sketch plan on xz {
+    outline = rect(w, h, corner: 1.5 * t) - rect(w - 2 * t, h - 2 * t, corner: 0.6 * t)
+  }
+  // Drawn along +Y from its origin
+  tube = extrude(plan, length, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

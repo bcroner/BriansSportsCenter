@@ -1,0 +1,11 @@
+partdown 2
+part "Yoke spring" {
+  bought
+  designation "Compression spring 0.4 wire, 4.5 outside, 11.8 long, 6 active coils"
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#a4a8ad"
+  // About 1.6 N with the dial locked, and 3.3 N in the cradle
+  param fitted: length = 8.95 in 4..9 "Fitted length"
+  coil = tube(along: helix(d: 4.1, pitch: (fitted - 0.5) / 6, turns: 6, about: place(origin: [0, 0, -3.25], z: [0, 0, -1], x: [1, 0, 0])), d: 0.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

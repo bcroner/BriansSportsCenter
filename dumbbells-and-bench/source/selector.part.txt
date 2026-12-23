@@ -1,0 +1,64 @@
+partdown 2
+part "Selector ring" {
+  material "7075-T6"
+  color "#c9ccd0"
+  made by turn then mill
+  or made by machine, material "6082-T6" (density: 0.0027 g/mm3)
+
+  param plate_t: length = 40 in 2.5..40 "Thickness of its plate"
+  // 0 for the 2 kg pair up to 4 for the 32 kg pair
+  param bit: count = 4 in 0..4 "Which plate it codes for"
+  param hand: count = -1 in -1..1 "Direction of the code"
+  let pitch = 11.25 deg
+  let run = [1, 2, 4, 8, 16][bit]
+  let half_gap = pitch * run / 2 + 0.6 deg
+  let first = -90 deg + hand * pitch * (run - 1) / 2
+  let web_x = plate_t + 5.25
+  // The three lightest plates need less web
+  let web_t = [1.85, 1.85, 1.85, 2.25, 2.25][bit]
+
+  // The hub's keyed bore fits the shaft one way only
+  sketch hub_plan on yz {
+    disc = circle(d: 20)
+    outline = disc - (ngon(6, across: 14.1) & turn(rect(40, 40, center: [6.5 - 20, 0]), 90 deg + hand * 78 deg))
+  }
+  hub = extrude(hub_plan, plate_t + 7.5)
+
+  // The web joins hub and rim, with windows to save weight
+  sketch web_plan on yz(web_x) {
+    disc = circle(r: 48)
+    bore = circle(d: 19)
+    windows = spin(circle(d: 18.5, center: [28, 0]), count: 6)
+    outline = disc - bore - windows
+  }
+  web = extrude(web_plan, web_t)
+
+  // why: with the bar held on end, the plate rests on this boss beside the hub, so the thin web isn't bent
+  sketch boss_plan on yz(plate_t + 1.3) { outline = circle(r: 17) - circle(d: 19) }
+  boss = extrude(boss_plan, 4.5)
+
+  // why: gaps in the rim leave a plate behind; solid rim under the lug lifts it
+  sketch rim_plan on yz(plate_t + 1.5) {
+    ring_shape = circle(r: 48) - circle(r: 43)
+    gap_shape = path([30 * cos(first - half_gap), 30 * sin(first - half_gap)], line([60 * cos(first - half_gap), 60 * sin(first - half_gap)]), arc([60 * cos(first + half_gap), 60 * sin(first + half_gap)], through: [60 * cos(first), 60 * sin(first)]), line([30 * cos(first + half_gap), 30 * sin(first + half_gap)]), arc([30 * cos(first - half_gap), 30 * sin(first - half_gap)], through: [30 * cos(first), 30 * sin(first)]))
+    outline = ring_shape - spin(gap_shape, count: [16, 8, 4, 2, 1][bit])
+  }
+  rim = extrude(rim_plan, 4.25)
+  // why: the plate size and end are engraved on the face that must point outward
+  sketch mark_plan on web.end {
+    // Only the label that matches this ring lies on it. The others are moved clear
+    m0r = text("2R", height: 6, font: bold, at: [500 * min(1, abs(bit - 0) + abs(hand - -1)), 39], align: center)
+    m1r = text("4R", height: 6, font: bold, at: [500 * min(1, abs(bit - 1) + abs(hand - -1)), 39], align: center)
+    m2r = text("8R", height: 6, font: bold, at: [500 * min(1, abs(bit - 2) + abs(hand - -1)), 39], align: center)
+    m3r = text("16R", height: 6, font: bold, at: [500 * min(1, abs(bit - 3) + abs(hand - -1)), 39], align: center)
+    m4r = text("32R", height: 6, font: bold, at: [500 * min(1, abs(bit - 4) + abs(hand - -1)), 39], align: center)
+    m0l = text("2L", height: 6, font: bold, at: [500 * min(1, abs(bit - 0) + abs(hand - 1)), 39], align: center)
+    m1l = text("4L", height: 6, font: bold, at: [500 * min(1, abs(bit - 1) + abs(hand - 1)), 39], align: center)
+    m2l = text("8L", height: 6, font: bold, at: [500 * min(1, abs(bit - 2) + abs(hand - 1)), 39], align: center)
+    m3l = text("16L", height: 6, font: bold, at: [500 * min(1, abs(bit - 3) + abs(hand - 1)), 39], align: center)
+    m4l = text("32L", height: 6, font: bold, at: [500 * min(1, abs(bit - 4) + abs(hand - 1)), 39], align: center)
+  }
+  mark = cut(mark_plan, depth: 0.4)
+  color mark.floor "#ff6a13"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

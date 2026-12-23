@@ -1,0 +1,14 @@
+partdown 2
+part "Countersunk screw" {
+  bought
+  designation "ISO 10642 M{size} x {length}, with threadlocker"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  param size: length = 4 "Thread size"
+  param length: length = 14 "Length"
+  sketch half on xz { outline = polygon([[0, 0], [size, 0], [size / 2, -size / 2], [size / 2, -length], [0, -length]]) }
+  screw_body = revolve(half, axis: y)
+  sketch key_plan on xy { key = ngon(6, across: 0.6 * size) }
+  key = cut(key_plan, depth: 0.4 * size)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Gate pin" {
+  bought
+  designation "Hardened dowel pin 4 x 14, welded or bonded in"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#ff6a13"
+  param d: length = 4 "Diameter"
+  sketch plan on yz { rod = circle(d: d - 0.02) }
+  pin = extrude(plan, 14)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

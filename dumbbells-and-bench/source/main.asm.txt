@@ -1,0 +1,15 @@
+partdown 2
+assembly "Adjustable dumbbells and bench" {
+  param back_angle: angle = 45 in -20..90 "Back angle"
+  param weight_left: count = 62 in 2..62 "Left dumbbell, kg (even)"
+  param weight_right: count = 24 in 2..62 "Right dumbbell, kg (even)"
+  use bench = assembly("bench.asm", back: back_angle)
+  use left = assembly("dumbbell.asm", weight: weight_left)
+  use right = assembly("dumbbell.asm", weight: weight_right)
+  frame bench_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_at = place(origin: [-260, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_at = place(origin: [260, -900, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint bench_place = fixed(bench_at, bench.spine.o, same_way: true, offset_b: place(origin: [0, 390, -38], z: [0, 0, 1], x: [1, 0, 0]))
+  joint left_place = fixed(left_at, left.cradle.o, same_way: true)
+  joint right_place = fixed(right_at, right.cradle.o, same_way: true)
+}
