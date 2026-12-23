@@ -5,7 +5,7 @@ part "Wound strap" {
   bought
   designation ""
 
-  sketch half on xz { r = rect(7.3, 25, center: [48.75, 0]) }
+  sketch half on xz { r = rect(8.6, 25, center: [49.5, 0]) }
   roll = revolve(half, axis: y)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 

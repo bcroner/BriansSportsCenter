@@ -5,8 +5,8 @@ part "Fan rim weight" {
   made by laser then drill then coat
 
   // why: the mass sits at the rim, so the fan keeps spinning between strokes for less weight
-  param thick: length = 4 in 2..6 "Thickness"
-  sketch ring_plan on xy(112) { ring = circle(r: 215) - circle(r: 195) }
+  param thick: length = 3 in 2..6 "Thickness"
+  sketch ring_plan on xy(64) { ring = circle(r: 215) - circle(r: 196) - turn(repeat(circle(d: 6.1), at: ring(center: [0, 0], d: 410, count: 16)), 6.75 deg) - turn(repeat(circle(d: 6.1), at: ring(center: [0, 0], d: 410, count: 16)), 15.75 deg) }
   ring = extrude(ring_plan, thick)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 

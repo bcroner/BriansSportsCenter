@@ -5,6 +5,6 @@ part "Handle grip" {
   bought
   designation "Grip sleeve 25 bore, 150 long"
 
-  grip = tube(along: [[16.3, 238, 0], [1.8, 93, 0]], d: 34, wall: 4.45)
+  grip = tube(along: [[16.3, 238, 0], [1.8, 93, 0]], d: 31, wall: 2.95)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

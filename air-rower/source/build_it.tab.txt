@@ -133,8 +133,8 @@
    "kerf": "3 mm",
    "color": "#80858b",
    "pieces": [
-    "cross_bar_104",
-    "cross_bar_113"
+    "cross_bar_168",
+    "cross_bar_177"
    ],
    "step": {
     "title": "Cut the two foot bars",
@@ -175,14 +175,14 @@
    "kerf": "3 mm",
    "color": "#b9bdc2",
    "pieces": [
-    "stay_58",
-    "stay_59",
-    "stay_132",
-    "stay_135",
-    "stay_138",
-    "stay_139",
-    "stay_142",
-    "stay_145"
+    "stay_122",
+    "stay_123",
+    "stay_196",
+    "stay_199",
+    "stay_202",
+    "stay_203",
+    "stay_206",
+    "stay_209"
    ],
    "step": {
     "title": "Cut the roller and wheel spacers",
@@ -200,14 +200,14 @@
    "kerf": "3 mm",
    "color": "#b9bdc2",
    "pieces": [
-    "stay_225",
-    "stay_224",
-    "stay_223",
-    "stay_226",
-    "stay_105",
-    "stay_108",
-    "stay_114",
-    "stay_117"
+    "stay_291",
+    "stay_290",
+    "stay_289",
+    "stay_292",
+    "stay_169",
+    "stay_172",
+    "stay_178",
+    "stay_181"
    ],
    "step": {
     "title": "Cut the shaft spacers and foot collars",
@@ -259,14 +259,14 @@
    }
   },
   {
-   "name": "25 x 4 mm round 4140 or 4130 steel tube, 1 m",
+   "name": "25 x 6 mm round 6061 tube, 1 m",
    "size": [
     "1000 mm",
     "25 mm",
     "25 mm"
    ],
    "kerf": "3 mm",
-   "color": "#80858b",
+   "color": "#b9bdc2",
    "pieces": [
     {
      "name": "Handle tube",
@@ -282,7 +282,7 @@
     "note": "It is cut long. Trim the ends evenly after bending.",
     "with": "circular"
    },
-   "note": "Not mild steel: the handle's strength figure depends on this grade."
+   "note": "Buy it soft (T4) to bend, then have it aged to T6. The handle's strength figure depends on that."
   },
   {
    "name": "30 x 16 mm 6061 flat bar, offcut",
@@ -332,11 +332,6 @@
   {
    "name": "AA batteries",
    "count": 4
-  },
-  {
-   "name": "Flat rivets 4 x 8, for the fan rings",
-   "note": "Or as the balancing shop advises.",
-   "count": 16
   },
   {
    "name": "Retaining compound for close-fitting parts"
@@ -495,7 +490,7 @@
    "steps": [
     {
      "title": "Turn and grind the drum shaft",
-     "note": "Bearing seats {25 mm as length:3}, k6. The middle is {30 mm as length:3}, h6, for the one-way bearing.\nOne 8 mm key seat. The shoulders at both ends locate everything.",
+     "note": "Bearing seats {25 mm as length:3}, k6. The middle is {30 mm as length:3}, h6.\nTwo 8 mm key seats: big pulley and one-way bearing. Match the second to the maker's keyway drawing. The shoulders at both ends locate everything.",
      "by": "turn"
     }
    ]
@@ -507,7 +502,7 @@
    "steps": [
     {
      "title": "Cut the fan blanks",
-     "note": "1.5 mm 6061 for the disc and the {fan.blades} blades. The rim ring is 4 mm steel."
+     "note": "2 mm 6061 for the disc, 1.5 mm for the {fan.blades} blades. The rim ring is 3 mm steel.\nEach blade has a notch at its outer foot, 22 mm long and 3.5 mm high, for the ring.\nDrill the 32 rivet holes through disc and ring together."
     },
     {
      "title": "Weld the fan together",
@@ -515,7 +510,7 @@
     },
     {
      "title": "Balance both fans",
-     "note": "Have a balancing shop do this at 1,500 rpm or more.\nDon't run a fan that hasn't been balanced."
+     "note": "Balance each fan with its ring riveted on.\nHave the shop spin-test it behind a guard at 3,000 rpm.\nDon't run a fan that hasn't been tested."
     },
     {
      "title": "Coat the fans",
@@ -639,14 +634,11 @@
    "steps": [
     {
      "title": "Bend the handle",
-     "note": "Bend it cold. File both ends smooth."
+     "note": "Bend it soft, at a radius of 150 mm, then have it aged to T6.\nNo welding: the strap goes straight round the bar.\nFile both ends smooth."
     },
     {
-     "title": "Weld on the strap yoke",
-     "note": "Weld both sides and round every edge the strap touches."
-    },
-    {
-     "title": "Coat the handle",
+     "title": "Anodize the handle",
+     "note": "Keep the middle smooth, where the strap turns on it.",
      "by": "coat"
     }
    ]
@@ -674,6 +666,23 @@
     {
      "title": "Tap the damper bar M8",
      "note": "Drill 6.8 mm, 25 mm deep, in each end. Tap M8."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drum.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the strap drum",
+     "note": "Bore {62 mm as length:3}, H7. Check the bearing maker's keyway drawing before you broach its 6 mm keyway.",
+     "by": "turn"
+    },
+    {
+     "title": "Mill the strap pocket",
+     "note": "Drill the {6 mm as length} pin hole through both flanges in one pass.\nRound every edge the strap touches to at least {1.5 mm as length:1} and polish it.",
+     "by": "mill"
     }
    ]
   },
@@ -815,9 +824,9 @@
     },
     {
      "add": [
-      "flush_screw_184",
-      "flush_screw_185",
-      "flush_screw_186"
+      "flush_screw_250",
+      "flush_screw_251",
+      "flush_screw_252"
      ],
      "on": "spring_case",
      "from": "-y",
@@ -828,13 +837,25 @@
   },
   {
    "title": "Fit the one-way bearing in the drum",
-   "note": "Check its direction before you press it in.\nPulling the strap must grip the shaft. Letting it back must turn freely.\nThe circlip keeps both bearings in.",
+   "note": "Its outer key goes in first. Keys carry the pull on both rings, not the press fit.\nCheck its direction before you press it in.\nPulling the strap must grip the shaft. Letting it back must turn freely.\nThe circlip keeps both bearings in.",
    "moves": [
+    {
+     "add": "key_298",
+     "on": "drum",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
     {
      "add": "clutch",
      "on": "drum",
      "from": "+y",
      "by": "press"
+    },
+    {
+     "add": "clutch_inner",
+     "on": "clutch",
+     "from": "+y"
     },
     {
      "add": "drum_bearing",
@@ -843,7 +864,7 @@
      "by": "press"
     },
     {
-     "add": "circlip_231",
+     "add": "circlip_301",
      "on": "drum",
      "from": "+y",
      "by": "snap"
@@ -855,6 +876,13 @@
    "note": "Slide each piece on in this order.\nThe spacers fill the shaft from shoulder to shoulder, so nothing can move along it.\nThe drum should lock one way and spin the other.",
    "moves": [
     {
+     "add": "key_297",
+     "on": "drum_shaft",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
      "add": "drum_shaft",
      "on": "clutch",
      "from": "-y",
@@ -862,17 +890,17 @@
      "with": "hand"
     },
     {
-     "add": "stay_225",
+     "add": "stay_291",
      "on": "drum_shaft",
      "from": "-y"
     },
     {
-     "add": "stay_224",
+     "add": "stay_290",
      "on": "drum_shaft",
      "from": "+y"
     },
     {
-     "add": "key_227",
+     "add": "key_293",
      "on": "drum_shaft",
      "from": "+x",
      "by": "press",
@@ -886,7 +914,7 @@
      "with": "mallet"
     },
     {
-     "add": "stay_223",
+     "add": "stay_289",
      "on": "drum_shaft",
      "from": "+y"
     }
@@ -897,7 +925,7 @@
    "note": "Key first, then the small pulley and its long spacer.",
    "moves": [
     {
-     "add": "key_228",
+     "add": "key_294",
      "on": "fan_shaft",
      "from": "+x",
      "by": "press",
@@ -911,16 +939,27 @@
      "with": "mallet"
     },
     {
-     "add": "stay_226",
+     "add": "stay_292",
      "on": "fan_shaft",
      "from": "-y"
     }
    ]
   },
   {
-   "title": "Wind the strap onto the drum",
-   "note": "Sew one end around the drum's anchor first.\nWind it so a pull at the handle turns the drum in its gripping direction.",
+   "title": "Pin the strap to the drum and wind it on",
+   "note": "Sew a loop in the end that fits round the {6 mm as length} pin, with 75 mm of dense box stitching.\nPut the loop in the pocket, push the pin through both flanges, then snap its circlip on.\nWind on {2.3 m as length}, so a pull at the handle turns the drum in its gripping direction.\nAt least two turns must stay on the drum with the handle pulled right out.",
    "moves": [
+    {
+     "add": "strap_pin_299",
+     "on": "drum",
+     "from": "-y"
+    },
+    {
+     "add": "pin_clip_300",
+     "on": "strap_pin_299",
+     "from": "+y",
+     "by": "snap"
+    },
     {
      "add": "strap_roll",
      "on": "drum",
@@ -996,12 +1035,12 @@
      "by": "press"
     },
     {
-     "add": "stay_58",
+     "add": "stay_122",
      "on": "roller_bearing_a",
      "from": "+y"
     },
     {
-     "add": "stay_59",
+     "add": "stay_123",
      "on": "roller_bearing_b",
      "from": "-y"
     }
@@ -1012,7 +1051,7 @@
    "note": "They stand loose until the far plate goes on.\nThread the strap over the roller and out through the mouth now.",
    "moves": [
     {
-     "add": "stay_58",
+     "add": "stay_122",
      "on": "side_plate",
      "from": "-y"
     },
@@ -1061,13 +1100,13 @@
    "moves": [
     {
      "add": [
-      "insert_157",
-      "insert_161",
-      "insert_165",
-      "insert_169",
-      "insert_173",
-      "insert_177",
-      "insert_181"
+      "insert_223",
+      "insert_227",
+      "insert_231",
+      "insert_235",
+      "insert_239",
+      "insert_243",
+      "insert_247"
      ],
      "on": "edge_cover",
      "from": "-y",
@@ -1075,13 +1114,13 @@
     },
     {
      "add": [
-      "insert_159",
-      "insert_163",
-      "insert_167",
-      "insert_171",
-      "insert_175",
-      "insert_179",
-      "insert_183"
+      "insert_225",
+      "insert_229",
+      "insert_233",
+      "insert_237",
+      "insert_241",
+      "insert_245",
+      "insert_249"
      ],
      "on": "edge_cover",
      "from": "+y",
@@ -1157,28 +1196,28 @@
    "note": "Tighten the M12 fully.\nTighten the arm's M10 only until the arm is stiff to move.",
    "moves": [
     {
-     "add": "bolt_60",
+     "add": "bolt_124",
      "on": "side_plate_far",
      "from": "-y",
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "nut_61",
+     "add": "nut_125",
      "on": "side_plate",
      "from": "+y",
      "by": "screw",
      "with": "wrench"
     },
     {
-     "add": "bolt_146",
+     "add": "bolt_212",
      "on": "side_plate_far",
      "from": "-y",
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "nut_147",
+     "add": "nut_213",
      "on": "side_plate",
      "from": "+y",
      "by": "screw",
@@ -1192,14 +1231,14 @@
    "moves": [
     {
      "add": [
-      "bolt_154",
-      "bolt_156",
-      "bolt_160",
-      "bolt_164",
-      "bolt_168",
-      "bolt_172",
-      "bolt_176",
-      "bolt_180"
+      "bolt_220",
+      "bolt_222",
+      "bolt_226",
+      "bolt_230",
+      "bolt_234",
+      "bolt_238",
+      "bolt_242",
+      "bolt_246"
      ],
      "on": "side_plate",
      "from": "+y",
@@ -1208,14 +1247,14 @@
     },
     {
      "add": [
-      "bolt_155",
-      "bolt_158",
-      "bolt_162",
-      "bolt_166",
-      "bolt_170",
-      "bolt_174",
-      "bolt_178",
-      "bolt_182"
+      "bolt_221",
+      "bolt_224",
+      "bolt_228",
+      "bolt_232",
+      "bolt_236",
+      "bolt_240",
+      "bolt_244",
+      "bolt_248"
      ],
      "on": "side_plate_far",
      "from": "-y",
@@ -1257,8 +1296,8 @@
     },
     {
      "add": [
-      "bolt_187",
-      "bolt_189"
+      "bolt_253",
+      "bolt_255"
      ],
      "on": "cleat",
      "from": "+y",
@@ -1267,8 +1306,8 @@
     },
     {
      "add": [
-      "bolt_196",
-      "bolt_198"
+      "bolt_262",
+      "bolt_264"
      ],
      "on": "cleat_far",
      "from": "-y",
@@ -1277,8 +1316,8 @@
     },
     {
      "add": [
-      "nut_188",
-      "nut_190"
+      "nut_254",
+      "nut_256"
      ],
      "on": "side_plate",
      "from": "-y",
@@ -1292,8 +1331,8 @@
     },
     {
      "add": [
-      "nut_197",
-      "nut_199"
+      "nut_263",
+      "nut_265"
      ],
      "on": "side_plate_far",
      "from": "+y",
@@ -1307,8 +1346,8 @@
     },
     {
      "add": [
-      "bolt_191",
-      "bolt_200"
+      "bolt_257",
+      "bolt_266"
      ],
      "on": "cleat",
      "from": "+x",
@@ -1317,8 +1356,8 @@
     },
     {
      "add": [
-      "nut_192",
-      "nut_201"
+      "nut_258",
+      "nut_267"
      ],
      "on": "front_foot",
      "from": "-x",
@@ -1333,8 +1372,8 @@
    "moves": [
     {
      "add": [
-      "insert_195",
-      "insert_204"
+      "insert_261",
+      "insert_270"
      ],
      "on": "front_foot",
      "from": "-z",
@@ -1358,8 +1397,8 @@
     },
     {
      "add": [
-      "bolt_193",
-      "bolt_194"
+      "bolt_259",
+      "bolt_260"
      ],
      "on": "front_foot",
      "from": "+x",
@@ -1384,8 +1423,8 @@
     },
     {
      "add": [
-      "bolt_202",
-      "bolt_203"
+      "bolt_268",
+      "bolt_269"
      ],
      "on": "front_foot",
      "from": "+x",
@@ -1425,30 +1464,30 @@
    "moves": [
     {
      "add": [
-      "cross_bar_104",
-      "cross_bar_113"
+      "cross_bar_168",
+      "cross_bar_177"
      ],
      "on": "side_plate",
      "from": "+y"
     },
     {
-     "add": "stay_105",
-     "on": "cross_bar_104",
+     "add": "stay_169",
+     "on": "cross_bar_168",
      "from": "+y"
     },
     {
-     "add": "stay_108",
-     "on": "cross_bar_104",
+     "add": "stay_172",
+     "on": "cross_bar_168",
      "from": "-y"
     },
     {
-     "add": "stay_114",
-     "on": "cross_bar_113",
+     "add": "stay_178",
+     "on": "cross_bar_177",
      "from": "+y"
     },
     {
-     "add": "stay_117",
-     "on": "cross_bar_113",
+     "add": "stay_181",
+     "on": "cross_bar_177",
      "from": "-y"
     }
    ]
@@ -1459,78 +1498,78 @@
    "moves": [
     {
      "add": "foot_right",
-     "on": "cross_bar_104",
+     "on": "cross_bar_168",
      "from": "+y"
     },
     {
      "add": "foot_left",
-     "on": "cross_bar_104",
+     "on": "cross_bar_168",
      "from": "-y"
     },
     {
      "add": [
-      "bolt_106",
-      "bolt_109"
+      "bolt_170",
+      "bolt_173"
      ],
-     "on": "cross_bar_104",
+     "on": "cross_bar_168",
      "from": "+x",
      "by": "screw",
      "with": "hex_key"
     },
     {
      "add": [
-      "nut_107",
-      "nut_110"
+      "nut_171",
+      "nut_174"
      ],
-     "on": "cross_bar_104",
+     "on": "cross_bar_168",
      "from": "-x",
      "by": "screw",
      "with": "wrench"
     },
     {
      "add": [
-      "bolt_115",
-      "bolt_118"
+      "bolt_179",
+      "bolt_182"
      ],
-     "on": "cross_bar_113",
+     "on": "cross_bar_177",
      "from": "+x",
      "by": "screw",
      "with": "hex_key"
     },
     {
      "add": [
-      "nut_116",
-      "nut_119"
+      "nut_180",
+      "nut_183"
      ],
-     "on": "cross_bar_113",
+     "on": "cross_bar_177",
      "from": "-x",
      "by": "screw",
      "with": "wrench"
     },
     {
-     "add": "bar_cap_111",
-     "on": "cross_bar_104",
+     "add": "bar_cap_175",
+     "on": "cross_bar_168",
      "from": "+y",
      "by": "press",
      "with": "mallet"
     },
     {
-     "add": "bar_cap_112",
-     "on": "cross_bar_104",
+     "add": "bar_cap_176",
+     "on": "cross_bar_168",
      "from": "-y",
      "by": "press",
      "with": "mallet"
     },
     {
-     "add": "bar_cap_120",
-     "on": "cross_bar_113",
+     "add": "bar_cap_184",
+     "on": "cross_bar_177",
      "from": "+y",
      "by": "press",
      "with": "mallet"
     },
     {
-     "add": "bar_cap_121",
-     "on": "cross_bar_113",
+     "add": "bar_cap_185",
+     "on": "cross_bar_177",
      "from": "-y",
      "by": "press",
      "with": "mallet"
@@ -1592,14 +1631,14 @@
     },
     {
      "add": [
-      "bolt_62",
-      "bolt_64",
-      "bolt_66",
-      "bolt_68",
-      "bolt_70",
-      "bolt_72",
-      "bolt_74",
-      "bolt_76"
+      "bolt_126",
+      "bolt_128",
+      "bolt_130",
+      "bolt_132",
+      "bolt_134",
+      "bolt_136",
+      "bolt_138",
+      "bolt_140"
      ],
      "on": "side_plate",
      "from": "+y",
@@ -1608,12 +1647,12 @@
     },
     {
      "add": [
-      "insert_79",
-      "insert_83",
-      "insert_87",
-      "insert_91",
-      "insert_95",
-      "insert_99"
+      "insert_143",
+      "insert_147",
+      "insert_151",
+      "insert_155",
+      "insert_159",
+      "insert_163"
      ],
      "on": "fan_rim",
      "from": "-y",
@@ -1626,14 +1665,14 @@
     },
     {
      "add": [
-      "bolt_63",
-      "bolt_65",
-      "bolt_67",
-      "bolt_69",
-      "bolt_71",
-      "bolt_73",
-      "bolt_75",
-      "bolt_77"
+      "bolt_127",
+      "bolt_129",
+      "bolt_131",
+      "bolt_133",
+      "bolt_135",
+      "bolt_137",
+      "bolt_139",
+      "bolt_141"
      ],
      "on": "side_plate_far",
      "from": "-y",
@@ -1642,12 +1681,12 @@
     },
     {
      "add": [
-      "insert_81",
-      "insert_85",
-      "insert_89",
-      "insert_93",
-      "insert_97",
-      "insert_101"
+      "insert_145",
+      "insert_149",
+      "insert_153",
+      "insert_157",
+      "insert_161",
+      "insert_165"
      ],
      "on": "fan_rim_far",
      "from": "+y",
@@ -1657,7 +1696,7 @@
   },
   {
    "title": "Finish the fan wheels",
-   "note": "Rivet the steel rim ring to each fan, then have both balanced.\nGlue four magnets in the near fan, evenly spaced, before balancing.",
+   "note": "Slide each steel ring into the notches under the blades, flat on the disc.\nSet all 32 solid steel rivets, through disc and ring. Check that none is loose.\nGlue four magnets in the near fan, evenly spaced.\nHave both fans balanced, then spin-tested behind a guard at 3,000 rpm.",
    "moves": [
     {
      "add": "fan_ring",
@@ -1665,9 +1704,89 @@
      "from": "+y"
     },
     {
+     "add": [
+      "rim_rivet_58",
+      "rim_rivet_59",
+      "rim_rivet_60",
+      "rim_rivet_61",
+      "rim_rivet_62",
+      "rim_rivet_63",
+      "rim_rivet_64",
+      "rim_rivet_65",
+      "rim_rivet_66",
+      "rim_rivet_67",
+      "rim_rivet_68",
+      "rim_rivet_69",
+      "rim_rivet_70",
+      "rim_rivet_71",
+      "rim_rivet_72",
+      "rim_rivet_73",
+      "rim_rivet_74",
+      "rim_rivet_75",
+      "rim_rivet_76",
+      "rim_rivet_77",
+      "rim_rivet_78",
+      "rim_rivet_79",
+      "rim_rivet_80",
+      "rim_rivet_81",
+      "rim_rivet_82",
+      "rim_rivet_83",
+      "rim_rivet_84",
+      "rim_rivet_85",
+      "rim_rivet_86",
+      "rim_rivet_87",
+      "rim_rivet_88",
+      "rim_rivet_89"
+     ],
+     "on": "fan",
+     "from": "-y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
      "add": "fan_ring_far",
      "on": "fan_far",
      "from": "-y"
+    },
+    {
+     "add": [
+      "rim_rivet_90",
+      "rim_rivet_91",
+      "rim_rivet_92",
+      "rim_rivet_93",
+      "rim_rivet_94",
+      "rim_rivet_95",
+      "rim_rivet_96",
+      "rim_rivet_97",
+      "rim_rivet_98",
+      "rim_rivet_99",
+      "rim_rivet_100",
+      "rim_rivet_101",
+      "rim_rivet_102",
+      "rim_rivet_103",
+      "rim_rivet_104",
+      "rim_rivet_105",
+      "rim_rivet_106",
+      "rim_rivet_107",
+      "rim_rivet_108",
+      "rim_rivet_109",
+      "rim_rivet_110",
+      "rim_rivet_111",
+      "rim_rivet_112",
+      "rim_rivet_113",
+      "rim_rivet_114",
+      "rim_rivet_115",
+      "rim_rivet_116",
+      "rim_rivet_117",
+      "rim_rivet_118",
+      "rim_rivet_119",
+      "rim_rivet_120",
+      "rim_rivet_121"
+     ],
+     "on": "fan_far",
+     "from": "+y",
+     "by": "press",
+     "with": "mallet"
     },
     {
      "add": [
@@ -1689,7 +1808,7 @@
    "note": "Key, fan, then the M17 x 1 lock nut with threadlocker.\nSpin the fans slowly by hand. Nothing should rub or wobble.",
    "moves": [
     {
-     "add": "key_229",
+     "add": "key_295",
      "on": "fan_shaft",
      "from": "+x",
      "by": "press",
@@ -1708,7 +1827,7 @@
      "with": "wrench"
     },
     {
-     "add": "key_230",
+     "add": "key_296",
      "on": "fan_shaft",
      "from": "+x",
      "by": "press",
@@ -1739,9 +1858,9 @@
     },
     {
      "add": [
-      "bolt_233",
-      "bolt_234",
-      "bolt_235"
+      "bolt_303",
+      "bolt_304",
+      "bolt_305"
      ],
      "on": "damper_bush",
      "from": "-y",
@@ -1755,12 +1874,12 @@
     },
     {
      "add": [
-      "bolt_78",
-      "bolt_82",
-      "bolt_86",
-      "bolt_90",
-      "bolt_94",
-      "bolt_98"
+      "bolt_142",
+      "bolt_146",
+      "bolt_150",
+      "bolt_154",
+      "bolt_158",
+      "bolt_162"
      ],
      "on": "fan_cover",
      "from": "+y",
@@ -1774,9 +1893,9 @@
     },
     {
      "add": [
-      "bolt_237",
-      "bolt_238",
-      "bolt_239"
+      "bolt_307",
+      "bolt_308",
+      "bolt_309"
      ],
      "on": "damper_bush_far",
      "from": "+y",
@@ -1790,12 +1909,12 @@
     },
     {
      "add": [
-      "bolt_80",
-      "bolt_84",
-      "bolt_88",
-      "bolt_92",
-      "bolt_96",
-      "bolt_100"
+      "bolt_144",
+      "bolt_148",
+      "bolt_152",
+      "bolt_156",
+      "bolt_160",
+      "bolt_164"
      ],
      "on": "fan_cover_far",
      "from": "-y",
@@ -1819,13 +1938,13 @@
      "from": "+y"
     },
     {
-     "add": "hub_cap_102",
+     "add": "hub_cap_166",
      "on": "damper_bush",
      "from": "+y"
     },
     {
-     "add": "bolt_232",
-     "on": "hub_cap_102",
+     "add": "bolt_302",
+     "on": "hub_cap_166",
      "from": "+y",
      "by": "screw",
      "with": "hex_key"
@@ -1841,13 +1960,13 @@
      "from": "-y"
     },
     {
-     "add": "hub_cap_103",
+     "add": "hub_cap_167",
      "on": "damper_bush_far",
      "from": "-y"
     },
     {
-     "add": "bolt_236",
-     "on": "hub_cap_103",
+     "add": "bolt_306",
+     "on": "hub_cap_167",
      "from": "-y",
      "by": "screw",
      "with": "hex_key"
@@ -1879,10 +1998,10 @@
    "moves": [
     {
      "add": [
-      "stud_205",
-      "stud_209",
-      "stud_213",
-      "stud_217"
+      "stud_271",
+      "stud_275",
+      "stud_279",
+      "stud_283"
      ],
      "on": "rail",
      "from": "-y",
@@ -1890,10 +2009,10 @@
     },
     {
      "add": [
-      "stud_207",
-      "stud_211",
-      "stud_215",
-      "stud_219"
+      "stud_273",
+      "stud_277",
+      "stud_281",
+      "stud_285"
      ],
      "on": "rail",
      "from": "+y",
@@ -1907,8 +2026,8 @@
     },
     {
      "add": [
-      "rivet_221",
-      "rivet_222"
+      "rivet_287",
+      "rivet_288"
      ],
      "on": "track",
      "from": "+z",
@@ -1921,8 +2040,8 @@
     },
     {
      "add": [
-      "bolt_122",
-      "bolt_124"
+      "bolt_186",
+      "bolt_188"
      ],
      "on": "rear_leg",
      "from": "-y",
@@ -1931,8 +2050,8 @@
     },
     {
      "add": [
-      "nut_123",
-      "nut_125"
+      "nut_187",
+      "nut_189"
      ],
      "on": "rear_leg",
      "from": "+y",
@@ -1941,8 +2060,8 @@
     },
     {
      "add": [
-      "foot_pad_126",
-      "foot_pad_127"
+      "foot_pad_190",
+      "foot_pad_191"
      ],
      "on": "rear_leg",
      "from": "-z",
@@ -1962,19 +2081,19 @@
     },
     {
      "add": [
-      "bolt_240",
-      "bolt_242",
-      "bolt_244",
-      "bolt_246",
-      "bolt_248",
-      "bolt_250",
-      "bolt_252",
-      "bolt_254",
-      "bolt_256",
-      "bolt_258",
-      "bolt_260",
-      "bolt_262",
-      "bolt_264"
+      "bolt_310",
+      "bolt_312",
+      "bolt_314",
+      "bolt_316",
+      "bolt_318",
+      "bolt_320",
+      "bolt_322",
+      "bolt_324",
+      "bolt_326",
+      "bolt_328",
+      "bolt_330",
+      "bolt_332",
+      "bolt_334"
      ],
      "on": "keeper_rail",
      "from": "+y",
@@ -1988,19 +2107,19 @@
     },
     {
      "add": [
-      "bolt_241",
-      "bolt_243",
-      "bolt_245",
-      "bolt_247",
-      "bolt_249",
-      "bolt_251",
-      "bolt_253",
-      "bolt_255",
-      "bolt_257",
-      "bolt_259",
-      "bolt_261",
-      "bolt_263",
-      "bolt_265"
+      "bolt_311",
+      "bolt_313",
+      "bolt_315",
+      "bolt_317",
+      "bolt_319",
+      "bolt_321",
+      "bolt_323",
+      "bolt_325",
+      "bolt_327",
+      "bolt_329",
+      "bolt_331",
+      "bolt_333",
+      "bolt_335"
      ],
      "on": "keeper_rail_far",
      "from": "-y",
@@ -2020,8 +2139,8 @@
     },
     {
      "add": [
-      "nut_206",
-      "nut_210"
+      "nut_272",
+      "nut_276"
      ],
      "on": "front_stop",
      "from": "+y",
@@ -2035,8 +2154,8 @@
     },
     {
      "add": [
-      "nut_208",
-      "nut_212"
+      "nut_274",
+      "nut_278"
      ],
      "on": "front_stop_far",
      "from": "-y",
@@ -2051,12 +2170,12 @@
    "moves": [
     {
      "add": [
-      "stay_132",
-      "stay_135",
-      "stay_138",
-      "stay_139",
-      "stay_142",
-      "stay_145",
+      "stay_196",
+      "stay_199",
+      "stay_202",
+      "stay_203",
+      "stay_206",
+      "stay_209",
       "wheel_front_a",
       "wheel_front_b",
       "wheel_rear_a",
@@ -2085,10 +2204,10 @@
     },
     {
      "add": [
-      "bolt_133",
-      "bolt_134",
-      "bolt_140",
-      "bolt_141"
+      "bolt_197",
+      "bolt_198",
+      "bolt_204",
+      "bolt_205"
      ],
      "on": "carriage",
      "from": "+y",
@@ -2097,10 +2216,10 @@
     },
     {
      "add": [
-      "bolt_136",
-      "bolt_137",
-      "bolt_143",
-      "bolt_144"
+      "bolt_200",
+      "bolt_201",
+      "bolt_207",
+      "bolt_208"
      ],
      "on": "carriage",
      "from": "-y",
@@ -2114,10 +2233,10 @@
     },
     {
      "add": [
-      "bolt_128",
-      "bolt_129",
-      "bolt_130",
-      "bolt_131"
+      "bolt_192",
+      "bolt_193",
+      "bolt_194",
+      "bolt_195"
      ],
      "on": "carriage",
      "from": "-z",
@@ -2148,8 +2267,8 @@
     },
     {
      "add": [
-      "nut_214",
-      "nut_218"
+      "nut_280",
+      "nut_284"
      ],
      "on": "rear_stop",
      "from": "+y",
@@ -2163,8 +2282,8 @@
     },
     {
      "add": [
-      "nut_216",
-      "nut_220"
+      "nut_282",
+      "nut_286"
      ],
      "on": "rear_stop_far",
      "from": "-y",
@@ -2227,8 +2346,21 @@
   },
   {
    "title": "Sew the strap to the handle",
-   "note": "Sew a 75 mm overlap with dense box stitching, or have a harness maker do it.\nThis joint takes the full pull.",
+   "note": "Loop the strap round the middle of the bar. Sew a 75 mm overlap with dense box stitching, or have a harness maker do it.\nA collar on each side keeps the loop centered.\nHave the strap and both sewn ends proof-loaded to 2,000 N before anyone rows.",
    "moves": [
+    {
+     "add": "strap_loop",
+     "on": "handle",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "collar_210",
+      "collar_211"
+     ],
+     "on": "handle",
+     "from": "+y"
+    },
     {
      "add": "grip_a",
      "on": "handle",
@@ -2282,10 +2414,10 @@
     },
     {
      "add": [
-      "bolt_148",
-      "bolt_149",
-      "bolt_150",
-      "bolt_151"
+      "bolt_214",
+      "bolt_215",
+      "bolt_216",
+      "bolt_217"
      ],
      "on": "monitor_back",
      "from": [
@@ -2306,14 +2438,14 @@
      ]
     },
     {
-     "add": "bolt_152",
+     "add": "bolt_218",
      "on": "monitor_back",
      "from": "+y",
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "nut_153",
+     "add": "nut_219",
      "on": "monitor_back",
      "from": "-y",
      "by": "screw",
@@ -2332,7 +2464,7 @@
   },
   {
    "title": "Load it before anyone rows",
-   "note": "Stack sandbags on the seat, a few at a time, at several points along the rail.\nUse more than your heaviest rower weighs, as your engineer tells you.\nLook for bends, cracks and loose bolts.",
+   "note": "Stack sandbags on the seat, a few at a time, at several points along the rail.\nIt is designed for a {227 kg as mass} rower and a still test load of 2.5 times that, {567 kg as mass}.\nYour engineer sets the real test load.\nLook for bends, cracks and loose bolts.",
    "show": [
     "seat_pad",
     "rail",
@@ -2357,7 +2489,10 @@
   "foot_strap_right",
   "grip_a",
   "grip_b",
-  "rivet_221",
-  "rivet_222"
+  "rivet_287",
+  "rivet_288",
+  "strap_loop",
+  "collar_210",
+  "collar_211"
  ]
 }

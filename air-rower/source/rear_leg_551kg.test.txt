@@ -1,7 +1,7 @@
 {
- "title": "Rear leg, 330 kg",
+ "title": "Rear leg, 551 kg",
  "format": "2.127",
- "target": 2,
+ "target": 1.5,
  "body": "rear_leg",
  "dependsOn": [
   "rail"
@@ -10,9 +10,9 @@
  "partMade": {
   "formedBy": "bend and weld",
   "mark": 3637985209,
-  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,t3b50 cx1av m9vx9 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
+  "others": "d170qnnh2166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,593qj,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,naxbi,ns0cr,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,snays,so56d,stak5,t09nk,t3b50 cx1av m9vx9 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wi3sj,wtrsu,wzofk,x1dza,x2ms3,x8flc,xid74,xlzx3",
   "touchedWhenRun": [1,0,0],
-  "ranOn": "d1ys19q72166136261z 3425268773 2847414675 [0,0,1] 1086831214 2"
+  "ranOn": "d170qnnh2166136261z 3425268773 2847414675 [0,0,1] 2803053684 4"
  },
  "partBox": [
   [1095,-225,22],
@@ -41,7 +41,7 @@
     "web flat [0,0,-1] from [1108,-217,22] to [1152,-163.69,22] 0t7z-kx01-98-3h44-1r93-@txvh"
    ],
    "spot": [1127.85,-197.62,22],
-   "newtons": [0,0,1618.1],
+   "newtons": [0,0,2700.8],
    "supports": false
   },
   {
@@ -50,7 +50,7 @@
     "web flat [0,0,-1] from [1108,163.69,22] to [1152,217,22] 0t7z-b6gb-98-3h44-0346-@yiqz"
    ],
    "spot": [1127.85,192.38,22],
-   "newtons": [0,0,1618.1],
+   "newtons": [0,0,2700.8],
    "supports": false
   }
  ]

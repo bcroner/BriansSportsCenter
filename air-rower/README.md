@@ -1,13 +1,6 @@
 # Air rower
 
-> **Do not build this version.** A safety check found faults that are being redesigned:
->
-> - the steel fan rims have nothing fastening them and could come off at speed
-> - the strap has no anchor on the drum, so a hard pull could release it
-> - the one-way bearing's fit can't be relied on to carry the pull
-> - the handle's weld is prone to cracking, and the 227 kg limit was tested at only 1.5 times load
->
-> Nothing here has been built. A qualified engineer should check the design before anyone makes or uses it.
+> **Nothing here has been built.** A qualified engineer should check the design, its welds and its spinning parts before anyone makes or uses it.
 
 An air-resisted rowing machine with twin fans, a strap in place of a chain, a ten-step damper, and a rail that parts from the front half for storage.
 
@@ -15,25 +8,36 @@ An air-resisted rowing machine with twin fans, a strap in place of a chain, a te
 |---|---|
 | User limit it is designed for | 227 kg |
 | Seat height | about 45 cm |
-| Stroke, 1.77 m rower | about 1.25 m |
-| Weight, modelled | 40.1 kg |
+| Handle travel | 1.65 m |
+| Weight, modelled | 39.2 kg |
 
 ## Strength estimates
 
-Load of 340 kg (227 kg x 1.5) unless noted. Target safety factor 2.
+The user load is 568 kg, 2.5 times the user limit, unless noted.
 
-| Part | Safety factor |
-|---|---|
-| Rail | 3.26, bends 9.8 mm against a 10 mm limit |
-| Rail wall where the boom bears | 3.56 |
-| Boom | 2.73 |
-| Rear leg, 330 kg | 3.24, if welds keep 60% of strength |
-| Keeper angle, 600 N lift | 2.27 |
-| Seat keeper, 600 N lift | 4.23 |
-| Seat stop, 2,500 N each side | 13.8 |
-| Handle, 2,000 N pull | 2.37 |
+| Part | Safety factor | Target |
+|---|---|---|
+| Rail | 1.95, bends 16.4 mm against 16.7 mm | 1.5 |
+| Rail joint | 2.13 | 1.5 |
+| Boom | 1.63 | 1.5 |
+| Rear leg, 551 kg, if welds keep 60% of strength | 1.94 | 1.5 |
+| Seat carriage | 1.90 | 1.5 |
+| Seat axle | 2.80 (about 1.95 by a hand check) | 1.5 |
+| Handle, 2,000 N pull | 2.41 | 2 |
+| Fan, 3,000 rpm, ring treated as cracked | 2.05 | 2 |
+| Keeper angle, 600 N lift | 2.27 | 2 |
+| Seat keeper, 600 N lift | 4.23 | 2 |
+| Seat stop, 2,500 N each side | 13.8 | 2 |
 
-Not tested: screws and threads, welds, the strap and its stitching, one-way bearing, return spring, side plates, fan balance, repeated loading and tipping. The fan's drag is an estimate from its geometry.
+The boom, fan and rail bend pass only narrowly.
+
+## Do these before anyone rows it
+
+- Proof-load the strap and both sewn ends to 2,000 N.
+- Balance the fans and spin-test them behind a guard at 3,000 rpm. The housing has not been checked for containing a broken fan.
+- Confirm the keyed one-way bearing's keyways against its maker's drawing before cutting.
+
+Not tested: strap stitching, drum, pin and keys, screws, welds, seat wheels, return spring, repeated loading and tipping. The fan's drag is an estimate and has not been redone since the fans changed.
 
 There is a fan speed sensor and room for a Bluetooth board, but no electronics design or firmware yet.
 

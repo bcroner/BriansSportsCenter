@@ -11,8 +11,9 @@ part "Fan housing rim" {
     outline = ring - screws
   }
   inner_lip = extrude(lip_a, 1.5)
-  sketch solid_ring on xz(-64) { ring = circle(r: 245, center: [-965, 320]) - circle(r: 243.5, center: [-965, 320]) }
-  inner_ring = extrude(solid_ring, 7.5)
+  // Unslotted band beside the steel ring
+  sketch solid_ring on xz(-72) { ring = circle(r: 245, center: [-965, 320]) - circle(r: 243.5, center: [-965, 320]) }
+  inner_ring = extrude(solid_ring, 15.5)
   // Outlet slots 8 wide, only on the side away from the rower
   sketch slotted on xz(-130) {
     ring = circle(r: 245) - circle(r: 243.5)
@@ -20,7 +21,7 @@ part "Fan housing rim" {
     gaps = spin(gap, count: 72, step: 3.32 deg)
     outline = move(ring - gaps, by: [-965, 320])
   }
-  outlet = extrude(slotted, 66)
+  outlet = extrude(slotted, 58)
   sketch outer_plan on xz(-138) { ring = circle(r: 245, center: [-965, 320]) - circle(r: 243.5, center: [-965, 320]) }
   outer_ring = extrude(outer_plan, 8)
   sketch lip_b on xz(-138) {

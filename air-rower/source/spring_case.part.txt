@@ -3,7 +3,7 @@ part "Return spring" {
   material "Spring cartridge" (density: 0.004 g/mm3)
   color "#5a5d61"
   bought
-  designation "Spiral return spring cartridge, 110 dia, 25 N at the strap"
+  designation "Spiral return spring cartridge, 110 dia, 25 N at the strap, 7 turns"
 
   // rough: the wound spring inside is one solid ring
   sketch plan on xy(-51.9) { case = circle(d: 110) - circle(d: 57) }

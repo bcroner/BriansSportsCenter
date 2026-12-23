@@ -4,43 +4,47 @@
  "target": 2,
  "body": "handle",
  "dependsOn": [],
- "partMaterial": "4140 steel",
+ "partMaterial": "6061-T6",
  "partMade": {
   "formedBy": "bend",
   "mark": 3637985209,
-  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex,fj8ls,fjx5j,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,t3b50,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
-  "ranOn": "d1ys19q72166136261z 1218372765 1999176701 [0,0,1] 215905675 3"
+  "others": "d170qnnh2166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,593qj,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex,fj8ls,fjx5j,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,naxbi,ns0cr,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,snays,so56d,stak5,t09nk,t3b50,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wtrsu,wzofk,x1dza,x2ms3,x8flc,xid74,xlzx3",
+  "ranOn": "d170qnnh2166136261z 3377808498 3673184331 [0,0,1] 3652411094 3"
  },
  "partBox": [
-  [-30,-236.24,-17.98],
-  [28.44,236.24,18.58]
+  [-12.5,-236.24,-12.5],
+  [28.44,236.24,12.5]
  ],
  "partUp": [0,0,1],
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "Strap yoke",
+   "name": "Strap loop",
    "faces": [
-    "yoke convex [0,-1,0] from [-30,-30,-17.38] to [-11.1,30,18.58] 0t7z-bt4j-157-b8fo-@vlbt"
-   ]
+    "bar convex [0,1,0] from [-12.5,-67.52,-12.5] to [12.5,67.52,12.5] 0t7z-nq4e-314-gt6i-a3sn-@wcz4"
+   ],
+   "between": {
+    "y": [-12.5,12.5],
+    "x": [0,12.5]
+   }
   }
  ],
  "forces": [
   {
    "name": "Left hand",
    "faces": [
-    "bar convex [-0.1,1,0] from [-12.14,-236.24,-12.5] to [28.44,-76.73,12.5] 0t7z-em1k-191-wrfh-civa-@y4o5"
+    "bar convex [-0.1,1,0] from [-11.69,-236.24,-12.5] to [28.44,-81.2,12.5] 0t7z-rmna-193-j0bz-a3sn-@y4o5"
    ],
-   "spot": [21.59,-165.29,0],
+   "spot": [21.56,-164.98,0.02],
    "newtons": [1000,0,0],
    "supports": false
   },
   {
    "name": "Right hand",
    "faces": [
-    "bar convex [0.1,1,0] from [-12.14,76.73,-12.5] to [28.44,236.24,12.5] 0t7z-uf2p-191-civa-wrfh-@mwh7"
+    "bar convex [0.1,1,0] from [-11.69,81.2,-12.5] to [28.44,236.24,12.5] 0t7z-eww0-193-j0bz-gt6i-@mwh7"
    ],
-   "spot": [21.59,165.29,0],
+   "spot": [21.56,164.98,-0.02],
    "newtons": [1000,0,0],
    "supports": false
   }

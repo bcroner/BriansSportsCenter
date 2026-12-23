@@ -11,9 +11,9 @@
  "partMade": {
   "formedBy": "",
   "mark": 3637985209,
-  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9 io4g7 9nx31 0.042 37200 86.7 -188 0 350,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,t3b50 7jvkt a94n3 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
+  "others": "d170qnnh2166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,593qj,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9 io4g7 9nx31 0.042 37200 86.7 -188 0 350,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,naxbi,ns0cr,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,snays,so56d,stak5,t09nk,t3b50 7jvkt a94n3 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wtrsu,wzofk,x1dza,x2ms3,x8flc,xid74,xlzx3",
   "touchedWhenRun": [1,1,1,1,0],
-  "ranOn": "d1ys19q72166136261z 4273869643 3673184331 [0,0,1] 2522243479 3"
+  "ranOn": "d170qnnh2166136261z 4273869643 3673184331 [0,0,1] 2522243479 4"
  },
  "partBox": [
   [-401,30.05,337],

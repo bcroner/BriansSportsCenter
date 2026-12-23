@@ -1,7 +1,8 @@
 {
- "title": "Rail joint, 340 kg",
+ "title": "Rail, 568 kg",
  "format": "2.127",
- "target": 2,
+ "target": 1.5,
+ "maxDeflection_mm": 16.7,
  "body": "rail",
  "dependsOn": [
   "boom",
@@ -11,9 +12,9 @@
  "partMade": {
   "formedBy": "",
   "mark": 3637985209,
-  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex cpc4p 8anms 2.13 3380000 0 -255 0 317,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,tap68,tvo91,urof8,uukd9,w82r4,wgycb hm1dw 8jdqd 1.31 9140000 0 1130 0 167,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
-  "touchedWhenRun": [1,1,1,1,1,1,1,1,1,1,1],
-  "ranOn": "d1ys19q72166136261z 1089415461 3673184331 [0,0,1] 2288929239 1"
+  "others": "d170qnnh2166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,593qj,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex cpc4p 8anms 2.13 3380000 0 -255 0 317,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,naxbi,ns0cr,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,snays,so56d,stak5,t09nk,tap68,tvo91,urof8,uukd9,w82r4,wgycb hm1dw 8jdqd 1.31 9140000 0 1130 0 167,wi3sj,wtrsu,wzofk,x1dza,x2ms3,x8flc,xid74,xlzx3",
+  "touchedWhenRun": [1,1,0,0,0,0,1,1,1,1,1],
+  "ranOn": "d170qnnh2166136261z 1089415461 3673184331 [0,0,1] 1592599331 5"
  },
  "partBox": [
   [-440,-30,267],
@@ -47,8 +48,8 @@
    "faces": [
     "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
    ],
-   "spot": [-381,26,367],
-   "newtons": [0,0,-833.6],
+   "spot": [230,26,367],
+   "newtons": [0,0,-1391.4],
    "supports": false
   },
   {
@@ -56,8 +57,8 @@
    "faces": [
     "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
    ],
-   "spot": [-381,-26,367],
-   "newtons": [0,0,-833.6],
+   "spot": [230,-26,367],
+   "newtons": [0,0,-1391.4],
    "supports": false
   },
   {
@@ -65,8 +66,8 @@
    "faces": [
     "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
    ],
-   "spot": [-241,26,367],
-   "newtons": [0,0,-833.6],
+   "spot": [370,26,367],
+   "newtons": [0,0,-1391.4],
    "supports": false
   },
   {
@@ -74,8 +75,8 @@
    "faces": [
     "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
    ],
-   "spot": [-241,-26,367],
-   "newtons": [0,0,-833.6],
+   "spot": [370,-26,367],
+   "newtons": [0,0,-1391.4],
    "supports": false
   },
   {
@@ -84,7 +85,7 @@
     "rail flat [0,0,-1] from [-440,-28.5,267] to [1190,28.5,267] 0t7z-m3x4-100-8cvu-@ofhr"
    ],
    "spot": [1130,0,267],
-   "newtons": [0,0,1078.6],
+   "newtons": [0,0,3396.8],
    "supports": false
   },
   {
@@ -93,7 +94,7 @@
     "rail flat [0,0,-1] from [-440,-24,363] to [1190,24,363] 0t7z-bt4j-100-oqc3-@v1bo"
    ],
    "spot": [-384,21.5,363],
-   "newtons": [0,0,2678.8],
+   "newtons": [0,0,2575.3],
    "supports": false
   },
   {
@@ -102,7 +103,7 @@
     "rail flat [0,0,-1] from [-440,-24,363] to [1190,24,363] 0t7z-bt4j-100-oqc3-@v1bo"
    ],
    "spot": [-384,-21.5,363],
-   "newtons": [0,0,2678.8],
+   "newtons": [0,0,2575.3],
    "supports": false
   },
   {
@@ -111,7 +112,7 @@
     "rail flat [0,0,1] from [-440,-24,271] to [1190,24,271] 0t7z-m3x4-100-9x5p-@xbtu"
    ],
    "spot": [64,21.5,271],
-   "newtons": [0,0,-1550.9],
+   "newtons": [0,0,-1491],
    "supports": false
   },
   {
@@ -120,7 +121,7 @@
     "rail flat [0,0,1] from [-440,-24,271] to [1190,24,271] 0t7z-m3x4-100-9x5p-@xbtu"
    ],
    "spot": [64,-21.5,271],
-   "newtons": [0,0,-1550.9],
+   "newtons": [0,0,-1491],
    "supports": false
   }
  ]

@@ -8,10 +8,16 @@ part "Fan wheel" {
   param reach: length = 50 in 30..50 "Blade width"
   // Back disc
   sketch back on xy(62) { disc = circle(r: 215) - circle(d: 17) }
-  disc = extrude(back, 1.5)
+  disc = extrude(back, 2)
   // Straight radial blades push air out whichever way it is balanced
   sketch blade_plan on xy(62) { row = spin(rect(120, 1.5, center: [154.5, 0]), count: blades) }
   blades_up = extrude(blade_plan, reach)
+  // Room under the blade tips for the steel ring, which lies flat on the disc
+  sketch notch_plan on xy(67.5) { band = circle(r: 216) - circle(r: 194) }
+  ring_room = cut(notch_plan, depth: 3.5)
+  // why: every sixteenth of the ring has its own two rivets, so a cracked ring is meant to stay on
+  sketch rivet_plan on xy(62) { holes = turn(repeat(circle(d: 6.1), at: ring(center: [0, 0], d: 410, count: 16)), 6.75 deg) + turn(repeat(circle(d: 6.1), at: ring(center: [0, 0], d: 410, count: 16)), 15.75 deg) }
+  rivet_holes = cut(rivet_plan)
   sketch hub_plan on xy(58) { hub = circle(d: 46) - circle(d: 17) }
   hub = extrude(hub_plan, 24)
   // Keyway, so the hub cannot slip round the shaft

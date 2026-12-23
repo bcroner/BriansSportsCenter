@@ -13,6 +13,21 @@ part "Strap drum" {
   // Sleeve that winds the return spring
   sketch sleeve on xz { wall = polygon([[21, -40], [28, -40], [28, -19.5], [31.5, -19.5], [31.5, -17.5], [21, -17.5]]) }
   sleeve_wall = revolve(sleeve, axis: y)
+  // Pocket for a steel cross-pin. The strap's sewn loop goes round the pin
+  sketch pocket_plan on xy(13.5) {
+    pocket = slot(from: [40, 0], to: [50, 0], width: 9.6)
+    // Ramp that lets the strap leave flat, with no sharp edge
+    ramp = rect(12, 16.6, center: [49, 7.6])
+    shape = (pocket + ramp) & circle(r: 46)
+  }
+  anchor = cut(pocket_plan, depth: 27)
+  sketch pin_plan on xy(16.5) { hole = circle(d: 6.05, center: [40, 0]) }
+  pin_holes = cut(pin_plan, depth: 33)
+  sketch clip_plan on xy(17.5) { room = circle(d: 13, center: [40, 0]) }
+  clip_room = cut(clip_plan, depth: 1)
+  // Keyway for the one-way bearing's outer ring
+  sketch key_plan on xy(17.5) { way = rect(4.1, 6.05, center: [-31.1, 0]) }
+  keyway = cut(key_plan, depth: 35)
   sketch windows on xy(16.5) { marks = spin(circle(d: 7, center: [52.5, 0]), count: 8) }
   window_cut = cut(windows, depth: 3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

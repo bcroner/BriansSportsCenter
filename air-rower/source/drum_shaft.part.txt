@@ -11,6 +11,9 @@ part "Drum shaft" {
   // Key seat for the big pulley
   sketch seat_plan on yz(15.5) { s = rect(8, 18.1, center: [0, 30.5]) }
   seat_cut = cut(seat_plan, depth: 4.5)
+  // Key seat for the one-way bearing
+  sketch seat_plan_b on yz(15.5) { s = rect(8, 16.1, center: [0, -9.45]) }
+  seat_cut_b = cut(seat_plan_b, depth: 3.5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 
 }

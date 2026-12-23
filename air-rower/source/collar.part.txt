@@ -1,0 +1,12 @@
+partdown 2
+part "Loop collar" {
+  material "6061-T6"
+  color "#74787d"
+  bought
+  designation "Aluminium clamp collar, 25 bore, 36 x 7"
+
+  // Keeps the strap loop in the middle of the bar. It carries no pull
+  sketch plan on xy { ring = circle(d: 36) - circle(d: 25.05) - rect(8, 1.5, center: [16, 0]) }
+  ring = extrude(plan, 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

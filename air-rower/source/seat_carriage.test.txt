@@ -1,0 +1,61 @@
+{
+ "title": "Seat carriage, 568 kg",
+ "format": "2.127",
+ "target": 1.5,
+ "body": "carriage",
+ "dependsOn": [
+  "axle_front",
+  "axle_rear",
+  "seat_board"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "bend",
+  "mark": 3637985209,
+  "others": "d170qnnh2166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,593qj,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky 63e4o hm2br 0.412 653000 0 0 0 418,cgei9,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,naxbi,ns0cr,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe evccv 68fiy 0.236 93100 70 0 0 389,siwhw,skaq5,snays,so56d,stak5,t09nk,t3b50,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wtrsu,wzofk,x1dza,x2ms3,x8flc,xid74,xlzx3",
+  "touchedWhenRun": [1,1,1,1,1],
+  "ranOn": "d170qnnh2166136261z 3673771542 3673184331 [0,0,1] 3987402829 4"
+ },
+ "partBox": [
+  [-95,-54,338],
+  [95,54,413]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Axle 1",
+   "faces": [
+    "drilled hole [0,1,0] from [-76.1,50,382.9] to [-63.9,54,395.1] 0t7z-2k3r-103-ippv-rx8y-@ehc3"
+   ]
+  },
+  {
+   "name": "Axle 2",
+   "faces": [
+    "drilled hole [0,1,0] from [63.9,50,382.9] to [76.1,54,395.1] 0t7z-1ftt-103-s9qc-upjh-@dfbg"
+   ]
+  },
+  {
+   "name": "Axle 3",
+   "faces": [
+    "drilled hole [0,1,0] from [-76.1,-54,382.9] to [-63.9,-50,395.1] 0t7z-k45x-103-ippv-rx8y-@ehc3"
+   ]
+  },
+  {
+   "name": "Axle 4",
+   "faces": [
+    "drilled hole [0,1,0] from [63.9,-54,382.9] to [76.1,-50,395.1] 0t7z-frxn-103-s9qc-upjh-@dfbg"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Seat board",
+   "faces": [
+    "channel flat [0,0,1] from [-95,-52.5,413] to [95,52.5,413] 0t7z-lpm3-99-@47cn"
+   ],
+   "newtons": [0,0,-5565.3],
+   "supports": false
+  }
+ ]
+}
