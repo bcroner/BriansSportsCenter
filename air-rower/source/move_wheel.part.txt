@@ -1,0 +1,11 @@
+partdown 2
+part "Moving wheel" {
+  material "PA12"
+  color "#5f6266"
+  bought
+  designation "Wheel 60 x 20, 8 bore"
+
+  sketch half on xz { shape = polygon([[4, -10], [28, -10], [30, -8], [30, 8], [28, 10], [4, 10]]) }
+  wheel = revolve(half, axis: y)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 2
+part "Fan housing rim" {
+  material "6061-T6"
+  color "#74787d"
+  made by laser then bend then weld then coat
+
+  // Lip that screws to the side plate
+  sketch lip_a on xz(-57.5) {
+    ring = circle(r: 245, center: [-965, 320]) - circle(r: 232, center: [-965, 320])
+    screws = repeat(circle(d: 5.3), at: [[-769.88, 456.63], [-923.64, 554.58], [-1118.11, 502.47], [-1188.83, 238.53], [-1118.11, 137.53], [-944.24, 82.71], [-782.53, 166.89], [-726.95, 311.69]])
+    outline = ring - screws
+  }
+  inner_lip = extrude(lip_a, 1.5)
+  sketch solid_ring on xz(-64) { ring = circle(r: 245, center: [-965, 320]) - circle(r: 243.5, center: [-965, 320]) }
+  inner_ring = extrude(solid_ring, 7.5)
+  // Outlet slots 8 wide, only on the side away from the rower
+  sketch slotted on xz(-130) {
+    ring = circle(r: 245) - circle(r: 243.5)
+    gap = turn(rect(20, 8, center: [244, 0]), 62 deg)
+    gaps = spin(gap, count: 72, step: 3.32 deg)
+    outline = move(ring - gaps, by: [-965, 320])
+  }
+  outlet = extrude(slotted, 66)
+  sketch outer_plan on xz(-138) { ring = circle(r: 245, center: [-965, 320]) - circle(r: 243.5, center: [-965, 320]) }
+  outer_ring = extrude(outer_plan, 8)
+  sketch lip_b on xz(-138) {
+    ring = circle(r: 245, center: [-965, 320]) - circle(r: 232, center: [-965, 320])
+    nut_holes = repeat(circle(d: 5.4), at: [[-741.17, 401.47], [-903.35, 550.08], [-1101.63, 515.12], [-1160.12, 183.37], [-1046.47, 96.17], [-811.89, 137.53]])
+    // openings to reach the inner lip's screws
+    reach = repeat(circle(d: 12), at: [[-769.88, 456.63], [-923.64, 554.58], [-1118.11, 502.47], [-1188.83, 238.53], [-1118.11, 137.53], [-944.24, 82.71], [-782.53, 166.89], [-726.95, 311.69]])
+    outline = ring - nut_holes - reach
+  }
+  outer_lip = extrude(lip_b, 1.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

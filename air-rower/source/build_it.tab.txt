@@ -1,0 +1,2363 @@
+{
+ "title": "Build it",
+ "about": "Cut list, shopping list and assembly",
+ "show": "build",
+ "format": "2.127",
+ "buy": [
+  {
+   "name": "100 x 60 x 4 mm 6061 rectangular tube, 2 m",
+   "size": [
+    "2000 mm",
+    "100 mm",
+    "60 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "rail"
+   ],
+   "step": {
+    "title": "Cut the seat rail",
+    "note": "Keep both ends square.",
+    "with": "circular"
+   },
+   "note": "A stock size, so no custom extrusion is needed. Check that the boom slides inside before you cut it."
+  },
+  {
+   "name": "15 x 15 x 3 mm 6061 angle, 2 lengths of 2 m",
+   "size": [
+    "2000 mm",
+    "15 mm",
+    "15 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "keeper_rail",
+    "keeper_rail_far"
+   ],
+   "step": {
+    "title": "Cut the two keeper rails",
+    "note": "13 holes {5.3 mm as length:1} in each, {125 mm as length} apart.\nThe first is {26 mm as length} from the front end, {8.5 mm as length:1} down from the top edge.\nDrill them clamped to the rail, so the holes line up.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "90 x 50 x 4 mm 6061 rectangular tube, 1 m",
+   "size": [
+    "1000 mm",
+    "90 mm",
+    "50 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "boom"
+   ],
+   "step": {
+    "title": "Cut the boom",
+    "note": "File off every burr so it slides into the rail.",
+    "with": "circular"
+   },
+   "note": "Check first that it slides inside the rail tube."
+  },
+  {
+   "name": "80 x 30 mm 6061 flat bar, 300 mm",
+   "size": [
+    "300 mm",
+    "80 mm",
+    "30 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    {
+     "name": "Boom block",
+     "size": [
+      "36 mm",
+      "78 mm"
+     ],
+     "count": 4
+    }
+   ],
+   "step": {
+    "title": "Cut the four boom blocks",
+    "note": "Mill them to match the drawing.\nThey fill the space between boom and side plates.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "40 x 40 x 3 mm 6061 square tube, 1 m",
+   "size": [
+    "1000 mm",
+    "40 mm",
+    "40 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "front_foot"
+   ],
+   "step": {
+    "title": "Cut the front foot",
+    "note": "Keep the ends square for the caps.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "35 x 35 x 5 mm 6061 angle, offcut",
+   "size": [
+    "300 mm",
+    "36 mm",
+    "36 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "cleat",
+    "cleat_far"
+   ],
+   "step": {
+    "title": "Cut the two foot cleats",
+    "note": "Trim them to the drawing.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "25 x 3 mm round steel tube, 1 m",
+   "size": [
+    "1000 mm",
+    "25 mm",
+    "25 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    "cross_bar_104",
+    "cross_bar_113"
+   ],
+   "step": {
+    "title": "Cut the two foot bars",
+    "note": "Both must be the same length.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "16 mm 6061 round bar, 1 m",
+   "size": [
+    "1000 mm",
+    "16 mm",
+    "16 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "stay_1",
+    "stay_2",
+    "stay_3",
+    "stay_4",
+    "stay_5"
+   ],
+   "step": {
+    "title": "Cut the five long stays",
+    "note": "Make all five exactly the same length.\nThey set the gap between the side plates.",
+    "with": "circular"
+   },
+   "note": "Solid bar, not tube, so the ends can be tapped."
+  },
+  {
+   "name": "18 x 3 mm 6061 round tube, 500 mm",
+   "size": [
+    "500 mm",
+    "18 mm",
+    "18 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "stay_58",
+    "stay_59",
+    "stay_132",
+    "stay_135",
+    "stay_138",
+    "stay_139",
+    "stay_142",
+    "stay_145"
+   ],
+   "step": {
+    "title": "Cut the roller and wheel spacers",
+    "note": "File the ends square.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "37 mm 6061 round bar, 300 mm",
+   "size": [
+    "300 mm",
+    "37 mm",
+    "37 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "stay_225",
+    "stay_224",
+    "stay_223",
+    "stay_226",
+    "stay_105",
+    "stay_108",
+    "stay_114",
+    "stay_117"
+   ],
+   "step": {
+    "title": "Cut the shaft spacers and foot collars",
+    "note": "Bore them in a lathe to the drawings and face both ends square.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "14 mm 6061 round bar, 500 mm",
+   "size": [
+    "500 mm",
+    "14 mm",
+    "14 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "damper_bar"
+   ],
+   "step": {
+    "title": "Cut the damper bar",
+    "note": "Square both ends.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "22 x 2 mm 6061 round tube, 1 m",
+   "size": [
+    "1000 mm",
+    "22 mm",
+    "22 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    {
+     "name": "Monitor arm tube",
+     "size": [
+      "560 mm",
+      "22 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "title": "Cut the monitor arm tube",
+    "note": "It is cut long. Trim it after bending.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "25 x 4 mm round 4140 or 4130 steel tube, 1 m",
+   "size": [
+    "1000 mm",
+    "25 mm",
+    "25 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    {
+     "name": "Handle tube",
+     "size": [
+      "520 mm",
+      "25 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "title": "Cut the handle tube",
+    "note": "It is cut long. Trim the ends evenly after bending.",
+    "with": "circular"
+   },
+   "note": "Not mild steel: the handle's strength figure depends on this grade."
+  },
+  {
+   "name": "30 x 16 mm 6061 flat bar, offcut",
+   "size": [
+    "300 mm",
+    "30 mm",
+    "16 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#b9bdc2",
+   "pieces": [
+    "front_stop",
+    "front_stop_far",
+    "rear_stop",
+    "rear_stop_far"
+   ],
+   "step": {
+    "title": "Cut the four seat stops",
+    "note": "Glue 3 mm rubber to the face that meets the seat.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "3 mm rubber sheet, 150 x 100 mm",
+   "note": "Faces for the seat stops."
+  },
+  {
+   "name": "Double-sided structural tape, 50 mm wide, 2 m",
+   "note": "Holds the steel wear strip flat. Nothing that keeps the seat on depends on it."
+  },
+  {
+   "name": "M6 T-nuts for the seat board",
+   "count": 4
+  },
+  {
+   "name": "Acetal bar, 25 x 15 mm, 200 mm",
+   "note": "For the four seat keepers. The M5 screws thread straight into it."
+  },
+  {
+   "name": "3-core shielded cable, 1.5 m",
+   "note": "From the speed sensor to the Bluetooth board."
+  },
+  {
+   "name": "Small display for the monitor",
+   "note": "Match it to the Bluetooth board."
+  },
+  {
+   "name": "AA batteries",
+   "count": 4
+  },
+  {
+   "name": "Flat rivets 4 x 8, for the fan rings",
+   "note": "Or as the balancing shop advises.",
+   "count": 16
+  },
+  {
+   "name": "Retaining compound for close-fitting parts"
+  },
+  {
+   "name": "Medium threadlocker"
+  },
+  {
+   "name": "Contact adhesive"
+  },
+  {
+   "name": "Bonded polyester thread for load straps",
+   "note": "Or have a harness maker sew both strap ends."
+  },
+  {
+   "name": "Steel primer and paint, or powder coating"
+  }
+ ],
+ "tools": [
+  "Metal-cutting chop saw or band saw",
+  "Drill press with 5 to 10.5 mm bits",
+  "M3, M4, M5, M6 and M8 taps, and an M4 to M8 rivet nut tool",
+  "Tube bender for 22 and 25 mm tube, or a bending shop",
+  "TIG welder for aluminium and steel, or a welding shop",
+  "Bearing press, or a vise with sockets",
+  "Hex keys, 2 to 10 mm",
+  "Wrenches, 13 to 19 mm",
+  "Rubber mallet",
+  "Luggage scale that reads 50 kg",
+  "Tape measure, square and marker",
+  "Eye, ear, hand and welding protection"
+ ],
+ "before": [
+  {
+   "title": "Have an engineer check the design",
+   "note": "This is a first design. Nothing here has been built or load tested.\nGet the rail joint, welds, strap and fans checked before you buy anything."
+  },
+  {
+   "title": "Order the slow items first",
+   "note": "The fans, shafts and return spring take longest.\nMeasure both rectangular tubes when they arrive, before you cut them."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "side_plate.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the two side plates",
+     "note": "From 4 mm 6061 plate. Order one of each hand, or countersink them as a mirrored pair.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Drill the countersinks",
+     "note": "Eleven on the outside face of each plate, deep enough that the M5 heads sit flush.",
+     "by": "drill"
+    },
+    {
+     "title": "Tap the rim holes M5",
+     "note": "The eight holes near the round edge, drilled 4.2 mm.\nKeep the tap square."
+    },
+    {
+     "title": "Coat the plates",
+     "note": "Mask the two bearing bores and all threads.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "stay.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill and tap the long stays M8",
+     "note": "Drill {6.8 mm as length:1}, 25 mm deep, in each end of the five long stays, and tap M8.\nThe short ones are plain spacers."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cup.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the bearing cups",
+     "note": "Bore each to a light press fit on its bearing.\nCheck with the real bearing.",
+     "by": "turn"
+    },
+    {
+     "title": "Drill and tap the cups M5",
+     "note": "Four holes, drilled 4.2 mm.",
+     "by": "drill"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "edge_cover.part",
+    "edge_cover_top.part",
+    "edge_cover_rear.part"
+   ],
+   "steps": [
+    {
+     "title": "Form the edge covers",
+     "note": "Cut 1.5 mm 6061 strip {103.4 mm as length:1} wide and bend it round the edge of a side plate.\nWeld or rivet on the ears that take the screws.\nThe downloaded sheet shows only the edge outline, so use the flat strip sizes instead.",
+     "bends": true
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fan_cover.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the fan covers",
+     "note": "2 mm 6061, flat. The numbers are engraved.\nKeep every slot 8 mm wide or less, so it is meant to keep fingers out."
+    },
+    {
+     "title": "Coat the covers",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "foot_cleat.part",
+    "seat_stop.part"
+   ],
+   "steps": [
+    {
+     "title": "Shape and drill the cleats and stops",
+     "note": "File them to the drawing.\nDrill the {6.4 mm as length:1} holes in the cleats and {6.3 mm as length:1} in the stops."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fan_shaft.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn and grind the fan shaft",
+     "note": "Bearing seats {20 mm as length:3}, k6.\nM17 x 1 thread on both ends for the lock nuts.\nThree key seats: 8 mm in the middle, 5 mm at each fan.",
+     "by": "turn"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drum_shaft.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn and grind the drum shaft",
+     "note": "Bearing seats {25 mm as length:3}, k6. The middle is {30 mm as length:3}, h6, for the one-way bearing.\nOne 8 mm key seat. The shoulders at both ends locate everything.",
+     "by": "turn"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fan.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the fan blanks",
+     "note": "1.5 mm 6061 for the disc and the {fan.blades} blades. The rim ring is 4 mm steel."
+    },
+    {
+     "title": "Weld the fan together",
+     "note": "Tack opposite blades first, so it stays flat.\nHave the hub bored last."
+    },
+    {
+     "title": "Balance both fans",
+     "note": "Have a balancing shop do this at 1,500 rpm or more.\nDon't run a fan that hasn't been balanced."
+    },
+    {
+     "title": "Coat the fans",
+     "note": "Keep the coat thin and even, then recheck the balance.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fan_rim.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and roll the housing rims",
+     "note": "1.5 mm 6061. Cut the slots flat, then roll each strip.\nMake one of each hand."
+    },
+    {
+     "title": "Weld the lips on",
+     "note": "The slots go on the side away from the rower."
+    },
+    {
+     "title": "Fit the clinch nuts",
+     "note": "Press six M4 clinch nuts into the outer lip."
+    },
+    {
+     "title": "Coat the rims",
+     "note": "Mask the nuts.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "carriage.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and fold the seat carriage",
+     "note": "4 mm 6061. Use a bend radius that the plate can take without cracking.",
+     "by": "bend",
+     "with": "machine"
+    },
+    {
+     "title": "Coat the carriage",
+     "note": "Mask the axle holes.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "footplate.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and fold the footplates",
+     "note": "4 mm 6061. Fold both sides down, then ream the bar holes together.",
+     "bends": true
+    },
+    {
+     "title": "Coat the footplates",
+     "note": "Leave the tread rough.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "boom.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill the boom",
+     "note": "Drill {10.2 mm as length:1} through both walls.\nUse a side plate as the template for the first four holes.\nDrill the pin and button holes last, with the rail on.\nMill the shallow seats for the slide strips.",
+     "by": "drill"
+    },
+    {
+     "title": "Coat the boom",
+     "note": "Keep it thin where the rail slides on.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "boom_block.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill the boom blocks",
+     "note": "Clamp each behind the boom and drill 10.2 mm through the holes in the plate.",
+     "by": "drill"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_leg.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and fold the rear leg",
+     "note": "{rear_leg.sheet as length} 6061. A flat web with a folded or welded edge all round."
+    },
+    {
+     "title": "Weld it together",
+     "note": "Weld the saddle and both foot blocks on.\nHave these welds inspected, since they hold the rear of the rail."
+    },
+    {
+     "title": "Drill, tap and coat",
+     "note": "Drill 8.2 mm through the saddle and tap the foot blocks M8.",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "handle.part"
+   ],
+   "steps": [
+    {
+     "title": "Bend the handle",
+     "note": "Bend it cold. File both ends smooth."
+    },
+    {
+     "title": "Weld on the strap yoke",
+     "note": "Weld both sides and round every edge the strap touches."
+    },
+    {
+     "title": "Coat the handle",
+     "by": "coat"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "monitor_arm.part"
+   ],
+   "steps": [
+    {
+     "title": "Bend the monitor arm",
+     "note": "A gentle curve at the middle."
+    },
+    {
+     "title": "Weld on the pivot",
+     "note": "Square to the arm. Then coat it."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "damper_bar.part"
+   ],
+   "steps": [
+    {
+     "title": "Tap the damper bar M8",
+     "note": "Drill 6.8 mm, 25 mm deep, in each end. Tap M8."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rail.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill the rail",
+     "note": "Stud holes {6.1 mm as length:1}, pin holes {10.2 mm as length:1}, leg holes {8.2 mm as length:1}.\nDrill the 26 keeper rail holes {4.2 mm as length:1} and tap them M5.\nDrill the pin holes with the boom inside.",
+     "by": "drill"
+    },
+    {
+     "title": "Coat the rail",
+     "note": "Mask the top, where the steel track is glued.",
+     "by": "coat"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Screw the bearing cups to the side plates",
+   "note": "Cups go in from the inside.\nThreadlocker on each M5 x 12 flush screw.",
+   "moves": [
+    {
+     "add": "cup_30",
+     "on": "side_plate",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "flush_screw_32",
+      "flush_screw_33",
+      "flush_screw_34",
+      "flush_screw_35"
+     ],
+     "on": "cup_30",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "cup_42",
+     "on": "side_plate",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "flush_screw_44",
+      "flush_screw_45",
+      "flush_screw_46",
+      "flush_screw_47"
+     ],
+     "on": "cup_42",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "cup_36",
+     "on": "side_plate_far",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "flush_screw_38",
+      "flush_screw_39",
+      "flush_screw_40",
+      "flush_screw_41"
+     ],
+     "on": "cup_36",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "cup_48",
+     "on": "side_plate_far",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "flush_screw_50",
+      "flush_screw_51",
+      "flush_screw_52",
+      "flush_screw_53"
+     ],
+     "on": "cup_48",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Press the four shaft bearings in",
+   "note": "Push only on the outer ring.\nThe smaller pair is for the fan shaft.",
+   "moves": [
+    {
+     "add": "bearing_31",
+     "on": "cup_30",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearing_37",
+     "on": "cup_36",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearing_43",
+     "on": "cup_42",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bearing_49",
+     "on": "cup_48",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the return spring in place",
+   "note": "Three M5 x 12 flush screws through the far plate.\nIt is wound up later. Leave its lock pin in.",
+   "moves": [
+    {
+     "add": "spring_case",
+     "on": "side_plate_far",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "flush_screw_184",
+      "flush_screw_185",
+      "flush_screw_186"
+     ],
+     "on": "spring_case",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the one-way bearing in the drum",
+   "note": "Check its direction before you press it in.\nPulling the strap must grip the shaft. Letting it back must turn freely.\nThe circlip keeps both bearings in.",
+   "moves": [
+    {
+     "add": "clutch",
+     "on": "drum",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "drum_bearing",
+     "on": "drum",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "circlip_231",
+     "on": "drum",
+     "from": "+y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Stack the drum shaft",
+   "note": "Slide each piece on in this order.\nThe spacers fill the shaft from shoulder to shoulder, so nothing can move along it.\nThe drum should lock one way and spin the other.",
+   "moves": [
+    {
+     "add": "drum_shaft",
+     "on": "clutch",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "stay_225",
+     "on": "drum_shaft",
+     "from": "-y"
+    },
+    {
+     "add": "stay_224",
+     "on": "drum_shaft",
+     "from": "+y"
+    },
+    {
+     "add": "key_227",
+     "on": "drum_shaft",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "drum_pulley",
+     "on": "drum_shaft",
+     "from": "+y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "stay_223",
+     "on": "drum_shaft",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Stack the fan shaft",
+   "note": "Key first, then the small pulley and its long spacer.",
+   "moves": [
+    {
+     "add": "key_228",
+     "on": "fan_shaft",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "fan_pulley",
+     "on": "fan_shaft",
+     "from": "+y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "stay_226",
+     "on": "fan_shaft",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Wind the strap onto the drum",
+   "note": "Sew one end around the drum's anchor first.\nWind it so a pull at the handle turns the drum in its gripping direction.",
+   "moves": [
+    {
+     "add": "strap_roll",
+     "on": "drum",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lower both shafts in with the belt",
+   "note": "Loop the belt round both pulleys, then lower them together.\nThe belt can't be added after the plates are closed.\nIt should flex about 5 mm in the middle.",
+   "moves": [
+    {
+     "add": "drive_belt",
+     "on": "drum_pulley",
+     "from": "-x"
+    },
+    {
+     "add": "drum_shaft",
+     "on": "bearing_43",
+     "from": "-y"
+    },
+    {
+     "add": "fan_shaft",
+     "on": "bearing_31",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the five long stays on",
+   "note": "M8 x 16 screws into their tapped ends.\nFinger tight for now.",
+   "moves": [
+    {
+     "add": [
+      "stay_1",
+      "stay_2",
+      "stay_3",
+      "stay_4",
+      "stay_5"
+     ],
+     "on": "side_plate",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_6",
+      "bolt_8",
+      "bolt_10",
+      "bolt_12",
+      "bolt_14"
+     ],
+     "on": "side_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Build the strap roller",
+   "note": "Press a bearing into each end.\nPut a spacer on each side.",
+   "moves": [
+    {
+     "add": "roller_bearing_a",
+     "on": "strap_roller",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "roller_bearing_b",
+     "on": "strap_roller",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "stay_58",
+     "on": "roller_bearing_a",
+     "from": "+y"
+    },
+    {
+     "add": "stay_59",
+     "on": "roller_bearing_b",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lay in the roller, arm and strap mouth",
+   "note": "They stand loose until the far plate goes on.\nThread the strap over the roller and out through the mouth now.",
+   "moves": [
+    {
+     "add": "stay_58",
+     "on": "side_plate",
+     "from": "-y"
+    },
+    {
+     "add": "monitor_arm",
+     "on": "side_plate",
+     "from": "-y"
+    },
+    {
+     "add": "strap_mouth",
+     "on": "side_plate",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lay in the boom and its blocks",
+   "note": "The long bare end points to the rear.",
+   "moves": [
+    {
+     "add": [
+      "front_block",
+      "rear_block"
+     ],
+     "on": "side_plate",
+     "from": "-y"
+    },
+    {
+     "add": "boom",
+     "on": "front_block",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "front_block_far",
+      "rear_block_far"
+     ],
+     "on": "boom",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the three edge covers",
+   "note": "They are meant to keep fingers off the belt and drum, so don't leave any out.\nPress a clinch nut into each ear first.",
+   "moves": [
+    {
+     "add": [
+      "insert_157",
+      "insert_161",
+      "insert_165",
+      "insert_169",
+      "insert_173",
+      "insert_177",
+      "insert_181"
+     ],
+     "on": "edge_cover",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "insert_159",
+      "insert_163",
+      "insert_167",
+      "insert_171",
+      "insert_175",
+      "insert_179",
+      "insert_183"
+     ],
+     "on": "edge_cover",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "edge_cover",
+      "edge_cover_top",
+      "edge_cover_rear"
+     ],
+     "on": "side_plate",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lower the far plate on",
+   "note": "Guide both shafts into their bearings and the drum sleeve into the spring.\nDon't force it.",
+   "moves": [
+    {
+     "add": "side_plate_far",
+     "on": "stay_1",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_7",
+      "bolt_9",
+      "bolt_11",
+      "bolt_13",
+      "bolt_15"
+     ],
+     "on": "side_plate_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the boom through",
+   "note": "Four M10 x 120 bolts with thin lock nuts, 45 Nm.\nThen tighten the M8 stay screws to 15 Nm.\nTurn both shafts by hand. They should run freely.",
+   "moves": [
+    {
+     "add": [
+      "bolt_16",
+      "bolt_18",
+      "bolt_20",
+      "bolt_22"
+     ],
+     "on": "side_plate_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nut_17",
+      "nut_19",
+      "nut_21",
+      "nut_23"
+     ],
+     "on": "side_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the roller and monitor arm",
+   "note": "Tighten the M12 fully.\nTighten the arm's M10 only until the arm is stiff to move.",
+   "moves": [
+    {
+     "add": "bolt_60",
+     "on": "side_plate_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nut_61",
+     "on": "side_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "bolt_146",
+     "on": "side_plate_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nut_147",
+     "on": "side_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the mouth and edge covers",
+   "note": "M4 x 16 into the strap mouth, M4 x 10 into the covers.",
+   "moves": [
+    {
+     "add": [
+      "bolt_154",
+      "bolt_156",
+      "bolt_160",
+      "bolt_164",
+      "bolt_168",
+      "bolt_172",
+      "bolt_176",
+      "bolt_180"
+     ],
+     "on": "side_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "bolt_155",
+      "bolt_158",
+      "bolt_162",
+      "bolt_166",
+      "bolt_170",
+      "bolt_174",
+      "bolt_178",
+      "bolt_182"
+     ],
+     "on": "side_plate_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the fan speed sensor",
+   "note": "Push it in until its face is {0.5 mm as length:1} proud of the plate, then tighten its nut.\nRun its cable up inside the monitor arm.",
+   "moves": [
+    {
+     "add": "speed_sensor",
+     "on": "side_plate",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Slide the front foot through",
+   "note": "Center it, so each side sticks out the same.\nBolt a cleat to the foot and plate on each side.",
+   "moves": [
+    {
+     "add": "front_foot",
+     "on": "side_plate",
+     "from": "+y",
+     "up": "+z"
+    },
+    {
+     "add": "cleat",
+     "on": "front_foot",
+     "from": "+x"
+    },
+    {
+     "add": "cleat_far",
+     "on": "front_foot",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "bolt_187",
+      "bolt_189"
+     ],
+     "on": "cleat",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "bolt_196",
+      "bolt_198"
+     ],
+     "on": "cleat_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nut_188",
+      "nut_190"
+     ],
+     "on": "side_plate",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench",
+     "slide": [
+      25,
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "nut_197",
+      "nut_199"
+     ],
+     "on": "side_plate_far",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench",
+     "slide": [
+      25,
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "bolt_191",
+      "bolt_200"
+     ],
+     "on": "cleat",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nut_192",
+      "nut_201"
+     ],
+     "on": "front_foot",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Fit the feet and moving wheels",
+   "note": "Rivet nuts first, then screw the rubber feet in.\nThe wheels should clear the floor by about 6 mm.",
+   "moves": [
+    {
+     "add": [
+      "insert_195",
+      "insert_204"
+     ],
+     "on": "front_foot",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "foot_pad_24",
+      "foot_pad_25"
+     ],
+     "on": "front_foot",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "wheel_fork",
+     "on": "front_foot",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "bolt_193",
+      "bolt_194"
+     ],
+     "on": "front_foot",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "move_wheel_26",
+     "on": "wheel_fork",
+     "from": "-x"
+    },
+    {
+     "add": "wheel_pin_27",
+     "on": "move_wheel_26",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "wheel_fork_far",
+     "on": "front_foot",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "bolt_202",
+      "bolt_203"
+     ],
+     "on": "front_foot",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "move_wheel_28",
+     "on": "wheel_fork_far",
+     "from": "-x"
+    },
+    {
+     "add": "wheel_pin_29",
+     "on": "move_wheel_28",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "foot_cap",
+     "on": "front_foot",
+     "from": "+y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "foot_cap_far",
+     "on": "front_foot",
+     "from": "-y",
+     "by": "press",
+     "with": "mallet"
+    }
+   ]
+  },
+  {
+   "title": "Fit the foot bars",
+   "note": "Slide both through the plates until they are centered.\nA 10.7 mm collar goes on each side.",
+   "moves": [
+    {
+     "add": [
+      "cross_bar_104",
+      "cross_bar_113"
+     ],
+     "on": "side_plate",
+     "from": "+y"
+    },
+    {
+     "add": "stay_105",
+     "on": "cross_bar_104",
+     "from": "+y"
+    },
+    {
+     "add": "stay_108",
+     "on": "cross_bar_104",
+     "from": "-y"
+    },
+    {
+     "add": "stay_114",
+     "on": "cross_bar_113",
+     "from": "+y"
+    },
+    {
+     "add": "stay_117",
+     "on": "cross_bar_113",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Slide the footplates on",
+   "note": "Heel end down, toward the seat.\nAn M6 x 40 bolt through each bar end holds them on. Then press in the caps.",
+   "moves": [
+    {
+     "add": "foot_right",
+     "on": "cross_bar_104",
+     "from": "+y"
+    },
+    {
+     "add": "foot_left",
+     "on": "cross_bar_104",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_106",
+      "bolt_109"
+     ],
+     "on": "cross_bar_104",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nut_107",
+      "nut_110"
+     ],
+     "on": "cross_bar_104",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "bolt_115",
+      "bolt_118"
+     ],
+     "on": "cross_bar_113",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nut_116",
+      "nut_119"
+     ],
+     "on": "cross_bar_113",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "bar_cap_111",
+     "on": "cross_bar_104",
+     "from": "+y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "bar_cap_112",
+     "on": "cross_bar_104",
+     "from": "-y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "bar_cap_120",
+     "on": "cross_bar_113",
+     "from": "+y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "bar_cap_121",
+     "on": "cross_bar_113",
+     "from": "-y",
+     "by": "press",
+     "with": "mallet"
+    }
+   ]
+  },
+  {
+   "title": "Add the heel cups and foot straps",
+   "note": "Pin each cup at the same hole.\nThread the strap under the plate, with the buckle outside.",
+   "moves": [
+    {
+     "add": "heel_right",
+     "on": "foot_right",
+     "from": [
+      -1,
+      0,
+      1
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "foot_strap_right",
+     "on": "foot_right",
+     "from": [
+      -1,
+      0,
+      1
+     ]
+    },
+    {
+     "add": "heel_left",
+     "on": "foot_left",
+     "from": [
+      -1,
+      0,
+      1
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "foot_strap_left",
+     "on": "foot_left",
+     "from": [
+      -1,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw on the fan housings",
+   "note": "Slots face away from the rower.\nReach the M5 x 8 screws through the openings in the outer lip.",
+   "moves": [
+    {
+     "add": "fan_rim",
+     "on": "side_plate",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "bolt_62",
+      "bolt_64",
+      "bolt_66",
+      "bolt_68",
+      "bolt_70",
+      "bolt_72",
+      "bolt_74",
+      "bolt_76"
+     ],
+     "on": "side_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "insert_79",
+      "insert_83",
+      "insert_87",
+      "insert_91",
+      "insert_95",
+      "insert_99"
+     ],
+     "on": "fan_rim",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "fan_rim_far",
+     "on": "side_plate_far",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_63",
+      "bolt_65",
+      "bolt_67",
+      "bolt_69",
+      "bolt_71",
+      "bolt_73",
+      "bolt_75",
+      "bolt_77"
+     ],
+     "on": "side_plate_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "insert_81",
+      "insert_85",
+      "insert_89",
+      "insert_93",
+      "insert_97",
+      "insert_101"
+     ],
+     "on": "fan_rim_far",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Finish the fan wheels",
+   "note": "Rivet the steel rim ring to each fan, then have both balanced.\nGlue four magnets in the near fan, evenly spaced, before balancing.",
+   "moves": [
+    {
+     "add": "fan_ring",
+     "on": "fan",
+     "from": "+y"
+    },
+    {
+     "add": "fan_ring_far",
+     "on": "fan_far",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "magnet_54",
+      "magnet_55",
+      "magnet_56",
+      "magnet_57"
+     ],
+     "on": "fan",
+     "from": "-y",
+     "by": "press",
+     "with": "hand",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit both fans",
+   "note": "Key, fan, then the M17 x 1 lock nut with threadlocker.\nSpin the fans slowly by hand. Nothing should rub or wobble.",
+   "moves": [
+    {
+     "add": "key_229",
+     "on": "fan_shaft",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "fan",
+     "on": "fan_shaft",
+     "from": "+y"
+    },
+    {
+     "add": "fan_nut",
+     "on": "fan_shaft",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "key_230",
+     "on": "fan_shaft",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "fan_far",
+     "on": "fan_shaft",
+     "from": "-y"
+    },
+    {
+     "add": "fan_nut_far",
+     "on": "fan_shaft",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Close the fan covers",
+   "note": "Screw the damper bush on from behind first.\nThen six M4 x 8 screws on each side.\nNever turn the fans with a cover off after this.",
+   "moves": [
+    {
+     "add": "damper_bush",
+     "on": "fan_cover",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "bolt_233",
+      "bolt_234",
+      "bolt_235"
+     ],
+     "on": "damper_bush",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "fan_cover",
+     "on": "fan_rim",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "bolt_78",
+      "bolt_82",
+      "bolt_86",
+      "bolt_90",
+      "bolt_94",
+      "bolt_98"
+     ],
+     "on": "fan_cover",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "damper_bush_far",
+     "on": "fan_cover_far",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_237",
+      "bolt_238",
+      "bolt_239"
+     ],
+     "on": "damper_bush_far",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "fan_cover_far",
+     "on": "fan_rim_far",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_80",
+      "bolt_84",
+      "bolt_88",
+      "bolt_92",
+      "bolt_96",
+      "bolt_100"
+     ],
+     "on": "fan_cover_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the damper",
+   "note": "One M6 x 10 screw holds each cap.\nThe bar should click through ten positions.",
+   "moves": [
+    {
+     "add": "plunger",
+     "on": "damper",
+     "from": "+y"
+    },
+    {
+     "add": "damper",
+     "on": "fan_cover",
+     "from": "+y"
+    },
+    {
+     "add": "hub_cap_102",
+     "on": "damper_bush",
+     "from": "+y"
+    },
+    {
+     "add": "bolt_232",
+     "on": "hub_cap_102",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "plunger_far",
+     "on": "damper_far",
+     "from": "-y"
+    },
+    {
+     "add": "damper_far",
+     "on": "fan_cover_far",
+     "from": "-y"
+    },
+    {
+     "add": "hub_cap_103",
+     "on": "damper_bush_far",
+     "from": "-y"
+    },
+    {
+     "add": "bolt_236",
+     "on": "hub_cap_103",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "damper_bar",
+     "on": "damper",
+     "from": "-x"
+    },
+    {
+     "add": "bar_screw_a",
+     "on": "damper_bar",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "bar_screw_b",
+     "on": "damper_bar",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Prepare the rail",
+   "note": "Press the eight M6 studs in from inside.\nTape the steel track down flat, then rivet it.\nFile the front rivet flush inside, so the boom can slide.",
+   "moves": [
+    {
+     "add": [
+      "stud_205",
+      "stud_209",
+      "stud_213",
+      "stud_217"
+     ],
+     "on": "rail",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "stud_207",
+      "stud_211",
+      "stud_215",
+      "stud_219"
+     ],
+     "on": "rail",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "track",
+     "on": "rail",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": [
+      "rivet_221",
+      "rivet_222"
+     ],
+     "on": "track",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "rear_leg",
+     "on": "rail",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "bolt_122",
+      "bolt_124"
+     ],
+     "on": "rear_leg",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nut_123",
+      "nut_125"
+     ],
+     "on": "rear_leg",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "foot_pad_126",
+      "foot_pad_127"
+     ],
+     "on": "rear_leg",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the keeper rails",
+   "note": "They are meant to stop the seat lifting off, so use all 13 M5 x 6 screws on each side.\nThreadlocker on every one, 4 Nm.\nLonger screws would jam the boom.",
+   "moves": [
+    {
+     "add": "keeper_rail",
+     "on": "rail",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "bolt_240",
+      "bolt_242",
+      "bolt_244",
+      "bolt_246",
+      "bolt_248",
+      "bolt_250",
+      "bolt_252",
+      "bolt_254",
+      "bolt_256",
+      "bolt_258",
+      "bolt_260",
+      "bolt_262",
+      "bolt_264"
+     ],
+     "on": "keeper_rail",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "keeper_rail_far",
+     "on": "rail",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolt_241",
+      "bolt_243",
+      "bolt_245",
+      "bolt_247",
+      "bolt_249",
+      "bolt_251",
+      "bolt_253",
+      "bolt_255",
+      "bolt_257",
+      "bolt_259",
+      "bolt_261",
+      "bolt_263",
+      "bolt_265"
+     ],
+     "on": "keeper_rail_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the front seat stops",
+   "note": "Two M6 lock nuts on each, 8 Nm.",
+   "moves": [
+    {
+     "add": "front_stop",
+     "on": "rail",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "nut_206",
+      "nut_210"
+     ],
+     "on": "front_stop",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "front_stop_far",
+     "on": "rail",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "nut_208",
+      "nut_212"
+     ],
+     "on": "front_stop_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Build the seat carriage",
+   "note": "Spacers go on both sides of each wheel, so it can't slide along the axle.\nTwo M5 x 16 screws hold each keeper.",
+   "moves": [
+    {
+     "add": [
+      "stay_132",
+      "stay_135",
+      "stay_138",
+      "stay_139",
+      "stay_142",
+      "stay_145",
+      "wheel_front_a",
+      "wheel_front_b",
+      "wheel_rear_a",
+      "wheel_rear_b"
+     ],
+     "on": "carriage",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "axle_front",
+      "axle_rear"
+     ],
+     "on": "carriage",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "glide_front",
+      "glide_rear",
+      "glide_front_far",
+      "glide_rear_far"
+     ],
+     "on": "carriage",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "bolt_133",
+      "bolt_134",
+      "bolt_140",
+      "bolt_141"
+     ],
+     "on": "carriage",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "bolt_136",
+      "bolt_137",
+      "bolt_143",
+      "bolt_144"
+     ],
+     "on": "carriage",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "seat_board",
+     "on": "carriage",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bolt_128",
+      "bolt_129",
+      "bolt_130",
+      "bolt_131"
+     ],
+     "on": "carriage",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "seat_pad",
+     "on": "seat_board",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Roll the seat onto the rail",
+   "note": "Slide it on from the open rear end.\nThen bolt on both rear stops and the end cap.\nEach keeper's slot goes round the edge of a keeper rail.\nPull up hard on the seat at both ends of the rail. It must not lift off.",
+   "moves": [
+    {
+     "add": "carriage",
+     "on": "track",
+     "from": "+x"
+    },
+    {
+     "add": "rear_stop",
+     "on": "rail",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "nut_214",
+      "nut_218"
+     ],
+     "on": "rear_stop",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rear_stop_far",
+     "on": "rail",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "nut_216",
+      "nut_220"
+     ],
+     "on": "rear_stop_far",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "rail_end",
+     "on": "rail",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    }
+   ]
+  },
+  {
+   "title": "Join the two halves",
+   "note": "Stick the slide strips in their seats on the boom.\nSlide the rail on until the button clicks out, then push the lock pin right through and tug it.",
+   "moves": [
+    {
+     "add": [
+      "strip_front_top",
+      "strip_front_top_far",
+      "strip_rear_top",
+      "strip_rear_top_far"
+     ],
+     "on": "boom",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "strip_front_low",
+      "strip_front_low_far",
+      "strip_rear_low",
+      "strip_rear_low_far"
+     ],
+     "on": "boom",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "snap_button",
+     "on": "boom",
+     "from": "+y"
+    },
+    {
+     "add": "rail",
+     "on": "boom",
+     "from": "+x"
+    },
+    {
+     "add": "lock_pin",
+     "on": "rail",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Sew the strap to the handle",
+   "note": "Sew a 75 mm overlap with dense box stitching, or have a harness maker do it.\nThis joint takes the full pull.",
+   "moves": [
+    {
+     "add": "grip_a",
+     "on": "handle",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "grip_b",
+     "on": "handle",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "handle",
+     "on": "strap_mouth",
+     "from": "+x"
+    },
+    {
+     "add": "strap",
+     "on": "strap_roller",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Build and mount the monitor",
+   "note": "The board, battery holder and display go inside the case.\nWire the speed sensor to the board, then close the back with four M3 screws.",
+   "moves": [
+    {
+     "add": [
+      "game_board",
+      "battery"
+     ],
+     "on": "monitor",
+     "from": [
+      -0.93,
+      0,
+      -0.37
+     ]
+    },
+    {
+     "add": "monitor_back",
+     "on": "monitor",
+     "from": [
+      -0.93,
+      0,
+      -0.37
+     ]
+    },
+    {
+     "add": [
+      "bolt_148",
+      "bolt_149",
+      "bolt_150",
+      "bolt_151"
+     ],
+     "on": "monitor_back",
+     "from": [
+      -0.93,
+      0,
+      -0.37
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "monitor",
+     "on": "monitor_arm",
+     "from": [
+      -0.37,
+      0,
+      0.93
+     ]
+    },
+    {
+     "add": "bolt_152",
+     "on": "monitor_back",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "nut_153",
+     "on": "monitor_back",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Set the return spring",
+   "note": "Hold the handle firmly and stay clear of the strap.\nRelease the spring's lock pin.\nThe handle should draw back gently, with a pull of about 25 N, or 2.5 kg on the scale.",
+   "show": [
+    "handle",
+    "strap",
+    "spring_case"
+   ]
+  },
+  {
+   "title": "Load it before anyone rows",
+   "note": "Stack sandbags on the seat, a few at a time, at several points along the rail.\nUse more than your heaviest rower weighs, as your engineer tells you.\nLook for bends, cracks and loose bolts.",
+   "show": [
+    "seat_pad",
+    "rail",
+    "rear_leg"
+   ]
+  },
+  {
+   "title": "Try it gently, then recheck",
+   "note": "Row lightly for ten minutes with nobody in front of the fans or behind the rail.\nThen check every bolt, the rail pin, both stops and the strap stitching.\nCheck the strap and pin before each use.",
+   "show": [
+    "rail",
+    "handle",
+    "lock_pin"
+   ]
+  }
+ ],
+ "flexible": [
+  "drive_belt",
+  "strap",
+  "strap_roll",
+  "foot_strap_left",
+  "foot_strap_right",
+  "grip_a",
+  "grip_b",
+  "rivet_221",
+  "rivet_222"
+ ]
+}

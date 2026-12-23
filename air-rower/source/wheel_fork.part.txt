@@ -1,0 +1,18 @@
+partdown 2
+part "Wheel bracket" {
+  material "1018 steel"
+  color "#74787d"
+  made by laser then bend then coat
+
+  // Holds the wheel 6 off the floor until the rail end is lifted
+  sketch side on xz(-244) { arm = polygon([[-1019.9, 26], [-1019.9, 58], [-1054, 47], [-1068, 36], [-1054, 26]], corner: 5) - circle(d: 8.2, center: [-1056, 36]) }
+  arm_a = extrude(side, 3)
+  sketch side_b on xz(-219) { arm = polygon([[-1019.9, 26], [-1019.9, 58], [-1054, 47], [-1068, 36], [-1054, 26]], corner: 5) - circle(d: 8.2, center: [-1056, 36]) }
+  arm_b = extrude(side_b, 3)
+  sketch back on xz(-244) { plate = rect(3, 32, center: [-1021.4, 42]) }
+  back_wall = extrude(back, 28)
+  sketch bolt_plan on yz { h = repeat(circle(d: 5.3), at: [[222, 42], [238, 42]]) }
+  tube_bolts = cut(bolt_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Boom slide strip" {
+  material "UHMW polyethylene" (density: 0.00094 g/mm3)
+  color "#d9dadc"
+  bought
+  designation "Self-adhesive UHMW tape, 0.9 mm"
+
+  param at_x: length = -384 "Place along the boom"
+  param side: count = 1 in -1..1 "1 is the top, -1 the bottom"
+  // why: bears near the boom's side walls, so the rail's thin top and bottom are not bent
+  sketch plan on yz(at_x - 55) { strips = (rect(51.9, 91.9, center: [0, 317]) - rect(50.05, 90.05, center: [0, 317])) & rect(7, 40, center: [22, 317 + side * 28]) }
+  strips = extrude(plan, 110)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

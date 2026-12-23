@@ -1,0 +1,61 @@
+{
+ "title": "Keeper rail lift",
+ "format": "2.127",
+ "target": 2,
+ "body": "keeper_rail",
+ "dependsOn": [
+  "glide_rear",
+  "rail"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9 io4g7 9nx31 0.042 37200 86.7 -188 0 350,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,t3b50 7jvkt a94n3 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
+  "touchedWhenRun": [1,1,1,1,0],
+  "ranOn": "d1ys19q72166136261z 4273869643 3673184331 [0,0,1] 2522243479 3"
+ },
+ "partBox": [
+  [-401,30.05,337],
+  [1152,45.05,352]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Screw 250",
+   "faces": [
+    "screw_holes hole [0,1,0] from [247.35,30.05,340.85] to [252.65,33.05,346.15] 0t7z-q12v-178-bhnc-xim3-@fyqw"
+   ]
+  },
+  {
+   "name": "Screw 375",
+   "faces": [
+    "screw_holes hole [0,1,0] from [372.35,30.05,340.85] to [377.65,33.05,346.15] 0t7z-7s08-178-aykb-xrun-@ursd"
+   ]
+  },
+  {
+   "name": "Screw 500",
+   "faces": [
+    "screw_holes hole [0,1,0] from [497.35,30.05,340.85] to [502.65,33.05,346.15] 0t7z-9q31-178-bhnc-yqg4-@f05q"
+   ]
+  },
+  {
+   "name": "Screw 625",
+   "faces": [
+    "screw_holes hole [0,1,0] from [622.35,30.05,340.85] to [627.65,33.05,346.15] 0t7z-65jq-178-xrun-4fxc-@hp3f"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Seat keeper",
+   "faces": [
+    "angle flat [0,0,-1] from [-401,33.05,349] to [1152,45.05,349] 0t7z-n300-100-ln4j-@hzqz"
+   ],
+   "spot": [437.5,41,349],
+   "newtons": [0,0,600],
+   "supports": false
+  }
+ ]
+}

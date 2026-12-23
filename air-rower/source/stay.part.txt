@@ -1,0 +1,13 @@
+partdown 2
+part "Spacer stay" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by saw then drill then thread
+
+  param length: length = 100 in 1..120 "Length"
+  param od: length = 16 in 10..40 "Outside"
+  param bore: length = 8.2 in 4..31 "Bore"
+  sketch plan on xy { ring = circle(d: od) - circle(d: bore) }
+  tube_body = extrude(plan, length, both: true)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

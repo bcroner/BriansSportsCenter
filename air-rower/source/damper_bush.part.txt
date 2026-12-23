@@ -1,0 +1,12 @@
+partdown 2
+part "Damper bush" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by turn then drill then thread
+
+  // The damper disc turns on this; it bolts to the cover from inside
+  sketch plan on xz(-146) { body = circle(d: 44, center: [-965, 320]) - circle(d: 5, center: [-965, 320]) - repeat(circle(d: 3.4), at: [[-949.0, 320.0], [-973.0, 333.86], [-973.0, 306.14]]) }
+  body = extrude(plan, 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

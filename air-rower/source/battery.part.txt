@@ -1,0 +1,11 @@
+partdown 2
+part "Battery holder" {
+  material "Batteries" (density: 0.0019 g/mm3)
+  color "#8a8f96"
+  bought
+  designation "4 x AA holder, 63 x 58"
+
+  sketch plan on xy(3) { holder = rect(63, 58, center: [40, 14], corner: 2) }
+  holder = extrude(plan, 15)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Fan cover" {
+  material "6061-T6"
+  color "#74787d"
+  made by laser then coat
+
+  param slot_w: length = 8 in 5..8 "Air slot width"
+  // why: slots stay at 8 or less, with the fan over 20 behind them, so fingers cannot reach it
+  sketch plan on xz(-140) {
+    disc = circle(r: 245)
+    rings = (circle(r: 58) - circle(r: 50)) + (circle(r: 71) - circle(r: 63)) + (circle(r: 84) - circle(r: 76)) + (circle(r: 97) - circle(r: 89)) + (circle(r: 110) - circle(r: 102)) + (circle(r: 123) - circle(r: 115)) + (circle(r: 136) - circle(r: 128)) + (circle(r: 149) - circle(r: 141)) + (circle(r: 162) - circle(r: 154)) + (circle(r: 175) - circle(r: 167)) + (circle(r: 188) - circle(r: 180))
+    wedge = turn(polygon([[0, 0], [240, 73], [240, -73]]), 18 deg)
+    wedges = spin(wedge, count: 5)
+    spine_bar = turn(rect(160, 5, center: [120, 0]), 18 deg)
+    spine_bars = spin(spine_bar, count: 5)
+    slots = rings & wedges
+    bush_screws = repeat(circle(d: 4.4), at: ring(center: [0, 0], d: 32, count: 3))
+    screws = repeat(circle(d: 4.4), at: [[223.83, 81.47], [61.65, 230.08], [-136.63, 195.12], [-195.12, -136.63], [-81.47, -223.83], [153.11, -182.47]])
+    detents = spin(turn(circle(d: 5, center: [212, 0]), 149.6 deg), count: 10, step: 3.6 deg)
+    outline = move(disc - (slots - spine_bars) - screws - bush_screws - detents, by: [-965, 320])
+  }
+  cover = extrude(plan, 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

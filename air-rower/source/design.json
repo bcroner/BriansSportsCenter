@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T10:36:00Z"
+ },
+ "title": "Air-resistance rowing machine",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Row six strokes, set the damper"
+  },
+  {
+   "title": "Build it",
+   "about": "Cut list, shopping list and assembly"
+  },
+  {
+   "title": "Compare feel",
+   "about": "Estimate drag at each damper setting"
+  },
+  {
+   "title": "Simulate airflow",
+   "about": "Estimate flow through the fan slots"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Drum shaft" {
+  material "1018 steel"
+  color "#a4a8ad"
+  made by turn then grind
+
+  sketch half on xz {
+    line = polygon([[0, -54.5], [11.5, -54.5], [12.5, -53.5], [12.5, -43], [15, -43], [15, 43], [12.5, 43], [12.5, 53.5], [11.5, 54.5], [0, 54.5]])
+  }
+  shaft = revolve(half, axis: y)
+  // Key seat for the big pulley
+  sketch seat_plan on yz(15.5) { s = rect(8, 18.1, center: [0, 30.5]) }
+  seat_cut = cut(seat_plan, depth: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

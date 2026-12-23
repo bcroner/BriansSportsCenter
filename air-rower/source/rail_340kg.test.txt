@@ -1,0 +1,128 @@
+{
+ "title": "Rail, 340 kg",
+ "format": "2.127",
+ "target": 2,
+ "maxDeflection_mm": 10,
+ "body": "rail",
+ "dependsOn": [
+  "boom",
+  "rear_leg"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex cpc4p 8anms 2.13 3380000 0 -255 0 317,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,tap68,tvo91,urof8,uukd9,w82r4,wgycb hm1dw 8jdqd 1.31 9140000 0 1130 0 167,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
+  "touchedWhenRun": [1,1,0,0,0,0,1,1,1,1,1],
+  "ranOn": "d1ys19q72166136261z 1089415461 3673184331 [0,0,1] 1097420807 3"
+ },
+ "partBox": [
+  [-440,-30,267],
+  [1190,30,367]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Balance point",
+   "faces": [
+    "rail flat [0,1,0] from [-440,30,268.5] to [1190,30,365.5] 0t7z-o4ff-100-jdqi-@7tru"
+   ],
+   "between": {
+    "x": [-205,-175]
+   }
+  },
+  {
+   "name": "Balance point far",
+   "faces": [
+    "rail flat [0,-1,0] from [-440,-30,268.5] to [1190,-30,365.5] 0t7z-m3x4-100-q73z-@be0p"
+   ],
+   "between": {
+    "x": [-205,-175]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wheel 1",
+   "faces": [
+    "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
+   ],
+   "spot": [230,26,367],
+   "newtons": [0,0,-833.6],
+   "supports": false
+  },
+  {
+   "name": "Wheel 2",
+   "faces": [
+    "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
+   ],
+   "spot": [230,-26,367],
+   "newtons": [0,0,-833.6],
+   "supports": false
+  },
+  {
+   "name": "Wheel 3",
+   "faces": [
+    "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
+   ],
+   "spot": [370,26,367],
+   "newtons": [0,0,-833.6],
+   "supports": false
+  },
+  {
+   "name": "Wheel 4",
+   "faces": [
+    "rail flat [0,0,1] from [-440,-28.5,367] to [1190,28.5,367] 0t7z-bt4j-100-63fq-@ruxl"
+   ],
+   "spot": [370,-26,367],
+   "newtons": [0,0,-833.6],
+   "supports": false
+  },
+  {
+   "name": "Rear leg",
+   "faces": [
+    "rail flat [0,0,-1] from [-440,-28.5,267] to [1190,28.5,267] 0t7z-m3x4-100-8cvu-@ofhr"
+   ],
+   "spot": [1130,0,267],
+   "newtons": [0,0,2035.1],
+   "supports": false
+  },
+  {
+   "name": "Front strip",
+   "faces": [
+    "rail flat [0,0,-1] from [-440,-24,363] to [1190,24,363] 0t7z-bt4j-100-oqc3-@v1bo"
+   ],
+   "spot": [-384,21.5,363],
+   "newtons": [0,0,1542.9],
+   "supports": false
+  },
+  {
+   "name": "Front strip far",
+   "faces": [
+    "rail flat [0,0,-1] from [-440,-24,363] to [1190,24,363] 0t7z-bt4j-100-oqc3-@v1bo"
+   ],
+   "spot": [-384,-21.5,363],
+   "newtons": [0,0,1542.9],
+   "supports": false
+  },
+  {
+   "name": "Rear strip",
+   "faces": [
+    "rail flat [0,0,1] from [-440,-24,271] to [1190,24,271] 0t7z-m3x4-100-9x5p-@xbtu"
+   ],
+   "spot": [64,21.5,271],
+   "newtons": [0,0,-893.3],
+   "supports": false
+  },
+  {
+   "name": "Rear strip far",
+   "faces": [
+    "rail flat [0,0,1] from [-440,-24,271] to [1190,24,271] 0t7z-m3x4-100-9x5p-@xbtu"
+   ],
+   "spot": [64,-21.5,271],
+   "newtons": [0,0,-893.3],
+   "supports": false
+  }
+ ]
+}

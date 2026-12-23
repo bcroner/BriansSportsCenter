@@ -1,0 +1,15 @@
+partdown 2
+part "Wheel pin" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "Shoulder bolt 8 x 25"
+
+  sketch plan on xy(-14) { rod = circle(d: 8) }
+  rod = extrude(plan, 28)
+  sketch heads on xy(14) { head = circle(d: 13) }
+  head = extrude(heads, 4)
+  sketch nuts on xy(-19) { nut = ngon(6, across: 13) }
+  nut = extrude(nuts, 5)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

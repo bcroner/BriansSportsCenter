@@ -1,0 +1,11 @@
+partdown 2
+part "Seat wheel" {
+  material "Polyurethane on steel" (density: 0.003 g/mm3)
+  color "#8a8f96"
+  bought
+  designation "Wheel 34 x 16, 12 bore, sealed bearing"
+
+  sketch half on xz { shape = polygon([[6, -8], [16, -8], [17, -7], [17, 7], [16, 8], [6, 8]]) }
+  wheel = revolve(half, axis: y)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

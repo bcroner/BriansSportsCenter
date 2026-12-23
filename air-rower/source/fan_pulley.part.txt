@@ -1,0 +1,21 @@
+partdown 2
+part "Fan pulley, 22 teeth" {
+  material "1018 steel"
+  color "#a4a8ad"
+  made by machine
+
+  param teeth: count = 22 "Teeth, 8 mm pitch"
+  sketch plan on xy(20) {
+    disc = circle(d: 54.653)
+    gaps = spin(circle(d: 5.2, center: [26.426, 0]), count: teeth)
+
+    outline = disc - gaps - circle(d: 24) - rect(6, 8.05, center: [12.3, 0])
+  }
+  toothed = extrude(plan, 21)
+  sketch lip_plan on xy(18.5) { lip = circle(d: 62) - circle(d: 24) - rect(6, 8.05, center: [12.3, 0]) }
+  lip_a = extrude(lip_plan, 1.5)
+  sketch lip_plan_b on xy(41) { lip = circle(d: 62) - circle(d: 24) - rect(6, 8.05, center: [12.3, 0]) }
+  lip_b = extrude(lip_plan_b, 1.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

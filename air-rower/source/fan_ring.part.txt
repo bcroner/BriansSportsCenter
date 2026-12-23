@@ -1,0 +1,13 @@
+partdown 2
+part "Fan rim weight" {
+  material "1018 steel"
+  color "#a4a8ad"
+  made by laser then drill then coat
+
+  // why: the mass sits at the rim, so the fan keeps spinning between strokes for less weight
+  param thick: length = 4 in 2..6 "Thickness"
+  sketch ring_plan on xy(112) { ring = circle(r: 215) - circle(r: 195) }
+  ring = extrude(ring_plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

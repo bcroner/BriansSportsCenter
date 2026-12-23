@@ -1,0 +1,15 @@
+partdown 2
+part "Seat keeper" {
+  material "Acetal" (density: 0.00141 g/mm3, modulus: 2800 MPa, yield: 62 MPa)
+  color "#d9dadc"
+  made by machine
+
+  param at_x: length = 75 "Place along the carriage"
+  // why: grips the bolted keeper rail from above and below, so the seat is meant to stay on
+  sketch section on yz(at_x - 15) { hook = polygon([[37, 341.5], [49.9, 341.5], [49.9, 365.5], [37, 365.5], [37, 357], [46, 357], [46, 351.5], [37, 351.5]]) }
+  hook = extrude(section, 30)
+  sketch screws on xz { holes = repeat(circle(d: 4.2), at: [[at_x * 67 / 75, 346.5], [at_x * 83 / 75, 360.5]]) }
+  screw_holes = cut(screws)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

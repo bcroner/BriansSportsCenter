@@ -1,0 +1,11 @@
+partdown 2
+part "Drum circlip" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "DIN 472 internal circlip, 62 x 2"
+
+  sketch plan on xy { ring = circle(d: 62) - circle(d: 53) - rect(12, 12, center: [29, 0]) }
+  ring = extrude(plan, 2)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

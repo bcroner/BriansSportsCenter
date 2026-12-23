@@ -1,0 +1,20 @@
+partdown 2
+part "Drum pulley, 72 teeth" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by machine
+
+  param teeth: count = 72 "Teeth, 8 mm pitch"
+  sketch plan on xy(20) {
+    disc = circle(d: 181.976)
+    gaps = spin(circle(d: 5.2, center: [90.088, 0]), count: teeth)
+    lights = spin(circle(d: 34, center: [57, 0]), count: 6)
+    outline = disc - gaps - lights - circle(d: 30) - rect(6, 8.05, center: [15.3, 0])
+  }
+  toothed = extrude(plan, 21)
+  // Hollowed to save weight
+  sketch pocket_plan on xy(41) { ring = circle(r: 82) - circle(r: 28) }
+  pocket = cut(pocket_plan, depth: 14)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

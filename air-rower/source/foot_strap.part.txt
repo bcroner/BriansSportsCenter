@@ -1,0 +1,12 @@
+partdown 2
+part "Foot strap" {
+  material "Polyester webbing" (density: 0.00138 g/mm3)
+  color "#ff6a13"
+  bought
+  designation "38 mm webbing with cam buckle"
+
+  // rough: drawn as a stiff arch over the instep
+  sketch arch on xy { band = stroke([[-56, -26], [-56, 30], [-28, 72], [28, 72], [56, 30], [56, -26]], width: 1.6) }
+  band = extrude(arch, 38, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

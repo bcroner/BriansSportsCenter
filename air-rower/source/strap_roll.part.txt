@@ -1,0 +1,12 @@
+partdown 2
+part "Wound strap" {
+  material "Polyester webbing" (density: 0.00138 g/mm3)
+  color "#7c7f84"
+  bought
+  designation ""
+
+  sketch half on xz { r = rect(7.3, 25, center: [48.75, 0]) }
+  roll = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

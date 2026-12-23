@@ -1,0 +1,21 @@
+partdown 2
+part "Seat carriage" {
+  material "6061-T6"
+  color "#74787d"
+  made by laser then bend then coat
+
+  param length: length = 190 in 170..220 "Length"
+  // Skirts hang past the rail head so fingers stay clear of the wheels
+  sketch section on yz(-length / 2) { channel = polygon([[-54, 338], [-54, 413], [54, 413], [54, 338], [50, 338], [50, 409], [-50, 409], [-50, 338]], corner: 1.5) }
+  channel = extrude(section, length)
+  sketch side_holes on xz {
+    axles = repeat(circle(d: 12.2), at: [[-70, 389], [70, 389]])
+    glides = repeat(circle(d: 5.2), at: [[-83, 360.5], [-67, 346.5], [67, 346.5], [83, 360.5]])
+  }
+  drilled = cut(side_holes)
+  sketch top_holes on xy(413) { pad_bolts = repeat(circle(d: 6.4), at: [[-60, 40], [60, 40], [-60, -40], [60, -40]]) }
+  pad_holes = cut(top_holes, depth: 6)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

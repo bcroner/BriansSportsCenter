@@ -1,0 +1,47 @@
+{
+ "title": "Seat stop knock",
+ "format": "2.127",
+ "target": 2,
+ "body": "front_stop",
+ "dependsOn": [
+  "carriage",
+  "rail"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu bjmsf tntfp 0.506 1540000 0 -188 0 372,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,t3b50 7jvkt a94n3 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
+  "ranOn": "d1ys19q72166136261z 2007869489 3673184331 [0,0,1] 2021722350 4"
+ },
+ "partBox": [
+  [-439,30.1,337],
+  [-403,46.1,365]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Stud 1",
+   "faces": [
+    "stud_holes hole [0,1,0] from [-432.15,30.1,348.85] to [-425.85,42.1,355.15] 0t7z-m3x4-314-h9r5-@9e4v"
+   ]
+  },
+  {
+   "name": "Stud 2",
+   "faces": [
+    "stud_holes hole [0,1,0] from [-416.15,30.1,348.85] to [-409.85,42.1,355.15] 0t7z-s0yb-314-mhcs-@uqbs"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Seat hits stop",
+   "faces": [
+    "stop flat [1,0,0] from [-403,30.1,337] to [-403,46.1,365] 0t7z-lpm3-99-@kdau"
+   ],
+   "newtons": [-2500,0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Footplate" {
+  material "6061-T6"
+  color "#5a5d61"
+  made by laser then bend then coat
+
+  param length: length = 320 in 280..340 "Length"
+  // Sole of the plate is z = 0, the heel is at x = 0
+  sketch sole on xy(-4) {
+    plate = rect(length, 110, center: [length / 2, 0], corner: 6)
+    tread = repeat(slot(from: [0, -32], to: [0, 32], width: 6), at: row(from: [205, 0], to: [300, 0], count: 7))
+    settings = repeat(circle(d: 6), at: row(from: [40, 0], to: [120, 0], count: 5))
+    outline = plate - tread - settings
+  }
+  tread_plate = extrude(sole, 4)
+  sketch side_plan on xz(-55) {
+    wall = polygon([[6, 0], [6, -14], [70, -34], [290, -34], [314, -14], [314, 0]], corner: 3)
+    outline = wall - circle(d: 25.2, center: [110, -21]) - circle(d: 25.2, center: [250, -21])
+  }
+  side_a = extrude(side_plan, 4)
+  side_b = mirror(side_a, across: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame strap_seat = place(origin: [178, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame heel_seat = place(origin: [60, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

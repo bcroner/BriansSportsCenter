@@ -1,0 +1,12 @@
+partdown 2
+part "Track rivet" {
+  material "6061-T6"
+  color "#b9bdc2"
+  bought
+  designation "Flat rivet 4 x 12"
+
+  param tail: length = 2 in 0.05..3 "Formed tail"
+  sketch half on xz { shape = polygon([[0, -5.5 - tail], [3.4, -5.5 - tail], [3.4, -5.5], [2, -5.5], [2, 0], [4, 0], [3.2, 1.2], [0, 1.2]]) }
+  rivet = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

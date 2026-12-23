@@ -1,0 +1,20 @@
+partdown 2
+part "Ball bearing" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#b9bdc2"
+  bought
+  designation "Deep groove ball bearing, sealed, {bore} x {od} x {width}"
+
+  param bore: length = 20 in 10..40 "Bore"
+  param od: length = 42 in 20..80 "Outside"
+  param width: length = 12 in 5..20 "Width"
+  let mid_r = (bore + od) / 4
+  let web = (od - bore) / 8
+  sketch half on xz {
+    outer = rect(web, width, center: [od / 2 - web / 2, 0])
+    inner = rect(web, width, center: [bore / 2 + web / 2, 0])
+    seal = rect(od / 2 - bore / 2 - web, width - 1.5, center: [mid_r, 0])
+  }
+  race = revolve(half, axis: y)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

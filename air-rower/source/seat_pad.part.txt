@@ -1,0 +1,17 @@
+partdown 2
+part "Seat pad" {
+  material "Molded polyurethane foam" (density: 0.00018 g/mm3)
+  color "#5a5d61"
+  made by mold
+
+  sketch plan on xy(423) {
+    base = rect(235, 300, corner: 45)
+    tail_relief = slot(from: [150, 0], to: [78, 0], width: 46)
+    outline = round(base - tail_relief, 14)
+  }
+  pad = extrude(plan, 50)
+  // Two shallow hollows for the sit bones
+  let top_skin = plot(v, from: -1, to: 1, count: 13, at: plot(u, from: -1, to: 1, count: 9, at: [130 * u, 165 * v, 453 + 7 * v * v + 5 * cos(450 deg * v) * (1 - u * u) - 4 * u * u]))
+  dished = cut(surface: top_skin, toward: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

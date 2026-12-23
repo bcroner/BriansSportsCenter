@@ -1,0 +1,13 @@
+partdown 2
+part "Foot end cap" {
+  material "PA12"
+  color "#ff6a13"
+  bought
+  designation "Tube plug 40 x 40 x 3"
+
+  sketch plan on xz(-304) { cap = rect(40, 40, center: [-1000, 42], corner: 5) }
+  cap = extrude(plan, 4)
+  soft = fillet(edges(cap.start), 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

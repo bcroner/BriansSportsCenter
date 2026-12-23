@@ -1,0 +1,14 @@
+partdown 2
+part "Handle bar" {
+  material "4140 steel"
+  color "#a4a8ad"
+  made by bend then coat
+
+  bar = tube(along: [[16, -235, 0], [0, -75, 0], [0, 75, 0], [16, 235, 0]], d: 25, bend: 60, wall: 4)
+  // Yoke that the strap is sewn round
+  sketch yoke_plan on xz(-30) { yoke = slot(from: [0, 0], to: [-12, 0.6], width: 36) - circle(d: 21) }
+  yoke = extrude(yoke_plan, 60)
+  soft = fillet(edges(yoke.start + yoke.end, bar, concave), 4)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame grip_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

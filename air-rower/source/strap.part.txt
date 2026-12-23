@@ -1,0 +1,13 @@
+partdown 2
+part "Handle strap" {
+  material "Polyester webbing" (density: 0.00138 g/mm3)
+  color "#7c7f84"
+  bought
+  designation "25 x 1.2 low-stretch strap, 2.6 m"
+
+  // The run from the drum, over the roller, to the handle at its front stop
+  sketch plan on xz(-12.5) { run = stroke([-796.2803, 209.9479], line([-1139.6977, 623.6488]), arc([-1120, 665.6], through: [-1143.1727, 650.8805]), line([-1076.5, 665.6]), width: 1.2) }
+  run = extrude(plan, 25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

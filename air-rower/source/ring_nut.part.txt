@@ -1,0 +1,11 @@
+partdown 2
+part "Shaft lock nut" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "Bearing lock nut KM3, M17 x 1"
+
+  sketch plan on xy { nut = circle(d: 28) - circle(d: 17) - spin(rect(4, 4, center: [14, 0]), count: 4) }
+  nut = extrude(plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

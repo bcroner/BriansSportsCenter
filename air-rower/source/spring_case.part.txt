@@ -1,0 +1,17 @@
+partdown 2
+part "Return spring" {
+  material "Spring cartridge" (density: 0.004 g/mm3)
+  color "#5a5d61"
+  bought
+  designation "Spiral return spring cartridge, 110 dia, 25 N at the strap"
+
+  // rough: the wound spring inside is one solid ring
+  sketch plan on xy(-51.9) { case = circle(d: 110) - circle(d: 57) }
+  case = extrude(plan, 28)
+  sketch notch_b on xy(-43.9) { cup_room = circle(d: 73) }
+  room = cut(notch_b, depth: 8)
+  sketch taps on xy(-52) { t = repeat(circle(d: 4.2), at: ring(center: [0, 0], d: 92, count: 3, start: -90 deg)) }
+  case_taps = cut(taps)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

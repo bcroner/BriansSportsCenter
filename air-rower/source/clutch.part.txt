@@ -1,0 +1,12 @@
+partdown 2
+part "One-way clutch" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#a4a8ad"
+  bought
+  designation "CSK30 one-way bearing, 30 x 62 x 16"
+
+  sketch plan on xy(-17.4) { ring = circle(d: 62) - circle(d: 30) }
+  ring = extrude(plan, 15.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

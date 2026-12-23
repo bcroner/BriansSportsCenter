@@ -1,0 +1,17 @@
+partdown 2
+part "Seat stop" {
+  material "6061-T6"
+  color "#5f6266"
+  made by saw then drill
+
+  param at_x: length = -421 "Place along the rail"
+  sketch plan on yz(at_x - 18) { stop = rect(16, 28, center: [38.1, 351], corner: 2) }
+  stop = extrude(plan, 36)
+  sketch studs on xz { holes = repeat(circle(d: 6.3), at: [[at_x - 8, 352], [at_x + 8, 352]]) }
+  stud_holes = cut(studs)
+  // Pockets that keep the nuts clear of the seat's skirts
+  sketch pockets on xz(-42.1) { p = repeat(circle(d: 14), at: [[at_x - 8, 352], [at_x + 8, 352]]) }
+  nut_pockets = cut(pockets, depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

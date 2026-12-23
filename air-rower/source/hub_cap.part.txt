@@ -1,0 +1,12 @@
+partdown 2
+part "Damper cap" {
+  material "6061-T6"
+  color "#ff6a13"
+  made by turn then coat
+
+  // Keeps the damper disc on its bush
+  sketch cap_plan on xy { cap = circle(d: 62) - circle(d: 6.4) }
+  cap = extrude(cap_plan, 5)
+  soft = fillet(edges(cap.top), 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Foot bar" {
+  material "Structural steel S235" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 235 MPa)
+  color "#a4a8ad"
+  made by saw then drill then coat
+
+  param length: length = 384 in 300..420 "Length"
+  sketch plan on xy { ring = circle(d: 25) - circle(d: 19) }
+  bar = extrude(plan, length, both: true)
+  // Bolts that keep the footplates on
+  sketch pin_plan on yz { pins = repeat(circle(d: 6.4), at: [[0, 183.5], [0, -183.5]]) }
+  pin_holes = cut(pin_plan)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ends = place(origin: [0, 0, length / 2], z: [0, 0, 1])
+  frame ends_b = place(origin: [0, 0, -length / 2], z: [0, 0, -1])
+}

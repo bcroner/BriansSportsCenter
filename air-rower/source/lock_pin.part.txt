@@ -1,0 +1,15 @@
+partdown 2
+part "Rail lock pin" {
+  material "1018 steel"
+  color "#ff6a13"
+  bought
+  designation "Ball-lock pin 10 x 65, ring handle"
+
+  sketch plan on xz(-36) { pin = circle(d: 10, center: [-360, 317]) }
+  pin = extrude(plan, 72)
+  sketch head_plan on xz(30.1) { head = circle(d: 26, center: [-360, 317]) }
+  head = extrude(head_plan, 12)
+  soft = fillet(edges(head.end), 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

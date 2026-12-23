@@ -1,0 +1,12 @@
+partdown 2
+part "Flush screw" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "ISO 10642 M5 x {length}"
+
+  param length: length = 12 in 8..60 "Length"
+  sketch half on xz { shape = polygon([[0, -length], [2.05, -length], [2.05, -2.8], [4.8, 0], [0, 0]]) }
+  screw = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

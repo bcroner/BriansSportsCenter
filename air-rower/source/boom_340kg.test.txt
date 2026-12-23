@@ -1,0 +1,78 @@
+{
+ "title": "Boom, 340 kg",
+ "format": "2.127",
+ "target": 2,
+ "body": "boom",
+ "dependsOn": [
+  "rail",
+  "front_block"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "others": "d1ys19q72166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij pmkz6 awstk 0.769 302000 70.5 -549 0 322.5,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,so56d,stak5,t09nk,t3b50 dal4k 9tyma 5.37 9780000 0 375 0 317,tap68,tvo91,urof8,uukd9,w82r4,wgycb,wi3sj,wzofk,x1dza,x2ms3,x8flc,xid74",
+  "touchedWhenRun": [0.48,0.49,1,1,1,1],
+  "ranOn": "d1ys19q72166136261z 2490086415 3673184331 [0,0,1] 2890476661 4"
+ },
+ "partBox": [
+  [-630,-25,272],
+  [120,25,362]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Bolted blocks",
+   "faces": [
+    "tube flat [0,1,0] from [-630,25,274] to [120,25,360] 0t7z-o4ff-99-m8m2-@g7st"
+   ],
+   "between": {
+    "x": [-630,-472]
+   }
+  },
+  {
+   "name": "Bolted blocks far",
+   "faces": [
+    "tube flat [0,-1,0] from [-630,-25,274] to [120,-25,360] 0t7z-m3x4-99-xqv1-@aep8"
+   ],
+   "between": {
+    "x": [-630,-472]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rail mouth",
+   "faces": [
+    "seats_top flat [0,0,1] from [-439,19,361.9] to [-329,23.62,361.9] 0t7z-bkrc-100-26ou-ktzc-@jpq1"
+   ],
+   "newtons": [0,0,-2678.8],
+   "supports": false
+  },
+  {
+   "name": "Rail mouth far",
+   "faces": [
+    "seats_top flat [0,0,1] from [-439,-23.62,361.9] to [-329,-19,361.9] 0t7z-lbb2-100-8mgb-6pwf-@jpq1"
+   ],
+   "newtons": [0,0,-2678.8],
+   "supports": false
+  },
+  {
+   "name": "Rail inside",
+   "faces": [
+    "seats_low flat [0,0,-1] from [9,19,272.1] to [119,23.62,272.1] 0t7z-seke-100-e4ws-6mw8-@wu36"
+   ],
+   "newtons": [0,0,1550.9],
+   "supports": false
+  },
+  {
+   "name": "Rail inside far",
+   "faces": [
+    "seats_low flat [0,0,-1] from [9,-23.62,272.1] to [119,-19,272.1] 0t7z-em1k-100-1aon-n2rh-@wu36"
+   ],
+   "newtons": [0,0,1550.9],
+   "supports": false
+  }
+ ]
+}
