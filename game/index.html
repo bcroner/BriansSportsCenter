@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Solmara ride and row</title>
+<meta name="claude:search" content="A 3D indoor-training game where your watts move you. Ride a road bike, fly a pedal-powered plane or helicopter, or row and kayak through canyon creeks, mangroves, coral lagoons, Arctic icebergs and the Antarctic ice shelf. Colourful low-poly travel-poster look, with pace partners, workouts and a live dashboard. Similar to virtual cycling and rowing apps such as smart-trainer simulators.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0c3340;--cream:#fff6e2;--hot:#ef5a2a;--sun:#ffc93c;--sea:#1d6f86}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#8fd0e6;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1{font:400 clamp(40px,8vw,84px)/.95 Shrikhand,Georgia,serif;margin:0;color:var(--cream);text-shadow:0 4px 0 var(--hot)}
+h2{font:400 24px/1.1 Shrikhand,Georgia,serif;margin:0}
+button,select,input{font:700 16px Figtree,system-ui,sans-serif;color:var(--ink)}
+button{border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:var(--cream);cursor:pointer}
+button.go{background:var(--hot);color:#fff;font-size:19px;padding:12px 28px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the course"></canvas>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,36px);overflow:auto}
+#menu header p{margin:12px 0 0;max-width:34ch;color:var(--cream);font-size:18px;font-weight:700;text-shadow:0 1px 6px #0c3340aa}
+.dock{background:var(--cream);border-radius:22px;padding:clamp(14px,2vw,22px);display:grid;gap:14px;max-width:1160px;width:100%;margin:0 auto;box-shadow:0 10px 0 #0c334033}
+#crafts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#crafts button{background:#e6f2ef;padding:10px 6px;display:grid;gap:4px;justify-items:center;line-height:1.15}
+#crafts svg{width:62px;height:40px}
+#crafts [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+#courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#courses button{text-align:left;background:#fff;padding:10px 14px;line-height:1.25}
+#courses button small{display:block;font-weight:500;font-size:14px}
+#courses [aria-pressed=true]{background:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label{font-size:14px;font-weight:700;display:grid;gap:3px}
+.row input,.row select{height:44px;border:2px solid #0c334044;border-radius:10px;background:#fff;padding:0 10px;font-size:16px}
+.row input[type=number]{width:84px}
+.row .go{margin-left:auto}
+#link{margin:0;font-size:14px}
+@media(max-width:680px){#crafts{grid-template-columns:repeat(3,minmax(0,1fr))}#courses{grid-template-columns:minmax(0,1fr)}.row .go{width:100%;margin:0}#menu{justify-content:flex-start}}
+</style>
+<main id="menu">
+  <header><h1>Solmara</h1><p>Your legs, or your oars, are the engine. Ride it, fly it, row it.</p></header>
+  <section class="dock" aria-label="Choose a session">
+    <div id="crafts" role="group" aria-label="Craft"></div>
+    <div id="courses" role="group" aria-label="Course"></div>
+    <div class="row">
+      <label for="kg">Your weight, kg<input id="kg" type="number" min="30" max="200" value="75"></label>
+      <label for="ftp">One-hour power, W<input id="ftp" type="number" min="50" max="500" value="200"></label>
+      <label for="workout">Workout<select id="workout"></select></label>
+      <label for="diff">Trainer hill feel<select id="diff"><option value="0.3">30%</option><option value="0.5" selected>50%</option><option value="0.75">75%</option><option value="1">100%</option></select></label>
+      <button id="pair" type="button">Connect trainer or rower</button>
+      <button id="strap" type="button">Heart strap</button>
+      <button id="go" class="go" type="button">Set off</button>
+    </div>
+    <p id="link" role="status">No machine connected: use the up and down arrows, or the on-screen buttons, to set your power.</p>
+  </section>
+</main>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:14px;color:var(--cream)}
+#hud button{pointer-events:auto}
+.card{background:#0c3340e0;border-radius:16px;padding:10px 14px}
+#main{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:18px;align-items:baseline;white-space:nowrap}
+#main b{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#main span{font-size:14px}
+#main .big b{color:var(--sun)}
+#left{position:absolute;left:14px;top:14px;width:192px}
+#left dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:15px}#left dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+#right{position:absolute;right:14px;top:14px;width:188px}
+#map{width:100%;height:150px;display:block}
+#gaps{list-style:none;margin:6px 0 0;padding:0;font-size:14px}#gaps li{display:flex;justify-content:space-between;padding:1px 0}#gaps .me{color:var(--sun);font-weight:800}
+#foot{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;align-items:end;justify-content:center;flex-wrap:wrap}
+#profile{height:64px;width:min(46vw,460px);display:block}
+#say{position:absolute;left:50%;top:104px;transform:translateX(-50%);background:var(--sun);color:var(--ink);font-weight:800;border-radius:12px;padding:8px 16px;text-align:center;max-width:min(92vw,520px)}
+#pad{display:flex;gap:8px;flex-wrap:wrap}
+#pad button{min-width:48px}
+@media(max-width:760px){#left,#right #gaps{display:none}#right{width:112px;padding:6px;top:96px}#map{height:92px}#main{gap:12px;padding:8px 12px}#say{top:200px}#profile{width:100%}}
+</style>
+<div id="hud" hidden>
+  <div id="left" class="card"><dl id="stats"></dl></div>
+  <div id="main" class="card"></div>
+  <div id="right" class="card"><canvas id="map" aria-label="Course map"></canvas><ol id="gaps"></ol></div>
+  <div id="say" role="status" hidden></div>
+  <div id="foot"><canvas id="profile" class="card" aria-label="Height of the course ahead"></canvas>
+    <div id="pad"><button id="less" type="button" aria-label="Less power">−</button><button id="more" type="button" aria-label="More power">+</button><button id="steerL" type="button" aria-label="Steer left">◀</button><button id="steerR" type="button" aria-label="Steer right">▶</button><button id="stop" type="button">Brake</button><button id="auto" type="button">Free steering</button><button id="cam" type="button">Camera</button><button id="quit" type="button">Finish</button></div></div>
+</div>
+
+<style>
+#done{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0c334066;overflow:auto}
+#done .dock{max-width:560px}
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}#sum div{background:#fff;border-radius:12px;padding:10px 12px}#sum dt{font-size:14px}#sum dd{margin:0;font-size:24px;font-weight:800}
+#fail{position:fixed;inset:auto 16px 16px;background:var(--cream);border-radius:14px;padding:14px}
+</style>
+<div id="done" hidden><section class="dock" aria-label="Session summary"><h2 id="doneTitle"></h2><dl id="sum"></dl><div class="row"><button id="tcx" type="button">Save activity file</button><button id="again" class="go" type="button">Choose another</button></div></section></div>
+<p id="fail" hidden></p>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/devices.js"></script>
+<script src="js/world.js"></script>
+<script src="js/craft.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
