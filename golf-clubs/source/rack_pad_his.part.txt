@@ -1,0 +1,12 @@
+partdown 2
+part "Rack pad, his" {
+  material "Wool felt" (density: 0.0003 g/mm3)
+  color "#7d8287"
+  made by laser
+  or made by cut
+  param width: length = 719 in 300..1000 "Width"
+  param deep: length = 315 in 100..500 "Depth"
+  sketch plan on xy { outline = rect(width, deep, corner: 7.5) }
+  pad = extrude(plan, 6)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

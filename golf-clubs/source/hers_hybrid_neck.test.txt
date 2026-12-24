@@ -1,0 +1,48 @@
+{
+ "title": "Hers hybrid neck",
+ "format": "3.147",
+ "target": 1.5,
+ "body": "hers_util22.head",
+ "inputs": [],
+ "partMaterial": "Maraging steel C300",
+ "madeFor": {
+  "loads": "source=d1emv212166136261;axis=z;parts=14mqu,6,2 29nj3,2,0 5l8dk,6,0 6pyxn,3,0 8fa01,1,0 brc4f,1,0 bwdm3,9,1 cjy31,2,0 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,0 gwfyi,7,0 hq6t7,1,0 kp6z4,2,0 ldj12,13,0 le9ah,2,1 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,0 oi8ex,2,1 p8cxo,13,1 pdygl,13,0 qtx73,3,0 t839t,3,0 tfnma,1,0 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,1 z8awf,2,0;14mqu:contact=-46,53.9,-46,40.3,-32.6,53.9 -28.5,31.1,-28.5,5.3,-2.5,31.1 -0.1,58,-0.1,52.5,7.4,58;bwdm3:contact=-46,53.9,-44.4,41.7 -28.5,31.1,-11.4,27.2 -0.1,58,24.1,37.4;le9ah:contact=-46,53.9,-9,9 -28.5,31.1,4.5,24.7 -0.1,58,-0.1,15.2;nkvge:contact=-46,53.9,26.8,53.9 -28.5,31.1,-13.6,0.8 -0.1,58,25.2,58;oi8ex:contact=-46,53.9,-46,53.9 -28.5,31.1,-28.5,31.1 -0.1,58,-0.1,58;p8cxo:contact=-46,53.9,42.7,53.9 -28.5,31.1,-13,0 -0.1,58,51.4,58;xrlg0:contact=-46,53.9,-46,53.9 -28.5,31.1,-28.5,31.1 -0.1,58,-0.1,58;bwdm3:material=Carbon/epoxy laminate;nkvge:material=Carbon/epoxy laminate;xrlg0:material=Wool felt;le9ah:material=304 stainless;#=12u9fha",
+  "touches": "0=0;1=0;2=1;2:bwdm3=0.37;2:nkvge=1",
+  "strength": "formed=weld and heat_treat;settings=1o5yncp;layers=;figures=1791554682;yield=1600",
+  "answer": "source=d1emv212166136261;axis=z;solid=1947020750;strength=2767715221;up=[0.508,0,0.862];asked=2622814079;seconds=6",
+  "edges": "vo7m2d=y 0~31.1 -28.51~31.1 near max0:17.12 min0:10.7|tap hole [0,-0.24,0.97] from [-2.5,10.7,6.57] to [2.5,17.12,14.09] 0t7z-lpm3-211-@58cu"
+ },
+ "partBox": [
+  [-46.02,-28.51,-0.07],
+  [53.89,31.1,58.04]
+ ],
+ "partUp": [0.508,0,0.862],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Face",
+   "faces": [
+    "outer curved [0,-0.92,0.38] from [-40.75,-28.51,4.9] to [39.9,-14.29,37.04] 0t7z-bt4j-90-mbt6"
+   ]
+  },
+  {
+   "name": "Shell behind",
+   "faces": [
+    "outer curved [0.01,0.16,-0.38] from [-46.02,-28.51,0] to [46.04,31.1,37.3] 0t7z-ahhc-140-gta4"
+   ],
+   "between": {
+    "y": [0,31.1]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shaft at breaking",
+   "faces": [
+    "bore hole [-0.51,0,-0.86] from [28.92,-11.3,26.46] to [51.56,-1.7,55.72] 0t7z-lpm3-129-@vs4e"
+   ],
+   "torque_Nmm": [82000,0,0],
+   "supports": false
+  }
+ ]
+}

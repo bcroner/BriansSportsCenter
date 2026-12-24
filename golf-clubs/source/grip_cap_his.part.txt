@@ -1,0 +1,17 @@
+partdown 2
+part "Grip cap, his" {
+  material "7075-T6"
+  color "#ff5a1f"
+  made by turn then coat
+  param d: length = 18 in 12..28 "Diameter"
+  sketch plan on xy { outline = circle(d: d) }
+  disc = extrude(plan, 1.6)
+  rim = fillet(edges(disc.top, disc.sides), 0.6)
+  // The speed that these heads were designed for. Never swing faster.
+  sketch mark_plan on disc.top {
+    words = text("DRIVER MAX", height: 1.7, at: [0, 2], align: center)
+    speed = text("110 MPH", height: 2.7, at: [0, -3.1], align: center)
+  }
+  mark = cut(mark_plan, depth: 0.25)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

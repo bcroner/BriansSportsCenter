@@ -1,0 +1,11 @@
+partdown 2
+part "Toe weight" {
+  material "Tungsten alloy 95W" (density: 0.018 g/mm3)
+  color "#8b9096"
+  made by turn
+  param d: length = 9 in 5..14 "Diameter"
+  param thick: length = 4.9 in 1..8 "Thickness"
+  sketch plan on xy { outline = circle(d: d) }
+  disc = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, thick], z: [0, 0, 1])
+}

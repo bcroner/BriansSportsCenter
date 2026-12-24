@@ -1,0 +1,78 @@
+partdown 2
+part "Driver body" {
+  material "Ti-6Al-4V aged" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 965 MPa)
+  color "#c3c5c8"
+  made by machine then weld then heat_treat
+  or made by print(process: "LPBF"), material "Ti-6Al-4V aged" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 965 MPa)
+  param loft: angle = 9.5 in 7..30 "Loft"
+  param half_w: length = 59.5 in 35..63.4 "Half of heel to toe"
+  param half_d: length = 53.5 in 25..63 "Half of front to back"
+  param high: length = 58 in 25..70 "Height"
+  param face_y: length = -42 in -60..-10 "Face centre from the middle"
+  param lie: angle = 58 in 50..64 "Lie"
+  param wall: length = 0.7 in 0.5..4 "Body wall"
+  param face_t: length = 3.2 in 1.6..6 "Face thickness"
+  param face_thin: length = 0.8 in 0..3 "Face thinning toward the rim"
+  param split: length = 40 in 10..120 "Height of the crown joint"
+  param front_strip: length = 17 in 6..40 "Metal strip above the face"
+  param crown_t: length = 0.8 in 0.5..2 "Crown thickness"
+  param front_wall: length = 0.8 in 0.2..2 "Extra shell behind the face"
+  param cup: length = 15 in 4..30 "Thicker shell, length behind the face"
+  param fade: length = 10 in 2..40 "Length over which it thins"
+  param foot_d: length = 24 in 10..40 "Neck foot, width"
+  param foot_z: length = 4 in 1..12 "Neck foot, height"
+  param neck_d: length = 13.4 in 10..16 "Neck diameter"
+  param neck_up: length = 45 in 20..80 "Neck above the heel point"
+  param bore_d: length = 11.7 in 7..13 "Shaft bore"
+  param bore_deep: length = 34 in 20..50 "Bore depth"
+  param back_y: length = 34 in 5..60 "Back weight position"
+  param back_tilt: angle = 17 in 0..40 "Back weight tilt"
+  param weight_d: length = 16 in 8..24 "Back weight diameter"
+  use form_out = part("wood_form.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y)
+  use thick = part("driver_front_cavity.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, wall: wall + front_wall, face_t: face_t, face_thin: face_thin, root_x: half_w - 17 - 20 / tan(lie), root_d: foot_d, root_z: foot_z)
+  use panel = part("wood_crown_seat.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, split: split, front_strip: front_strip, crown_t: crown_t, gap: 0, grow: 1)
+  use hollow = part("driver_cavity.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, split: split, front_strip: front_strip, wall: wall, face_t: face_t, face_thin: face_thin, cup: cup, front_extra: front_wall, fade: fade, root_x: half_w - 17 - 20 / tan(lie), root_d: foot_d, root_z: foot_z)
+  let cy = face_y + front_strip
+  let notch = half_w - 30
+  outer = import(form_out)
+  cavity = cut(import: hollow)
+  ledge_cavity = cut(import: thick)
+
+  // Solid neck from the sole up past the crown, on the shaft axis.
+  frame neck_top = place(origin: [half_w - 17 + neck_up * cos(lie), face_y + 17, 22 + neck_up * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  sketch neck_plan on neck_top { outline = circle(d: neck_d) }
+  neck = extrude(neck_plan, neck_up + 18 / sin(lie), down: true)
+
+  // Seat for the back weight.
+  frame back_seat = place(origin: [0, back_y, 1.5 + high * (0.012 + 0.0012 * max(0, back_y - 30))], z: [0, sin(back_tilt), -cos(back_tilt)], x: [1, 0, 0])
+  sketch boss_plan on back_seat { outline = circle(d: weight_d + 5) }
+  boss = extrude(boss_plan, 7.9, down: true, from: 0.8)
+  // Post inside the head, deep enough for 6 mm of thread.
+  sketch post_plan on back_seat { outline = circle(d: 11) }
+  post = extrude(post_plan, 13.1, down: true)
+  sketch pocket_plan on back_seat { outline = circle(d: weight_d + 0.2) }
+  // The weight sits hard on this floor.
+  pocket = cut(pocket_plan, depth: 13.4, from: -8)
+  tap = hole(back_seat, at: [0, 0], thread: "M6", depth: 11.9)
+
+  // Opening under the carbon crown, inside its bonding ledge.
+  sketch open_plan on xy(split + 5) { outline = polygon([[-90, cy + 8], [notch - 8, cy + 8], [notch + 13 - 8, cy + 14 + 8], [90, cy + 14 + 8], [90, 90], [-90, 90]], corner: [0, 8, 8, 0, 0, 0]) }
+  opening = cut(open_plan, depth: 100, from: -100)
+  rebate = cut(import: panel)
+
+  sketch bore_plan on neck_top { outline = circle(d: bore_d) }
+  bore = cut(bore_plan, depth: bore_deep)
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame shaft_seat = place(origin: [half_w - 17 + (neck_up - bore_deep) * cos(lie), face_y + 17, 22 + (neck_up - bore_deep) * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+
+  // Two slots stop the shaft sleeve turning.
+  sketch key_plan on neck_top { keys = rect(30, 3.1) }
+  key_slots = cut(key_plan, depth: 2.6)
+  // A screw from the sole pulls the sleeve down.
+  sketch screw_plan on neck_top { way = circle(d: 5.4) }
+  screw_way = cut(screw_plan, depth: 100)
+  sketch head_plan on neck_top { port = circle(d: 9) }
+  screw_port = cut(head_plan, depth: 80, from: bore_deep + 4)
+  let sd = neck_up - bore_deep - 4
+  frame screw_seat = place(origin: [half_w - 17 + sd * cos(lie), face_y + 17, 22 + sd * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+}

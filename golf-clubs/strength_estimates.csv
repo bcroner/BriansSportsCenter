@@ -1,0 +1,22 @@
+check,load,safety_factor,needed,result,basis
+his driver face,"12 kN peak, a centre strike near 110 mph",1.23,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers driver face,"10 kN peak, a centre strike near 95 mph",1.24,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his 3wood face,11 kN peak,1.32,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers 3wood face,9 kN peak,1.45,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his driver toe,"10.8 kN peak, 18 mm toward the toe",1.23,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his driver low,"10.8 kN peak, 11 mm below centre",1.25,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers driver toe,"9 kN peak, 18 mm toward the toe",1.25,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers driver low,"9 kN peak, 11 mm below centre",1.42,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his hybrid face,10 kN peak,1.5,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his iron face,"9.6 kN peak; score lines too fine to mesh, so not a pass. Without the lines the same face gives 1.56",1.24,1.2,"rough estimate, not a pass",simulated; faces use 70% of yield for many hits
+his driver neck,"65 N m, where the shaft tip should break first",1.68,1.5,estimated pass,simulated; against full yield
+hers driver neck,"61 N m, as above",1.8,1.5,estimated pass,simulated; against full yield
+his hybrid neck,"88 N m, as above",2.08,1.5,estimated pass,simulated; against full yield
+hers hybrid neck,"82 N m, as above",2.21,1.5,estimated pass,simulated; against full yield
+his iron neck,"91 N m, as above",2.84,1.5,estimated pass,simulated; against full yield
+his wedge neck,"91 N m, as above",2.03,1.5,estimated pass,simulated; against full yield
+"Iron, wedge and hybrid glue joint, by hand",600 N pull and 20 N m twist together,1.9,1.5,estimate,"27 mm bond at 9.4 mm; stress 5.4 MPa against 10 MPa allowed (25 MPa epoxy cut to 40% for heat, damp and repeated hits)"
+"Driver and fairway glue joint, by hand",600 N pull and 20 N m twist together,1.6,1.5,estimate,"28 mm bond at 8.5 mm; stress 6.3 MPa against 10 MPa allowed (25 MPa epoxy cut to 40% for heat, damp and repeated hits)"
+"Hybrid sole weight thread, by hand",450 N in a hard strike,14,5,estimate,"M6 with 5.5 mm engaged, 52 mm2 in shear, 304 stainless at 205 MPa yield. Loosening is the real risk, so thread lock and torque matter more"
+"Driver sleeve screw, by hand",600 N pull on the head,20,5,estimate,"M5 titanium, 14.2 mm2 at 830 MPa yield, not counting bending"
+Not checked,"irons 6 to 11, putters, shafts, crown bond, off-centre hits on fairways, hybrids and irons, repeated real impact",,,,

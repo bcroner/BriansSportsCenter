@@ -1,0 +1,48 @@
+{
+ "title": "Hers driver neck",
+ "format": "3.147",
+ "target": 1.5,
+ "body": "hers_driver.head",
+ "inputs": [],
+ "partMaterial": "Ti-6Al-4V aged",
+ "madeFor": {
+  "loads": "source=d1emv212166136261;axis=z;parts=14mqu,7,0 29nj3,1,0 5l8dk,6,0 6pyxn,3,1 8fa01,1,0 brc4f,1,0 bwdm3,9,1 cjy31,2,1 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,2 gwfyi,7,0 hq6t7,1,0 kp6z4,2,1 ldj12,13,0 le9ah,2,0 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,0 oi8ex,2,1 p8cxo,13,0 pdygl,13,0 qtx73,3,0 t839t,3,0 tfnma,1,0 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,1 z8awf,2,0;6pyxn:contact=-59,71.4,-8,8 -46,52.2,23,41.6 0,63.9,0.1,15.7;bwdm3:contact=-59,71.4,-56.4,53.4 -46,52.2,-24.9,44.6 0,63.9,40.2,59.4;cjy31:contact=-59,71.4,40,55.5 -46,52.2,-29.2,-20.8 0,63.9,22.4,40.4;f7krj:contact=-59,71.4,-59,-59,71.4,71.4 -46,52.2,-46,-46,52.2,52.2 0,63.9,13.8,40.7,63.9,63.9;kp6z4:contact=-59,71.4,42.4,71.4 -46,52.2,-31.9,-18.1 0,63.9,28.6,63.9;nkvge:contact=-59,71.4,46.7,71.4 -46,52.2,-41.2,-17.7 0,63.9,36.1,63.9;oi8ex:contact=-59,71.4,-59,71.4 -46,52.2,-46,52.2 0,63.9,0,63.9;xrlg0:contact=-59,71.4,-59,71.4 -46,52.2,-46,52.2 0,63.9,0,61.3;bwdm3:material=Carbon/epoxy laminate;6pyxn:material=7075-T6;#=pt7vd6",
+  "touches": "0=0;1=0;2=1;2:kp6z4=1;2:nkvge=0.73",
+  "strength": "formed=weld and heat_treat;settings=1o5yncp;layers=;figures=2559055887;yield=965",
+  "answer": "source=d1emv212166136261;axis=z;solid=1375123084;strength=541228082;up=[0.522,0,0.853];asked=2652556625;seconds=12",
+  "edges": "1edu44p=y 0~52.14 -45.99~52.14 near min0:24.91 min1:28.13|post convex [0,-0.29,0.96] from [-5.5,24.91,9.19] to [5.5,36.72,16.61] 0t7z-lpm3-117-@vga3|tap hole [0,-0.29,0.96] from [-2.5,28.13,6.91] to [2.5,34.81,14.59] 0t7z-lpm3-199-@58cu"
+ },
+ "partBox": [
+  [-59.01,-45.99,0],
+  [71.4,52.14,63.97]
+ ],
+ "partUp": [0.522,0,0.853],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Face",
+   "faces": [
+    "outer curved [-0.01,-0.97,0.22] from [-48.79,-45.99,5.81] to [48.09,-33.15,57.29] 0t7z-bt4j-86-29vb"
+   ]
+  },
+  {
+   "name": "Shell behind",
+   "faces": [
+    "outer curved [0,0.15,-0.34] from [-59.01,-45.99,0] to [59.04,52.14,58.83] 0t7z-ahhc-154-grcp"
+   ],
+   "between": {
+    "y": [0,52.14]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shaft at breaking",
+   "faces": [
+    "bore hole [-0.52,0,-0.85] from [42.76,-30.85,28.32] to [70.5,-19.15,63.43] 0t7z-lpm3-126-@vs4e"
+   ],
+   "torque_Nmm": [61000,0,0],
+   "supports": false
+  }
+ ]
+}

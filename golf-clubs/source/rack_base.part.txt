@@ -1,0 +1,20 @@
+partdown 2
+part "Rack base" {
+  material "6061-T6"
+  color "#6b7177"
+  made by machine then coat
+  param width: length = 760 in 400..1000 "Width"
+  param deep: length = 340 in 200..500 "Depth"
+  sketch plan on xy { outline = rect(width, deep, corner: 14) }
+  base = extrude(plan, 12)
+  sketch tray on base.top { outline = rect(width - 40, deep - 24, corner: 8) }
+  tray_cut = cut(tray, depth: 3)
+  soft = chamfer(edges(base.top, base.sides), 1.5)
+  screws = hole(base.bottom, at: grid(center: [0, 0], count: [2, 3], step: [width - 14, 110]), d: 5.5, countersink_d: 10.5)
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pad_seat = place(tray_cut.floor, at: [0, 0])
+  frame left_side = place(origin: [-width / 2 + 3, 0, 12], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_side = place(origin: [width / 2 - 11, 0, 12], z: [1, 0, 0], x: [0, 1, 0])
+  frame front_rail = place(origin: [0, -62, 560], z: [0, 0, 1])
+  frame back_rail = place(origin: [0, 82, 588], z: [0, 0, 1])
+}

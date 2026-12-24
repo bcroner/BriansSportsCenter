@@ -1,0 +1,110 @@
+{
+ "title": "His driver low strike",
+ "format": "3.147",
+ "target": 1.2,
+ "body": "his_driver.head",
+ "inputs": [],
+ "partMaterial": "Ti-6Al-4V aged",
+ "madeFor": {
+  "loads": "source=d1emv212166136261;axis=z;parts=14mqu,7,0 29nj3,1,0 5l8dk,6,0 6pyxn,3,0 8fa01,1,0 brc4f,1,0 bwdm3,9,1 cjy31,2,1 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,1 gwfyi,7,0 hq6t7,1,0 kp6z4,2,1 ldj12,13,0 le9ah,2,0 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,0 oi8ex,2,1 p8cxo,13,0 pdygl,13,0 qtx73,3,1 t839t,3,0 tfnma,1,1 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,0 z8awf,2,0;bwdm3:contact=-59.5,72.2,-56.9,53.9 -45.2,52.2,-24.9,44.6 0,63.8,40.2,59.4;cjy31:contact=-59.5,72.2,40.5,56.1 -45.2,52.2,-29.2,-20.8 0,63.8,22.3,40.3;f7krj:contact=-59.5,72.2,-59.5,72.2 -45.2,52.2,-45.2,52.2 0,63.8,39.9,63.8;kp6z4:contact=-59.5,72.2,43,72.2 -45.2,52.2,-31.9,-18.1 0,63.8,28.5,63.8;nkvge:contact=-59.5,72.2,47.2,72.2 -45.2,52.2,-41.8,-17.4 0,63.8,35.8,63.8;oi8ex:contact=-59.5,72.2,-59.5,72.2 -45.2,52.2,-45.2,52.2 0,63.8,0,63.8;qtx73:contact=-59.5,72.2,-8,8 -45.2,52.2,23,41.6 0,63.8,0.1,15.7;tfnma:contact=-59.5,72.2,-59.5,72.2 -45.2,52.2,-45.2,52.2 0,63.8,0,63.8;bwdm3:material=Carbon/epoxy laminate;#=nczmdu",
+  "touches": "0=0;1=1;1:bwdm3=1;2=0;3=0;4=0;5=0;6=0;7=0;8=0",
+  "strength": "formed=weld and heat_treat;settings=1o5yncp;layers=;figures=2559055887;yield=965",
+  "answer": "source=d1emv212166136261;axis=z;solid=886003413;strength=1411307387;up=[0.53,0,0.848];asked=3311623523;seconds=31",
+  "edges": "qmylxv=y 10~52.16 -45.22~52.16 near min0:28.13 max0:34.81|tap hole [0,-0.29,0.96] from [-2.5,28.13,6.91] to [2.5,34.81,14.59] 0t7z-lpm3-199-@58cu;c5qv2b=x 9~9 -48.99~48.4 middle max0:47.6 min0:-48.02,y -43.55~-43.55 -45.22~-34.18 near min:-45.22 max:-34.18,z 18.11~18.11 5.16~56.98 near min0:7.5 max0:51.87|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox;1m80usb=x 4.5~4.5 -48.99~48.4 middle max0:47.6 min0:-48.02,y -42.51~-42.51 -45.22~-34.18 near min:-45.22 max:-34.18,z 25.83~25.83 5.16~56.98 middle min0:7.5 max0:51.87|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox;11nemor=x -4.5~-4.5 -48.99~48.4 middle min0:-48.02 max0:47.6,y -42.49~-42.49 -45.22~-34.18 near min:-45.22 max:-34.18,z 25.83~25.83 5.16~56.98 middle min0:7.5 max0:51.87|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox;1tf80cx=x -9~-9 -48.99~48.4 middle min0:-48.02 max0:47.6,y -43.58~-43.58 -45.22~-34.18 near min:-45.22 max:-34.18,z 18.11~18.11 5.16~56.98 near min0:7.5 max0:51.87|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox;16orbng=x -4.5~-4.5 -48.99~48.4 middle min0:-48.02 max0:47.6,y -44.62~-44.62 -45.22~-34.18 near min:-45.22 max:-34.18,z 10.38~10.38 5.16~56.98 near min0:7.5 min1:14.76|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox|ledge_cavity curved [0.46,0.78,-0.25] from [-50.46,-37.56,14.76] to [-35.09,-29.1,52.76] 0t7z-a1ws-22-a31a-p4ox;10wsgw5=x 4.5~4.5 -48.99~48.4 middle max0:47.6 min0:-48.02,y -44.62~-44.62 -45.22~-34.18 near min:-45.22 max:-34.18,z 10.38~10.38 5.16~56.98 near min0:7.5 min1:14.76|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox|ledge_cavity curved [0.46,0.78,-0.25] from [-50.46,-37.56,14.76] to [-35.09,-29.1,52.76] 0t7z-a1ws-22-a31a-p4ox;1w9796f=x 0~0 -48.99~48.4 middle max0:47.6 min0:-48.02,y -43.69~-43.69 -45.22~-34.18 near min:-45.22 max:-34.18,z 18.13~18.13 5.16~56.98 near min0:7.5 max0:51.87|ledge_cavity curved [0,0.98,-0.18] from [-48.02,-41.35,7.5] to [47.6,-31.49,51.87] 0t7z-mldj-89-t9m2-p4ox"
+ },
+ "partBox": [
+  [-59.52,-45.22,0],
+  [72.2,52.16,63.82]
+ ],
+ "partUp": [0.53,0,0.848],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "after many hits",
+   "strength": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Shell behind",
+   "faces": [
+    "outer curved [0,0.15,-0.33] from [-59.52,-45.22,0] to [59.56,52.16,58.83] 0t7z-ahhc-155-dbki"
+   ],
+   "between": {
+    "y": [10,52.16]
+   }
+  },
+  {
+   "name": "Bonded crown",
+   "faces": [
+    "rebate curved [-0.01,0.21,0.77] from [-56.02,-25.23,40] to [53.04,43.71,58.51] 0t7z-lpm3-29",
+    "rebate flat [0,0,1] from [-56.9,-25,40] to [54.02,44.69,40] 0t7z-lpm3-2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ball 1",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [9,-43.55,18.11],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  },
+  {
+   "name": "Ball 2",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [4.5,-42.51,25.83],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  },
+  {
+   "name": "Ball 3",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [-4.5,-42.49,25.83],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  },
+  {
+   "name": "Ball 4",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [-9,-43.58,18.11],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  },
+  {
+   "name": "Ball 5",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [-4.5,-44.62,10.38],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  },
+  {
+   "name": "Ball 6",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [4.5,-44.62,10.38],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  },
+  {
+   "name": "Ball 7",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-48.99,-45.22,5.16] to [48.4,-34.18,56.98] 0t7z-bt4j-86-1uzz"
+   ],
+   "spot": [0,-43.69,18.13],
+   "newtons": [0,1519.4,-267.9],
+   "supports": false
+  }
+ ]
+}

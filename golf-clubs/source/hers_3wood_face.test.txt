@@ -1,0 +1,110 @@
+{
+ "title": "Hers 3 wood face",
+ "format": "3.147",
+ "target": 1.2,
+ "body": "hers_wood3.head",
+ "inputs": [],
+ "partMaterial": "Maraging steel C300",
+ "madeFor": {
+  "loads": "source=d1emv212166136261;axis=z;parts=14mqu,6,0 29nj3,2,0 5l8dk,6,0 6pyxn,3,1 8fa01,1,0 brc4f,1,0 bwdm3,9,1 cjy31,2,0 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,0 gwfyi,7,0 hq6t7,1,0 kp6z4,2,0 ldj12,13,0 le9ah,2,0 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,0 oi8ex,2,1 p8cxo,13,1 pdygl,13,0 qtx73,3,0 t839t,3,0 tfnma,1,0 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,1 z8awf,2,0;6pyxn:contact=-49.5,58.1,-9,9 -34.4,39.1,12,32.2 -0.1,57.7,-0.1,15.2;bwdm3:contact=-49.5,58.1,-47.7,45.6 -34.4,39.1,-17.4,34.5 -0.1,57.7,25.1,38.4;nkvge:contact=-49.5,58.1,30.6,58.1 -34.4,39.1,-20.6,-6.2 -0.1,57.7,24.9,57.7;oi8ex:contact=-49.5,58.1,-49.5,58.1 -34.4,39.1,-34.4,39.1 -0.1,57.7,-0.1,57.7;p8cxo:contact=-49.5,58.1,47.1,58.1 -34.4,39.1,-20,-7 -0.1,57.7,50.8,57.7;xrlg0:contact=-49.5,58.1,-49.5,58.1 -34.4,39.1,-34.4,39.1 -0.1,57.7,-0.1,57.7;bwdm3:material=Carbon/epoxy laminate;xrlg0:material=Wool felt;6pyxn:material=7075-T6;#=115vwa3",
+  "touches": "0=0;1=1;1:bwdm3=1;2=0;3=0;4=0;5=0;6=0;7=0;8=0",
+  "strength": "formed=weld and heat_treat;settings=1o5yncp;layers=;figures=1791554682;yield=1600",
+  "answer": "source=d1emv212166136261;axis=z;solid=1912471674;strength=186828212;up=[0.53,0,0.848];asked=1466281723;seconds=28",
+  "edges": "1gea5gi=y 0~39.1 -34.4~39.1 near min0:18.2 max0:24.62|tap hole [0,-0.24,0.97] from [-2.5,18.2,6.58] to [2.5,24.62,14.1] 0t7z-lpm3-211-@58cu;1hodi79=x 9~9 -41.64~41.01 middle max0:40.81 min0:-41.33,y -30.35~-30.35 -34.4~-23.59 near min:-34.4 max:-23.59,z 18.71~18.71 3.68~37.11 middle min0:4.01 max0:33.58|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5;8ao0w9=x 4.5~4.5 -41.64~41.01 middle max0:40.81 min0:-41.33,y -28.19~-28.19 -34.4~-23.59 near max:-23.59 min:-34.4,z 26.2~26.2 3.68~37.11 near max0:33.58 min0:4.01|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5;tvkdai=x -4.5~-4.5 -41.64~41.01 middle min0:-41.33 max0:40.81,y -28.19~-28.19 -34.4~-23.59 near max:-23.59 min:-34.4,z 26.2~26.2 3.68~37.11 near max0:33.58 min0:4.01|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5;1k6zhq=x -9~-9 -41.64~41.01 middle min0:-41.33 max0:40.81,y -30.37~-30.37 -34.4~-23.59 near min:-34.4 max:-23.59,z 18.71~18.71 3.68~37.11 middle min0:4.01 max0:33.58|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5;1l7ma3e=x -4.5~-4.5 -41.64~41.01 middle min0:-41.33 max0:40.81,y -32.52~-32.52 -34.4~-23.59 near min:-34.4 max:-23.59,z 11.22~11.22 3.68~37.11 near min0:4.01 max0:33.58|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5;sleer2=x 4.5~4.5 -41.64~41.01 middle max0:40.81 min0:-41.33,y -32.49~-32.49 -34.4~-23.59 near min:-34.4 max:-23.59,z 11.21~11.21 3.68~37.11 near min0:4.01 max0:33.58|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5;16vuljv=x 0~0 -41.64~41.01 middle max0:40.81 min0:-41.33,y -30.48~-30.48 -34.4~-23.59 near min:-34.4 max:-23.59,z 18.74~18.74 3.68~37.11 middle min0:4.01 max0:33.58|ledge_cavity curved [0,0.96,-0.28] from [-41.33,-31.9,4.01] to [40.81,-21.76,33.58] 0t7z-lw2x-90-fvn6-svn5"
+ },
+ "partBox": [
+  [-49.5,-34.4,-0.06],
+  [58.15,39.1,57.67]
+ ],
+ "partUp": [0.53,0,0.848],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "after many hits",
+   "strength": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Shell behind",
+   "faces": [
+    "outer curved [0.01,0.14,-0.38] from [-49.5,-34.4,0] to [49.54,39.1,38.05] 0t7z-ahhc-137-i1ds"
+   ],
+   "between": {
+    "y": [0,39.1]
+   }
+  },
+  {
+   "name": "Bonded crown",
+   "faces": [
+    "rebate curved [-0.03,0.23,0.82] from [-46.82,-17.92,25] to [44.76,33.62,37.57] 0t7z-lpm3-38",
+    "rebate flat [0,0,1] from [-47.72,-17.5,25] to [45.75,34.58,25] 0t7z-o4ff-3-wsxa"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ball 1",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [9,-30.35,18.71],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  },
+  {
+   "name": "Ball 2",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [4.5,-28.19,26.2],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  },
+  {
+   "name": "Ball 3",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [-4.5,-28.19,26.2],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  },
+  {
+   "name": "Ball 4",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [-9,-30.37,18.71],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  },
+  {
+   "name": "Ball 5",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [-4.5,-32.52,11.22],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  },
+  {
+   "name": "Ball 6",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [4.5,-32.49,11.21],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  },
+  {
+   "name": "Ball 7",
+   "faces": [
+    "outer curved [0,-0.96,0.28] from [-41.64,-34.4,3.68] to [41.01,-23.59,37.11] 0t7z-bt4j-87-5z2j"
+   ],
+   "spot": [0,-30.48,18.74],
+   "newtons": [0,1235.9,-354.4],
+   "supports": false
+  }
+ ]
+}

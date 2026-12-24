@@ -4,6 +4,7 @@
 |---|---|---|
 | `dumbbells-and-bench/` | 2 to 62 kg dial dumbbells and a seven-position bench | Designed and strength-estimated; not built |
 | `air-rower/` | Air-resisted rowing machine | Redesigned after its safety check; not built |
+| `golf-clubs/` | His 14 and hers 13 clubs | Designed; shafts still need a lay-up design and proof tests; not built |
 | `game/` | Solmara, a riding, flying and rowing game | Playable; not yet tried on a real machine |
 
-Aluminum road, gravel and mountain bikes and his and hers golf club sets are in progress and will be added here.
+Aluminum road, gravel and mountain bikes are in progress and will be added here.

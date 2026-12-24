@@ -1,0 +1,12 @@
+partdown 2
+part "Resin bar, hers" {
+  material "TPU" (density: 0.0012 g/mm3)
+  color "#0f8c95"
+  made by mold
+  or made by print, material "TPU"
+  param long: length = 52 in 30..70 "Length"
+  param tall: length = 10 in 3..30 "Height"
+  sketch plan on xy { outline = rect(long, tall, corner: 1.6) }
+  bar = extrude(plan, 2.7, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

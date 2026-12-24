@@ -1,0 +1,20 @@
+item,limit,this design,status,basis
+"Driver head volume, his",460 cc (+10 tolerance),"443 cc, before the short neck above the crown",inside,measured on the model
+"Driver head volume, hers",460 cc (+10 tolerance),"439 cc, before the short neck above the crown",inside,measured on the model
+"Driver MOI about vertical axis, his",5900 g cm2 (+100 tolerance),3886 g cm2,inside,measured on the model
+"Driver MOI about vertical axis, hers",5900 g cm2 (+100 tolerance),3748 g cm2,inside,measured on the model
+Driver heel to toe,127 mm,119 mm across the body; the neck is excluded,inside,measured on the model
+Driver sole to crown,71.12 mm,64 mm,inside,measured on the model
+Driver heel to toe exceeds front to back,yes,119 mm against 97 mm,inside,measured on the model
+Longest club,48 in; 46 in where the local rule applies,45 in,inside,measured on the model
+Shortest club,18 in,33 in,inside,measured on the model
+Putter head heel to toe,177.8 mm,"118 mm his, 114 mm hers, without the neck",inside,measured on the model
+Putter head height,63.5 mm,"about 24 mm, without the neck",inside,measured on the model
+Groove width,0.9 mm by the 30 degree method,0.80 mm with 0.30 mm edge radius,inside,calculated from the drawing
+Groove depth,0.508 mm,0.38 mm,inside,measured on the model
+Groove separation,3 x width and 1.905 mm,2.80 mm against 2.40,inside,calculated from the drawing
+Groove area / pitch,0.0762 mm2/mm,0.0635,inside,calculated from the drawing
+"Groove edge radius, lofts of 25 degrees or more",0.254 to 0.508 mm,0.30 mm specified; not drawn in the model,to be made and inspected,specification
+Driver spring effect (characteristic time),239 microseconds (+18 tolerance),unknown,needs a pendulum test on real heads,not calculable here
+Clubs in the bag,14,"14 his, 13 hers",inside,measured on the model
+Conformance ruling,submit samples to the USGA or The R&A,not done,needed before any claim of conformity,

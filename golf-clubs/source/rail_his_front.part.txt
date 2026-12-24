@@ -1,0 +1,16 @@
+partdown 2
+part "His front rail" {
+  material "6061-T6"
+  color "#ff5a1f"
+  made by machine then coat
+  or made by laser
+  param width: length = 737.4 in 400..1000 "Width"
+  param deep: length = 46 in 30..80 "Depth"
+  param notch: length = 16 in 12..22 "Notch"
+  sketch plan on xy { outline = rect(width, deep, center: [0, 12], corner: 4) - repeat(slot(from: [0, 0], to: [0, -40], width: notch), at: [[-286.0, 0], [-207.0, 0], [-128.0, 0], [-49.0, 0], [30.0, 0], [109.0, 0], [188.0, 0], [267.0, 0], [346.0, 0]]) }
+  rail = extrude(plan, 10)
+  soft = chamfer(edges(rail.top, rail.sides), 0.8)
+  end_taps = hole(rail.left, at: [[-14, 5], [-24, 5]], thread: "M5", depth: 14)
+  end_taps_r = hole(rail.right, at: [[14, 5], [24, 5]], thread: "M5", depth: 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

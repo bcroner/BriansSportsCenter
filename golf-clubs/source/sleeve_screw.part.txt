@@ -1,0 +1,14 @@
+partdown 2
+part "Sleeve screw" {
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  color "#8b9096"
+  bought
+  designation "M5 x 12 socket screw, titanium grade 5, with thread-lock patch"
+  sketch shank_plan on xy { outline = circle(d: 4.9) }
+  shank = extrude(shank_plan, 12)
+  sketch head_plan on xy { outline = circle(d: 8.4) }
+  head = extrude(head_plan, 4, down: true)
+  sketch key_plan on head.bottom { outline = ngon(6, across: 4) }
+  key = cut(key_plan, depth: 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

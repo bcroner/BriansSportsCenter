@@ -1,0 +1,36 @@
+partdown 2
+part "Fairway cavity" {
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  param loft: angle = 9.5 in 7..30 "Loft"
+  param half_w: length = 59.5 in 35..63.4 "Half of heel to toe"
+  param half_d: length = 53.5 in 25..63 "Half of front to back"
+  param high: length = 58 in 25..70 "Height"
+  param face_y: length = -42 in -60..-10 "Face centre from the middle"
+  param split: length = 40 in 10..120 "Height of the crown joint"
+  param front_strip: length = 17 in 6..40 "Metal strip above the face"
+  param wall: length = 0.7 in 0.5..4 "Body wall"
+  param face_t: length = 3.2 in 1.6..6 "Face thickness"
+  param face_thin: length = 0.8 in 0..3 "Face thinning toward the rim"
+  param root_x: length = 30 in 0..60 "Neck foot, toward the heel"
+  param root_d: length = 24 in 10..40 "Neck foot, width"
+  param root_z: length = 4 in 1..12 "Neck foot, height"
+  param cup: length = 22 in 4..30 "Thicker shell behind the face"
+  param front_extra: length = 0.8 in 0..2 "Extra shell there"
+  param fade: length = 10 in 2..40 "Length over which it thins"
+  use form = part("wood_hollow.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, inset: wall, face_in: face_t, face_thin: face_thin, front_extra: front_extra, fade_y: face_y + cup + fade * 0.9, fade: fade)
+  let cy = face_y + front_strip
+  let notch = half_w - 30
+  hollow = import(form)
+  // Solid foot round the neck, which carries the strike into the sole.
+  sketch foot_zone on xy(-5) { outline = circle(d: root_d, center: [root_x, face_y + 17]) }
+  keep_foot = cut(foot_zone, depth: root_z + 5, from: -root_z - 5)
+  // Thicker shell just behind the face, where a strike bends it most.
+  sketch cup_zone on xy(-5) { outline = rect(260, 100, center: [0, face_y + cup - 50]) }
+  keep_cup = cut(cup_zone, depth: 100, from: -100)
+  // Sloped metal in the corner between the face and the crown.
+  sketch corner_zone on yz(-100) { corner = polygon([[face_y - 20, high * 0.84 - 12], [face_y + 3, high * 0.84], [face_y + 19, high * 0.995], [face_y + 19, high + 20], [face_y - 20, high + 20]]) }
+  keep_corner = cut(corner_zone, depth: 200, from: -200)
+  // Stops short of the crown joint, which keeps a thicker ledge.
+  sketch ledge on xy(split - 5) { outline = polygon([[-90, cy + (-5)], [notch - (-5), cy + (-5)], [notch + 13 - (-5), cy + 14 + (-5)], [90, cy + 14 + (-5)], [90, 90], [-90, 90]], corner: [0, 8, 8, 0, 0, 0]) }
+  keep_ledge = cut(ledge, depth: 100, from: -100)
+}

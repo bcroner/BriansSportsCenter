@@ -1,0 +1,22 @@
+partdown 2
+assembly "His, driver" {
+  use head = part("driver_body.part", loft: 10 deg, lie: 58 deg, half_d: 52, face_t: 4.35, face_thin: 1.1, neck_d: 13.8, wall: 0.6)
+  use crown = part("wood_crown.part", loft: 10 deg, half_d: 52)
+  use mass_disc = part("back_weight_his.part", d: 16)
+  use sleeve = part("sleeve.part")
+  use screw = part("sleeve_screw.part")
+  use shaft = part("shaft.part", long: 1091.1, tip_d: 8.5, butt_d: 15.2, tip_wall: 2.0, butt_wall: 0.85)
+  use ferrule = part("ferrule_his.part", base_d: 10.6, bore: 8.7, long: 12)
+  use grip = part("grip.part", size_d: 27, shaft_d: 15.2, slope: 0.00659)
+  use cap = part("grip_cap_his.part", d: 20)
+  joint bond = fixed(head.ground, crown.crown_ground, same_way: true)
+  joint disc_fit = fixed(head.back_seat, mass_disc.seat, same_way: true)
+  fit weight_thread = threaded(mass_disc, head)
+  joint sleeve_fit = fixed(head.neck_top, sleeve.seat, same_way: true)
+  joint screw_fit = fixed(head.screw_seat, screw.seat, same_way: true)
+  fit sleeve_thread = threaded(screw, sleeve)
+  joint shaft_fit = fixed(sleeve.shaft_seat, shaft.tip, same_way: true)
+  joint ferrule_fit = fixed(sleeve.ferrule_seat, ferrule.foot, same_way: true)
+  joint grip_fit = fixed(shaft.butt, grip.seat, same_way: true)
+  joint cap_fit = fixed(grip.top, cap.foot, same_way: true)
+}

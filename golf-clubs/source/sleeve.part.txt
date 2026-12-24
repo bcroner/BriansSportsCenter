@@ -1,0 +1,25 @@
+partdown 2
+part "Loft sleeve" {
+  material "7075-T6"
+  color "#6b7177"
+  made by machine then coat
+  param tilt: angle = 0.5 in 0..1.5 "Bore tilt"
+  param d: length = 11.5 in 9..13 "Outside"
+  param collar_d: length = 13.8 in 11..16 "Collar"
+  param bore: length = 8.7 in 8..10 "Shaft bore"
+  param deep: length = 33 in 20..45 "Length in the neck"
+  sketch half on xz { wall = polygon([[0, -deep], [d / 2 - 0.5, -deep], [d / 2, -deep + 0.5], [d / 2, 0], [collar_d / 2, 0], [collar_d / 2, 8], [collar_d / 2 - 1.4, 12], [0, 12]]) }
+  body = revolve(half, axis: y)
+  sketch key_plan on xy { keys = rect(collar_d, 3) & circle(d: collar_d) }
+  keys = extrude(key_plan, 2.4, down: true)
+  frame shaft_seat = place(origin: [0, 0, -deep + 9], z: [0 - sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, sin(tilt)])
+  sketch bore_plan on shaft_seat { outline = circle(d: bore) }
+  shaft_bore = cut(bore_plan, depth: 60, from: -60)
+  // Coned, rounded mouth, so no edge can cut the carbon shaft.
+  let mx = bore / 2 / cos(tilt) - 12 * tan(tilt)
+  mouth_cone = chamfer(edges(shaft_bore.walls, body, near: [mx, 0, 12]), [0.7, 1.2], along: body.near([collar_d / 2 - 1.7, 0, 12]))
+  mouth_round = fillet(edges(mouth_cone, shaft_bore.walls), 0.8)
+  screw_tap = hole(body.bottom, at: [0, 0], thread: "M5", depth: 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ferrule_seat = place(origin: [0 - 12 * sin(tilt), 0, 12 * cos(tilt)], z: [0 - sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, sin(tilt)])
+}

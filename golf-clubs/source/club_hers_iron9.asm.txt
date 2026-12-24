@@ -1,0 +1,16 @@
+partdown 2
+assembly "Hers, 9 iron" {
+  use head = part("iron_head.part", loft: 40 deg, lie: 62.5 deg, sole_w: 22, rise: 4.3, long: 78, toe_h: 56, heel_h: 29.5, offset: 2.5, muscle: 20, top_t: 5.5, step: 38, face_t: 2.8, back_t: 16.595)
+  use slug = part("toe_slug.part")
+  use bar = part("resin_bar_hers.part", long: 51, tall: 18.59)
+  use shaft = part("shaft.part", long: 848.3, tip_d: 9.4, butt_d: 14.7, tip_wall: 1.9, butt_wall: 1.0)
+  use ferrule = part("ferrule_hers.part", base_d: 13, bore: 9.6, long: 16)
+  use grip = part("grip_hers.part", size_d: 25.2, shaft_d: 14.7, slope: 0.00685)
+  use cap = part("grip_cap_hers.part", d: 18.2)
+  joint slug_fit = fixed(head.slug_seat, slug.seat, same_way: true)
+  joint bar_fit = fixed(head.bar_seat, bar.seat, same_way: true)
+  joint shaft_fit = fixed(head.shaft_seat, shaft.tip, same_way: true)
+  joint ferrule_fit = fixed(head.neck_top, ferrule.foot, same_way: true)
+  joint grip_fit = fixed(shaft.butt, grip.seat, same_way: true)
+  joint cap_fit = fixed(grip.top, cap.foot, same_way: true)
+}

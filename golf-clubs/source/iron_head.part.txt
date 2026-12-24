@@ -1,0 +1,94 @@
+partdown 2
+part "Iron head" {
+  material "Maraging steel C300" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
+  color "#cfd1d3"
+  made by forge then machine then heat_treat
+  or made by print(process: "LPBF"), material "Maraging steel C300" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
+  param loft: angle = 27 in 15..64 "Loft"
+  param lie: angle = 61 in 56..66 "Lie"
+  param long: length = 80 in 66..90 "Blade, heel to toe"
+  param toe_h: length = 55 in 44..64 "Height at the toe"
+  param heel_h: length = 29 in 22..36 "Height at the heel"
+  param sole_w: length = 18 in 12..34 "Sole width"
+  param top_t: length = 5 in 3..8 "Top line"
+  param face_t: length = 2.4 in 1.8..8 "Face thickness"
+  param fill: ratio = 0.95 in 0.3..1.1 "Fullness of the back"
+  param muscle: length = 17 in 10..52 "Height of the thick lower back"
+  param back_t: length = 6 in 4..20 "Thickness of the lower back"
+  param step: length = 9 in 4..45 "Slope above the lower back"
+  param rise: length = 3 in 1.5..8 "Back edge of the sole above the ground"
+  param offset: length = 3 in 0..6 "Neck ahead of the leading edge"
+  param neck_d: length = 13 in 11..15 "Neck diameter"
+  param neck_up: length = 56 in 30..75 "Neck above the heel point"
+  param bore_d: length = 9.6 in 8..11 "Shaft bore"
+  param bore_deep: length = 32 in 22..40 "Bore depth"
+
+  let s = sin(loft)
+  let c = cos(loft)
+  // A point u up the face and t behind it, seen from the toe.
+  let fp = formula(u, t, is: [u * s + t * c, u * c - t * s])
+  let tu = sole_w * s + rise * c
+  let tt = sole_w * c - rise * s
+  let mu = max(muscle, tu + 6)
+  let mt = max(top_t + 1.5, tt * fill, back_t)
+  let toe = -0.54 * long
+  let heel = 0.46 * long
+
+  // Side view: face, top line, muscle and curved sole.
+  sketch side_view on yz {
+    side = path(fp(1.6, 0), line(fp(80, 0)), line(fp(80, top_t)), line(fp(mu + step, top_t + 0.8)), line(fp(mu, mt)), line([sole_w, rise]), arc([sole_w * 0.3, 0], through: [sole_w * 0.68, rise * 0.24]), line([sole_w * 0.12, 0.3]))
+  }
+  blade = extrude(side_view, 130, both: true, from: 0)
+  frame face = place(origin: [0, 0, 0], z: [0, -c, s], x: [1, 0, 0])
+  sketch face_view on face {
+    outline = polygon([[heel, 1.5], [toe * 0.5, 0], [toe, 7], [toe * 0.985, toe_h * 0.9], [toe * 0.66, toe_h], [heel, heel_h]], corner: [6, 30, 14, 9, 11, 3])
+  }
+  trimmed = cut(face_view, outside: true)
+
+  // Neck on the shaft axis, a little ahead of the leading edge.
+  let hx = heel + 4
+  let hy = neck_d / 2 - offset
+  frame neck_top = place(origin: [hx + neck_up * cos(lie), hy, 16 + neck_up * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  sketch neck_plan on neck_top { outline = circle(d: neck_d) }
+  neck = extrude(neck_plan, neck_up - 13, down: true)
+  // Smooth heel between the round neck and the flat blade.
+  frame neck_low = place(origin: [hx + 14 * cos(lie), hy, 16 + 14 * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  sketch heel_top on neck_low { outline = circle(d: neck_d) }
+  let hh = heel_h - 1.5
+  sketch heel_side on yz(heel - 5) { outline = polygon([fp(2, 0.3), [sole_w * 0.95, rise + 0.6], fp(hh, max(top_t, 4.5)), fp(hh, 0.3)], corner: 1.2) }
+  heel_blend = loft([heel_side, heel_top])
+
+  // Hollowed back, which moves mass to the rim.
+  let up_slope = (toe_h - heel_h) / (heel - toe * 0.66)
+  let xh = min(heel - 6, heel - (mu + 11 - heel_h) / up_slope)
+  sketch hollow_plan on face {
+    outline = polygon([[xh, mu + 1], [toe + 7, mu + 1], [toe + 7, toe_h * 0.86], [toe * 0.66 + 1, toe_h - 6.5], [xh, mu + 5]], corner: [1.5, 4, 4, 5, 1.5])
+  }
+  hollow = cut(hollow_plan, depth: 60, from: face_t)
+  // Slot behind the lower face, so it can flex. The resin bar sits in it.
+  let u0 = max(5.5, (face_t + 5) * tan(loft))
+  sketch slot_plan on face { outline = rect(heel - toe - 26, mu + 2 - u0, center: [(heel + toe) / 2 - 2, (mu + 2 + u0) / 2], corner: 2) }
+  lower_slot = cut(slot_plan, depth: 3, from: face_t)
+  let bu = (mu + 2 + u0) / 2
+  frame bar_seat = place(origin: [(heel + toe) / 2 - 2, bu * s + (face_t + 0.1) * c, bu * c - (face_t + 0.1) * s], z: [0, -c, s], x: [1, 0, 0])
+  // Tungsten slug low in the toe.
+  let my = sole_w * 0.6 + (mu * s + mt * c) * 0.4
+  let mz = rise * 0.6 + (mu * c - mt * s) * 0.4
+  let ml = sqrt(((mu * s + mt * c) - sole_w) * ((mu * s + mt * c) - sole_w) + ((mu * c - mt * s) - rise) * ((mu * c - mt * s) - rise))
+  frame slug_seat = place(origin: [toe + 13, my, mz], z: [0, ((mu * c - mt * s) - rise) / ml, -((mu * s + mt * c) - sole_w) / ml], x: [1, 0, 0])
+  sketch slug_plan on slug_seat { outline = circle(d: 9.1) }
+  slug_hole = cut(slug_plan, depth: 5)
+
+  // Fine score lines, inside the groove limits.
+  sketch line_plan on face {
+    lines = repeat(rect(0.52 * long, 0.5, center: [-0.03 * long, 7]), at: row(from: [0, 0], to: [0, 3.6 * (floor((heel_h * 0.5 + toe_h * 0.5 - 14) / 3.6))], count: floor((heel_h * 0.5 + toe_h * 0.5 - 14) / 3.6) + 1))
+  }
+  score_lines = cut(line_plan, depth: 0.38)
+  sketch bore_plan on neck_top { outline = circle(d: bore_d) }
+  bore = cut(bore_plan, depth: bore_deep)
+  // Coned, rounded mouth, so no edge can cut the carbon shaft.
+  mouth_cone = chamfer(edges(neck.start, bore.walls), [0.9, 1.4], along: neck.start)
+  mouth_round = fillet(edges(mouth_cone, bore.walls), 1)
+  frame shaft_seat = place(origin: [hx + (neck_up - bore_deep) * cos(lie), hy, 16 + (neck_up - bore_deep) * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

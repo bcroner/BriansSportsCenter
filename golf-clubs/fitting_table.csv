@@ -1,0 +1,21 @@
+step,measure,range,start from,change
+1 length,"height, cm",under 152,hers,minus 1.0 in
+1 length,"height, cm",152 to 160,hers,minus 0.5 in
+1 length,"height, cm",160 to 170,hers,standard
+1 length,"height, cm",170 to 175,his,minus 0.5 in
+1 length,"height, cm",175 to 185,his,standard
+1 length,"height, cm",185 to 193,his,plus 0.5 in
+1 length,"height, cm",over 193,his,plus 1.0 in (keep the driver at 46 in or less)
+2 lie,"wrist to floor, cm",under 84,chosen set,order the heads 2 degrees flatter. Lie is set when the head is made. Never bend the neck
+2 lie,"wrist to floor, cm",84 to 89,chosen set,standard
+2 lie,"wrist to floor, cm",over 89,chosen set,order the heads 2 degrees more upright. Lie is set when the head is made. Never bend the neck
+3 flex,"driver head speed, mph",under 70,"shaft L, driver loft 12 or more",
+3 flex,"driver head speed, mph",70 to 85,"shaft A, driver loft 11 to 12",
+3 flex,"driver head speed, mph",85 to 95,"shaft R, driver loft 10 to 11",
+3 flex,"driver head speed, mph",95 to 110,"shaft S, driver loft 9.5 to 10.5",
+3 flex,"driver head speed, mph",over 95 with the hers driver,not covered,use the his driver: her face is thinner
+3 flex,"driver head speed, mph",over 110,not covered,these heads are marked for 110 mph (his) and 95 mph (hers); do not use faster until heads are tested at that speed
+4 grip,"hand, wrist crease to middle fingertip, cm",under 17.5,25.2 mm grip,
+4 grip,"hand, wrist crease to middle fingertip, cm",17.5 to 20,27 mm grip,
+4 grip,"hand, wrist crease to middle fingertip, cm",over 20,27 mm grip,plus 1.5 mm of tape
+note,,,"Never bend a neck to change lie or loft: the hardened neck could crack and release the head. These are common starting points, not a fitting. Either player can use either set. Confirm by hitting balls.",

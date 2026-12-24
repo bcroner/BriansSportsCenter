@@ -1,0 +1,28 @@
+set,club,loft_deg,loft_tol_deg,lie_deg,lie_tol_deg,length_in,length_mm,length_tol_mm,head_mass_g,head_mass_tol_g,club_mass_g,swing_weight_est,shaft_flex,shaft_mass_g,grip_butt_mm,MOI_vertical_gcm2,cg_from_ground_mm,head_material,model_file
+his,Driver,10 (sleeve sets 9.5 to 10.5),0.5,58,0.5,45,1143,3,207.7,2,342.5,D4.9,S or R,68.8,27,3886,27.1,Ti-6Al-4V aged + carbon crown,step/clubs/his_driver.step
+his,3 wood,15,0.5,57.5,0.5,43,1092,3,216.7,2,354.0,D1.7,S or R,70.8,27,2547,17.8,Maraging C300 + carbon crown,step/clubs/his_wood3.step
+his,5 wood,18,0.5,58,0.5,42.25,1073,3,219.3,2,355.1,C9.0,S or R,69.4,27,2330,17.2,Maraging C300 + carbon crown,step/clubs/his_wood5.step
+his,Utility 22,22,0.5,59.5,0.5,40.25,1022,3,238.2,2,381.6,C9.5,S or R,76.9,27,2013,15.9,Maraging C300 + carbon crown,step/clubs/his_util22.step
+his,5 iron,24,0.5,60.5,0.5,38.25,972,3,249.9,2,394.4,C5.0,S or R,78.1,27,2360,17.7,Maraging C300 + tungsten toe weight,step/clubs/his_iron5.step
+his,6 iron,27,0.5,61,0.5,37.75,959,3,257.3,2,400.6,C5.5,S or R,77.0,27,2419,17.6,Maraging C300 + tungsten toe weight,step/clubs/his_iron6.step
+his,7 iron,30,0.5,61.5,0.5,37.25,946,3,264.5,2,406.6,C5.7,S or R,75.8,27,2478,17.6,Maraging C300 + tungsten toe weight,step/clubs/his_iron7.step
+his,8 iron,34,0.5,62,0.5,36.75,933,3,272.1,2,413.1,C6.1,S or R,74.7,27,2545,17.6,Maraging C300 + tungsten toe weight,step/clubs/his_iron8.step
+his,9 iron,38.5,0.5,62.5,0.5,36.25,921,3,279.4,2,419.1,C6.2,S or R,73.5,27,2772,17.6,Maraging C300 + tungsten toe weight,step/clubs/his_iron9.step
+his,10 iron,43,0.5,63,0.5,35.75,908,3,287.4,2,426.0,C6.5,S or R,72.4,27,2842,17.0,Maraging C300 + tungsten toe weight,step/clubs/his_iron10.step
+his,11 iron,47.5,0.5,63.5,0.5,35.5,902,3,293.8,2,431.8,C7.8,S or R,71.8,27,2912,16.3,Maraging C300 + tungsten toe weight,step/clubs/his_iron11.step
+his,Approach wedge,51.5,0.5,64,0.5,35.25,895,3,299.2,2,436.6,C8.5,S or R,71.2,27,2848,16.1,"Maraging C300, coated",step/clubs/his_aw.step
+his,Sand wedge,56,0.5,64,0.5,35,889,3,301.7,2,438.5,C8.2,S or R,70.7,27,2936,15.0,"Maraging C300, coated",step/clubs/his_sw.step
+his,Putter,3,0.5,70,0.5,34,864,3,350.5,2,494.6,,stiff putter,67.2,29,4662,14.1,17-4PH stainless + 7075-T6 sole plate,step/clubs/his_putter.step
+hers,Driver,12 (sleeve sets 11.5 to 12.5),0.5,58.5,0.5,43.5,1105,3,199.5,2,289.3,C5.9,L or A,53.9,25.2,3748,26.9,Ti-6Al-4V aged + carbon crown,step/clubs/hers_driver.step
+hers,3 wood,16,0.5,58,0.5,41.75,1060,3,207.1,2,299.0,C3.3,L or A,55.4,25.2,2327,17.5,Maraging C300 + carbon crown,step/clubs/hers_wood3.step
+hers,5 wood,19,0.5,58.5,0.5,41,1041,3,208.2,2,299.0,C0.1,L or A,54.3,25.2,2151,17.1,Maraging C300 + carbon crown,step/clubs/hers_wood5.step
+hers,Utility 22,22,0.5,59.5,0.5,39.25,997,3,224.3,2,319.8,C0.5,L or A,59.0,25.2,1899,16.0,Maraging C300 + carbon crown,step/clubs/hers_util22.step
+hers,Utility 25,25,0.5,60,0.5,38.75,984,3,230.1,2,324.7,C0.6,L or A,58.1,25.2,1868,15.7,Maraging C300 + carbon crown,step/clubs/hers_util25.step
+hers,6 iron,28,0.5,61,0.5,36.75,933,3,245.9,2,341.6,B8.3,L or A,59.3,25.2,2254,17.4,Maraging C300 + tungsten toe weight,step/clubs/hers_iron6.step
+hers,7 iron,31.5,0.5,61.5,0.5,36.25,921,3,253.4,2,348.2,B8.7,L or A,58.4,25.2,2314,17.3,Maraging C300 + tungsten toe weight,step/clubs/hers_iron7.step
+hers,8 iron,35.5,0.5,62,0.5,35.75,908,3,260.9,2,354.7,B9.1,L or A,57.4,25.2,2379,17.3,Maraging C300 + tungsten toe weight,step/clubs/hers_iron8.step
+hers,9 iron,40,0.5,62.5,0.5,35.25,895,3,268.3,2,361.1,B9.3,L or A,56.5,25.2,2586,17.3,Maraging C300 + tungsten toe weight,step/clubs/hers_iron9.step
+hers,10 iron,45,0.5,63,0.5,34.75,883,3,276.4,2,368.3,B9.8,L or A,55.6,25.2,2665,16.7,Maraging C300 + tungsten toe weight,step/clubs/hers_iron10.step
+hers,11 iron,50,0.5,63.5,0.5,34.5,876,3,283.7,2,375.1,C1.4,L or A,55.1,25.2,2749,15.8,Maraging C300 + tungsten toe weight,step/clubs/hers_iron11.step
+hers,Sand wedge,56,0.5,64,0.5,34.25,870,3,289.8,2,380.8,C2.6,L or A,54.7,25.2,2742,15.0,"Maraging C300, coated",step/clubs/hers_sw.step
+hers,Putter,3,0.5,70,0.5,33,838,3,340.0,2,446.9,,stiff putter,64.9,27.2,4226,14.2,17-4PH stainless + 7075-T6 sole plate,step/clubs/hers_putter.step

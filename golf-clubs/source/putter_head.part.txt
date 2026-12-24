@@ -1,0 +1,58 @@
+partdown 2
+part "Putter head" {
+  material "17-4PH stainless" (density: 0.0078 g/mm3)
+  color "#c9cccf"
+  made by machine then heat_treat
+  or made by print(process: "LPBF"), material "17-4PH stainless" (density: 0.0078 g/mm3)
+  param loft: angle = 3 in 1..6 "Loft"
+  param lie: angle = 70 in 66..78 "Lie"
+  param long: length = 118 in 100..140 "Heel to toe"
+  param deep: length = 28 in 20..60 "Front to back"
+  param high: length = 25 in 20..35 "Face height"
+  param shelf: length = 11 in 7..20 "Height behind the blade"
+  param core_h: length = 7.5 in 4..16 "Pocket in the sole"
+  param pod_w: length = 20 in 10..30 "Heel and toe pods"
+  param neck_d: length = 13 in 11..15 "Neck diameter"
+  param neck_up: length = 66 in 45..85 "Neck above the heel point"
+  param bore_d: length = 9.6 in 8..11 "Shaft bore"
+  param bore_deep: length = 32 in 22..40 "Bore depth"
+  let k = tan(loft)
+  sketch side_view on yz { side = polygon([[0, 0], [deep, 0], [deep, shelf], [13, shelf + 1.5], [10, high], [k * high, high]], corner: [1, 3, 4, 3, 1.2, 0.8]) }
+  blade = extrude(side_view, long, both: true)
+  // Heel and toe pods carry the mass outward.
+  sketch pod_plan on xy {
+    toe_pod = rect(pod_w, deep - 3, center: [-long / 2 + pod_w / 2, deep / 2 + 1.5], corner: 6)
+    heel_pod = rect(pod_w, deep - 3, center: [long / 2 - pod_w / 2, deep / 2 + 1.5], corner: 6)
+  }
+  pods = extrude(pod_plan, high - 8)
+  // Rounded ends, seen from the front.
+  sketch front_view on xz { outline = polygon([[-long / 2, 1.5], [0, 0], [long / 2, 1.5], [long / 2, high - 2], [-long / 2, high + 1]], corner: [9, 200, 9, 7, 7]) }
+  ends = cut(front_view, outside: true)
+  sketch top_view on xy { outline = rect(long, deep + 0, center: [0, deep / 2], corner: [1.2, 1.2, 10, 10]) }
+  corners = cut(top_view, outside: true)
+  // Straight neck on the shaft axis.
+  let hx = long / 2 - 20
+  frame neck_top = place(origin: [hx + neck_up * cos(lie), 7.5, 10 + neck_up * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  sketch neck_plan on neck_top { outline = circle(d: neck_d) }
+  neck = extrude(neck_plan, neck_up + 2, down: true)
+  neck_root = fillet(edges(neck.sides, blade, concave), 2)
+  sketch bore_plan on neck_top { outline = circle(d: bore_d) }
+  bore = cut(bore_plan, depth: bore_deep)
+  // Coned, rounded mouth, so no edge can cut the carbon shaft.
+  mouth_cone = chamfer(edges(neck.start, bore.walls), [0.9, 1.4], along: neck.start)
+  mouth_round = fillet(edges(mouth_cone, bore.walls), 1)
+  // Recess for the sole plate.
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch plate_plan on under { outline = rect(long - 22, deep - 9, center: [0, -deep / 2 - 1], corner: 6) }
+  plate_seat = cut(plate_plan, depth: 3.2)
+  // Pocket above the plate, which takes weight out of the middle.
+  sketch core_plan on under { outline = rect(long - 54, deep - 15, center: [0, -deep / 2 - 1.5], corner: 4) }
+  core = cut(core_plan, depth: core_h)
+  taps = hole(plate_seat.floor, at: [[-long / 2 + 20, -deep / 2 - 1], [long / 2 - 20, -deep / 2 - 1]], thread: "M4", depth: 6)
+  // Sight line on the shelf.
+  sketch sight_plan on xy(shelf + 6) { outline = rect(1.6, deep - 18, center: [0, 14 + (deep - 18) / 2], corner: 0.7) }
+  sight = cut(sight_plan, depth: 6.8)
+  frame shaft_seat = place(origin: [hx + (neck_up - bore_deep) * cos(lie), 7.5, 10 + (neck_up - bore_deep) * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  frame plate_place = place(origin: [0, deep / 2 + 1, 3.2], z: [0, 0, 1])
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
