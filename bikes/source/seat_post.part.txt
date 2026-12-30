@@ -1,0 +1,41 @@
+partdown 3
+part "Seat post" {
+  material "7075-T6"
+  color "#5f6368"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  param d: length = 27.2 mm in 27.2..31.6 mm "Diameter"
+  param wall: length = 2.8 mm in 2..4 mm "Wall"
+  param out: length = 200 mm in 40..420 mm "Length above the frame"
+  param buried: length = 100 mm in 80..200 mm "Length inside the frame"
+  param lean: angle = 73.5 deg "Seat tube angle"
+  sketch tube_plan on xy(-buried) { tube_round = circle(d: d) }
+  tube_body = extrude(tube_plan, out + buried)
+  sketch barrel_plan on xz { barrel = circle(d: 32 mm, center: [0, out]) }
+  barrel = extrude(barrel_plan, 36 mm, both: true)
+  // Wings under the saddle take two M5 bolts, one ahead and one behind. They set the tilt and stop it slipping.
+  frame wing_side = place(origin: [0, -10 mm, out], z: [0, -1, 0], x: [sin(lean), 0, -cos(lean)])
+  sketch wing_plan on wing_side { wings = polygon([[-28 mm, -1 mm], [28 mm, -1 mm], [28 mm, -9 mm], [14 mm, -20 mm], [-14 mm, -20 mm], [-28 mm, -9 mm]], corner: 2 mm) }
+  wings = extrude(wing_plan, 20 mm, down: true)
+  frame wing_top = place(origin: [0, 0, out], z: [cos(lean), 0, sin(lean)], x: [sin(lean), 0, -cos(lean)])
+  sketch tilt_plan on wing_top { holes = slot(from: [-34 mm, 0], to: [-20.5 mm, 0], width: 5.6 mm) + slot(from: [20.5 mm, 0], to: [34 mm, 0], width: 5.6 mm) }
+  // The bore stops inside the solid head.
+  sketch bore_plan on xy(out - 26 mm) { bore = circle(d: d - 2 * wall) }
+  bore = cut(bore_plan, depth: out + buried + 5 mm)
+  // A round end, so the head carries the load without a sharp corner inside.
+  bore_end = fillet(edges(bore.start, bore.walls), d / 2 - wall - 2 mm)
+  // The slots are open at their ends, so each bolt swings in sideways. The recess round its head keeps it there.
+  tilt_holes = cut(tilt_plan, depth: 10 mm)
+  sketch tilt_head_plan on wing_top { heads = slot(from: [-23.5 mm, 0], to: [-20.7 mm, 0], width: 10 mm) + slot(from: [20.7 mm, 0], to: [23.5 mm, 0], width: 10 mm) }
+  tilt_heads = cut(tilt_head_plan, depth: 6 mm, from: 9 mm)
+  sketch cross_plan on xz { bore = circle(d: 8.3 mm, center: [0, out]) }
+  cross_bore = cut(cross_plan)
+  frame saddle_level = place(origin: [0, 0, out], z: [cos(lean), 0, sin(lean)], x: [sin(lean), 0, -cos(lean)])
+  // The least the post may go in: this ring must be hidden inside the frame.
+  sketch mark_plan on xz { line = rect(1 mm, 0.8 mm, center: [d / 2 + 0.4 mm, -80 mm]) }
+  insertion_mark = cut(mark_plan, axis: y)
+  color insertion_mark.walls "#e03131"
+  frame tilt_bolt_a = place(origin: [21.5 mm * sin(lean) - 9 mm * cos(lean), 0, out - 21.5 mm * cos(lean) - 9 mm * sin(lean)], z: [-cos(lean), 0, -sin(lean)], x: [sin(lean), 0, -cos(lean)])
+  frame tilt_bolt_b = place(origin: [-21.5 mm * sin(lean) - 9 mm * cos(lean), 0, out + 21.5 mm * cos(lean) - 9 mm * sin(lean)], z: [-cos(lean), 0, -sin(lean)], x: [sin(lean), 0, -cos(lean)])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

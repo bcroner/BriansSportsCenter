@@ -1,0 +1,30 @@
+partdown 3
+part "Brake caliper" {
+  material "7075-T6"
+  color "#ff6a13"
+  bought
+  param d: length = 160 mm in 160..180 mm "Rotor diameter"
+  param post: count = 0 in 0..1 "0 flat mount, 1 post mount"
+  // Bought and tested to ISO 4210 as a set with its lever, hose and pads. The origin is the wheel's axle, x runs along the mount.
+  // rough: only the outside and the mounting holes match the standard. Ports, seals and pads are not drawn.
+  designation "Hydraulic disc brake caliper, {d:mm} mm rotor, tested to ISO 4210"
+  mass [145 g, 175 g][post]
+  // Middle of the pads.
+  let px = [62 mm, 49.5 mm][post]
+  let pz = [32.5 mm, 62.9 mm][post]
+  let flat_side = [[38 mm, 21 mm], [90 mm, 21 mm], [97 mm, 30 mm], [86 mm, 54 mm], [66 mm, 66 mm], [54 mm, 62 mm], [38 mm, 40 mm]]
+  let post_side = [[24 mm, 50 mm], [75 mm, 50 mm], [78 mm, 74 mm], [70 mm, 92 mm], [50 mm, 98 mm], [28 mm, 92 mm], [21 mm, 74 mm]]
+  sketch body_plan on xz { outline = polygon([flat_side, post_side][post], corner: 5 mm) }
+  body = extrude(body_plan, 21 mm, both: true)
+  sketch ear_plan on xz(-5.4 mm) { ears = polygon([[[40 mm, 21 mm], [88 mm, 21 mm], [88 mm, 30 mm], [40 mm, 30 mm]], [[3 mm, 64 mm], [96 mm, 64 mm], [93 mm, 74 mm], [6 mm, 74 mm]]][post], corner: 3 mm) }
+  ears = extrude(ear_plan, 13 mm, down: true)
+  sketch piston_plan on xz { caps = circle(d: 21 mm, center: [px, pz + 1 mm]) }
+  piston_caps = extrude(piston_plan, 23.5 mm, both: true)
+  sketch slot_plan on xz { disc = circle(d: d + 5 mm) }
+  rotor_slot = cut(slot_plan, depth: 5.2 mm, both: true)
+  frame base = place(origin: [[45 mm, 12.2 mm, 21 mm], [12.4 mm, 9.55 mm, 74 mm]][post], z: [0, 0, [-1, 1][post]], x: [1, 0, 0])
+  mount_holes = hole(base, at: [[0, 0], [[34 mm, 0], [74.2 mm, 0]][post]], d: [4.2 mm, 6.4 mm][post], depth: [9 mm, 10 mm][post])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_bolt_a = place(origin: [12.4 mm, 9.55 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_bolt_b = place(origin: [86.6 mm, 9.55 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

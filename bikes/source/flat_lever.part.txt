@@ -1,0 +1,21 @@
+partdown 3
+part "Brake lever and shift pod" {
+  material "6061-T6"
+  color "#5f6368"
+  bought
+  designation "Hydraulic brake lever with electronic shift pod, flat bar, sold as a set with its caliper, tested to ISO 4210-4"
+  param wide: length = 740 mm "Bar width"
+  param rise: length = 20 mm "Rise"
+  let h = wide / 2
+  let y0 = h - 160 mm
+  let bx = -8 mm - (y0 - 118 mm) * 0.15
+  let bz = rise + 8 mm * (y0 - 118 mm) / (h - 125 mm)
+  sketch clamp_plan on xz(y0) { outline = circle(d: 33 mm, center: [bx, bz]) }
+  clamp = extrude(clamp_plan, 15 mm, both: true)
+  reservoir = tube(along: [[bx + 22 mm, -(y0 - 45 mm), bz - 6 mm], [bx + 24 mm, -(y0 + 22 mm), bz - 6 mm]], d: 21 mm)
+  blade = tube(along: [[bx + 28 mm, -(y0 + 10 mm), bz - 8 mm], [bx + 58 mm, -(y0 + 42 mm), bz - 10 mm], [bx + 52 mm, -(y0 + 112 mm), bz - 12 mm]], d: 9 mm, bend: 18 mm)
+  sketch pod_plan on xy(bz - 34 mm) { pod = rect(38 mm, 34 mm, center: [bx + 6 mm, -(y0 - 2 mm)], corner: 9 mm) }
+  pod = extrude(pod_plan, 18 mm)
+  room = cut(along: [[bx + 9 mm, -(y0 - 60 mm), bz - 60 mm / 31.0], [bx - 9 mm, -(y0 + 60 mm), bz + 60 mm / 31.0]], d: 24 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

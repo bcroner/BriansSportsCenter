@@ -1,0 +1,31 @@
+partdown 3
+part "Chainring" {
+  material "7075-T6"
+  color "#8a8f96"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  param teeth: count = 44 in 28..54 "Teeth"
+  param reach: length = 12 mm in 4..30 mm "Middle of the teeth to the crank arm"
+  let pr = 6.35 mm / sin(180 deg / teeth)
+  // Alternating wide teeth are left as a note: this shows one thickness.
+  // rough: tooth flanks are round roller seats, without the wide and narrow pattern.
+  sketch tooth_plan on xy { outline = circle(r: pr + 3 mm) - spin(circle(d: 8.1 mm, center: [pr, 0]), count: teeth) - circle(r: pr - 13 mm) }
+  tooth_ring = extrude(tooth_plan, 2.2 mm, both: true)
+  sketch web_plan on xy {
+    band = circle(r: pr - 6 mm) - circle(r: pr - 13 mm)
+    arms = spin(slot(from: [20 mm, 0], to: [pr - 10 mm, 0], width: 15 mm, end_width: 9 mm), count: 5)
+    core = circle(r: 29.5 mm)
+    outline = band + arms + core - circle(r: 15.2 mm)
+  }
+  web = extrude(web_plan, 4.4 mm, both: true)
+  sketch core_plan on xy { outline = circle(r: 29.5 mm) - circle(r: 15.2 mm) }
+  core_tube = extrude(core_plan, reach)
+  // Five M4 screws go through into the right crank arm, with their heads sunk in the back.
+  bolts = hole(web.bottom, at: [[-4.168 mm, 23.635 mm], [-18.385 mm, 15.427 mm], [-24.0 mm, 0.0 mm], [-18.385 mm, -15.427 mm], [-4.168 mm, -23.635 mm]], d: 4.3 mm, counterbore_d: 7.2 mm, counterbore_depth: 4 mm)
+  frame bolt_a = place(origin: [-4.168 mm, 23.635 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [-18.385 mm, 15.427 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_c = place(origin: [-24.0 mm, 0.0 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_d = place(origin: [-18.385 mm, -15.427 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_e = place(origin: [-4.168 mm, -23.635 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

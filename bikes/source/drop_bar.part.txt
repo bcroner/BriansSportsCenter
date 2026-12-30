@@ -1,0 +1,24 @@
+partdown 3
+part "Drop bar" {
+  material "6061-T6"
+  color "#8a8f96"
+  // Bought and tested. Only its outside is drawn, to show the fit.
+  bought
+  mass 285 g
+  param wide: length = 400 mm in 340..500 mm "Width at the hoods"
+  designation "Aluminum drop bar, {wide:mm} mm, 31.8 mm clamp, tested to ISO 4210-5"
+  let h = wide / 2
+  let side = [[0 mm, -(h - 13 mm), 0 mm], [72 mm, -h, -4 mm], [92 mm, -(h + 5 mm), -62 mm], [58 mm, -(h + 9 mm), -118 mm], [-26 mm, -(h + 13 mm), -124 mm]]
+
+  right_half = tube(along: [[0, 0, 0], side[0], side[1], side[2], side[3], side[4]], d: 23.8 mm, bend: 27 mm)
+  left_half = mirror(right_half, across: xz)
+  // The middle swells to 31.8 for the stem.
+  sketch swell_plan on xz { swell = circle(d: 31.8 mm) }
+  swell = extrude(swell_plan, 70 mm, both: true)
+  bore = cut(along: [[0, 1 mm, 0], side[0], side[1], side[2], side[3], [side[4][0] * 1.2 - side[3][0] * 0.2, side[4][1] * 1.2 - side[3][1] * 0.2, side[4][2] * 1.2 - side[3][2] * 0.2]], d: 19.6 mm, bend: 27 mm)
+  other_bore = mirror(bore, across: xz)
+  let ex = -26 mm
+  frame plug_right = place(origin: [ex, side[4][1], side[4][2]], z: [side[4][0] - side[3][0], side[4][1] - side[3][1], side[4][2] - side[3][2]])
+  frame plug_left = place(origin: [ex, -side[4][1], side[4][2]], z: [side[4][0] - side[3][0], side[3][1] - side[4][1], side[4][2] - side[3][2]])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

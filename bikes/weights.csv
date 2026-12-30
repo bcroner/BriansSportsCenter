@@ -1,0 +1,31 @@
+bike,item,our_estimate_g,compared_with,published_g,published_kind,source,verdict,note
+Road,"Bare frame, size M",2830,"CAAD13 disc alloy frame, painted 56 cm, with hardware",1094,claimed,https://www.bikeradar.com/news/cannondale-caad13,Heavier,
+Road,Cassette 11-34,478,Dura-Ace R9200 11-34,256,measured,https://www.bikeradar.com/features/tech/2024-sram-red-axs-weights,Heavier,SRAM Red 10-36 is 226 g
+Road,Crankset with 44T ring,1193,Dura-Ace R9200 52/36 with power meter,750,measured,https://www.bikeradar.com/features/tech/2024-sram-red-axs-weights,Heavier,SRAM Red 46/33 with power spider is 574 g. Ours has one ring and no power meter
+Road,"Rotor 160 mm, each",111,Dura-Ace rotor,106,measured,https://www.bikeradar.com/features/tech/2024-sram-red-axs-weights,About equal,SRAM Red pair 264 g. Ours is not tested for heat or strength
+Road,Two caliper bodies,290,"SRAM Red calipers, pair, with hoses and pads",314,measured,https://www.bikeradar.com/features/tech/2024-sram-red-axs-weights,Not comparable,"Ours is an assumed bought caliper, not a designed weight"
+Road,"Rear derailleur, mechanical parts",211,Dura-Ace R9200 rear derailleur,217,measured,https://www.bikeradar.com/features/tech/2024-sram-red-axs-weights,Not comparable,"Ours leaves out motor, springs, electronics and battery"
+Road,Chain,238,Dura-Ace chain,240,measured,https://www.bikeradar.com/features/tech/2024-sram-red-axs-weights,Not comparable,"Ours is an assumed bought chain, not a designed weight"
+Gravel,"Bare frame, size M",3070,No alloy gravel frame weight looked up,,,,Unknown,
+Gravel,"Cassette, 12x142 HG or XDR body",631,SRAM Red XPLR 10-46,288,claimed,https://bikeradar.com/news/sram-aims-to-set-the-gravel-standard-with-red-axs-xplr,Heavier,
+Gravel,Crankset with 42T ring,1162,SRAM Red XPLR 40T,427,claimed,https://bikeradar.com/news/sram-aims-to-set-the-gravel-standard-with-red-axs-xplr,Heavier,
+Gravel,"Rear derailleur, mechanical parts",215,SRAM Red XPLR,375,claimed,https://bikeradar.com/news/sram-aims-to-set-the-gravel-standard-with-red-axs-xplr,Not comparable,"Ours leaves out motor, springs, electronics and battery"
+Mountain,"Bare frame, size M",4280,No alloy hardtail frame weight looked up,,,,Unknown,
+Mountain,Cassette,775,XTR M9200 9-45,329,measured,https://www.bikeradar.com/features/tech/shimano-xtr-xt-and-deore-di2-real-world-weights,Heavier,
+Mountain,Crankset with 32T ring,1198,"XTR M9200, 165 mm, 30T",584,measured,https://www.bikeradar.com/features/tech/shimano-xtr-xt-and-deore-di2-real-world-weights,Heavier,
+Mountain,"Rear derailleur, mechanical parts",219,XTR M9200 Di2,390,measured,https://www.bikeradar.com/features/tech/shimano-xtr-xt-and-deore-di2-real-world-weights,Not comparable,"Ours leaves out motor, springs, electronics and battery"
+Mountain,XX SL group,,SRAM XX SL,,,,Unknown,"No published part weights found; XX Eagle group 1,785 g and XTR 1,737 g are totals"
+Road,"Whole bike, size M",11974,,,,,Unknown,"Rims alone are 972 g each. Leaves out pads, hoses, fluid, wires, batteries, sealant and tubeless tape"
+Road,Stem with faceplate,412,,,,,Unknown,No published weight looked up
+Road,"Seat post, size M",318,,,,,Unknown,No published weight looked up
+Road,Front hub shell,71,,,,,Unknown,No published weight looked up
+Road,"Rigid fork, size M",1010,,,,,Unknown,No published weight looked up
+Gravel,"Whole bike, size M",12846,,,,,Unknown,"Rims alone are 972 g each. Leaves out pads, hoses, fluid, wires, batteries, sealant and tubeless tape"
+Gravel,Stem with faceplate,347,,,,,Unknown,No published weight looked up
+Gravel,"Seat post, size M",358,,,,,Unknown,No published weight looked up
+Gravel,Front hub shell,71,,,,,Unknown,No published weight looked up
+Gravel,"Rigid fork, size M",1180,,,,,Unknown,No published weight looked up
+Mountain,"Whole bike, size M",16092,,,,,Unknown,"Rims alone are 969 g each. Leaves out pads, hoses, fluid, wires, batteries, sealant and tubeless tape"
+Mountain,Stem with faceplate,250,,,,,Unknown,No published weight looked up
+Mountain,"Seat post, size M",353,,,,,Unknown,No published weight looked up
+Mountain,Front hub shell,79,,,,,Unknown,No published weight looked up

@@ -1,0 +1,22 @@
+partdown 3
+part "Riser bar" {
+  material "6061-T6"
+  color "#8a8f96"
+  // Bought and tested. Only its outside is drawn, to show the fit.
+  bought
+  mass 310 g
+  param wide: length = 740 mm in 640..800 mm "Width"
+  param rise: length = 20 mm in 0..40 mm "Rise"
+  designation "Aluminum riser bar, {wide:mm} mm, 20 mm rise, 31.8 mm clamp, tested to ISO 4210-5"
+  let h = wide / 2
+  let side = [[0 mm, -60 mm, 0 mm], [-8 mm, -125 mm, rise], [-8 mm - (h - 125 mm) * 0.15, -h, rise + 8 mm]]
+  right_half = tube(along: [[0, 0, 0], side[0], side[1], side[2]], d: 22.2 mm, bend: 40 mm)
+  left_half = mirror(right_half, across: xz)
+  sketch swell_plan on xz { swell = circle(d: 31.8 mm) }
+  swell = extrude(swell_plan, 84 mm, both: true)
+  bore = cut(along: [[0, 1 mm, 0], side[0], side[1], [side[2][0] - 2.25 mm, -h - 15 mm, rise + 8.4 mm]], d: 17.4 mm, bend: 40 mm)
+  other_bore = mirror(bore, across: xz)
+  frame plug_right = place(origin: side[2], z: [side[2][0] - side[1][0], side[2][1] - side[1][1], side[2][2] - side[1][2]])
+  frame plug_left = place(origin: [side[2][0], -side[2][1], side[2][2]], z: [side[2][0] - side[1][0], side[1][1] - side[2][1], side[2][2] - side[1][2]])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

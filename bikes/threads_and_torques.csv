@@ -1,0 +1,24 @@
+joint,thread,bolt,screws_into,thread_grip_mm,torque_Nm,bikes,note
+Rear axle into right dropout,M12x1.5,Through axle,Frame 6061-T6,10,12,All,
+Front axle into right fork leg,M12x1.5,Through axle,Fork 6061-T6,11,12,"Road, gravel",
+Front axle into fork,M15x1.5,Through axle,Bought fork,18,Fork maker's figure,Mountain,Fork maker sets this
+"Stem on steerer, 2 bolts",M5x0.8,"M5 x 24, 12.9",Stem 7075-T6,10.25,5 to 6,All,Tighten in turn. Set headset play first
+"Stem faceplate, 4 bolts",M5x0.8,"M5 x 22, 12.9",Stem 7075-T6,10.25,5,All,Tighten crosswise with equal gaps. Never above the bar maker's limit
+Top cap preload,M6x1,M6 x 35,Expander plug,10,2 to 3,All,Only removes play
+Seat post collar,M5x0.8,M5 x 20,Collar 7075-T6,8.5,5,All,Red ring on the post must be hidden inside the frame
+"Saddle tilt, 2 bolts",M5x0.8,M5 x 30,Cradle 7075-T6,11.5,5,All,
+Saddle rail clamp,M8x1.25,"M8 x 70, 12.9",Steel nut,8,14,All,
+"Crank bolts, 2",M24x1.5,Crank bolt,Spindle Ti-6Al-4V,14,40,All,Grease the thread. Anti-seize on titanium
+"Chainring, 5 bolts",M4x0.7,"M4 x 22 or 18, 12.9",Crank 7075-T6,9.5,3.5,All,Threadlocker
+Pedals,9/16-20,Pedal axle,Crank 7075-T6,12,35,All,Left pedal and left crank arm need a left-hand thread. The model draws both alike
+Bottom bracket cups,T47 (M47x1),Cup 7075-T6,Frame 6061-T6,14,40,All,The drive-side cup and its half of the shell need a left-hand thread. The model draws both alike
+Cassette lockring,M22x1 or M28x1,Lockring,Freehub,5.5,40,All,
+Rotor lockrings,M30x1,Lockring,Hub 7075-T6,5.5,40,All,
+"Rear brake caliper, 2 bolts",M5x0.8,"M5 x 33 (road, gravel), M5 x 28 (mountain)",Bought caliper,8,6,All,Use the brake maker's figure if it differs
+"Front bracket to fork, 2 bolts",M5x0.8,M5 x 16,Fork 6061-T6,11.75,6,"Road, gravel",
+"Front caliper to bracket, 2 screws",M5x0.8,"M5 x 12 countersunk, 10.9",Bought caliper,7.75,6,"Road, gravel","Shortest M5 grip on the bike, 1.55 diameters"
+"Front caliper to fork, 2 bolts",M6x1,M6 x 20,Bought fork,10,8,Mountain,Use the fork and brake makers' figures
+"Hanger, 2 screws",M4x0.7,M4 x 10,Frame 6061-T6,7,2.5,All,Threadlocker
+Derailleur bolt,M10x1,M10x1 bolt,Hanger 6061-T6,7,9,All,
+
+"Torques are starting figures worked out by hand for clean, lightly greased threads. A qualified mechanic or engineer must confirm them before use."

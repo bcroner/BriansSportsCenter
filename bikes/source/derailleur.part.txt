@@ -1,0 +1,33 @@
+partdown 3
+part "Rear derailleur body" {
+  material "7075-T6"
+  color "#5f6368"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  param chain_y: length = 43.25 mm "Chain line"
+  param mount_y: length = 85 mm "Outer face of the hanger"
+  param g_x: length = 6 mm "Guide pulley ahead"
+  param g_z: length = -66 mm "Guide pulley up"
+  param t_x: length = -14 mm "Tension pulley ahead"
+  param t_z: length = -122 mm "Tension pulley up"
+  let c = chain_y + 6 mm
+  // The upper knuckle turns on the hanger bolt.
+  sketch upper_plan on xz(mount_y) { knuckle = circle(d: 25 mm, center: [-8 mm, -28 mm]) }
+  upper = extrude(upper_plan, 15 mm)
+  upper_edge = fillet(edges(upper.end), 2 mm)
+  // The lower knuckle holds the cage spring, clutch and motor.
+  sketch lower_plan on xz(c + 5 mm) { knuckle = circle(d: 30 mm, center: [g_x, g_z]) }
+  lower = extrude(lower_plan, mount_y + 11 mm - c)
+  lower_edge = fillet(edges(lower.end), 4 mm)
+  // Two links carry the lower knuckle in and out.
+  link_a = tube(along: [[-8 mm, -(mount_y + 8 mm), -30 mm], [(g_x - 8 mm) / 2 - 9 mm, -(mount_y + 3 mm), (g_z - 28 mm) / 2], [g_x - 3 mm, -(c + 16 mm), g_z + 5 mm]], d: 11 mm, bend: 12 mm)
+  link_b = tube(along: [[-5 mm, -(mount_y + 8 mm), -28 mm], [(g_x - 8 mm) / 2 + 9 mm, -(mount_y + 3 mm), (g_z - 28 mm) / 2], [g_x + 4 mm, -(c + 16 mm), g_z + 5 mm]], d: 11 mm, bend: 12 mm)
+  // The battery clips on behind.
+  sketch pack_plan on xz(c + 10 mm) { pack = rect(26 mm, 32 mm, center: [g_x - 24 mm, g_z + 2 mm], corner: 5 mm) }
+  battery_pack = extrude(pack_plan, 19 mm)
+  frame mech_in = place(origin: [-8 mm, -(mount_y + 15 mm), -28 mm], z: [0, -1, 0], x: [1, 0, 0])
+  mech_hole = hole(mech_in, at: [0, 0], d: 10.1 mm, depth: 15 mm)
+  sketch mech_head_plan on mech_in { head = circle(d: 17.4 mm) }
+  mech_head = cut(mech_head_plan, depth: 8 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

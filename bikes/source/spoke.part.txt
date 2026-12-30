@@ -1,0 +1,29 @@
+partdown 3
+part "Spoke" {
+  material "304 stainless"
+  color "#a4a8ad"
+  bought
+  param hub_r: length = 19 mm "Hole circle radius on the hub"
+  param hub_y: length = 32 mm "Flange from the wheel's middle"
+  param rim_r: length = 281 mm "Radius at the rim"
+  param side: count = 1 in -1..1 "Which face of the flange"
+  param lead: angle = 40 deg "How far it leads round the hub"
+  param phase: angle = 0 "Where it starts"
+  let sx = hub_r * cos(phase)
+  let sz = hub_r * sin(phase)
+  let ex = rim_r * cos(phase + lead)
+  let ez = rim_r * sin(phase + lead)
+  let ey = hub_y / abs(hub_y) * 2 mm
+  let reach = sqrt((ex - sx) * (ex - sx) + (ez - sz) * (ez - sz) + (ey - hub_y - side * 2.9 mm) * (ey - hub_y - side * 2.9 mm))
+  designation "J-bend spoke 2.0/1.6 with a brass nipple, {reach:mm} mm"
+  let ux = (ex - sx) / reach
+  let uy = (ey - hub_y - side * 2.9 mm) / reach
+  let uz = (ez - sz) / reach
+  wire = tube(along: [[sx, hub_y - side * 2.4 mm, sz], [sx, hub_y + side * 2.9 mm, sz], [ex, ey, ez]], d: 1.8 mm, bend: 1.8 mm)
+  // The head sits behind the flange.
+  spoke_head = tube(along: [[sx, hub_y - side * 1.7 mm, sz], [sx, hub_y - side * 2.7 mm, sz]], d: 4 mm)
+  // The nipple passes the rim's inner wall, and its head pulls on it from inside.
+  nipple = tube(along: [[ex - 13 mm * ux, ey - 13 mm * uy, ez - 13 mm * uz], [ex, ey, ez]], d: 4 mm)
+  nipple_head = tube(along: [[ex - 1 mm * ux, ey - 1 mm * uy, ez - 1 mm * uz], [ex, ey, ez]], d: 5.2 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

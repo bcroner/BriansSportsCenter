@@ -1,0 +1,18 @@
+partdown 3
+part "Lockring" {
+  material "7075-T6"
+  color "#8a8f96"
+  made by turn then thread
+  param thread_d: length = 30 mm in 22..30 mm "Thread, 1 mm pitch"
+  param flange_d: length = 40 mm in 30..42 mm "Flange"
+  param bore: length = 24 mm in 17..26 mm "Bore"
+  param long: length = 6 mm in 4..8 mm "Threaded length"
+  // Twelve notches take the usual lockring tool.
+  sketch plan on xy { outline = circle(d: flange_d) - circle(d: bore) }
+  flange = extrude(plan, 2 mm)
+  sketch rod_plan on xy(-long) { rod = circle(d: thread_d) - circle(d: bore) }
+  rod = extrude(rod_plan, long)
+  sketch notch_plan on xy { notches = spin(circle(d: 2.2 mm, center: [bore / 2, 0]), count: 12) }
+  notches = cut(notch_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

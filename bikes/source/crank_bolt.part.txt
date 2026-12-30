@@ -1,0 +1,12 @@
+partdown 3
+part "Crank bolt" {
+  material "7075-T6"
+  color "#ff6a13"
+  made by turn then thread then coat
+  // It screws into the spindle and presses the crank's end wall onto the spindle's end.
+  sketch half on xz { side = polygon([[7 mm, -17 mm], [12 mm, -17 mm], [12 mm, 0], [17 mm, 0], [17 mm, 4 mm], [7 mm, 4 mm]]) }
+  body = revolve(half, axis: y)
+  sketch key on xy(4 mm) { hex = ngon(6, across: 16 mm) }
+  socket = cut(key, depth: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

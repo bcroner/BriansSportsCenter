@@ -1,0 +1,12 @@
+partdown 3
+part "Steerer plug" {
+  material "6061-T6"
+  color "#8a8f96"
+  bought
+  designation "Expanding steerer plug, 23.8 mm bore, M6"
+  // The top cap's bolt pulls on it to set the bearings, before the stem is tightened.
+  sketch plan on xy(-45 mm) { outline = circle(d: 23.7 mm) }
+  plug = extrude(plan, 25 mm)
+  bore = hole(plug.top, at: [0, 0], thread: "M6")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

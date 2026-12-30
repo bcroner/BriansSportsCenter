@@ -1,0 +1,21 @@
+partdown 3
+part "Rotor carrier" {
+  material "7075-T6"
+  color "#5f6368"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  param d: length = 160 mm in 140..203 mm "Rotor diameter"
+  sketch plan on xz {
+    arms = spin(slot(from: [20 mm, 0], to: [d / 2 - 20 mm, 0], width: 14 mm, end_width: 6.8 mm), count: 6)
+    pins = spin(circle(d: 3.2 mm, center: [d / 2 - 20 mm, 0]), count: 6)
+    grooves = spin(rect(3.2 mm, 2.7 mm, center: [17.2 mm, 0]), count: 20)
+    core = circle(d: 48 mm)
+    outline = arms + core - circle(d: 34.2 mm) - grooves - pins
+  }
+  spider = extrude(plan, 1.8 mm, both: true)
+  sketch lock_plan on xz { ring_shape = circle(d: 44 mm) - circle(d: 34.2 mm) - spin(rect(3.2 mm, 2.7 mm, center: [17.2 mm, 0]), count: 20) }
+  lock_ring = extrude(lock_plan, 6 mm, both: true)
+  // The splines fit the hub's. A lockring on the outside holds the carrier against the hub's shoulder.
+  frame rivets = spin(place(origin: [d / 2 - 20 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0]), count: 6, about: y)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

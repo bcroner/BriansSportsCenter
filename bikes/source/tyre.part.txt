@@ -1,0 +1,35 @@
+partdown 3
+part "Tyre" {
+  material "Rubber" (density: 0.0011 g/mm3)
+  color "#4b4e53"
+  bought
+  param bsd: length = 622 mm "Bead seat diameter"
+  param wide: length = 28 mm in 25..64 mm "Tyre width"
+  param knobs: count = 0 in 0..2 "Tread: 0 slick, 1 gravel, 2 mountain"
+  param grams: mass = 270 g "Weight"
+  designation "Tubeless tyre {wide:mm}-{bsd:mm}"
+  mass grams
+  let r = bsd / 2
+  let c = r + wide / 2
+  let rim_w = [21, 25, 30][knobs]
+  // A round casing, open toward the rim.
+  sketch casing on yz {
+    round_case = circle(d: wide, center: [0, c]) - circle(d: wide - 5 mm, center: [0, c])
+    gap = rect(wide + 2 mm, 12 mm, center: [0, r - 0.4 mm])
+    outline = round_case - gap
+  }
+  carcass = revolve(casing, axis: x)
+  // Tread blocks, two shoulder rows and a centre row.
+  sketch centre_rows on xz {
+    blocks = spin(rect([4 mm, 9 mm, 13 mm][knobs], [1 mm, 3.2 mm, 5 mm][knobs], center: [0, c + wide / 2 - 0.6 mm]), count: [4, 110, 72][knobs])
+    outline = blocks
+  }
+  centre_tread = extrude(centre_rows, [4 mm, 9 mm, 15 mm][knobs], both: true)
+  sketch side_rows on xz(wide * 0.27) {
+    blocks = spin(rect([4 mm, 8 mm, 12 mm][knobs], [1 mm, 3.4 mm, 5 mm][knobs], center: [6 mm, c + wide * [0.4, 0.4, 0.41][knobs]]), count: [4, 110, 72][knobs])
+    outline = blocks
+  }
+  right_tread = extrude(side_rows, [1 mm, 6 mm, 9 mm][knobs])
+  left_tread = mirror(right_tread, across: xz)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

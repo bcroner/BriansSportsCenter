@@ -1,0 +1,51 @@
+partdown 3
+part "Chain" {
+  material "4140 steel"
+  color "#a4a8ad"
+  bought
+  designation "12-speed chain"
+  param ring_x: length = 404 mm "Crank ahead of the rear axle"
+  param ring_z: length = -72 mm "Crank above the rear axle"
+  param ring_teeth: count = 44 "Chainring teeth"
+  param cog_teeth: count = 17 "Cog in use"
+  param g_x: length = 6 mm "Guide pulley ahead"
+  param g_z: length = -66 mm "Guide pulley up"
+  param t_x: length = -14 mm "Tension pulley ahead"
+  param t_z: length = -122 mm "Tension pulley up"
+  param grams: mass = 240 g "Weight"
+  mass grams
+  let ra = 6.35 mm / sin(180 deg / ring_teeth)
+  let rc = 6.35 mm / sin(180 deg / cog_teeth)
+  let rp = 6.35 mm / sin(180 deg / 13)
+  // Straight runs touch each wheel at the angles worked out here.
+  let d1 = sqrt(ring_x * ring_x + ring_z * ring_z)
+  let a1 = atan2(ring_z, ring_x) + acos((rc - ra) / d1)
+  let d2 = sqrt(g_x * g_x + g_z * g_z)
+  let a2 = atan2(g_z, g_x) - acos((rc + rp) / d2)
+  let ux = t_x - g_x
+  let uz = t_z - g_z
+  let d3 = sqrt(ux * ux + uz * uz)
+  let a3 = atan2(uz, ux) + acos(2 * rp / d3)
+  let vx = ring_x - t_x
+  let vz = ring_z - t_z
+  let d4 = sqrt(vx * vx + vz * vz)
+  let a4 = atan2(vz, vx) - acos((rp - ra) / d4)
+  let p_ring_top = [ring_x + ra * cos(a1), ring_z + ra * sin(a1)]
+  let p_cog_top = [rc * cos(a1), rc * sin(a1)]
+  let p_cog_low = [rc * cos(a2), rc * sin(a2)]
+  let p_g_in = [g_x - rp * cos(a2), g_z - rp * sin(a2)]
+  let p_g_out = [g_x + rp * cos(a3), g_z + rp * sin(a3)]
+  let p_t_in = [t_x - rp * cos(a3), t_z - rp * sin(a3)]
+  let p_t_out = [t_x + rp * cos(a4), t_z + rp * sin(a4)]
+  let p_ring_low = [ring_x + ra * cos(a4), ring_z + ra * sin(a4)]
+  // rough: the links are drawn as two running bands, without the single plates and rollers.
+  let run = formula(wide, is: stroke(p_ring_top, line(p_cog_top), arc(p_cog_low, center: [0, 0], way: ccw), line(p_g_in), arc(p_g_out, center: [g_x, g_z], way: cw), line(p_t_in), arc(p_t_out, center: [t_x, t_z], way: ccw), line(p_ring_low), arc(p_ring_top, center: [ring_x, ring_z], way: ccw), width: wide))
+  sketch right_plan on xz(1.25 mm) { band = run(8 mm) }
+  right_plates = extrude(right_plan, 1.35 mm)
+  sketch left_plan on xz(-1.25 mm) { band = run(8 mm) }
+  left_plates = extrude(left_plan, 1.35 mm, down: true)
+  // Pins join the plates along the two straight runs.
+  sketch pin_plan on xz { pins = repeat(circle(d: 4 mm), at: row(from: [p_ring_top[0] + (p_cog_top[0] - p_ring_top[0]) * 0.12, p_ring_top[1] + (p_cog_top[1] - p_ring_top[1]) * 0.12], to: [p_ring_top[0] + (p_cog_top[0] - p_ring_top[0]) * 0.88, p_ring_top[1] + (p_cog_top[1] - p_ring_top[1]) * 0.88], count: 26)) + repeat(circle(d: 4 mm), at: row(from: [p_t_out[0] + (p_ring_low[0] - p_t_out[0]) * 0.12, p_t_out[1] + (p_ring_low[1] - p_t_out[1]) * 0.12], to: [p_t_out[0] + (p_ring_low[0] - p_t_out[0]) * 0.88, p_t_out[1] + (p_ring_low[1] - p_t_out[1]) * 0.88], count: 26)) }
+  pins = extrude(pin_plan, 4 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

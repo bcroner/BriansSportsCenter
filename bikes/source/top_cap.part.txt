@@ -1,0 +1,11 @@
+partdown 3
+part "Top cap" {
+  material "7075-T6"
+  color "#ff6a13"
+  made by turn then coat
+  sketch plan on xy { outline = circle(d: 36 mm) - circle(d: 6.4 mm) }
+  cap = extrude(plan, 5 mm)
+  cap_edge = fillet(edges(cap.top, cap.sides), 2 mm)
+  frame bolt_seat = place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

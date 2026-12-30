@@ -1,0 +1,11 @@
+partdown 3
+part "Rotor rivet" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation "Rotor rivet 3 mm with two 9.6 mm washers"
+  // The washers hold the brake track beside the carrier and let it grow when hot.
+  sketch plan on xz { side = polygon([[0, -1.7 mm], [4.8 mm, -1.7 mm], [4.8 mm, -0.95 mm], [1.5 mm, -0.95 mm], [1.5 mm, 0.95 mm], [4.8 mm, 0.95 mm], [4.8 mm, 1.7 mm], [0, 1.7 mm]]) }
+  body = revolve(plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

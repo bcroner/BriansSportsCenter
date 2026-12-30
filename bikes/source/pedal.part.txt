@@ -1,0 +1,15 @@
+partdown 3
+part "Pedal" {
+  material "6061-T6"
+  color "#6a6e74"
+  bought
+  param flat: count = 0 in 0..1 "0 clip-in, 1 flat"
+  designation "Pedal, 9/16 in thread"
+  let long = [62 mm, 100 mm][flat]
+  let wide = [54 mm, 98 mm][flat]
+  sketch axle_plan on xy(-12 mm) { rod = circle(d: 13 mm) }
+  axle = extrude(axle_plan, 26 mm)
+  sketch body_plan on xz { outline = rect(long, wide, center: [0, 14 mm + wide / 2], corner: 9 mm) - rect(long * 0.26, wide * 0.6, center: [long * 0.3, 14 mm + wide / 2], corner: 4 mm) - rect(long * 0.26, wide * 0.6, center: [-long * 0.3, 14 mm + wide / 2], corner: 4 mm) }
+  body = extrude(body_plan, 15 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

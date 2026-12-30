@@ -1,0 +1,40 @@
+partdown 3
+part "Rim" {
+  material "6061-T6"
+  color "#6a6e74"
+  made by bend then weld then machine as "Extruded, rolled and welded"
+  param bsd: length = 622 mm in 559..622 mm "Bead seat diameter"
+  param wide: length = 28 mm in 22..38 mm "Outside width"
+  param deep: length = 32 mm in 18..45 mm "Depth"
+  param spokes: count = 24 in 20..32 "Spokes"
+  // why: the rim has no hooks, so the pressure limit is the rim's. It is printed on the rim beside the valve.
+  param max_bar: ratio = 5 in 1..5 "Most tyre pressure, bar"
+  let r = bsd / 2
+  let h = wide / 2
+  // A hollow box section with a tubeless bed.
+  sketch section on yz {
+    skin = polygon([[-h, r + 5.5 mm], [-h + 2.4 mm, r + 5.5 mm], [-h + 2.4 mm, r], [-5 mm, r - 1 mm], [-4 mm, r - 4 mm], [4 mm, r - 4 mm], [5 mm, r - 1 mm], [h - 2.4 mm, r], [h - 2.4 mm, r + 5.5 mm], [h, r + 5.5 mm], [h - 0.5 mm, r - 6 mm], [5 mm, r - deep], [-5 mm, r - deep], [-h + 0.5 mm, r - 6 mm]])
+    hollow = polygon([[-h + 2.2 mm, r - 1.9 mm], [-5.8 mm, r - 2.8 mm], [-4.6 mm, r - 5.6 mm], [4.6 mm, r - 5.6 mm], [5.8 mm, r - 2.8 mm], [h - 2.2 mm, r - 1.9 mm], [h - 2 mm, r - 6 mm], [4.2 mm, r - deep + 2.4 mm], [-4.2 mm, r - deep + 2.4 mm], [-h + 2 mm, r - 6 mm]])
+    outline = skin - hollow
+  }
+  hoop = revolve(section, axis: x)
+  // A hole for every spoke through the inner wall, in turn 2 mm to the right and left, a wider one in the tyre bed to pass its nipple, and one for the valve.
+  let step = 360 deg / spokes
+  let turned = spokes / 4 - 2 * floor(spokes / 8)
+  let ya = 4 mm * turned - 2 mm
+  let ra = r - deep + 4 mm
+  sketch nipple_a on xy(ra) { hole_a = circle(d: 4.9 mm, center: [0, ya]) }
+  holes_a = cut(nipple_a, depth: 6 mm)
+  sketch access_a on xy(r + 3 mm) { hole_a = circle(d: 7.6 mm, center: [0, ya]) }
+  bed_a = cut(access_a, depth: 10 mm)
+  frame beside = place(origin: [ra * sin(step), 0, ra * cos(step)], z: [sin(step), 0, cos(step)], x: [cos(step), 0, -sin(step)])
+  sketch nipple_b on beside { hole_b = circle(d: 4.9 mm, center: [0, -ya]) }
+  holes_b = cut(nipple_b, depth: 6 mm)
+  sketch access_b on beside { hole_b = circle(d: 7.6 mm, center: [0, -ya]) }
+  bed_b = cut(access_b, depth: 10 mm, from: 1 mm - deep)
+  all_holes = spin(holes_a + bed_a + holes_b + bed_b, count: spokes / 2, about: y)
+  frame valve_place = place(origin: [(r + 3 mm) * sin(step / 2), 0, (r + 3 mm) * cos(step / 2)], z: [sin(step / 2), 0, cos(step / 2)], x: [cos(step / 2), 0, -sin(step / 2)])
+  sketch valve_plan on valve_place { valve = circle(d: 6.6 mm) }
+  valve_hole = cut(valve_plan, depth: deep + 10 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Saddle cradle" {
+  material "7075-T6"
+  color "#8a8f96"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  // It sits on the post's round head, so turning it sets the tilt.
+  sketch block_plan on xz { outline = rect(58 mm, 13 mm, center: [0, 16 mm], corner: 3 mm) + rect(34 mm, 14 mm, center: [0, 12 mm]) - circle(d: 32.1 mm) }
+  block = extrude(block_plan, 43.2 mm, both: true)
+  right_groove = cut(along: [[-40 mm, -22 mm, 16.5 mm], [40 mm, -22 mm, 16.5 mm]], d: 7.1 mm)
+  left_groove = cut(along: [[-40 mm, 22 mm, 16.5 mm], [40 mm, 22 mm, 16.5 mm]], d: 7.1 mm)
+  // Two M5 threads take the tilt bolts from below.
+  sketch tilt_plan on xy(22.5 mm) { taps = circle(d: 4.2 mm, center: [21.5 mm, 0]) + circle(d: 4.2 mm, center: [-21.5 mm, 0]) }
+  tilt_threads = cut(tilt_plan, depth: 13.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
