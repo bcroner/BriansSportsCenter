@@ -1,6 +1,12 @@
 # Aluminum road, gravel and mountain bikes
 
-> **Do not build or ride yet.** The bikes were redesigned after a first safety check found missing fixings. A second safety check is still running and may change them again.
+> **Do not build or ride this version.** A second safety check found faults that are being redesigned:
+>
+> - the road and gravel forks can bend or crack at the brake mount under hard braking
+> - the cranks rely on a glued cover plate, and the chainring bolts can shear
+> - the hubs have no wheel bearings or ratchet drawn
+> - headset play cannot be adjusted out
+> - the brake rotors may be too weak
 >
 > Nothing here has been built. A bicycle engineer must review the design, and frames, forks and parts must pass ISO 4210 lab tests, before anyone rides one.
 
