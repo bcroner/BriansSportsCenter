@@ -1,25 +1,32 @@
 item,value,status
-Rider plus bike limit,160 kg,estimated by the stress tests; must be proved on a sample at 3200 N on the axle
-Mass,"31 kg with cassette, without power supply",from the model
-Size in use,660 x 481 x 468 mm (wide x long x high),"from the model, levers included"
-Bikes that fit,"12x142, 12x148, 130 QR, 135 QR","our three size M bikes clear it by at least 5.5 mm at the frame and brake caliper, measured in the models. Other sizes and bikes not checked"
-Largest cog,52 teeth,by calculation; its derailleur cage would pass about 4 mm from the case
-Drive,"Poly Chain GT Carbon 8MGT-840-21 toothed belt, 90:22 = 4.09",the maker must confirm it for 411 N·m peak at the cassette
-Belt tension,"about 2150 N in each run, by gauge; carriers move 2.5 mm each way",estimate; use the maker's figure
-Freehub joint,"12 splines, retaining ring; must hold 632 N·m on test",sizes assumed; cut only from the freehub maker's drawing
-Flywheel,"6.6 kg, 637 rpm at 19.6 km/h, 1950 rpm at 60 km/h","by calculation; feels like about 5 kg of coasting weight, half of the first version, because the toothed belt turns it slower"
-Overspeed,board warns and adds brake smoothly from 2600 rpm,requirement
-Resistance,2000 W peak,target for the bought brake
-Hill,10% for an 84 kg rider and bike (7.0 N·m at 341 rpm at 250 W),"target. Lowered from 20%, which would need 13.7 N·m at 174 rpm, too much for an eddy brake this size"
-Continuous power,250 W. The board lowers resistance if the flywheel passes 110 degC or the winding 90 degC,requirement
-Touch temperature,under 60 degC after 1 hour at 250 W,not tested. Rough estimates put the case 25 to 40 degC above the room; the guard may be hotter
+Compared with a KICKR CORE,"Wahoo publishes a 5.4 kg flywheel, 16% top grade, 1800 W and 2% accuracy. It does not publish the flywheel's speed ratio or the speed its 16% is measured at",from Wahoo's support page
+Coasting feel,"about 18 kg of coasting weight at the tyre, against a target of 17 kg or more","by calculation from the model. Lowered from 23 kg on purpose: the energy a loose flywheel carries goes with this figure, so it is kept just above the target. My estimate for a KICKR CORE is 8 to 17 kg; not measured"
+Rider limit,"115 kg, set by the drive (a KICKR CORE allows 113 kg)",estimated by the stress tests; must be proved by turning the cassette with 940 N·m against a locked flywheel
+Rider plus bike limit,"160 kg, set by the frame",estimated by the stress tests; must be proved on a sample at 3200 N on the axle
+Mass,"36.5 kg with cassette, without power supply (a KICKR CORE is 18 kg)",from the model
+Size in use,660 x 529 x 468 mm (wide x long x high),"from the model, levers included"
+Bikes that fit,"12x142, 12x148, 130 QR, 135 QR","our three size M bikes clear it by at least 5.5 mm at the frame and brake caliper, and their derailleur hanger bolts pass 2.9 mm from the end cap, measured in the models. Other sizes and bikes not checked"
+Cassette,"Shimano HG, SRAM XDR or SRAM XD, each on its own steel carrier. The carriers swap on the same twelve drive teeth and retaining ring, with no ratchet","ASSUMED and to be checked against the makers' drawings before cutting: for HG the body's 34.6 mm diameter, 43.5 mm length, splines and lockring thread; for XD and XDR the 37.4 mm spline ring and its 6 mm length, the 33.5 mm thread zone and its 11.5 mm length, the 27 mm nose, and the 34.9 mm (XD) and 36.75 mm (XDR) lengths. None of the splines or threads is drawn. Micro Spline is not offered: Shimano licenses it and I have no dimensions"
+Freewheel,sprag clutch on the middle shaft; coasting is silent,the flywheel and second belt keep turning when you stop pedalling
+Drive,"two Poly Chain GT Carbon toothed belts: 8MGT-840-21 at 90:22, then 8MGT-640-12 at 56:22, 10.41 to 1 in all",the maker must confirm both for 611 N·m at the cassette. One stage could not turn the flywheel fast enough; a ribbed belt would slip
+Noise,not known,two toothed belts will probably be louder than a KICKR CORE's ribbed belt; not measured
+Flywheel,"4.0 kg turning, with hub, copper ring and brake shoes; 0.0189 kg·m2; 3310 rpm at 40 km/h",by calculation
+Overspeed,"hard limit 6550 rpm of the flywheel (79 km/h), set by a sprung shoe brake on the flywheel that needs no power, sensor or program: it first rubs between 5800 and 6200 rpm (70 to 75 km/h). Chosen because sprints on a trainer reach about 70 km/h and the shoes' setting needs about 12% of spread above that","NOT SHOWN: a made-to-order part. Under it, when powered, a separate speed switch with its own sensor puts the brake full on at 5800 rpm, and the control board should hold 70 km/h; neither is relied on, and the board's program is not written"
+Brake,"five 24 V electromagnets on a steel plate, 0.8 mm from a 1.2 mm copper ring on the flywheel; no permanent magnets",custom part; windings not designed in detail
+Hill,16% for an 84 kg rider and bike at 6.6 km/h (250 W): needs 134 N at the tyre,"ESTIMATE, good to a factor of 2 either way: about 64 W of coil power gives it, and the 200 W supply about 3 times it. Target was 2 times, met on paper only"
+Peak resistance,1800 W at 40 km/h,"ESTIMATE: about 4100 W at 40 km/h on the full 200 W, 2.3 times the target of 1800 W; less at lower speed"
+Continuous power,"about 300 W at 6.6 km/h on the steepest hill and about 500 W at 35 km/h, in a 20 degC room with the fan running, before the flywheel passes 120 degC. Above that the board must lower the resistance","ESTIMATE, rough; NOT SHOWN. Was about 180 W and 400 W without the fan. A 250 W climb at 16% then sits about 17% inside the estimate, which is less than the estimate's own error. The brake coils' own continuous limit is not known. Needs a heat test"
+Fan,"24 V, 60 mm, on the guard's face, blowing through its slots onto the flywheel; switched by a 45 degC thermostat on the brake, with no program","from the model; its effect is estimated, not measured"
+Touch temperature,under 60 degC after 1 hour at 250 W,not tested. The guard and the plate behind the brake may be hotter
 Winding cut-out,"110 degC, inside the brake",requirement
-Fuse,6 A slow-blow at the power jack; 24 V 120 W certified external supply,requirement
-Power accuracy,within 1%,"target, not shown; needs calibration on a dynamometer"
+Fuse,10 A slow-blow at the power jack; 24 V 200 W certified external supply,requirement
+Power accuracy,within 2%,"TARGET, NOT SHOWN. Method: power is worked out from brake coil current (0.5% Hall sensor), flywheel speed and copper ring temperature, through a brake map measured for each trainer on a factory rig with a 0.1% rotary torque transducer, plus a coast-down the rider runs to measure belt and bearing drag. Copper's resistance changes about 0.4% a degree, so the temperature correction is the weak point; if it cannot hold 2%, the brake plate would have to be hung on a load cell instead. The program that does all this is not written"
 Wireless,"Bluetooth Fitness Machine Service and Cycling Power, ANT+ FE-C and power",requirement for the control board; no firmware written yet
 If power is lost,brake current stops and the drag falls away; pedals must stay free,requirement; test on every unit
-Guards,4 mm slots; belt and jacking pocket covered; at least 3.5 mm between drum and anything turning,from the model
+Guards,"4 mm slots; both belts, the clutch and the flywheel covered; at least 1.5 mm between the guard and anything turning",from the model
+Wires,sensor and brake wires are clipped to the plate inside the guard and cross the belt case in a fixed tube,from the model
 Chain guard,disc 4 mm larger in radius than the largest cog,choose it to suit the cassette
 Legs,square-neck bolts; a red strip shows if a leg is not seated,do not ride if red shows
-Storage,lay it down or strap the handle to a wall hook; it tips easily with its legs turned,warning
+Storage,"legs turn 55 degrees and rest on two stop pins: about 440 x 930 mm on the floor. It then tips at about 17 degrees by estimate (about 2 degrees before, with the legs parallel). Strap the handle to a wall hook wherever children could reach it",estimate; it can still be pulled over
+Setting the first belt again,"guard off; cassette-side clamp screws from outside; brake-side ones with a long 5 mm hex key through holes in the 56 tooth sprocket, which stays on",from the model; the reach of the key is not shown in an animation
 Children and pets,"keep away while it turns; the cassette and chain are open, as on any bike",warning

@@ -1,0 +1,13 @@
+partdown 3
+part "Clutch hub" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then mill as "Turned, keyways broached"
+  // Fits the 40 mm clutch to the 20 mm shaft. The lock nut clamps it against the bearing's inner ring.
+  // rough: the outside keyway for the clutch is not drawn.
+  sketch half on xy { half = polygon([[37 mm, 10 mm], [37 mm, 12 mm], [37.5 mm, 12 mm], [37.5 mm, 24 mm], [43 mm, 24 mm], [43 mm, 20 mm], [81 mm, 20 mm], [81 mm, 18.75 mm], [82.85 mm, 18.75 mm], [82.85 mm, 20 mm], [84 mm, 20 mm], [84 mm, 10 mm]]) }
+  hub = revolve(half, axis: x)
+  sketch key_plan on yz(37 mm) { slot = rect(6.1 mm, 6 mm, center: [0, 10 mm]) }
+  key_way = cut(key_plan)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Flywheel stub" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then mill then heat_treat then grind
+  // why: the stub stands still and the flywheel's hub turns on it, so the flywheel is meant to stay on the stub even if a bearing fails.
+  sketch half on xy { half = polygon([[18 mm, 0 mm], [18 mm, 24 mm], [24 mm, 24 mm], [24 mm, 12 mm], [44 mm, 12 mm], [44 mm, 10 mm], [99.5 mm, 10 mm], [99.5 mm, 0 mm]]) }
+  stub = revolve(half, axis: x)
+  sketch lobe_plan on yz(18 mm) { lobes = slot(from: [0, 0], to: [-11.6287 mm, 31.9495 mm], width: 22 mm) + slot(from: [0, 0], to: [33.4835 mm, -5.9040 mm], width: 22 mm) + slot(from: [0, 0], to: [-11.6287 mm, -31.9495 mm], width: 22 mm) }
+  lobes = extrude(lobe_plan, 6 mm)
+  // Slots let the stub slide 4 mm each way to set the belt.
+  sketch slot_plan on yz(24 mm) { s0 = slot(from: [-15.0928 mm, 29.9495 mm], to: [-8.1646 mm, 33.9495 mm], width: 9 mm)
+    s1 = slot(from: [30.0194 mm, -7.9040 mm], to: [36.9476 mm, -3.9040 mm], width: 9 mm)
+    s2 = slot(from: [-15.0928 mm, -33.9495 mm], to: [-8.1646 mm, -29.9495 mm], width: 9 mm) }
+  slots = cut(slot_plan, depth: 6 mm)
+  // why: a flat on the end stops the overspeed drum turning on the stub.
+  sketch flat_plan on yz(99.5 mm) { flat = rect(4 mm, 20 mm, center: [10.5 mm, 0]) }
+  flat = cut(flat_plan, depth: 12.5 mm)
+  // rough: the M20x1 thread for the lock nut is not drawn.
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

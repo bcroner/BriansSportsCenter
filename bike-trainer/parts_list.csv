@@ -1,58 +1,82 @@
 part,quantity,make or buy,material,notes
-"Side plate, cassette side",1,make,"6061-T6, 10 mm","waterjet, bored in one setup with the other plate, hard anodized"
-"Side plate, brake side",1,make,"6061-T6, 10 mm","as above; groove for the drum, recess for the bike's brake caliper"
-Base plate,1,make,"6061-T6, 20 mm",leg channels 5 mm deep
+"Side plate, cassette side",1,make,"6061-T6, 10 mm","waterjet, bored in one setup with the other plate, hard anodized; tongue for two tie bars"
+"Side plate, brake side",1,make,"6061-T6, 10 mm","as above; ear behind the flywheel, 3 mm groove for the guard, recess for the bike's brake caliper; steel thread inserts in nine M8 holes"
+Base plate,1,make,"6061-T6, 20 mm",leg channels 5 mm deep; two 8 H7 holes underneath for the stop pins
 Foot block,1,make,6061-T6,"42 mm tall, tapped M8"
-Belt-tension carrier,"1 left, 1 right",make,6061-T6,42 N7 seats
-Spacer bar,3,make,6061-T6,two have an M8 side hole for the handle
+Belt-tension carrier,"1 left, 1 right",make,"6061-T6 on the cassette side, 7075-T6 on the brake side",42 N7 and 32 N6 seats; the brake-side one has two ribs and a 1 mm root radius
+Spacer bar,7,make,6061-T6,two have an M8 side hole for the handle
 Belt cover,1,make,"6061-T6, 1.6 mm",sits in plate grooves
-Fixed hollow axle,1,make,"34CrNiMo6 +QT, at least 800 MPa yield","ground seats, crack-tested; long taper must stay smooth"
-Wheel sleeve,1,make,42CrMo4 +QT,ground seats; 12 drive splines cut to the freehub maker's drawing
-Flywheel shaft with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; 13 mm of thread
-"Large sprocket, 90 teeth",1,make,7075-T6,"Poly Chain 8MGT, cut by a licensed maker"
-Flywheel,1,make,"1018 steel, wrought only","6.6 kg, balanced G6.3 at 3000 rpm; recess for the lock nut"
-"Flywheel spacer, taper spacer, race spacer",1 each,make,4140 / 6061,faces square within 0.02 mm
-Drum guard,1,make,"S355 steel, 5 mm",rolled and welded; sits in a groove; slots 4 mm wide at most
+Fixed hollow axle,1,make,"34CrNiMo6 +QT, at least 800 MPa yield",20 mm needle journal hardened to 58 HRC and ground; crack-tested; long taper must stay smooth
+Wheel sleeve,1,make,42CrMo4 +QT,ground seats; 12 drive splines; eight M8 threads
+Cassette carrier,1 of 3 kinds,make,42CrMo4 +QT,"Shimano HG, SRAM XDR or SRAM XD, cut to the maker's drawing and gauge; 12 drive teeth; the SRAM nose bore is hardened for needle rollers"
+Middle shaft with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; keyway; needle journal hardened
+Clutch hub,1,make,42CrMo4 +QT,keyways inside and outside
+"Large sprocket, 90 teeth",1,make,7075-T6,"Poly Chain 8MGT, 21 mm, cut by a licensed maker"
+"Second sprocket, 56 teeth",1,make,7075-T6,"Poly Chain 8MGT, 12 mm; bores for the clutch and a 6008 bearing; six 12 mm key holes"
+Flywheel stub,1,make,42CrMo4 +QT,fixed; slotted flange; M20x1 thread; flat for the overspeed drum
+Overspeed brake drum,1,make,42CrMo4 +QT,100 H8 skirt bore; keyed to the stub's flat
+Flywheel hub with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; six M6 threads
+Flywheel,1,make,"S355 steel, wrought only",3.0 kg; 19 mm rim; balanced G6.3 at 6550 rpm; spun once to 7900 rpm
+Copper brake ring,1,make,"copper C110, 1.5 mm","riveted and bonded on, skimmed to 1.2 mm"
+Eddy current brake,1,make,"low-carbon steel, class H copper wire",five poles; wound and potted by a coil winder; 110 degC cut-out
+Belt jacking block,1,make,1018 steel,
+"Taper collar, hub spacers, clutch spacer","1, 2, 1",make,4140,faces square within 0.02 mm
+Flywheel and belt guard,1,make,"S700MC steel, 8 mm rim; 3 mm steel face","5.6 kg; rolled and welded to a written procedure; sits 3 mm deep in a groove; slots 4 mm wide at most, in the face only; four M4 threads for the fan"
 Leg,2,make,"S355 tube 50 x 30 x 4 mm, 650 mm",square bolt hole below; M8 nuts welded inside
-Carrying handle,1,make,"304 stainless bar, 14 mm",ends tapped M8
-Axle caps,4 pairs,make,304 stainless,"130 QR, 135 QR, 12 x 142, 12 x 148; engraved with size"
+Carrying handle,1,make,"304 stainless bar, 14 mm",ends tapped M8; grip cranked 22 mm
+Axle caps,"4 pairs, and 4 more for XD",make,304 stainless,"130 QR, 135 QR, 12 x 142, 12 x 148; the cassette-side cap has a 20 mm bore, and for the XD carrier a skirt 1.85 mm longer"
 Control box,1,make,PC/ABS V-0,vented
 Wire tube,1,make,"6061-T6, 13 x 10 mm",52 mm long
-"Freehub Hope Pro 5 HG road, with its ratchet ring",1,buy,,17 mm axle; get the maker's drawing and load rating first. Fit is assumed
-"Retaining ring DIN 472, 47 x 1.75",1,buy,,
-"PTFE-lined bronze bush, 28 x 30 x 12",1,buy,,supports the freehub's inner end
+Sprag clutch bearing CSK40PP with keys,1,buy,,40 x 80 x 22; check its torque rating
+"Retaining rings: DIN 472 47 x 1.75, DIN 472 80 x 2.5, DIN 471 40 x 1.75",1 each,buy,,
 Needle bearing NKI 25/20,1,buy,,25 x 38 x 20
+Needle bearing NKI 20/16,1,buy,,20 x 32 x 16
+Needle bearing HK 2016 2RS,1,buy,,"20 x 26 x 16, runs on the axle; HG carrier only"
+Needle bearing HK 2012 2RS,1,buy,,"20 x 26 x 12, runs on the axle; all carriers"
+Needle cage K 20x24x13,1,buy,,SRAM carriers only; runs on the axle and in the nose
 Bearing 6005-2RS,1,buy,,25 x 47 x 12
 Bearing 16011-2RS,1,buy,,55 x 90 x 11
 Bearing 6004-2RS,2,buy,,20 x 42 x 12
-Bearing 6803-2RS,2,buy,,17 x 26 x 5; see strength estimates
+Bearing 6904-2RS,1,buy,,20 x 37 x 9
+Bearing 6008-2RS,1,buy,,40 x 68 x 15
 "Belt, Gates Poly Chain GT Carbon 8MGT-840-21",1,buy,,maker to confirm load and tension
-"Eddy current brake, 24 V DC, open centre 120 mm",1,buy,,"electromagnets only, no permanent magnets; see specification"
-"Brake force sensor, 0 to 20 N·m",1,buy,,0.5% class
-"Hall speed sensor, M8 barrel",1,buy,,
-"Infrared temperature sensor, M8 barrel, 0 to 200 degC",1,buy,,aimed at the flywheel
+"Belt, Gates Poly Chain GT Carbon 8MGT-640-12",1,buy,,maker to confirm load and tension
+"Hall-effect current sensor, 0 to 10 A, 0.5% class",1,buy,,on the brake coils' lead; for the power figure
+"Centrifugal brake rotor, three sprung shoes, made to order",1,buy,,64 mm bolt circle; touches a 100 mm drum at 5800 to 6200 rpm; 5 N·m at 6550 rpm; with the maker's certificate
+"Overspeed switch: speed relay with pulse input, set to 5800 rpm",1,buy,,puts 24 V on the brake coils; no program
+"Cooling fan, 24 V, 60 x 60 x 25 mm, ball bearings, with finger guard",1,buy,,on the guard's face
+"Thermostat switch, closes at 45 degC",1,buy,,"on the brake's back plate, in series with the fan"
+"Dowel pin 8 m6 x 20, hardened",2,buy,,leg stops under the base
+Factory calibration rig with 0.1% rotary torque transducer,1 for the workshop,buy,,measures every trainer's brake map
+Hall gear-tooth speed sensor on an M6 standoff,2,buy,,1.5 mm from the flywheel; the second one is wired only to the overspeed switch
+"Infrared temperature sensor on an M6 standoff, 0 to 200 degC",1,buy,,aimed at a black band on the copper ring
 Control board,1,buy,,pre-certified Bluetooth and ANT+ radio
-24 V 120 W power supply,1,buy,,"double insulated, IEC 62368-1 certified, external"
-Fuse holder and 6 A slow-blow fuse,1,buy,,at the power jack
-"Rubber grommet, 7.5 mm bore",2,buy,,wire tube ends
-"Self-adhesive wire clip, 125 degC",6,buy,,
+24 V 200 W power supply,1,buy,,"double insulated, IEC 62368-1 certified, external"
+Fuse holder and 10 A slow-blow fuse,1,buy,,at the power jack
+"Rubber grommet, 7.5 mm bore",3,buy,,wire tube ends and the fan's lead
+"Screw-down wire clip, 105 degC",2,buy,,
 Chain guard disc,1,buy,polycarbonate,4 mm larger in radius than the largest cog
 M12 clamping lever,2,buy,,
 "Carriage bolt M12 x 70, square neck, class 8.8",2,buy,,
 "Red reflective strip, 4.5 x 120 mm",4,buy,,marks an unseated leg
 Wall hook and storage strap,1,buy,,
 "M16x1.5 all-metal lock nut, 8 mm, with tab washer",1,buy,,"new ones each time, 90 N·m"
-Key 6 x 6 x 15,1,buy,,
+Lock nut KM4 with tab washer MB4,1,buy,,"new ones each time, 40 N·m"
+Key 6 x 6 x 36,1,buy,,
 "Levelling foot M8, 40 mm",4,buy,rubber,
 End cap for 50 x 30 x 4 tube,4,buy,PA12,
 "Pocket cap, 16 x 26 mm",1,buy,PA12,
-Screw M8x20 countersunk,14,buy,8.8,"20 N·m, thread lock"
+Screw M8x20 countersunk,22,buy,8.8,"20 N·m, thread lock"
 Screw M8x30 cap,6,buy,8.8,"20 N·m, thread lock"
-"Screw M8x20 cap, with washer",6,buy,8.8,"carrier clamps, 25 N·m, thread lock"
-Screw M8x14 cap,6,buy,8.8,"sprocket, 25 N·m, thread lock"
-Screw M6x16 cap,6,buy,8.8,"axle flange, 9 N·m, thread lock"
-Screw M6x14 cap,5,buy,8.8,"brake, 9 N·m, thread lock"
-Screw M6x60 cap,5,buy,8.8,"drum, 9 N·m"
+"Screw M8x20 cap, with washer",3,buy,8.8,"carrier clamps, 25 N·m, thread lock"
+"Screw M8x20 low head, with washer",3,buy,8.8,"carrier clamps under the sprocket, 25 N·m"
+"Screw M8x16 low head, with washer",3,buy,8.8,"flywheel stub, 25 N·m, thread lock"
+"Screw M8x16 cap, class 12.9",14,buy,12.9,"sprocket, 38 N·m, and guard, 25 N·m; thread lock"
+Screw M6x16 cap,17,buy,8.8,"axle flange, brake and flywheel, 9 N·m, thread lock"
+Screw M4x12 countersunk,2,buy,8.8,jacking block
 "Jacking screw M6x20, hexagon head",2,buy,8.8,
+Jacking screw M4x30 with lock nut,1,buy,8.8,second belt
 Screw M4x45 cap,4,buy,8.8,2 N·m
+Screw M4x30 cap,4,buy,8.8,"fan, 1.5 N·m, thread lock"
 Set screw M8x24,2,buy,8.8,thread lock
+Steel thread insert M8,9,buy,,"brake-side plate: three for the stub, six for the guard"

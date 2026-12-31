@@ -7,7 +7,7 @@ part "Pocket cap" {
   // Keeps fingers out of the jacking pocket.
   sketch lip_plan on yz(-19.5 mm) { lip = polygon([[54.9835 mm, 134.3503 mm], [64.2504 mm, 104.7677 mm], [84.2901 mm, 111.0453 mm], [75.0233 mm, 140.6278 mm]], corner: 4 mm) }
   lip = extrude(lip_plan, 1.5 mm)
-  sketch ring_plan on yz(-18 mm) { ring = polygon([[61.8946 mm, 121.3204 mm], [66.0198 mm, 108.1514 mm], [80.9065 mm, 112.8147 mm], [76.7813 mm, 125.9837 mm]], corner: 2 mm) }
+  sketch ring_plan on yz(-18 mm) { ring = polygon([[62.0854 mm, 121.3802 mm], [66.1509 mm, 108.4020 mm], [80.6558 mm, 112.9458 mm], [76.5904 mm, 125.9239 mm]], corner: 3.2 mm) }
   key = extrude(ring_plan, 4 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

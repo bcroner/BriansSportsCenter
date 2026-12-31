@@ -1,23 +1,44 @@
 check,load,safety factor,needed,result,basis
-"Axle, hard sprint","2710 N down and 2450 N back at the right dropout, chain pull 3000 N",2.15,2,estimated pass,"simulated, 800 MPa yield"
-"Axle, jumping on","3330 N down, 500 N sideways",1.91,1.5,estimated pass,simulated
-"Freehub drive joint, sleeve splines","316 N·m, a 3000 N chain pull on a 52 tooth cog",9.26,2,estimated pass,simulated; sharp corners not resolved
-"Freehub drive joint, spline contact",632 N·m,3.2,1,estimate,"by hand, 231 MPa bearing against 750 MPa yield"
-"Belt carrier, cassette side","2300 N, half of the belt pull at 411 N·m",5.91,2,estimated pass,simulated
-"Belt carrier, brake side",2300 N,5.92,2,estimated pass,simulated
-"Carrier clamp screws, slipping",2300 N each side,3.3,1.5,estimate,by hand; the jacking screw also holds it
-"Side plate, cassette side, rocking","6900 N down, 200 N sideways",3.46,2,estimated pass,simulated; moves 1.90 mm against 2 mm allowed. Failed at 2.13 mm until the foot block was made taller
-"Side plate, brake side, rocking","6900 N down, 200 N sideways",3.15,2,estimated pass,simulated; moves 1.85 mm against 2 mm allowed
+Drive torque used for every drive check,"470 N·m at the cassette: a 115 kg rider standing with 1.5 times body weight on a 170 mm crank, 32 tooth ring, 52 tooth cog. Belts are checked at 1.3 times that, joints at 2 times",,,basis,the earlier 316 N·m only suited a 78 kg rider
+"Axle, hard sprint","2710 N down and 4286 N back at the right dropout, 6129 N at the carrier bearing",3.41,2,estimated pass,"simulated, 800 MPa yield. Failed at 1.82 and 1.74 with a 17 mm axle end; the end is now 20 mm"
+"Axle, jumping on","3330 N down, 500 N sideways",2.97,1.5,estimated pass,simulated
+Sleeve splines,470 N·m,6.08,2,estimated pass,simulated; sharp corners not resolved
+"Sleeve splines, contact",940 N·m,3.1,1,estimate,"by hand, 244 MPa bearing against 750 MPa yield"
+"Cassette carrier, Shimano HG",470 N·m with 4450 N of chain on the smallest cog,2.87,2,estimated pass,simulated; cassette splines and lockring thread not drawn
+"Cassette carrier, SRAM XDR, largest cog",470 N·m and 4450 N of chain at the spline ring,2.92,2,estimated pass,"simulated, on a copy of the design. Every XDR size outboard of the 40 mm shoulder is assumed"
+"Cassette carrier, SRAM XDR, smallest cog","4450 N of chain on the nose, 91 N·m",3.66,2,estimated pass,"simulated, on a copy. With the nose carrying nothing on its outer bearing it read 4.22"
+"Cassette carrier, SRAM XD, largest cog",470 N·m and 4450 N of chain at the spline ring,2.88,2,estimated pass,"simulated, on a copy. Every XD size outboard of the 40 mm shoulder is assumed"
+"Cassette carrier, SRAM XD, smallest cog","4450 N of chain on the nose, 91 N·m",3.93,2,estimated pass,"simulated, on a copy. With the nose carrying nothing on its outer bearing it read 4.09"
+"SRAM carriers, 1.5 mm wall of the nose over its needle rollers",5.0 kN roller load,not known,1.5,NOT SHOWN,"rolling contact in a thin hardened wall is not in the stress test. If SRAM's drawing gives a nose under 27 mm across, this bearing does not fit"
+"Belt carrier, cassette side",3016 N: its share of both belts at 611 N·m,4.2,2,estimated pass,simulated
+"Belt carrier, brake side",6454 N: its share of both belts at 611 N·m,2.4,2,estimated pass,"simulated, in 7075-T6 with ribs and a 1 mm root radius, resting on the plate's inner face. Its clamp screws moved outward so a key can reach them; in 6061-T6 that read 1.31, a FAIL, so the material was changed"
+"Carrier clamp screws, slipping",3016 N and 6454 N,2.2,1.5,estimate,"by hand, brake side; the jacking screw also holds it"
+"Side plate, cassette side, rocking","6900 N down, 200 N sideways",3.5,2,estimated pass,simulated; moves 1.84 mm against 2 mm allowed
+"Side plate, brake side, rocking","6900 N down, 200 N sideways",2.67,2,estimated pass,simulated; moves 1.84 mm against 2 mm allowed
+"Side plate ear, second belt","2690 N at the flywheel stub, 22 mm off the plate, plus twice the weight on it",5.14,2,estimated pass,"simulated; moves 0.05 mm against 0.5 mm allowed, with stiffness counted at 60% because the spacer and tie bars are taken as fixed. Failed at 0.54, 0.51 and 0.62 mm until two edge spacers and two tie bars were added"
+Flywheel stub,2690 N of belt pull and twice the flywheel weight,13,2,estimated pass,simulated
+"Flywheel stub, flywheel wobbling on a failed bearing",490 MPa at its root,1.5,1.5,estimate,"by hand, very rough"
 "Base plate, rocking","2140 N down, 400 N sideways, 250 N·m",2.76,2,estimated pass,simulated
-"Leg, everything on one side",1930 N at one foot,1.68,1.5,estimated pass,simulated
-"Tipping sideways, legs open",250 N·m and 400 N at the axle with 2140 N down,1.9,1.5,estimate,by hand
-Toothed belt,"3590 N at 411 N·m, 7.3 teeth in mesh",not known,1.3,NOT SHOWN,the belt maker must confirm this size and its tension
-"Sprocket bolts, slipping",632 N·m,0.97,1,JUST SHORT,"by hand; the bolts then carry it in shear at 72 MPa, a small stress for them"
+"Leg, everything on one side",1940 N at one foot,1.67,1.5,estimated pass,simulated
+"Tipping sideways, legs open",250 N·m and 400 N at the axle with 2140 N down,1.9,1.5,estimate,"by hand; toward the flywheel side, which is the worse one"
+"Tipping when stored, legs on their stop pins",its own 36.5 kg on a slope,tips at about 17 degrees,15 degrees,estimate,"by hand, from the model's part weights taken at the middle of each part, so good to 2 or 3 degrees. With the legs parallel, as before, it read about 2 degrees by the same method"
+"First toothed belt, 8MGT-840-21","5330 N at 611 N·m, 7.4 teeth in mesh",not known,1.3,NOT SHOWN,"the belt maker must confirm this size, width and tension"
+"Second toothed belt, 8MGT-640-12","2095 N at 611 N·m, 9.1 teeth in mesh",not known,1.3,NOT SHOWN,"the belt maker must confirm this size, width and tension"
+"Sprocket bolts, slipping",940 N·m on eight M8 class 12.9 screws at 43 mm radius,1.48,1,estimate,"by hand, friction 0.15 on clean dry faces; was 0.97 with six class 8.8 screws"
+"Flywheel screws, slipping",90 N·m on six M6 screws,2.4,1,estimate,by hand
+Shaft key 6 x 6 x 36,230 N·m at the middle shaft,1.7,1.5,estimate,"by hand, 213 MPa bearing"
+One-way clutch CSK40PP,149 N·m at 1.3 times peak,2.2,1.5,estimate,by hand; its 325 N·m rating is from memory and must be checked against the maker's sheet
 Wide wheel bearing 16011,8.5 kN,1.65,1.5,estimate,"by hand, static rating about 14 kN"
-Shaft bearings 6004,2.3 kN,2.2,1.5,estimate,by hand
-Freehub outer bearing 6803,1.6 kN,0.8,1,BELOW TARGET,"by hand, static rating about 1.3 kN; the freehub maker must confirm or fit a stronger one"
-Flywheel key and lock nut,100 N·m,2.6,1.5,estimate,by hand; key alone 1.2
-"Drum, holding a loose flywheel at 2600 rpm","273 J, the most of its 1240 J that could throw it sideways",1.6,1.5,estimate,"by hand, very rough. 3 mm mild steel failed at 0.7 and 2000 rpm"
-"Drum, same at 3000 rpm",364 J of 1650 J,1.2,1,estimate,"by hand, very rough"
-Flywheel rim stress at 3000 rpm,8 MPa,over 20,5,estimate,by hand
-Not checked,"fatigue life, welds, handle, dropping it, belt tooth strength, the bought freehub and its ratchet",,,,
+Cassette carrier needle bearing HK 2016,8.0 kN at 1.3 times peak,2.1,1.5,estimate,"by hand, static rating about 17 kN, from memory. Replaces the 6803 that read 0.8"
+Cassette carrier inner needle bearing HK 2012 (all three carriers),"3.8 kN at 1.3 times peak, chain on the largest cog",2.4,1.5,estimate,"by hand, static rating about 9 kN, from memory"
+"SRAM carriers, outer needle cage K 20x24x13","6.4 kN at 1.3 times peak, chain on the smallest cog",2.0,1.5,estimate,"by hand, static rating about 13 kN, from memory; it must be checked against the maker's sheet"
+"Middle shaft bearing 6004, cassette side",3.0 kN,1.66,1.5,estimate,by hand
+"Middle shaft needle bearing NKI 20/16, brake side",6.5 kN,3.1,1.5,estimate,"by hand, static rating about 20 kN, from memory"
+Flywheel hub bearing 6004 under the belt,2.5 kN,2.0,1.5,estimate,"by hand; a 6904 here read 1.46, so it was made larger"
+"Guard rim alone, holding the whole flywheel loose at 6550 rpm (79 km/h)",about 1000 J of its 4450 J thrown sideways,1.55,1.5,estimate,"by hand, very rough, same method as before, for an 8 mm rim of S700MC at its least tensile strength of 750 MPa. 6550 rpm is where the shoe brake takes 3.4 kW, which no rider can give. The stub, the lock nut and the overspeed drum are not counted here. It does not cover a flywheel that whirls round inside the guard, which can push far harder. Needs a burst test"
+"Guard rim alone, a third of the flywheel's rim breaking away at 6550 rpm",about 800 J,1.9,1.5,estimate,"by hand, very rough"
+Guard held on the plate against that blow,"about 100 kN sideways, taken as 1000 J over 20 mm of give",3.7,1.5,estimate,"by hand, very rough: the rim bears on a 3 mm groove wall over a third of its length. Six M8 class 12.9 screws take the tilt, about 19 kN on two or three of them; the pull-out of their thread inserts is NOT SHOWN"
+Flywheel kept on its hub and stub (counted separately),lock nut and tab washer on a fixed stub; the overspeed drum stands in front of the flywheel,not counted,,not relied on,a second barrier only
+Overspeed shoe brake,"5 N·m at 6550 rpm, which is 3.4 kW; first touch at 5800 to 6200 rpm",not known,,NOT SHOWN,"a made-to-order part; its maker must set and certify it, and every trainer must be spun up to check it. Its drum heats about 20 K a second at full effect, so it is a limit, not a brake to ride against"
+Flywheel rim stress at 6550 rpm,34 MPa,10.5,5,estimate,by hand
+Not checked,"fatigue life, welds, handle, dropping it, belt tooth strength, the clutch and its keys, thread inserts in the plate, the copper ring's bond when hot, the guard's welds in S700MC, the shoe brake's wear and fade, the fan's screws",,,,

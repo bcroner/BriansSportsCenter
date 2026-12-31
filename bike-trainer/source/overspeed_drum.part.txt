@@ -1,0 +1,13 @@
+partdown 3
+part "Overspeed brake drum" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then mill as "Turned, key milled, bore of the skirt ground"
+  // The shoes rub inside this drum. It is clamped on the fixed stub by the lock nut and keyed to the stub's flat.
+  // why: it also stands in the way of the flywheel sliding off its hub.
+  sketch half on xy { half = polygon([[87 mm, 10.05 mm], [91.5 mm, 10.05 mm], [91.5 mm, 55 mm], [77.5 mm, 55 mm], [77.5 mm, 50 mm], [89 mm, 50 mm], [89 mm, 12.5 mm], [87 mm, 12.5 mm]]) }
+  drum = revolve(half, axis: x)
+  sketch key_plan on yz(87 mm) { key = rect(1.4 mm, 8 mm, center: [9.35 mm, 0]) }
+  key = extrude(key_plan, 4.5 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

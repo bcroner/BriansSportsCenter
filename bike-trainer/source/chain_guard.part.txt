@@ -4,8 +4,9 @@ part "Chain guard disc" {
   color "#d7e3e6"
   bought
   designation "Clip-on spoke protector disc, 4 mm larger in radius than your largest cog; 152 mm across for the 34 tooth cog shown"
+  param inner: length = 17.6 mm in 17..20 mm "Bore radius"
   // why: its rim leaves only 5 mm to the case, too little for a 5.5 mm chain to drop in and jam.
-  sketch half on xy { half = polygon([[-26.5 mm, 17.6 mm], [-25.1 mm, 17.6 mm], [-25.1 mm, 52 mm], [-23 mm, 60 mm], [-23 mm, 76 mm], [-24.2 mm, 76 mm], [-24.2 mm, 60.4 mm], [-26.5 mm, 52 mm]]) }
+  sketch half on xy { half = polygon([[-26.5 mm, inner], [-25.1 mm, inner], [-25.1 mm, 52 mm], [-23 mm, 60 mm], [-23 mm, 76 mm], [-24.2 mm, 76 mm], [-24.2 mm, 60.4 mm], [-26.5 mm, 52 mm]]) }
   disc = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

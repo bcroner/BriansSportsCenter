@@ -1,22 +1,32 @@
 partdown 3
-part "Flywheel drum guard" {
-  material "S355 sheet steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+part "Flywheel and belt guard" {
+  material "S700MC steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 700 MPa)
   color "#efeae0"
-  made by laser then bend then weld then coat as "Laser slotted, rolled and welded, powder coated"
-  // why: 5 mm steel, set into a groove in the plate, meant to hold the flywheel inside if it ever comes loose.
-  // Slots are 4 mm wide, too narrow for a finger. Air enters the face and leaves round the rim.
-  sketch half on xy { half = polygon([[32 mm, 110 mm], [88.5 mm, 110 mm], [88.5 mm, 0], [93.5 mm, 0], [93.5 mm, 115 mm], [32 mm, 115 mm]], corner: [0, 2 mm, 0, 0, 5 mm, 0]) }
-  shell = revolve(half, axis: x)
-  sketch face_slots on yz { outer = spin(slot(from: [62 mm, 0], to: [92 mm, 12 mm], width: 4 mm), count: 34)
-    inner = spin(slot(from: [28 mm, 0], to: [50 mm, 8 mm], width: 4 mm), count: 18) }
-  vents = cut(face_slots)
-  sketch rim_slots on yz(80 mm) { slots = spin(rect(8 mm, 4 mm, center: [112.5 mm, 0]), count: 36) }
-  rim_vents = cut(rim_slots, depth: 38 mm)
-  // Posts outside the shell let the long screws clamp it without bending it.
-  let post_at = [[60.000 mm, 103.923 mm], [-60.000 mm, 103.923 mm], [-120.000 mm, 0.000 mm], [-60.000 mm, -103.923 mm], [84.853 mm, -84.853 mm]]
-  sketch post_plan on yz(34 mm) { posts = repeat(circle(d: 13 mm), at: post_at) }
-  posts = extrude(post_plan, 50 mm)
-  screws = hole(posts.right, at: post_at, d: 6.6 mm)
-  frame screw_seats = axis(screws, at: posts.right)
-  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  made by laser then bend then weld then coat as "Laser cut, rolled and welded, powder coated"
+  // why: an 8 mm rim of S700MC steel set 3 mm into a groove in the plate, meant to hold a flywheel that has come loose at its highest speed.
+  // rough: that is a hand estimate only. A guard like this has to be proven by a burst test.
+  sketch rim_plan on yz(31 mm) { rim = path([113.5001 mm, 344.8830 mm], line([-3.7013 mm, 243.2057 mm]), arc([79.7531 mm, 98.6585 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([226.4089 mm, 149.3191 mm]), arc([113.5001 mm, 344.8830 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.7425 mm, 338.8401 mm], line([1.5412 mm, 237.1628 mm]), arc([77.1411 mm, 106.2200 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7969 mm, 156.8807 mm]), arc([118.7425 mm, 338.8401 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  rim = extrude(rim_plan, 71 mm)
+  sketch face_plan on yz(102 mm) { face = path([113.5001 mm, 344.8830 mm], line([-3.7013 mm, 243.2057 mm]), arc([79.7531 mm, 98.6585 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([226.4089 mm, 149.3191 mm]), arc([113.5001 mm, 344.8830 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  face = extrude(face_plan, 3 mm)
+  // Slots are 4 mm wide, too narrow for a finger. There are none in the rim.
+  sketch slot_plan on yz(105 mm) {
+    outer = move(spin(slot(from: [66 mm, 0], to: [94 mm, 10 mm], width: 4 mm), count: 30), by: [188.8606 mm, 258.0165 mm])
+    inner = move(spin(slot(from: [30 mm, 0], to: [52 mm, 8 mm], width: 4 mm), count: 14), by: [188.8606 mm, 258.0165 mm])
+    small = move(spin(slot(from: [50 mm, 0], to: [66 mm, 6 mm], width: 4 mm), count: 14), by: [52.0 mm, 179.0 mm])
+  }
+  vents = cut(slot_plan, depth: 3 mm)
+  // Tabs outside the rim take six M8 screws.
+  sketch tab_plan on yz(34 mm) { tabs = repeat(circle(r: 11 mm), at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]]) - path([116.1213 mm, 341.8616 mm], line([-1.0800 mm, 240.1842 mm]), arc([78.4471 mm, 102.4392 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.1029 mm, 153.0999 mm]), arc([116.1213 mm, 341.8616 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  tabs = extrude(tab_plan, 6 mm)
+  screws = hole(tabs.right, at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]], d: 9 mm)
+  frame screw_seats = axis(screws, at: tabs.right)
+  // The fan blows in through the slots under it.
+  fan_taps = hole(face.right, at: [[258.6330 mm, 327.1671 mm], [283.6330 mm, 283.8659 mm], [215.3317 mm, 302.1671 mm], [240.3317 mm, 258.8659 mm]], thread: "M4")
+  frame fan_seat = place(origin: [105 mm, 249.4824 mm, 293.0165 mm], z: [1, 0, 0], x: [0, 0.866025, 0.500000])
+  // The fan's lead comes in here, close to the plate and clear of the flywheel's plane. Fit a grommet.
+  frame lead = place(origin: [42 mm, 113.6544 mm, 347.6437 mm], z: [0, -0.642788, 0.766044], x: [1, 0, 0])
+  sketch lead_plan on lead { lead_hole = circle(d: 8 mm) }
+  lead_hole = cut(lead_plan, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

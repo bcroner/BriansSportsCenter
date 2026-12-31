@@ -6,40 +6,58 @@ part "Side plate, brake side" {
   or made by laser then machine
   // The outline covers the whole belt, so the two plates are also its guard.
   let body = formula(is: path([-80 mm, 57 mm], line([167 mm, 57 mm]), line([167.000 mm, 200.000 mm]), line([133.789 mm, 402.588 mm]), arc([126.069 mm, 413.817 mm], center: [118 mm, 400 mm], way: ccw), line([62.027 mm, 451.215 mm]), arc([-121.560 mm, 326.235 mm], center: [0, 345 mm], way: ccw)))
-  sketch plan on yz(24 mm) { outline = body() }
+  sketch plan on yz(24 mm) {
+    // why: the ear is the back wall of the flywheel guard.
+    outline = body() + circle(r: 126 mm, center: [188.8606 mm, 258.0165 mm]) + repeat(circle(r: 12 mm), at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm]])
+  }
   plate = extrude(plan, 10 mm)
   // The fixed axle is a close fit here, and its flange is screwed on outside.
   sketch axle_plan on yz { bore = circle(d: 28 mm, center: [0, 345 mm]) }
   axle_bore = cut(axle_plan)
   axle_screws = hole(plate.right, at: ring(center: [0, 345 mm], d: 46 mm, count: 6, start: 30 deg), thread: "M6")
   frame axle_screw_seats = axis(axle_screws, at: plate.right)
-  // Long screws hold the flywheel drum.
-  drum_screws = hole(plate.right, at: [[112.0000 mm, 282.9230 mm], [-8.0000 mm, 282.9230 mm], [-68.0000 mm, 179.0000 mm], [-8.0000 mm, 75.0770 mm], [136.8528 mm, 94.1472 mm]], thread: "M6")
-  // The bought brake is held by five screws, between its arms.
-  brake_screws = hole(plate.right, at: [[114.7697 mm, 199.3951 mm], [52.0000 mm, 245.0000 mm], [-10.7697 mm, 199.3951 mm], [13.2062 mm, 125.6049 mm], [90.7938 mm, 125.6049 mm]], thread: "M6")
-  // Speed and heat sensors look at the flywheel through these.
-  sensor_holes = hole(plate.right, at: [[106.0762 mm, 253.4296 mm], [-2.0762 mm, 253.4296 mm]], thread: "M8")
-  frame sensors = axis(sensor_holes, at: plate.right)
+  // The flywheel's fixed stub passes through this slot and slides along it to tighten the second belt.
+  sketch stub_plan on yz(34 mm) { way = slot(from: [185.3965 mm, 256.0165 mm], to: [192.3247 mm, 260.0165 mm], width: 25 mm) }
+  stub_way = cut(stub_plan)
+  // Three screws from inside clamp the stub's flange. Fit steel thread inserts here.
+  flange_taps = hole(plate.right, at: [[177.2319 mm, 289.9660 mm], [222.3441 mm, 252.1125 mm], [177.2319 mm, 226.0670 mm]], thread: "M8")
+  frame flange_seats = axis(flange_taps, at: plate.left)
+  // The block for the belt's jacking screw.
+  block_taps = hole(plate.right, at: [[164.0773 mm, 252.9292 mm], [172.0633 mm, 239.0972 mm]], thread: "M4")
+  // The brake's screws come through from inside.
+  yoke_holes = hole(plate.right, at: [[216.2222 mm, 182.8411 mm], [255.9542 mm, 214.4454 mm], [267.8757 mm, 270.5313 mm], [239.2062 mm, 320.1882 mm], [184.6737 mm, 337.9069 mm]], d: 6.6 mm)
+  speed_tap = hole(plate.right, at: [154.1277 mm, 293.9835 mm], thread: "M6")
+  frame speed_seat = axis(speed_tap, at: plate.right)
+  heat_tap = hole(plate.right, at: [116.3560 mm, 291.8260 mm], thread: "M6")
+  frame heat_seat = axis(heat_tap, at: plate.right)
+  guard_taps = hole(plate.right, at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]], thread: "M8")
+  // A second, separate speed sensor for the overspeed switch.
+  speed_tap_b = hole(plate.right, at: [202.6425 mm, 209.9534 mm], thread: "M6")
+  frame speed_seat_b = axis(speed_tap_b, at: plate.right)
+  clip_taps = hole(plate.right, at: [[88.8606 mm, 258.0165 mm], [138.6631 mm, 194.2810 mm]], thread: "M4")
+  frame clip_seats = axis(clip_taps, at: plate.right)
   // Room for the bike's own brake caliper, which hangs beside the axle.
   sketch caliper_plan on yz(34 mm) {
     zone = circle(r: 114 mm, center: [0, 345 mm]) & rect(79 mm, 130 mm, center: [-74.5 mm, 345 mm])
   }
   caliper_room = cut(caliper_plan, depth: 4 mm)
-  // The steel drum sits in this groove, so its screws do not have to hold it sideways.
-  sketch drum_plan on yz(34 mm) { ring = circle(r: 115.2 mm, center: [52.0 mm, 179.0 mm]) - circle(r: 109.8 mm, center: [52.0 mm, 179.0 mm]) }
-  drum_groove = cut(drum_plan, depth: 2.1 mm)
+  // why: the steel guard sits in this groove, so its screws do not have to hold it sideways.
+  sketch guard_plan on yz(34 mm) { ring = path([113.3690 mm, 345.0341 mm], line([-3.8323 mm, 243.3568 mm]), arc([79.8184 mm, 98.4694 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([226.4742 mm, 149.1301 mm]), arc([113.3690 mm, 345.0341 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.8736 mm, 338.6890 mm], line([1.6723 mm, 237.0117 mm]), arc([77.0758 mm, 106.4090 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7316 mm, 157.0697 mm]), arc([118.8736 mm, 338.6890 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  guard_groove = cut(guard_plan, depth: 3 mm)
   // The shaft's bearing carrier slides in this window to tighten the belt.
   sketch window_plan on yz(34 mm) { window = polygon([[18.9303 mm, 200.6023 mm], [38.8092 mm, 137.1430 mm], [86.7138 mm, 152.1492 mm], [66.8350 mm, 215.6085 mm]], corner: 6 mm) }
   window = cut(window_plan)
+  // The window's inner edge is broken, to clear the rounded root of the carrier's block.
+  window_ease = chamfer(edges(near: [24 mm, 77.148 mm, 182.686 mm]) + edges(near: [24 mm, 29.243 mm, 167.680 mm]) + edges(near: [24 mm, 42.883 mm, 208.105 mm]) + edges(near: [24 mm, 62.761 mm, 144.646 mm]), 1.3 mm)
   // Slots for the three clamp screws.
   sketch clamp_plan on yz(34 mm) {
-    s0 = slot(from: [94.5745 mm, 163.5189 mm], to: [96.0691 mm, 158.7475 mm], width: 9 mm)
-    s1 = slot(from: [25.8667 mm, 141.9960 mm], to: [27.3613 mm, 137.2246 mm], width: 9 mm)
-    s2 = slot(from: [37.8008 mm, 224.3281 mm], to: [39.2955 mm, 219.5567 mm], width: 9 mm)
+    s0 = slot(from: [106.0258 mm, 167.1061 mm], to: [107.5204 mm, 162.3347 mm], width: 9 mm)
+    s1 = slot(from: [14.4154 mm, 138.4088 mm], to: [15.9100 mm, 133.6374 mm], width: 9 mm)
+    s2 = slot(from: [101.7028 mm, 207.6685 mm], to: [103.1974 mm, 202.8971 mm], width: 9 mm)
   }
   clamp_slots = cut(clamp_plan)
   // The jacking screw's head sits in this pocket and pulls the carrier away from the wheel.
-  sketch pocket_plan on yz(34 mm) { pocket = polygon([[58.1166 mm, 132.7119 mm], [65.8887 mm, 107.9008 mm], [81.1571 mm, 112.6836 mm], [73.3850 mm, 137.4948 mm]], corner: 3 mm) }
+  sketch pocket_plan on yz(34 mm) { pocket = polygon([[58.1166 mm, 132.7119 mm], [65.8887 mm, 107.9008 mm], [81.1571 mm, 112.6836 mm], [73.3850 mm, 137.4948 mm]], corner: 1.5 mm) }
   pocket = cut(pocket_plan)
   frame jack = place(origin: [29 mm, 65.7508 mm, 135.1033 mm], z: [0, 0.298930, -0.954275], x: [0, 0.954275, 0.298930])
   sketch jack_plan on jack { hole = circle(d: 6.6 mm) }
@@ -52,9 +70,9 @@ part "Side plate, brake side" {
   }
   cover_groove = cut(groove_plan, depth: 2 mm)
   // Flush screws into the spacers and the foot block. Nothing stands proud beside the largest cog.
-  screw_holes = hole(plate.right, at: [[-65 mm, 226 mm], [138 mm, 272 mm], [118 mm, 400 mm], [-55 mm, 78 mm], [10 mm, 87 mm], [75 mm, 87 mm], [135 mm, 78 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
+  screw_holes = hole(plate.right, at: [[-65 mm, 226 mm], [138 mm, 272 mm], [118 mm, 400 mm], [-55 mm, 78 mm], [10 mm, 87 mm], [75 mm, 87 mm], [135 mm, 78 mm], [150 mm, 215 mm], [130 mm, 300 mm], [192 mm, 178 mm], [267.1 mm, 241.4 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
   frame screw_seats = axis(screw_holes, at: plate.right)
   // Wires cross the case inside a fixed tube, between two arms of the brake and clear of the belt.
-  wire_way = hole(plate.right, at: [114.8983 mm, 109.1444 mm], d: 13.1 mm)
+  wire_way = hole(plate.right, at: [152.0000 mm, 158.0000 mm], d: 13.1 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

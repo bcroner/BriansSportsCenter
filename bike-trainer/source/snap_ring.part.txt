@@ -1,0 +1,13 @@
+partdown 3
+part "Retaining ring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#8a8f94"
+  bought
+  param inner: length = 37 mm "Inside diameter"
+  param outer: length = 47 mm "Outside diameter"
+  param thick: length = 1.75 mm "Thickness"
+  designation "Retaining ring, {inner:mm} x {outer:mm} x {thick:mm} mm: DIN 471 for a 40 mm shaft or DIN 472 for an 80 mm bore"
+  sketch plan on yz { outline = circle(d: outer) - circle(d: inner) - rect(8 mm, outer, center: [0, outer / 2]) }
+  ring = extrude(plan, thick)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,12 +1,12 @@
 partdown 3
-part "Flywheel lock nut and tab washer" {
+part "Shaft lock nut and tab washer" {
   material "4140 steel"
   color "#8a8f94"
   bought
   designation "M16x1.5 all-metal lock nut, 8 mm high, class 8, with internal-tab washer"
-  sketch washer_plan on yz(74.5 mm) { washer = circle(d: 34 mm) - circle(d: 16.1 mm) }
+  sketch washer_plan on yz(84 mm) { washer = circle(d: 34 mm) - circle(d: 16.1 mm) }
   washer = extrude(washer_plan, 1 mm)
-  sketch plan on yz(75.5 mm) { outline = ngon(6, across: 24 mm) - circle(d: 16 mm) }
+  sketch plan on yz(85 mm) { outline = ngon(6, across: 24 mm) - circle(d: 16 mm) }
   nut = extrude(plan, 8 mm)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

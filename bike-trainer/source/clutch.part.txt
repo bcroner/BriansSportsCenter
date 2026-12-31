@@ -1,0 +1,14 @@
+partdown 3
+part "One-way clutch" {
+  material "52100 steel" (density: 7810 kg/m3)
+  color "#b9bdc1"
+  bought
+  designation "Sprag clutch bearing CSK40PP, 40 x 80 x 22 mm, keyways inside and outside, with keys"
+  // rough: a bought part; sprags and balls are not drawn.
+  sketch plan on yz(59 mm) { inner = circle(d: 51 mm) - circle(d: 40 mm)
+    outer = circle(d: 80 mm) - circle(d: 69 mm) }
+  rings = extrude(plan, 22 mm)
+  sketch seal_plan on yz(59.6 mm) { seal = circle(d: 72 mm) - circle(d: 48 mm) }
+  seals = extrude(seal_plan, 20.8 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

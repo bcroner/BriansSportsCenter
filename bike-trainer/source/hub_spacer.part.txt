@@ -1,0 +1,11 @@
+partdown 3
+part "Hub bearing spacer" {
+  material "4140 steel"
+  color "#8a8f94"
+  made by turn
+  // why: the long one keeps the two bearings' inner rings apart; the short one keeps the nut clear of the outer ring.
+  param long: length = 22 mm in 2..25 mm "Length"
+  sketch plan on yz { ring = circle(d: 25 mm) - circle(d: 20.1 mm) }
+  ring = extrude(plan, long)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

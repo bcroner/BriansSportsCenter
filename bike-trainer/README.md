@@ -1,34 +1,35 @@
 # Smart bike trainer
 
-> **Do not build or use this yet.** The faults from its safety check have been redesigned, but nobody has reviewed those changes, and some bought parts are not proven strong enough (see below). Nothing here has been built. A qualified engineer must review the design, and a sample must pass its proof, overspeed and heat tests, before anyone rides it.
+> **Do not build or use this yet.** A new safety check of this version is running, and several safety-critical figures are rough hand estimates or depend on bought parts that are not proven (see below). Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
 
-The bike's rear wheel comes off and the frame clamps to the trainer, which drives a toothed belt, a flywheel and an electric brake.
+The bike's rear wheel comes off and the frame clamps to the trainer, which drives two toothed belt stages, a flywheel and an electromagnetic brake.
 
-- **Fits:** 12x142 and 12x148 thru-axles, 130 and 135 mm quick releases. In the models it clears the frame and brake caliper of our three size M bikes by at least 5.5 mm. Other sizes and bikes have not been checked.
-- **Limit:** 160 kg for rider and bike together, estimated only
-- **Weight:** 31 kg with the cassette
-- **Performance targets, not results:** 250 W continuous, hills to 10%, coasting feel of about 5 kg
+- **Fits:** 12x142 and 12x148 thru-axles, 130 and 135 mm quick releases. Swappable cassette carriers for HG, XDR and XD (not Micro Spline). In the models it clears the frame and brake caliper of our three size M bikes by at least 5.5 mm; other sizes and bikes are unchecked.
+- **Limits:** rider 115 kg (drive); rider and bike together 160 kg (frame). Estimated only.
+- **Weight:** 36.5 kg
 - **Games and apps:** the control board must provide the Bluetooth Fitness Machine Service and ANT+, which Zwift and `../game` use. No firmware has been written.
+
+## Ride targets, set against the KICKR CORE's published figures
+
+| | KICKR CORE | This design | Basis |
+|---|---|---|---|
+| Hills | 16% | 16% | rough estimate, could be off by 2x either way |
+| Peak power | 1800 W | about 4100 W | rough estimate |
+| Coasting feel | 5.4 kg flywheel | 4.0 kg flywheel at 10.4:1, like about 18 kg at the tyre | calculated |
+| Accuracy | within 2% | not shown | a calibrated brake map is specified; no firmware |
+| Continuous power | not published | about 300 W on a slow steep climb, 500 W at speed | estimates |
 
 ## Strength estimates
 
-| Check | Estimate | Target |
-|---|---|---|
-| Axle, hard sprint | 2.15 | 2.0 |
-| Axle, jumping on | 1.91 | 1.5 |
-| Freehub joint | 9.26 | 2.0 |
-| Belt carriers | 5.91 | 2.0 |
-| Cassette-side plate, rocking | 3.46, moves 1.90 mm | 2.0, 2 mm |
-| Brake-side plate, rocking | 3.15, moves 1.85 mm | 2.0, 2 mm |
-| Base plate, rocking | 2.76 | 2.0 |
-| Leg, all the weight on one side | 1.68 | 1.5 |
+All 12 simulated tests are estimated passes (`strength_estimates.csv`). The closest are the leg with all the weight on one side (1.67 against 1.5) and the side plates' stiffness (1.84 mm against 2 mm allowed).
 
-**Short of target or unproven**
+**Rough or unproven**
 
-- The belt's maker must confirm it carries 411 N·m at the cassette, and its tension.
-- The bought freehub's outer bearing is below target in the hardest starts, about 0.8 against 1.0 by hand calculation.
-- The sprocket bolts just miss on grip alone (0.97 against 1.0), and then carry the load in shear.
-- Heat, fatigue, welds, the handle, drops and a burst flywheel have not been tested. The drum's strength against a loose flywheel is a rough hand estimate.
+- Holding a loose flywheel at the 79 km/h cap: 1.55 against 1.5, by a very rough hand estimate. It needs a burst test.
+- The overspeed brake is a made-to-order part whose maker must certify it.
+- Both belts need their maker's confirmation.
+- Cassette carrier dimensions are assumed and must be checked against the makers' drawings. Their splines and threads are not drawn.
+- Heat, fatigue, welds and drops are untested.
 
 ## Files
 

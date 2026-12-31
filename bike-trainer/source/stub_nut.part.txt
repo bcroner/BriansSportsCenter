@@ -1,0 +1,12 @@
+partdown 3
+part "Stub lock nut and tab washer" {
+  material "4140 steel"
+  color "#8a8f94"
+  bought
+  designation "Bearing lock nut KM4, M20x1, with tab washer MB4"
+  sketch washer_plan on yz(91.5 mm) { washer = circle(d: 36 mm) - circle(d: 20.1 mm) }
+  washer = extrude(washer_plan, 1 mm)
+  sketch plan on yz(92.5 mm) { outline = circle(d: 32 mm) - circle(d: 20 mm) - spin(rect(5 mm, 4 mm, center: [15 mm, 0]), count: 4) }
+  nut = extrude(plan, 6 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

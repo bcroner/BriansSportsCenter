@@ -1,0 +1,10 @@
+partdown 3
+part "Shaft key" {
+  material "C45 steel" (density: 7850 kg/m3)
+  color "#9ea3a7"
+  bought
+  designation "Parallel key DIN 6885 A, 6 x 6 x 36 mm"
+  sketch plan on xy(6.5 mm) { key = rect(36 mm, 6 mm, center: [60 mm, 0], corner: 2.9 mm) }
+  key = extrude(plan, 6 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

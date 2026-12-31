@@ -1,16 +1,15 @@
 partdown 3
 part "Flywheel" {
-  material "1018 steel"
+  material "S355 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
   color "#b3541e"
-  made by turn then coat as "Turned, balanced and painted, copper plate on the brake side"
-  param r_out: length = 100 mm in 90..100 mm "Outside radius"
-  // The lock nut and its tab washer sit in the middle recess, below the outer face.
-  sketch half on xy { half = polygon([[57 mm, 10 mm], [57 mm, 30 mm], [55.5 mm, 30 mm], [55.5 mm, r_out], [84 mm, r_out], [84 mm, 21 mm], [74.5 mm, 21 mm], [74.5 mm, 10 mm]], corner: [0, 0, 0, 1.5 mm, 1.5 mm, 0, 0, 0]) }
+  made by turn then drill then coat as "Turned, balanced to G6.3 at 6550 rpm, painted"
+  param r_out: length = 95 mm in 85..95 mm "Outside radius"
+  // why: the rim is 19 mm wide, the least that still gives the coasting feel. A lighter rim stores less energy at any speed.
+  sketch half on xy { half = polygon([[67 mm, 24.05 mm], [75 mm, 24.05 mm], [75 mm, 62 mm], [82 mm, 62 mm], [82 mm, r_out], [63 mm, r_out], [63 mm, 62 mm], [67 mm, 62 mm]], corner: [0, 0, 0, 0, 1.5 mm, 1.5 mm, 0, 0]) }
   wheel = revolve(half, axis: x)
-  sketch key_plan on yz { slot = rect(6 mm, 6 mm, center: [0, 10 mm]) }
-  key_way = cut(key_plan)
-  // Fins of a dished face pump air out through the drum's rim.
-  sketch dish_plan on yz(84 mm) { dishes = spin(slot(from: [40 mm, 0], to: [84 mm, 10 mm], width: 12 mm), count: 10) }
-  dishes = cut(dish_plan, depth: 4 mm)
+  screws = hole(wheel.right.near([75 mm, 32 mm, 0]), at: ring(center: [0, 0], d: 64 mm, count: 6), d: 6.4 mm)
+  frame screw_seats = axis(screws, at: wheel.right.near([75 mm, 32 mm, 0]))
+  // Six holes let air through and give the two speed sensors something to count.
+  vents = hole(wheel.right.near([75 mm, 48 mm, 0]), at: ring(center: [0, 0], d: 96 mm, count: 6, start: 30 deg), d: 10 mm)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

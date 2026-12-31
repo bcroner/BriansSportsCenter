@@ -1,19 +1,18 @@
 partdown 3
 part "Eddy current brake" {
-  material "Laminated steel and copper" (density: 7700 kg/m3)
+  material "Laminated steel and copper" (density: 6500 kg/m3)
   color "#5a5f63"
-  bought
-  designation "Electromagnetic eddy brake, 24 V DC, 10 poles, open centre 120 mm, no permanent magnets, 110 degC cut-out in the winding"
-  // rough: a bought unit; only its envelope and mounting are drawn. With no current it makes no drag.
-  sketch ring_plan on yz(34 mm) { ring = circle(r: 73 mm) - circle(r: 60 mm) }
-  yoke = extrude(ring_plan, 6 mm)
-  sketch arm_plan on yz(34 mm) { arms = spin(slot(from: [74 mm, 0], to: [78 mm, 0], width: 24 mm), count: 10) }
-  arms = extrude(arm_plan, 6 mm)
-  sketch pole_plan on yz(40 mm) { poles = spin(circle(d: 17 mm, center: [79 mm, 0]), count: 10) }
-  poles = extrude(pole_plan, 14 mm)
-  sketch coil_plan on yz(40 mm) { coils = spin(circle(d: 27 mm, center: [79 mm, 0]) , count: 10) }
-  coils = extrude(coil_plan, 11 mm)
-  mounts = hole(yoke.right, at: ring(center: [0, 0], d: 132 mm, count: 5, start: 18 deg), d: 6.4 mm)
-  frame mount_seats = axis(mounts, at: yoke.right)
+  made by machine then weld as "Steel back plate and five poles, wound to the drawing by a coil winder"
+  // rough: five electromagnets on a steel back plate; windings are drawn as plain rings. No permanent magnets, so with no current it makes no drag.
+  designation "Five-pole 24 V electromagnet arc: 32 mm poles on an 80 mm radius, 1100 ampere-turns each at full current, class H wire, 110 degC cut-out in the winding"
+  sketch yoke_plan on yz(34 mm) { yoke = circle(r: 105 mm) - circle(r: 57 mm) - polygon([[0, 0], [-222.9434 mm, 200.7392 mm], [-295.4423 mm, 52.0945 mm], [-259.8076 mm, -150.0000 mm], [-102.6060 mm, -281.9078 mm], [62.3735 mm, -293.4443 mm]]) }
+  yoke = extrude(yoke_plan, 6 mm)
+  sketch pole_plan on yz(40 mm) { poles = repeat(circle(d: 32 mm), at: [[47.0228 mm, -64.7214 mm], [78.2518 mm, -16.6329 mm], [69.2820 mm, 40.0000 mm], [24.7214 mm, 76.0845 mm], [-32.5389 mm, 73.0836 mm]]) }
+  // why: the pole faces stand 0.8 mm from the copper ring. A wider gap costs brake force.
+  poles = extrude(pole_plan, 21 mm)
+  sketch coil_plan on yz(41 mm) { coils = repeat(circle(d: 50 mm), at: [[47.0228 mm, -64.7214 mm], [78.2518 mm, -16.6329 mm], [69.2820 mm, 40.0000 mm], [24.7214 mm, 76.0845 mm], [-32.5389 mm, 73.0836 mm]]) }
+  coils = extrude(coil_plan, 17 mm)
+  mounts = hole(yoke.left, at: [[-27.3616 mm, -75.1754 mm], [-67.0936 mm, -43.5711 mm], [-79.0151 mm, 12.5148 mm], [-50.3456 mm, 62.1717 mm], [4.1869 mm, 79.8904 mm]], thread: "M6")
+  frame mount_seats = axis(mounts, at: yoke.left)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

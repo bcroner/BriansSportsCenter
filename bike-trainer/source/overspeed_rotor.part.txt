@@ -1,0 +1,16 @@
+partdown 3
+part "Overspeed brake shoes" {
+  material "Steel and friction lining" (density: 6500 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Centrifugal brake rotor made to order: three sprung shoes on a 64 mm bolt circle, 98 mm across at rest, first touching a 100 mm drum between 5800 and 6200 rpm, at least 5 N·m at 6550 rpm, with the maker's drawing and test certificate"
+  // why: the shoes fly out by their own weight, so this limit needs no power, sensor or software.
+  // rough: a bought part drawn as plain shapes; the shoes' pivots and springs are not drawn.
+  sketch plate_plan on yz(75 mm) { plate = circle(r: 44 mm) - circle(r: 25 mm) - spin(circle(d: 6.4 mm, center: [32 mm, 0]), count: 6) }
+  plate = extrude(plate_plan, 2 mm)
+  sketch shoe_plan on yz(77.5 mm) { shoes = circle(r: 49 mm) - circle(r: 38 mm) - spin(rect(60 mm, 6 mm, center: [40 mm, 0]), count: 3) }
+  shoes = extrude(shoe_plan, 10 mm)
+  sketch pin_plan on yz(77 mm) { pins = turn(spin(circle(d: 6 mm, center: [43.5 mm, 0]), count: 3), 60 deg) }
+  pins = extrude(pin_plan, 10.5 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,6 +1,6 @@
 partdown 3
 part "Belt-tension carrier, brake side" {
-  material "6061-T6"
+  material "7075-T6"
   color "#c9ccce"
   made by mill
   // The block slides in the side plate's window. Its flange inside closes the gap round it.
@@ -8,29 +8,38 @@ part "Belt-tension carrier, brake side" {
   block = extrude(block_plan, 10 mm)
   sketch flange_plan on yz(21 mm) {
     main = polygon([[9.7475 mm, 203.4892 mm], [33.0640 mm, 129.0558 mm], [96.0461 mm, 148.7851 mm], [72.7296 mm, 223.2186 mm]], corner: 5 mm)
-    ears = polygon([[13.7830 mm, 147.1180 mm], [20.3595 mm, 126.1240 mm], [108.1528 mm, 153.6255 mm], [101.5763 mm, 174.6195 mm]], corner: 9 mm)
-    tongue = polygon([[26.0161 mm, 228.4958 mm], [33.4894 mm, 204.6390 mm], [52.5749 mm, 210.6176 mm], [45.1016 mm, 234.4744 mm]], corner: 9 mm)
+    ears = polygon([[2.3317 mm, 143.5309 mm], [8.9082 mm, 122.5368 mm], [119.6041 mm, 157.2126 mm], [113.0276 mm, 178.2067 mm]], corner: 9 mm)
+    tongue = polygon([[45.1246 mm, 200.9483 mm], [52.8968 mm, 176.1372 mm], [115.8790 mm, 195.8665 mm], [108.1068 mm, 220.6777 mm]], corner: 9.5 mm)
     outline = main + ears + tongue
   }
   flange = extrude(flange_plan, 3 mm)
   sketch boss_plan on yz(14 mm) {
-    b0 = circle(d: 18 mm, center: [95.3218 mm, 161.1332 mm])
-    b1 = circle(d: 18 mm, center: [26.6140 mm, 139.6103 mm])
-    b2 = circle(d: 18 mm, center: [38.5482 mm, 221.9424 mm])
+    b0 = circle(d: 18 mm, center: [106.7731 mm, 164.7204 mm])
+    b1 = circle(d: 18 mm, center: [15.1627 mm, 136.0231 mm])
+    b2 = circle(d: 18 mm, center: [102.4501 mm, 205.2828 mm])
   }
   bosses = extrude(boss_plan, 10 mm)
-  // Pressed-in bearing, from the belt side.
-  sketch seat_plan on yz(33 mm) { seat = circle(d: 42 mm, center: [52.0 mm, 179.0 mm]) }
-  seat = cut(seat_plan, depth: 12 mm)
-  sketch bore_plan on yz(40 mm) { bore = circle(d: 34 mm, center: [52.0 mm, 179.0 mm]) }
-  bore = cut(bore_plan, depth: 10 mm)
-  clamps = hole(block.right, at: [[95.3218 mm, 161.1332 mm], [26.6140 mm, 139.6103 mm], [38.5482 mm, 221.9424 mm]], thread: "M8")
-  frame clamp0 = place(origin: [34 mm, 95.3218 mm, 161.1332 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame clamp1 = place(origin: [34 mm, 26.6140 mm, 139.6103 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame clamp2 = place(origin: [34 mm, 38.5482 mm, 221.9424 mm], z: [1, 0, 0], x: [0, 1, 0])
+  // why: two ribs carry the far clamp screws' load straight into the block. They stand clear of the belt and the small sprocket.
+  sketch rib_plan on yz(14 mm) { rib_a = polygon([[80.1109 mm, 159.5121 mm], [84.2959 mm, 146.1522 mm], [118.6498 mm, 156.9137 mm], [114.4648 mm, 170.2736 mm]], corner: 3 mm)
+    rib_b = polygon([[5.6774 mm, 136.1956 mm], [9.8624 mm, 122.8357 mm], [44.2163 mm, 133.5972 mm], [40.0313 mm, 146.9570 mm]], corner: 3 mm) }
+  ribs = extrude(rib_plan, 10 mm)
+  // why: the tongue to the third screw is 4 mm thick; it stays 1.2 mm clear of the belt's edge.
+  sketch thick_plan on yz(20 mm) { thick = polygon([[79.4785 mm, 211.7098 mm], [87.2507 mm, 186.8986 mm], [115.8790 mm, 195.8665 mm], [108.1068 mm, 220.6777 mm]], corner: 9.5 mm) }
+  thick = extrude(thick_plan, 1 mm)
+  // why: a needle roller bearing here, because both belts pull on this end of the shaft.
+  sketch nose_plan on yz(34 mm) { nose = circle(d: 40 mm, center: [52.0 mm, 179.0 mm]) }
+  nose = extrude(nose_plan, 3 mm)
+  sketch seat_plan on yz(37 mm) { seat = circle(d: 32 mm, center: [52.0 mm, 179.0 mm]) }
+  seat = cut(seat_plan, depth: 16 mm)
+  clamps = hole(block.right, at: [[106.7731 mm, 164.7204 mm], [15.1627 mm, 136.0231 mm], [102.4501 mm, 205.2828 mm]], thread: "M8")
+  frame clamp0 = place(origin: [34 mm, 106.7731 mm, 164.7204 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame clamp1 = place(origin: [34 mm, 15.1627 mm, 136.0231 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame clamp2 = place(origin: [34 mm, 102.4501 mm, 205.2828 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame edge = place(origin: [29 mm, 61.8647 mm, 147.5089 mm], z: [0, 0.298930, -0.954275], x: [1, 0, 0])
   sketch tap_plan on edge { tap = circle(d: 5 mm) }
   // rough: this hole is tapped M6; its thread is not drawn.
   jack_thread = cut(tap_plan, depth: 9 mm)
+  // why: a rounded root where the block meets its flange. With a sharp corner this was the weak spot.
+  root = fillet(edges(near: [24 mm, 77.053 mm, 182.656 mm]) + edges(near: [24 mm, 29.339 mm, 167.710 mm]) + edges(near: [24 mm, 44.527 mm, 202.857 mm]) + edges(near: [24 mm, 61.865 mm, 147.509 mm]), 1 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

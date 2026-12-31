@@ -2,15 +2,16 @@ partdown 3
 part "Fixed hollow axle" {
   material "34CrNiMo6 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 800 MPa)
   color "#8a8f94"
-  made by turn then heat_treat then grind
+  made by turn then heat_treat then grind as "Turned, needle journal induction hardened to 58 HRC and ground"
   // The bike's own thru-axle or skewer passes through the middle.
-  sketch half on xy { half = polygon([[-67 mm, 6.15 mm], [57 mm, 6.15 mm], [57 mm, 8.5 mm], [45 mm, 8.5 mm], [45 mm, 12.5 mm], [42 mm, 12.5 mm], [42 mm, 30 mm], [34 mm, 30 mm], [34 mm, 14 mm], [23.2 mm, 14 mm], [23.2 mm, 12.5 mm], [-14 mm, 12.5 mm], [-35.5 mm, 8.5 mm], [-67 mm, 8.5 mm]]) }
+  // why: 20 mm on the cassette side, where the carrier's needle rollers run, because 17 mm failed its strength test.
+  sketch half on xy { half = polygon([[-67 mm, 6.15 mm], [57 mm, 6.15 mm], [57 mm, 8.5 mm], [45 mm, 8.5 mm], [45 mm, 12.5 mm], [42 mm, 12.5 mm], [42 mm, 30 mm], [34 mm, 30 mm], [34 mm, 14 mm], [23.2 mm, 14 mm], [23.2 mm, 12.5 mm], [-14 mm, 12.5 mm], [-27.4 mm, 10 mm], [-67 mm, 10 mm]]) }
   axle = revolve(half, axis: x)
   flange_screws = hole(axle.right.near([42 mm, 25 mm, 0]), at: ring(center: [0, 0], d: 46 mm, count: 6, start: 30 deg), d: 6.4 mm)
   // The step the bearings rest on is rounded.
   relief = fillet(edges(near: [23.2 mm, 0, 12.5 mm]), 0.5 mm)
   // why: a long taper instead of a step, because a step here failed its strength test.
-  taper_ends = fillet(edges(near: [-14 mm, 0, 12.5 mm]) + edges(near: [-35.5 mm, 0, 8.5 mm]), 8 mm)
+  taper_ends = fillet(edges(near: [-14 mm, 0, 12.5 mm]) + edges(near: [-27.4 mm, 0, 10 mm]), 8 mm)
   frame flange_seats = axis(flange_screws, at: axle.right.near([42 mm, 25 mm, 0]))
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

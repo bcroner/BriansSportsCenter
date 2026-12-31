@@ -1,0 +1,124 @@
+{
+ "title": "Cassette carrier",
+ "format": "5.163",
+ "target": 2,
+ "body": "carrier",
+ "inputs": [
+  "1.5 * 115 kg * gravity * 170 mm * 52 / 32",
+  "1.5 * 115 kg * gravity * 170 mm / 64.7 mm",
+  "carrier.xsize",
+  "abs(carrier.xmax - sleeve.xmin) < 12 mm"
+ ],
+ "partMaterial": "42CrMo4 +QT",
+ "madeFor": {
+  "loads": "source=dfduwfa2166136261;axis=z;parts=067zc,10,4 0qeec,1,1 1oi2p,6,0 40t0x,1,0 4a94r,4,0 4iv5w,9,0 54lit,1,0 58bse,2,0 6iirs,2,0 7djj0,1,0 90txs,1,0 9wvoo,1,0 ac20g,1,0 aea3m,2,0 bd1yz,1,0 bf0vd,1,0 cie9w,4,0 czyni,58,0 dl2g8,2,0 eb8kq,1,0 fhvh1,1,1 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 gjp8y,1,0 izt90,1,0 j1yyp,2,0 jcpaa,1,0 jyo05,14,0 kp6z4,1,1 lnq9n,1,0 lns2y,1,0 mfo5i,1,1 mkokk,1,1 ms9qm,1,0 npji3,1,0 nw0la,1,0 nxde6,1,1 ojxsz,1,0 ow00m,2,0 pia79,1,1 praq2,1,0 r5k0f,2,0 rmrnb,1,0 t58sj,2,1 tcgj7,1,1 tdowt,1,0 tno38,1,0 tykl8,1,0 uojy0,7,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 whyh9,1,0 wpyis,1,0 x5hs6,1,0 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,3,0 z8ivv,1,0 zs22g,1,0 ztp37,1,1;067zc:contact=-68.5,-9.5,-61,-42,-16.5,-9.5,-45,-30,-9.5,-9.5 -23.4,23.4,-23.4,-19,-13,-13,13,13,19,23.4 -23.4,23.4,-23.4,-19,-13,-13,13,13,19,23.4;0qeec:contact=-68.5,-9.5,-30.6,-26.5 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;fhvh1:contact=-68.5,-9.5,-30,-9.5 -23.4,23.4,-14,14 -23.4,23.4,-14,14;kp6z4:contact=-68.5,-9.5,-19.5,-9.5 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;mfo5i:contact=-68.5,-9.5,-18.7,-17 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;mkokk:contact=-68.5,-9.5,-68.5,-30.6 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;nxde6:contact=-68.5,-9.5,-67,-9.5 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;pia79:contact=-68.5,-9.5,-18,-9.5 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;t58sj:contact=-68.5,-9.5,-68.5,-61 -23.4,23.4,-11.7,11.7 -23.4,23.4,-11.7,11.7;tcgj7:contact=-68.5,-9.5,-26.5,-23 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;ztp37:contact=-68.5,-9.5,-9.6,-9.5 -23.4,23.4,-23.4,23.4 -23.4,23.4,-23.4,23.4;pia79:material=6061-T6;nxde6:material=34CrNiMo6 +QT;kp6z4:material=42CrMo4 +QT;067zc:material=52100 steel;1.5 * 115 kg * gravity * 170 mm * 52 / 32 @  @ ((1.5*115000*9806.65*170*52/32)/1000000)=467317.5;1.5 * 115 kg * gravity * 170 mm / 64.7 mm @  @ ((1.5*115000*9806.65*170/64.7)/1000000)=4444.822;carrier.xsize @ carrier.xsize:mm1:59 @ carrier.xsize=59;abs(carrier.xmax - sleeve.xmin) < 12 mm @ carrier.xmax:mm1:-9.5 sleeve.xmin:mm1:-19.5 @ abs(carrier.xmax-sleeve.xmin) < 12=true;nxde6:layout=7440,0,-5,0,0,59,46.8,46.8;mkokk:layout=16300,0,-50.3,0,0,59,46.8,46.8;067zc:layout=23600,107.1,11.9,53.4,-67.2,59,46.8,46.8;#=1reti5g",
+  "touches": "0=1;0:pia79=1;0:nxde6=1;0:kp6z4=1;0:067zc=1;1=1;1:pia79=1;1:nxde6=1;1:kp6z4=1;1:067zc=1;2=1;2:pia79=1;2:nxde6=1;2:kp6z4=1;2:067zc=1;3=1;3:pia79=1;3:nxde6=1;3:kp6z4=1;3:067zc=1;4=1;4:pia79=1;4:nxde6=1;4:kp6z4=1;4:067zc=1;5=1;5:pia79=1;5:nxde6=1;5:kp6z4=1;5:067zc=1;6=1;6:pia79=1;6:nxde6=1;6:kp6z4=1;6:067zc=1;7=1;7:pia79=1;7:nxde6=1;7:kp6z4=1;7:067zc=1;8=1;8:pia79=1;8:nxde6=1;8:kp6z4=1;8:067zc=1;9=1;9:pia79=1;9:nxde6=1;9:kp6z4=1;9:067zc=1;10=1;10:pia79=1;10:nxde6=1;10:kp6z4=1;10:067zc=1;11=1;11:pia79=1;11:nxde6=1;11:kp6z4=1;11:067zc=1;12=1;12:nxde6=0.99;12:mkokk=0.91;13=1;13:nxde6=0.99;13:mkokk=0.91;14=1;14:nxde6=1;14:mkokk=1;14:067zc=0.97",
+  "strength": "formed=heat_treat as turned, splines cut, hardened and ground;settings=1o5yncp;layers=;figures=954178706;yield=750",
+  "answer": "source=dfduwfa2166136261;axis=z;solid=1150787370;strength=1099006937;up=[0,0,1];asked=805087107;seconds=5",
+  "edges": "go7og9=x -63~-63 -68.5~-25 near min0:-62.5 min:-68.5,y 0~0 -17.3~17.3 middle min0:-13 max0:13,z 0~0 -17.3~17.3 middle min0:-13 max0:13|body hole [1,0,0] from [-62.5,-13,-13] to [-45,13,13] 0t7z-qu18-211-j0bz-j0bz-@6nfb"
+ },
+ "partBox": [
+  [-68.5,-23.4,-23.4],
+  [-9.5,23.4,23.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Spline 1",
+   "faces": [
+    "teeth flat [0,0,1] from [-17,21.4,2.5] to [-9.5,23.4,2.5] 0t7z-b6gb-100-vxqr-nc6f-@cqyo"
+   ]
+  },
+  {
+   "name": "Spline 2",
+   "faces": [
+    "teeth flat [0,-0.5,0.87] from [-17,17.29,12.87] to [-9.5,19.01,13.87] 0t7z-vxs8-115-fsx4-fl2t-@px69"
+   ]
+  },
+  {
+   "name": "Spline 3",
+   "faces": [
+    "teeth flat [0,-0.87,0.5] from [-17,8.54,19.79] to [-9.5,9.53,21.51] 0t7z-kcpd-115-bycs-us8k-@qbha"
+   ]
+  },
+  {
+   "name": "Spline 4",
+   "faces": [
+    "teeth flat [0,-1,0] from [-17,-2.5,21.4] to [-9.5,-2.5,23.4] 0t7z-fyrk-100-okyu-6ohg-@p4k7"
+   ]
+  },
+  {
+   "name": "Spline 5",
+   "faces": [
+    "teeth flat [0,-0.87,-0.5] from [-17,-13.87,17.29] to [-9.5,-12.87,19.01] 0t7z-fyrk-115-4qq1-ihck-@piv8"
+   ]
+  },
+  {
+   "name": "Spline 6",
+   "faces": [
+    "teeth flat [0,-0.5,-0.87] from [-17,-21.51,8.54] to [-9.5,-19.79,9.53] 0t7z-bqqz-115-bnw1-rs8x-@oby5"
+   ]
+  },
+  {
+   "name": "Spline 7",
+   "faces": [
+    "teeth flat [0,0,-1] from [-17,-23.4,-2.5] to [-9.5,-21.4,-2.5] 0t7z-beti-100-gsq6-2bdx-@oq96"
+   ]
+  },
+  {
+   "name": "Spline 8",
+   "faces": [
+    "teeth flat [0,0.5,-0.87] from [-17,-19.01,-13.87] to [-9.5,-17.29,-12.87] 0t7z-beti-115-x0n4-t05l-@xy7n"
+   ]
+  },
+  {
+   "name": "Spline 9",
+   "faces": [
+    "teeth flat [0,0.87,-0.5] from [-17,-9.53,-21.51] to [-9.5,-8.54,-19.79] 0t7z-kx01-115-nw8o-awpi-@ycio"
+   ]
+  },
+  {
+   "name": "Spline 10",
+   "faces": [
+    "teeth flat [0,1,0] from [-17,2.5,-23.4] to [-9.5,2.5,-21.4] 0t7z-kx01-100-3l0r-2nok-@p5y0"
+   ]
+  },
+  {
+   "name": "Spline 11",
+   "faces": [
+    "teeth flat [0,0.87,0.5] from [-17,12.87,-19.01] to [-9.5,13.87,-17.29] 0t7z-nq4e-115-5iub-3oga-@ormz"
+   ]
+  },
+  {
+   "name": "Spline 12",
+   "faces": [
+    "teeth flat [0,0.5,0.87] from [-17,19.79,-9.53] to [-9.5,21.51,-8.54] 0t7z-b6gb-115-1h2n-nn1v-@odby"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Standing start",
+   "faces": [
+    "body convex [1,0,0] from [-68.5,-17.3,-17.3] to [-25,17.3,17.3] 0t7z-ehht-314-it1e-gbfw-@4uwe"
+   ],
+   "torque": ["470000 N·mm",0,0]
+  },
+  {
+   "name": "Chain on the smallest cog",
+   "faces": [
+    "body convex [1,0,0] from [-68.5,-17.3,-17.3] to [-25,17.3,17.3] 0t7z-ehht-314-it1e-gbfw-@4uwe"
+   ],
+   "through": ["-63 mm",0,0],
+   "force": [0,"-4450 N",0]
+  },
+  {
+   "name": "Needle bearing",
+   "faces": [
+    "body hole [1,0,0] from [-62.5,-13,-13] to [-45,13,13] 0t7z-qu18-211-j0bz-j0bz-@6nfb"
+   ],
+   "force": [0,"6129 N",0]
+  }
+ ]
+}

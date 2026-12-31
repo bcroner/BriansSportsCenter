@@ -6,7 +6,10 @@ part "Side plate, cassette side" {
   or made by laser then machine
   // The outline covers the whole belt, so the two plates are also its guard.
   let body = formula(is: path([-80 mm, 57 mm], line([167 mm, 57 mm]), line([167.000 mm, 200.000 mm]), line([133.789 mm, 402.588 mm]), arc([126.069 mm, 413.817 mm], center: [118 mm, 400 mm], way: ccw), line([62.027 mm, 451.215 mm]), arc([-121.560 mm, 326.235 mm], center: [0, 345 mm], way: ccw)))
-  sketch plan on yz(-18 mm) { outline = body() }
+  sketch plan on yz(-18 mm) {
+    // why: the tongue carries a tie bar to the other plate, which keeps the flywheel square to its belt.
+    outline = body() + polygon([[150 mm, 150 mm], [232 mm, 150 mm], [290 mm, 212 mm], [290 mm, 262 mm], [240 mm, 262 mm], [215 mm, 250 mm], [150 mm, 250 mm]], corner: 10 mm) - repeat(circle(d: 13 mm), at: [[255.9542 mm, 214.4454 mm], [216.2222 mm, 182.8411 mm], [222.3441 mm, 252.1125 mm], [177.2319 mm, 226.0670 mm]])
+  }
   plate = extrude(plan, 10 mm)
   // The wide wheel bearing goes in from inside, against a 1.5 mm lip.
   sketch axle_plan on yz { bore = circle(d: 84 mm, center: [0, 345 mm]) }
@@ -24,7 +27,7 @@ part "Side plate, cassette side" {
   }
   clamp_slots = cut(clamp_plan)
   // The jacking screw's head sits in this pocket and pulls the carrier away from the wheel.
-  sketch pocket_plan on yz(-8 mm) { pocket = polygon([[58.1166 mm, 132.7119 mm], [65.8887 mm, 107.9008 mm], [81.1571 mm, 112.6836 mm], [73.3850 mm, 137.4948 mm]], corner: 3 mm) }
+  sketch pocket_plan on yz(-8 mm) { pocket = polygon([[58.1166 mm, 132.7119 mm], [65.8887 mm, 107.9008 mm], [81.1571 mm, 112.6836 mm], [73.3850 mm, 137.4948 mm]], corner: 1.5 mm) }
   pocket = cut(pocket_plan)
   frame jack = place(origin: [-13 mm, 65.7508 mm, 135.1033 mm], z: [0, 0.298930, -0.954275], x: [0, 0.954275, 0.298930])
   sketch jack_plan on jack { hole = circle(d: 6.6 mm) }
@@ -37,12 +40,12 @@ part "Side plate, cassette side" {
   }
   cover_groove = cut(groove_plan, depth: 2 mm)
   // Flush screws into the spacers and the foot block. Nothing stands proud beside the largest cog.
-  screw_holes = hole(plate.left, at: [[65 mm, 226 mm], [-138 mm, 272 mm], [-118 mm, 400 mm], [55 mm, 78 mm], [-10 mm, 87 mm], [-75 mm, 87 mm], [-135 mm, 78 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
+  screw_holes = hole(plate.left, at: [[65 mm, 226 mm], [-138 mm, 272 mm], [-118 mm, 400 mm], [55 mm, 78 mm], [-10 mm, 87 mm], [-75 mm, 87 mm], [-135 mm, 78 mm], [-150 mm, 215 mm], [-130 mm, 300 mm], [-192 mm, 178 mm], [-267.1 mm, 241.4 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
   frame screw_seats = axis(screw_holes, at: plate.left)
   // The control box is screwed on from outside.
   box_screws = hole(plate.left, at: [[-112.0000 mm, 92.0000 mm], [-159.0000 mm, 92.0000 mm], [-112.0000 mm, 183.0000 mm], [-159.0000 mm, 183.0000 mm]], thread: "M4")
   frame box_seat = axis(box_screws, at: plate.left)
   // Wires cross the case inside a fixed tube, clear of the belt.
-  wire_way = hole(plate.left, at: [-114.8983 mm, 109.1444 mm], d: 13.1 mm)
+  wire_way = hole(plate.left, at: [-152.0000 mm, 158.0000 mm], d: 13.1 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

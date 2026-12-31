@@ -8,11 +8,14 @@ part "Sealed ball bearing" {
   param wide: length = 12 mm "Width"
   param needle: count = 0 in 0..1 "1 is a needle roller bearing"
   // why: rocking puts 7 kN on the cassette side, too much for a small ball bearing there.
-  designation "Rolling bearing, {bore:mm} x {od:mm} x {wide:mm} mm. 38 mm outside is needle roller NKI 25/20; the rest are deep groove ball, two seals"
+  designation "Rolling bearing, {bore:mm} x {od:mm} x {wide:mm} mm. 38 mm outside is needle roller NKI 25/20, 32 mm is NKI 20/16, 26 mm is drawn-cup HK 2016 2RS or, 12 mm wide, HK 2012 2RS, whose rollers run on the hardened journal of the axle, 24 mm is needle cage K 20x24x13, which also runs straight in the hardened bore of the SRAM carriers; the rest are deep groove ball, two seals"
   let t = (od - bore) / 2
-  sketch plan on yz { inner = circle(d: bore + t * 0.55) - circle(d: bore)
+  // The inner ring's bore corners are relieved, as on a real bearing.
+  sketch plan on yz { inner = circle(d: bore + t * 0.55) - circle(d: bore + 1.4 mm)
     outer = circle(d: od) - circle(d: od - t * 0.55) }
   rings = extrude(plan, wide)
+  sketch land_plan on yz(0.7 mm) { land = circle(d: bore + 1.6 mm) - circle(d: bore) }
+  land = extrude(land_plan, wide - 1.4 mm)
   sketch seal_plan on yz(0.6 mm) { seal = circle(d: od - t * 0.4) - circle(d: bore + t * 0.4) }
   seals = extrude(seal_plan, wide - 1.2 mm)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

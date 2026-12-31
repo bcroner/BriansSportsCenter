@@ -1,0 +1,16 @@
+partdown 3
+part "Belt jacking block" {
+  material "1018 steel"
+  color "#8a8f94"
+  made by mill
+  // The screw through this block pushes the stub away from the middle shaft to tighten the second belt.
+  sketch plan on yz(34 mm) { block = polygon([[-8.7224 mm, -18.8923 mm], [-23.4449 mm, -27.3923 mm], [-35.4449 mm, -6.6077 mm], [-20.7224 mm, 1.8923 mm]], corner: 2 mm) }
+  block = extrude(plan, 8 mm)
+  fixings = hole(block.right, at: [[-24.7833 mm, -5.0873 mm], [-16.7973 mm, -18.9193 mm]], d: 4.4 mm, countersink_d: 8.6 mm)
+  frame fixing_seats = axis(fixings, at: block.right)
+  frame push = place(origin: [38 mm, -29.4449 mm, -17.0000 mm], z: [0, -0.866025, -0.500000], x: [1, 0, 0])
+  sketch tap_plan on push { tap = circle(d: 4.1 mm) }
+  // rough: this hole is tapped M4; it is drawn at the screw's size, with no thread.
+  tap = cut(tap_plan, depth: 19 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,10 +1,10 @@
 partdown 3
-part "Taper spacer" {
+part "Taper collar" {
   material "4140 steel"
   color "#8a8f94"
   made by turn then grind
-  // Passes the end caps' clamp force inward, clear of the axle's taper. The support bush runs on it.
-  sketch half on xy { half = polygon([[-36 mm, 8.65 mm], [-35.5 mm, 8.65 mm], [-14 mm, 12.65 mm], [-8.8 mm, 12.65 mm], [-8.8 mm, 14 mm], [-21.9 mm, 14 mm], [-22.2 mm, 12.7 mm], [-29 mm, 12.7 mm], [-36 mm, 11.2 mm]]) }
+  // A light press fit on the axle's taper. It backs the sleeve's needle bearing ring.
+  sketch half on xy { half = polygon([[-30 mm, 10.1 mm], [-27.4 mm, 10.1 mm], [-14 mm, 12.65 mm], [-8.8 mm, 12.65 mm], [-8.8 mm, 14 mm], [-24.5 mm, 14 mm], [-24.5 mm, 12.2 mm], [-30 mm, 12.2 mm]]) }
   ring = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,0 +1,11 @@
+partdown 3
+part "Leg stop pin" {
+  material "Hardened steel" (density: 7850 kg/m3)
+  color "#8a8f94"
+  bought
+  designation "Dowel pin ISO 8734, 8 m6 x 20 mm"
+  // Pressed 10 mm into the base. A stored leg rests against it.
+  sketch plan on xy(-10 mm) { pin = circle(d: 8 mm) }
+  pin = extrude(plan, 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
