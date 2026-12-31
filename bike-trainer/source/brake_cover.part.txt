@@ -1,0 +1,15 @@
+partdown 3
+part "Fluid brake cover" {
+  material "5052-H32 aluminium" (density: 2680 kg/m3, modulus: 70 GPa, yield: 190 MPa)
+  color "#efeae0"
+  made by laser then bend then weld then coat as "1.2 mm sheet, rolled and welded, powder coated"
+  // why: it keeps hands off the hot fins and makes the air from the guard pass between them. The only way out is through the 4 mm slots in its end.
+  // A normally-closed 90 degC thermostat is riveted inside the end, in the leaving air.
+  sketch wall_plan on yz(105.5 mm) { wall = circle(r: 85 mm) - circle(r: 83.8 mm) }
+  wall = extrude(wall_plan, 80.5 mm)
+  sketch end_plan on yz(186 mm) { end = circle(r: 85 mm) - spin(slot(from: [61 mm, 0], to: [80 mm, 7 mm], width: 4 mm), count: 40) }
+  end = extrude(end_plan, 1.2 mm)
+  fix = hole(end.right, at: ring(center: [0, 0], d: 60 mm, count: 3), d: 4.5 mm)
+  frame screw_seats = axis(fix, at: end.right)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

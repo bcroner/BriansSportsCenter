@@ -9,19 +9,24 @@ Belt cover,1,make,"6061-T6, 1.6 mm",sits in plate grooves
 Fixed hollow axle,1,make,"34CrNiMo6 +QT, at least 800 MPa yield",20 mm needle journal hardened to 58 HRC and ground; crack-tested; long taper must stay smooth
 Wheel sleeve,1,make,42CrMo4 +QT,ground seats; 12 drive splines; eight M8 threads
 Cassette carrier,1 of 3 kinds,make,42CrMo4 +QT,"Shimano HG, SRAM XDR or SRAM XD, cut to the maker's drawing and gauge; 12 drive teeth; the SRAM nose bore is hardened for needle rollers"
-Middle shaft with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; keyway; needle journal hardened
+Middle shaft with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; keyway; hardened journals; 12 h6 end for the fluid brake's coupling
 Clutch hub,1,make,42CrMo4 +QT,keyways inside and outside
 "Large sprocket, 90 teeth",1,make,7075-T6,"Poly Chain 8MGT, 21 mm, cut by a licensed maker"
 "Second sprocket, 56 teeth",1,make,7075-T6,"Poly Chain 8MGT, 12 mm; bores for the clutch and a 6008 bearing; six 12 mm key holes"
-Flywheel stub,1,make,42CrMo4 +QT,fixed; slotted flange; M20x1 thread; flat for the overspeed drum
-Overspeed brake drum,1,make,42CrMo4 +QT,100 H8 skirt bore; keyed to the stub's flat
+Flywheel stub,1,make,42CrMo4 +QT,"fixed; slotted flange; M20x1 thread; 5 mm bore, 44 mm deep, for the thermal switch"
+Overspeed brake drum,1,make,42CrMo4 +QT,"0.42 kg ring, 100 H8 bore, on four legs tapped M5; hangs from the guard's face"
 Flywheel hub with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; six M6 threads
-Flywheel,1,make,"S355 steel, wrought only",3.0 kg; 19 mm rim; balanced G6.3 at 6550 rpm; spun once to 7900 rpm
-Copper brake ring,1,make,"copper C110, 1.5 mm","riveted and bonded on, skimmed to 1.2 mm"
+Flywheel rim,1,make,"S355 steel, wrought only",2.3 kg; 18 mm wide; 124 H7 bore and lip for the web; balanced as a unit to G6.3 at 8450 rpm; spun once to 9300 rpm
+Flywheel web,1,make,"17-4PH stainless, H1025, 10 mm",six leaning arms 3 mm wide; 1.5 mm corner radii; crack-tested
+Spacer and sensor ring,1,make,"17-4PH stainless, 2 mm",six teeth for the two speed sensors
+Fan ring,1,make,"6061-T6, black anodized",twelve blades 8.5 mm tall on a 3 mm ring
+Copper brake ring,1,make,"copper C110, 1.5 mm","bonded and held by 28 countersunk M3 screws, then skimmed to 1.2 mm; black band at 72 to 88 mm radius"
 Eddy current brake,1,make,"low-carbon steel, class H copper wire",five poles; wound and potted by a coil winder; 110 degC cut-out
 Belt jacking block,1,make,1018 steel,
 "Taper collar, hub spacers, clutch spacer","1, 2, 1",make,4140,faces square within 0.02 mm
-Flywheel and belt guard,1,make,"S700MC steel, 8 mm rim; 3 mm steel face","5.6 kg; rolled and welded to a written procedure; sits 3 mm deep in a groove; slots 4 mm wide at most, in the face only; four M4 threads for the fan"
+Flywheel and belt guard,1,make,"S700MC steel: rim 11 mm round the flywheel, 8 mm round the second sprocket; 3 mm steel face",6.4 kg; rolled and welded to a written procedure; sits 3 mm deep in a groove; 4 mm slots only at the middle of the face; outlet hole to the fluid brake; four M5 weld nuts; four M4 threads for the fan
+Fluid brake cover,1,make,"5052 aluminium, 1.2 mm","170 mm across, 81 mm long; forty 4 mm slots in the end"
+Front grip,1,make,"304 stainless bar, 14 mm",ends tapped M8
 Leg,2,make,"S355 tube 50 x 30 x 4 mm, 650 mm",square bolt hole below; M8 nuts welded inside
 Carrying handle,1,make,"304 stainless bar, 14 mm",ends tapped M8; grip cranked 22 mm
 Axle caps,"4 pairs, and 4 more for XD",make,304 stainless,"130 QR, 135 QR, 12 x 142, 12 x 148; the cassette-side cap has a 20 mm bore, and for the XD carrier a skirt 1.85 mm longer"
@@ -42,13 +47,21 @@ Bearing 6008-2RS,1,buy,,40 x 68 x 15
 "Belt, Gates Poly Chain GT Carbon 8MGT-840-21",1,buy,,maker to confirm load and tension
 "Belt, Gates Poly Chain GT Carbon 8MGT-640-12",1,buy,,maker to confirm load and tension
 "Hall-effect current sensor, 0 to 10 A, 0.5% class",1,buy,,on the brake coils' lead; for the power figure
-"Centrifugal brake rotor, three sprung shoes, made to order",1,buy,,64 mm bolt circle; touches a 100 mm drum at 5800 to 6200 rpm; 5 N·m at 6550 rpm; with the maker's certificate
-"Overspeed switch: speed relay with pulse input, set to 5800 rpm",1,buy,,puts 24 V on the brake coils; no program
-"Cooling fan, 24 V, 60 x 60 x 25 mm, ball bearings, with finger guard",1,buy,,on the guard's face
+"Centrifugal brake rotor, three sprung shoes, made to order",1,buy,,"64 mm bolt circle; touches a 100 mm drum at 7550 to 7950 rpm, never below; 5 N·m at 8450 rpm; lining rated 350 degC; 300 W for 5 minutes; with the maker's certificate"
+"Sealed fluid brake, made to order",1,buy,,"100 mm rotor in silicone fluid, finned housing 164 x 58 mm, 12 mm shaft; 5.9 N·m at 2276 rpm within 8%, torque with the square of speed; no more than 10% weaker at 180 degC; rated 200 degC; fusible plug 230 degC; 10 k NTC; rig certificate for each"
+"Jaw coupling size 14, two 12 mm clamping hubs, polyester spider rated 150 degC",1,buy,,12.5 N·m
+Glass-filled PEEK spacer 12 x 5.3 x 23 mm,4,buy,,posts for the fluid brake
+"Thermal switch in a 5 mm probe, opens at 70 degC",1,buy,,"in the stub, between the hub bearings"
+"Infrared temperature switch on an M6 standoff, opens at 100 degC and on failure",1,buy,,watches the copper ring; no program
+"Thermostat, normally closed, opens at 90 degC",1,buy,,inside the fluid brake's cover
+"Brake supply relay, 24 V, 10 A",1,buy,,held by the thermal chain
+"Brake driver with analog current fold-back, 85 to 100 degC",1,buy,,no program in this path
+"Overspeed relay: speed relay with pulse input, set to 7300 rpm, with a 1.5 s ramp module",1,buy,,brings the magnet brake on smoothly; no program; a backup for a fluid brake that has lost its fluid
+"Cooling fan, 24 V, 60 x 60 x 25 mm, ball bearings, with finger guard",1,buy,,"on the guard's face, on the flywheel's axis"
 "Thermostat switch, closes at 45 degC",1,buy,,"on the brake's back plate, in series with the fan"
 "Dowel pin 8 m6 x 20, hardened",2,buy,,leg stops under the base
 Factory calibration rig with 0.1% rotary torque transducer,1 for the workshop,buy,,measures every trainer's brake map
-Hall gear-tooth speed sensor on an M6 standoff,2,buy,,1.5 mm from the flywheel; the second one is wired only to the overspeed switch
+Hall gear-tooth speed sensor on an M6 standoff,2,buy,,1.5 mm from the sensor ring's teeth; the second one is wired only to the overspeed relay
 "Infrared temperature sensor on an M6 standoff, 0 to 200 degC",1,buy,,aimed at a black band on the copper ring
 Control board,1,buy,,pre-certified Bluetooth and ANT+ radio
 24 V 200 W power supply,1,buy,,"double insulated, IEC 62368-1 certified, external"
@@ -67,12 +80,20 @@ Key 6 x 6 x 36,1,buy,,
 End cap for 50 x 30 x 4 tube,4,buy,PA12,
 "Pocket cap, 16 x 26 mm",1,buy,PA12,
 Screw M8x20 countersunk,22,buy,8.8,"20 N·m, thread lock"
+Screw M8x25 countersunk,2,buy,8.8,"front grip, from inside the plate, 20 N·m, thread lock"
 Screw M8x30 cap,6,buy,8.8,"20 N·m, thread lock"
 "Screw M8x20 cap, with washer",3,buy,8.8,"carrier clamps, 25 N·m, thread lock"
 "Screw M8x20 low head, with washer",3,buy,8.8,"carrier clamps under the sprocket, 25 N·m"
 "Screw M8x16 low head, with washer",3,buy,8.8,"flywheel stub, 25 N·m, thread lock"
 "Screw M8x16 cap, class 12.9",14,buy,12.9,"sprocket, 38 N·m, and guard, 25 N·m; thread lock"
-Screw M6x16 cap,17,buy,8.8,"axle flange, brake and flywheel, 9 N·m, thread lock"
+Screw M6x16 cap,11,buy,8.8,"axle flange and brake, 9 N·m, thread lock"
+Screw M6x20 cap,6,buy,8.8,"shoe plate, web and sensor ring to the hub, 9 N·m, thread lock"
+"Screw M5x45 cap, stainless",4,buy,A2-70,"fluid brake, 4 N·m, thread lock"
+Screw M5x10 cap,4,buy,8.8,"shoe drum to the guard, 5 N·m, thread lock"
+Screw M3x16 countersunk,12,buy,8.8,"web to rim, 1.2 N·m, thread lock"
+"Screw M3x6 countersunk, stainless",28,buy,A2-70,"copper ring, thread lock, staked"
+Screw M4x10 countersunk,6,buy,8.8,"fan ring, 2.5 N·m, thread lock"
+Screw M4x8 cap,3,buy,8.8,"fluid brake cover, 2 N·m"
 Screw M4x12 countersunk,2,buy,8.8,jacking block
 "Jacking screw M6x20, hexagon head",2,buy,8.8,
 Jacking screw M4x30 with lock nut,1,buy,8.8,second belt

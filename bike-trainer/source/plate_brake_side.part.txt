@@ -8,7 +8,7 @@ part "Side plate, brake side" {
   let body = formula(is: path([-80 mm, 57 mm], line([167 mm, 57 mm]), line([167.000 mm, 200.000 mm]), line([133.789 mm, 402.588 mm]), arc([126.069 mm, 413.817 mm], center: [118 mm, 400 mm], way: ccw), line([62.027 mm, 451.215 mm]), arc([-121.560 mm, 326.235 mm], center: [0, 345 mm], way: ccw)))
   sketch plan on yz(24 mm) {
     // why: the ear is the back wall of the flywheel guard.
-    outline = body() + circle(r: 126 mm, center: [188.8606 mm, 258.0165 mm]) + repeat(circle(r: 12 mm), at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm]])
+    outline = body() + circle(r: 129 mm, center: [188.8606 mm, 258.0165 mm]) + repeat(circle(r: 12 mm), at: [[297.1138 mm, 320.5165 mm], [146.1081 mm, 375.4781 mm], [269.2090 mm, 162.2609 mm]])
   }
   plate = extrude(plan, 10 mm)
   // The fixed axle is a close fit here, and its flange is screwed on outside.
@@ -26,14 +26,20 @@ part "Side plate, brake side" {
   block_taps = hole(plate.right, at: [[164.0773 mm, 252.9292 mm], [172.0633 mm, 239.0972 mm]], thread: "M4")
   // The brake's screws come through from inside.
   yoke_holes = hole(plate.right, at: [[216.2222 mm, 182.8411 mm], [255.9542 mm, 214.4454 mm], [267.8757 mm, 270.5313 mm], [239.2062 mm, 320.1882 mm], [184.6737 mm, 337.9069 mm]], d: 6.6 mm)
-  speed_tap = hole(plate.right, at: [154.1277 mm, 293.9835 mm], thread: "M6")
+  speed_tap = hole(plate.right, at: [155.5170 mm, 292.5448 mm], thread: "M6")
   frame speed_seat = axis(speed_tap, at: plate.right)
   heat_tap = hole(plate.right, at: [116.3560 mm, 291.8260 mm], thread: "M6")
   frame heat_seat = axis(heat_tap, at: plate.right)
-  guard_taps = hole(plate.right, at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]], thread: "M8")
+  guard_taps = hole(plate.right, at: [[297.1138 mm, 320.5165 mm], [146.1081 mm, 375.4781 mm], [269.2090 mm, 162.2609 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]], thread: "M8")
   // A second, separate speed sensor for the overspeed switch.
-  speed_tap_b = hole(plate.right, at: [202.6425 mm, 209.9534 mm], thread: "M6")
+  speed_tap_b = hole(plate.right, at: [202.0912 mm, 211.8759 mm], thread: "M6")
   frame speed_seat_b = axis(speed_tap_b, at: plate.right)
+  // A self-contained infrared switch watches the copper ring from here.
+  ring_tap = hole(plate.right, at: [176.3579 mm, 187.1103 mm], thread: "M6")
+  frame ring_seat = axis(ring_tap, at: plate.right)
+  // Two flush screws from inside hold the front grip.
+  grip_holes = hole(plate.left, at: [[66.0000 mm, 100.0000 mm], [85.1000 mm, 223.5000 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
+  frame grip_seats = axis(grip_holes, at: plate.left)
   clip_taps = hole(plate.right, at: [[88.8606 mm, 258.0165 mm], [138.6631 mm, 194.2810 mm]], thread: "M4")
   frame clip_seats = axis(clip_taps, at: plate.right)
   // Room for the bike's own brake caliper, which hangs beside the axle.
@@ -42,7 +48,7 @@ part "Side plate, brake side" {
   }
   caliper_room = cut(caliper_plan, depth: 4 mm)
   // why: the steel guard sits in this groove, so its screws do not have to hold it sideways.
-  sketch guard_plan on yz(34 mm) { ring = path([113.3690 mm, 345.0341 mm], line([-3.8323 mm, 243.3568 mm]), arc([79.8184 mm, 98.4694 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([226.4742 mm, 149.1301 mm]), arc([113.3690 mm, 345.0341 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.8736 mm, 338.6890 mm], line([1.6723 mm, 237.0117 mm]), arc([77.0758 mm, 106.4090 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7316 mm, 157.0697 mm]), arc([118.8736 mm, 338.6890 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  sketch guard_plan on yz(34 mm) { ring = path([109.6881 mm, 345.7830 mm], line([-5.0685 mm, 242.2631 mm]), arc([78.2532 mm, 97.9456 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2823 mm, 145.5679 mm]), arc([109.6881 mm, 345.7830 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.8736 mm, 338.6890 mm], line([1.6723 mm, 237.0117 mm]), arc([77.0758 mm, 106.4090 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7316 mm, 157.0697 mm]), arc([118.8736 mm, 338.6890 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
   guard_groove = cut(guard_plan, depth: 3 mm)
   // The shaft's bearing carrier slides in this window to tighten the belt.
   sketch window_plan on yz(34 mm) { window = polygon([[18.9303 mm, 200.6023 mm], [38.8092 mm, 137.1430 mm], [86.7138 mm, 152.1492 mm], [66.8350 mm, 215.6085 mm]], corner: 6 mm) }

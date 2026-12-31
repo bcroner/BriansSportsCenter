@@ -1,0 +1,11 @@
+partdown 3
+part "Fluid brake rotor" {
+  material "6082-T6 aluminium and steel" (density: 3000 kg/m3)
+  color "#c9ccce"
+  bought
+  designation "Part of the fluid brake unit: pocketed rotor, 100 mm across, on a 12 mm shaft"
+  // rough: part of the bought unit, drawn as a plain disc; its pockets, bearings and seals are not drawn.
+  sketch half on xy { half = polygon([[119.5 mm, 0], [119.5 mm, 6 mm], [144 mm, 6 mm], [144 mm, 50 mm], [160 mm, 50 mm], [160 mm, 6 mm], [169 mm, 6 mm], [169 mm, 0]]) }
+  rotor = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

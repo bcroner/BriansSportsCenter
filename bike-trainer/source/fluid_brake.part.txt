@@ -1,0 +1,24 @@
+partdown 3
+part "Fluid brake unit" {
+  material "Aluminium housing with silicone fluid" (density: 2500 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "Sealed fluid brake made to order: 100 mm pocketed rotor and stator in silicone fluid, 12 mm input shaft on two sealed bearings, FKM seals, finned aluminium housing 164 mm across the fins and 58 mm long, expansion chamber, no adjustment. Calibrated on the maker's rig to 5.9 N·m at 2276 rpm (1400 W) and torque rising with the square of speed, within 8 percent, and not more than 10 percent weaker with the fluid at 180 degC. Fluid and seals rated 200 degC. A fusible plug that vents at 230 degC, a 10 k NTC in the housing, the maker's drawing and a rig certificate for each unit"
+  // why: its drag needs no power, sensor or software, and it rises steeply with speed, like air on the road. It is sized so that a rider's legs alone are not meant to reach the speed where the shoe brake starts.
+  // why: its heat is made in a housing that stands still, with fins in the air stream, and not in the flywheel.
+  // rough: a bought unit drawn as plain shapes. Its drag curve and its heat limits are estimates until a unit has been run on a rig.
+  sketch half on xy { half = polygon([[128 mm, 0], [128 mm, 58 mm], [186 mm, 58 mm], [186 mm, 0]]) - polygon([[128 mm, 0], [128 mm, 20 mm], [132 mm, 20 mm], [132 mm, 6.5 mm], [142 mm, 6.5 mm], [142 mm, 52 mm], [162 mm, 52 mm], [162 mm, 6.5 mm], [170 mm, 6.5 mm], [170 mm, 0]]) }
+  housing = revolve(half, axis: x)
+  sketch fin_plan on yz(134 mm) { fins = spin(rect(25 mm, 1.5 mm, center: [69.5 mm, 0]), count: 60) }
+  fins = extrude(fin_plan, 50 mm)
+  // Four ears take the screws. Their holes are long, because the middle shaft moves up to 2.5 mm each way when the first belt is set.
+  sketch ear_plan on yz(128 mm) { ears = slot(from: [12.9410 mm, 48.2963 mm], to: [18.3762 mm, 68.5807 mm], width: 15 mm) + slot(from: [-48.2963 mm, 12.9410 mm], to: [-68.5807 mm, 18.3762 mm], width: 15 mm) + slot(from: [-12.9410 mm, -48.2963 mm], to: [-18.3762 mm, -68.5807 mm], width: 15 mm) + slot(from: [48.2963 mm, -12.9410 mm], to: [68.5807 mm, -18.3762 mm], width: 15 mm) }
+  ears = extrude(ear_plan, 6 mm)
+  sketch way_plan on yz(134 mm) { ways = slot(from: [17.6288 mm, 70.9664 mm], to: [19.1235 mm, 66.1950 mm], width: 5.5 mm) + slot(from: [-69.3281 mm, 20.7618 mm], to: [-67.8334 mm, 15.9905 mm], width: 5.5 mm) + slot(from: [-19.1235 mm, -66.1950 mm], to: [-17.6288 mm, -70.9664 mm], width: 5.5 mm) + slot(from: [67.8334 mm, -15.9905 mm], to: [69.3281 mm, -20.7618 mm], width: 5.5 mm) }
+  ways = cut(way_plan, depth: 6 mm)
+  // Room for the screws' heads and a hex key between the fins.
+  sketch reach_plan on yz(186 mm) { reach = repeat(circle(d: 12 mm), at: [[18.3762 mm, 68.5807 mm], [-68.5807 mm, 18.3762 mm], [-18.3762 mm, -68.5807 mm], [68.5807 mm, -18.3762 mm]]) }
+  reach = cut(reach_plan, depth: 52 mm)
+  cover_taps = hole(housing.right, at: ring(center: [0, 0], d: 60 mm, count: 3), thread: "M4", depth: 8 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

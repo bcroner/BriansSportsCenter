@@ -2,31 +2,41 @@ partdown 3
 part "Flywheel and belt guard" {
   material "S700MC steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 700 MPa)
   color "#efeae0"
-  made by laser then bend then weld then coat as "Laser cut, rolled and welded, powder coated"
-  // why: an 8 mm rim of S700MC steel set 3 mm into a groove in the plate, meant to hold a flywheel that has come loose at its highest speed.
+  made by laser then bend then weld then coat as "Laser cut, rolled and welded, four M5 weld nuts inside the face, powder coated"
+  // why: a rim of S700MC steel, 11 mm thick around the flywheel and 8 mm around the second sprocket, set 3 mm into a groove in the plate, meant to hold a flywheel that has come loose at 8450 rpm, the most the shoe brake is meant to allow.
   // rough: that is a hand estimate only. A guard like this has to be proven by a burst test.
-  sketch rim_plan on yz(31 mm) { rim = path([113.5001 mm, 344.8830 mm], line([-3.7013 mm, 243.2057 mm]), arc([79.7531 mm, 98.6585 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([226.4089 mm, 149.3191 mm]), arc([113.5001 mm, 344.8830 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.7425 mm, 338.8401 mm], line([1.5412 mm, 237.1628 mm]), arc([77.1411 mm, 106.2200 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7969 mm, 156.8807 mm]), arc([118.7425 mm, 338.8401 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  sketch rim_plan on yz(31 mm) { rim = path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.7425 mm, 338.8401 mm], line([1.5412 mm, 237.1628 mm]), arc([77.1411 mm, 106.2200 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7969 mm, 156.8807 mm]), arc([118.7425 mm, 338.8401 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
   rim = extrude(rim_plan, 71 mm)
-  sketch face_plan on yz(102 mm) { face = path([113.5001 mm, 344.8830 mm], line([-3.7013 mm, 243.2057 mm]), arc([79.7531 mm, 98.6585 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([226.4089 mm, 149.3191 mm]), arc([113.5001 mm, 344.8830 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  sketch face_plan on yz(102 mm) { face = path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
   face = extrude(face_plan, 3 mm)
-  // Slots are 4 mm wide, too narrow for a finger. There are none in the rim.
+  // why: air comes in only at the middle of the flywheel, through slots 4 mm wide, too narrow for a finger. There are none in the rim, and none over the rim of the flywheel.
   sketch slot_plan on yz(105 mm) {
-    outer = move(spin(slot(from: [66 mm, 0], to: [94 mm, 10 mm], width: 4 mm), count: 30), by: [188.8606 mm, 258.0165 mm])
-    inner = move(spin(slot(from: [30 mm, 0], to: [52 mm, 8 mm], width: 4 mm), count: 14), by: [188.8606 mm, 258.0165 mm])
-    small = move(spin(slot(from: [50 mm, 0], to: [66 mm, 6 mm], width: 4 mm), count: 14), by: [52.0 mm, 179.0 mm])
+    inlets = slot(from: [226.8606 mm, 258.0165 mm], to: [238.2400 mm, 261.4694 mm], width: 4 mm) + slot(from: [225.5658 mm, 267.8516 mm], to: [235.6638 mm, 274.1321 mm], width: 4 mm) + slot(from: [221.7696 mm, 277.0165 mm], to: [229.8980 mm, 285.6965 mm], width: 4 mm) + slot(from: [215.7307 mm, 284.8866 mm], to: [221.3355 mm, 295.3746 mm], width: 4 mm) + slot(from: [207.8606 mm, 290.9255 mm], to: [210.5600 mm, 302.5068 mm], width: 4 mm) + slot(from: [188.8606 mm, 296.0165 mm], to: [185.4076 mm, 307.3959 mm], width: 4 mm) + slot(from: [179.0255 mm, 294.7217 mm], to: [172.7450 mm, 304.8197 mm], width: 4 mm) + slot(from: [169.8606 mm, 290.9255 mm], to: [161.1805 mm, 299.0539 mm], width: 4 mm) + slot(from: [161.9905 mm, 284.8866 mm], to: [151.5025 mm, 290.4914 mm], width: 4 mm) + slot(from: [155.9516 mm, 277.0165 mm], to: [144.3703 mm, 279.7159 mm], width: 4 mm) + slot(from: [150.8606 mm, 258.0165 mm], to: [139.4812 mm, 254.5636 mm], width: 4 mm) + slot(from: [152.1554 mm, 248.1814 mm], to: [142.0574 mm, 241.9009 mm], width: 4 mm) + slot(from: [155.9516 mm, 239.0165 mm], to: [147.8232 mm, 230.3365 mm], width: 4 mm) + slot(from: [161.9905 mm, 231.1464 mm], to: [156.3857 mm, 220.6584 mm], width: 4 mm) + slot(from: [169.8606 mm, 225.1075 mm], to: [167.1612 mm, 213.5262 mm], width: 4 mm) + slot(from: [188.8606 mm, 220.0165 mm], to: [192.3135 mm, 208.6371 mm], width: 4 mm) + slot(from: [198.6957 mm, 221.3113 mm], to: [204.9762 mm, 211.2133 mm], width: 4 mm) + slot(from: [207.8606 mm, 225.1075 mm], to: [216.5406 mm, 216.9791 mm], width: 4 mm) + slot(from: [215.7307 mm, 231.1464 mm], to: [226.2187 mm, 225.5416 mm], width: 4 mm) + slot(from: [221.7696 mm, 239.0165 mm], to: [233.3509 mm, 236.3171 mm], width: 4 mm)
+    grille = slot(from: [185.4493 mm, 233.5303 mm], to: [211.7719 mm, 248.7277 mm], width: 4 mm) + slot(from: [177.5926 mm, 236.4998 mm], to: [213.1285 mm, 257.0165 mm], width: 4 mm) + slot(from: [172.0410 mm, 240.8001 mm], to: [212.1802 mm, 263.9745 mm], width: 4 mm) + slot(from: [168.0760 mm, 246.0165 mm], to: [209.6452 mm, 270.0165 mm], width: 4 mm) + slot(from: [165.5410 mm, 252.0585 mm], to: [205.6802 mm, 275.2329 mm], width: 4 mm) + slot(from: [164.5926 mm, 259.0165 mm], to: [200.1285 mm, 279.5332 mm], width: 4 mm) + slot(from: [165.9493 mm, 267.3053 mm], to: [192.2719 mm, 282.5027 mm], width: 4 mm)
   }
   vents = cut(slot_plan, depth: 3 mm)
+  // why: the air leaves through this hole into the fluid brake's cover, so the same air cools that brake.
+  sketch out_plan on yz(105 mm) { outlet = circle(r: 62 mm, center: [52.0 mm, 179.0 mm]) }
+  outlet = cut(out_plan, depth: 3 mm)
   // Tabs outside the rim take six M8 screws.
-  sketch tab_plan on yz(34 mm) { tabs = repeat(circle(r: 11 mm), at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]]) - path([116.1213 mm, 341.8616 mm], line([-1.0800 mm, 240.1842 mm]), arc([78.4471 mm, 102.4392 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.1029 mm, 153.0999 mm]), arc([116.1213 mm, 341.8616 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
+  sketch tab_plan on yz(34 mm) { tabs = repeat(circle(r: 11 mm), at: [[297.1138 mm, 320.5165 mm], [146.1081 mm, 375.4781 mm], [269.2090 mm, 162.2609 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]]) - path([112.5013 mm, 342.6644 mm], line([-2.2553 mm, 239.1445 mm]), arc([76.9590 mm, 101.9413 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.9881 mm, 149.5635 mm]), arc([112.5013 mm, 342.6644 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
   tabs = extrude(tab_plan, 6 mm)
-  screws = hole(tabs.right, at: [[294.5157 mm, 319.0165 mm], [147.1341 mm, 372.6590 mm], [267.2807 mm, 164.5591 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]], d: 9 mm)
+  screws = hole(tabs.right, at: [[297.1138 mm, 320.5165 mm], [146.1081 mm, 375.4781 mm], [269.2090 mm, 162.2609 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]], d: 9 mm)
   frame screw_seats = axis(screws, at: tabs.right)
-  // The fan blows in through the slots under it.
-  fan_taps = hole(face.right, at: [[258.6330 mm, 327.1671 mm], [283.6330 mm, 283.8659 mm], [215.3317 mm, 302.1671 mm], [240.3317 mm, 258.8659 mm]], thread: "M4")
-  frame fan_seat = place(origin: [105 mm, 249.4824 mm, 293.0165 mm], z: [1, 0, 0], x: [0, 0.866025, 0.500000])
+  // The electric fan sits over the grille on the flywheel's axis. With the fan off, air still passes through it.
+  fan_taps = hole(face.right, at: [[198.0112 mm, 292.1671 mm], [223.0112 mm, 248.8659 mm], [154.7100 mm, 267.1671 mm], [179.7100 mm, 223.8659 mm]], thread: "M4")
+  frame fan_seat = place(origin: [105 mm, 188.8606 mm, 258.0165 mm], z: [1, 0, 0], x: [0, 0.866025, 0.500000])
+  // why: the shoe drum's four screws pass through slots, because the flywheel moves 4 mm each way when the second belt is set. The drum is centred on the shoes again after that.
+  sketch shoe_plan on yz(105 mm) { ways = slot(from: [199.6315 mm, 309.1424 mm], to: [206.5597 mm, 313.1424 mm], width: 5.5 mm) + slot(from: [132.2706 mm, 270.2515 mm], to: [139.1988 mm, 274.2515 mm], width: 5.5 mm) + slot(from: [171.1614 mm, 202.8906 mm], to: [178.0896 mm, 206.8906 mm], width: 5.5 mm) + slot(from: [238.5224 mm, 241.7815 mm], to: [245.4506 mm, 245.7815 mm], width: 5.5 mm) }
+  shoe_ways = cut(shoe_plan, depth: 3 mm)
+  // Four weld nuts inside the face take the fluid brake's screws.
+  sketch nut_plan on yz(96 mm) { nuts = repeat(circle(d: 11 mm), at: [[70.3762 mm, 247.5807 mm], [-16.5807 mm, 197.3762 mm], [33.6238 mm, 110.4193 mm], [120.5807 mm, 160.6238 mm]]) }
+  nuts = extrude(nut_plan, 6 mm)
+  cart_taps = hole(face.right, at: [[70.3762 mm, 247.5807 mm], [-16.5807 mm, 197.3762 mm], [33.6238 mm, 110.4193 mm], [120.5807 mm, 160.6238 mm]], thread: "M5", depth: 9 mm)
+  frame cart_seats = axis(cart_taps, at: face.right)
   // The fan's lead comes in here, close to the plate and clear of the flywheel's plane. Fit a grommet.
-  frame lead = place(origin: [42 mm, 113.6544 mm, 347.6437 mm], z: [0, -0.642788, 0.766044], x: [1, 0, 0])
+  frame lead = place(origin: [42 mm, 111.4047 mm, 350.3249 mm], z: [0, -0.642788, 0.766044], x: [1, 0, 0])
   sketch lead_plan on lead { lead_hole = circle(d: 8 mm) }
-  lead_hole = cut(lead_plan, depth: 12 mm)
+  lead_hole = cut(lead_plan, depth: 15 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

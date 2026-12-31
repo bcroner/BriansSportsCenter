@@ -1,0 +1,13 @@
+partdown 3
+part "Stub thermal switch" {
+  material "Stainless steel and ceramic" (density: 5000 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Normally-closed bimetal thermal switch in a 5 mm probe, 40 mm long, opens at 70 degC and closes again by itself at 55 degC, 24 V 6 A contacts, leads 300 mm"
+  // why: it opens by its own heat and needs no supply or software. It is one link of the series chain that feeds the brake.
+  sketch plan on yz(18 mm) { probe = circle(d: 4.8 mm) }
+  probe = extrude(plan, 42 mm)
+  sketch head_plan on yz(14 mm) { head = circle(d: 9 mm) }
+  head = extrude(head_plan, 4 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

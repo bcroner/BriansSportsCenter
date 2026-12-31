@@ -1,0 +1,15 @@
+partdown 3
+part "Ring temperature switch" {
+  material "PA66" (density: 1300 kg/m3)
+  color "#e4572e"
+  bought
+  param tall: length = 31.5 mm in 15..40 mm "Height above the plate"
+  designation "Self-contained infrared temperature switch on an M6 standoff, {tall:mm} mm tall: its own contact opens at 100 degC, and also if its supply or its sensing element fails; no software in the unit that can be changed"
+  sketch stud_plan on xy(-7 mm) { stud = circle(d: 6 mm) }
+  stud = extrude(stud_plan, 7 mm)
+  sketch post_plan on xy { post = circle(d: 10 mm) }
+  post = extrude(post_plan, tall - 6 mm)
+  sketch head_plan on xy(tall - 6 mm) { head = circle(d: 12 mm) }
+  head = extrude(head_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

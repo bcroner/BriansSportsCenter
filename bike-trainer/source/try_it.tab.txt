@@ -1,6 +1,6 @@
 {
  "title": "Try it",
- "about": "Climb a hill; it coasts like 18 kg at the tyre",
+ "about": "Climb a hill, then pull the plug: the fluid brake still holds you",
  "show": "world",
  "format": "4.163",
  "physics": 8,
@@ -75,6 +75,26 @@
    "hub_bearing_b": [],
    "hub_spacer": [],
    "overspeed_drum": [],
+   "shoe_drum_screws": [],
+   "nut_spacer": [],
+   "stub_switch": [],
+   "flywheel_web": [],
+   "tone_ring": [],
+   "fan_ring": [],
+   "web_screws": [],
+   "fan_ring_screws": [],
+   "ring_screws_in": [],
+   "ring_screws_out": [],
+   "coupling": [],
+   "fluid_rotor": [],
+   "fluid_brake": [],
+   "cart_posts": [],
+   "cart_screws": [],
+   "brake_cover": [],
+   "cover_screws": [],
+   "ring_switch": [],
+   "grip": [],
+   "grip_screws": [],
    "overspeed_rotor": [],
    "stub_nut": [],
    "flywheel": [],
@@ -118,7 +138,8 @@
  },
  "let": {
   "ratio": "(pulley.ysize + 1.6 mm) / 56.02 mm * 56 / 22",
-  "coast": "0.0189 kg * ratio * ratio / 0.1116",
+  "coast": "0.0191 kg * ratio * ratio / 0.1116",
+  "fluid_k": "0.19 kg/m",
   "roll": "334 mm",
   "load": "84 kg",
   "brake_need": "load * gravity * (grade / 100 + 0.004) * roll / ratio"
@@ -1238,9 +1259,9 @@
      "shownAs": "speed (km/h)"
     },
     {
-     "name": "Flywheel",
-     "signal": "fly",
-     "shownAs": "spin (rpm)"
+     "name": "Fluid brake alone takes",
+     "signal": "fluidw",
+     "shownAs": "power (W)"
     },
     {
      "name": "Brake pull needed at the flywheel",
@@ -1250,7 +1271,9 @@
    "electronics": {
     "loop": {
      "resist": "load * gravity * (grade / 100 + 0.004) + 0.2 kg/m * v * v",
-     "v": "clamp(v + dt * (watts / max(v, 1.5 m/s) - if(cut, 6 N, resist)) / load, 0, 17 m/s) * ride",
+     "fluid": "fluid_k * v * v",
+     "fluidw": "fluid * v",
+     "v": "clamp(v + dt * (watts / max(v, 1.5 m/s) - if(cut, 6 N + fluid, max(resist, fluid + 6 N))) / load, 0, 26 m/s) * ride",
      "fly": "v / roll * 1 rad * ratio",
      "slow": "v / roll * 1 rad / 6"
     },
@@ -1264,7 +1287,7 @@
       "noise": "whine",
       "spinSpeed": "fly",
       "count": 5,
-      "level": "0.25 * v / 17 m/s"
+      "level": "0.25 * v / 26 m/s"
      },
      {
       "mark": "Chain turns the cassette",
@@ -1283,14 +1306,24 @@
       "most": "70 N·m"
      },
      {
-      "mark": "Brake",
+      "mark": "Magnet brake",
       "at": [
        "flywheel",
        "95 mm",
        0,
        0
       ],
-      "text": "{if(cut, 0 N·m, resist * roll / ratio) as torque}"
+      "text": "{if(cut, 0 N·m, max(resist - fluid, 0 N) * roll / ratio) as torque}"
+     },
+     {
+      "mark": "Fluid brake, no power needed",
+      "at": [
+       "brake_cover",
+       0,
+       0,
+       0
+      ],
+      "text": "{fluid * v as power}"
      },
      {
       "change": "box",

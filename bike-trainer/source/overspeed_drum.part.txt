@@ -2,12 +2,14 @@ partdown 3
 part "Overspeed brake drum" {
   material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
   color "#8a8f94"
-  made by turn then mill as "Turned, key milled, bore of the skirt ground"
-  // The shoes rub inside this drum. It is clamped on the fixed stub by the lock nut and keyed to the stub's flat.
-  // why: it also stands in the way of the flywheel sliding off its hub.
-  sketch half on xy { half = polygon([[87 mm, 10.05 mm], [91.5 mm, 10.05 mm], [91.5 mm, 55 mm], [77.5 mm, 55 mm], [77.5 mm, 50 mm], [89 mm, 50 mm], [89 mm, 12.5 mm], [87 mm, 12.5 mm]]) }
+  made by turn then mill as "Turned, windows milled, bore ground"
+  // The shoes rub inside this ring. It hangs from the guard's face on four legs and touches neither the stub nor a bearing.
+  // why: the windows between the legs let the incoming air cross the ring on its way to the fan blades.
+  sketch half on xy { half = polygon([[81 mm, 50 mm], [94 mm, 50 mm], [94 mm, 60 mm], [81 mm, 60 mm]]) }
   drum = revolve(half, axis: x)
-  sketch key_plan on yz(87 mm) { key = rect(1.4 mm, 8 mm, center: [9.35 mm, 0]) }
-  key = extrude(key_plan, 4.5 mm)
+  sketch leg_plan on yz(94 mm) { legs = (circle(r: 60 mm) - circle(r: 50 mm)) & turn(spin(polygon([[0, 0], [67.615 mm, -18.117 mm], [67.615 mm, 18.117 mm]]), count: 4), 75 deg) }
+  legs = extrude(leg_plan, 8 mm)
+  taps = hole(legs.right, at: [[14.2350 mm, 53.1259 mm], [-53.1259 mm, 14.2350 mm], [-14.2350 mm, -53.1259 mm], [53.1259 mm, -14.2350 mm]], thread: "M5", depth: 9 mm)
+  frame tap_seats = axis(taps, at: legs.right)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,0 +1,14 @@
+partdown 3
+part "Jaw coupling" {
+  material "Aluminium and polyester elastomer" (density: 2600 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Jaw coupling size 14: 30 mm across, 35 mm long, two clamping hubs bored 12 mm H7, rated 12.5 N·m, with a polyester (Hytrel) spider rated 150 degC"
+  // why: the spider takes up the small misalignment and keeps the fluid brake's heat out of the shaft.
+  // rough: a bought part drawn as plain rings; the jaws are not drawn.
+  sketch half on xy { hubs = polygon([[95 mm, 6 mm], [106 mm, 6 mm], [106 mm, 15 mm], [95 mm, 15 mm]]) + polygon([[119 mm, 6 mm], [130 mm, 6 mm], [130 mm, 15 mm], [119 mm, 15 mm]])
+    spider = polygon([[106 mm, 7 mm], [119 mm, 7 mm], [119 mm, 14 mm], [106 mm, 14 mm]]) }
+  hubs = revolve(half.hubs, axis: x)
+  spider = revolve(half.spider, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
