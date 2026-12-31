@@ -8,7 +8,7 @@ part "Sealed ball bearing" {
   param wide: length = 12 mm "Width"
   param needle: count = 0 in 0..1 "1 is a needle roller bearing"
   // why: rocking puts 7 kN on the cassette side, too much for a small ball bearing there.
-  designation "Rolling bearing, {bore:mm} x {od:mm} x {wide:mm} mm. 32 mm outside is needle roller NKI 20/16; the rest are deep groove ball, two seals"
+  designation "Rolling bearing, {bore:mm} x {od:mm} x {wide:mm} mm. 38 mm outside is needle roller NKI 25/20; the rest are deep groove ball, two seals"
   let t = (od - bore) / 2
   sketch plan on yz { inner = circle(d: bore + t * 0.55) - circle(d: bore)
     outer = circle(d: od) - circle(d: od - t * 0.55) }

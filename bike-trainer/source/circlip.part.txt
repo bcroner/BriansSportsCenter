@@ -1,0 +1,10 @@
+partdown 3
+part "Retaining ring, 47 mm" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#8a8f94"
+  bought
+  designation "DIN 472 internal retaining ring, 47 x 1.75"
+  sketch plan on yz(-18.7 mm) { outline = circle(r: 24.5 mm) - circle(r: 20.5 mm) - rect(8 mm, 12 mm, center: [0, 23 mm]) }
+  ring = extrude(plan, 1.7 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

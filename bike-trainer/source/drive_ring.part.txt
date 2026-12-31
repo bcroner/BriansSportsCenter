@@ -1,0 +1,11 @@
+partdown 3
+part "Freehub ratchet ring" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#5a5f63"
+  bought
+  designation "Ratchet ring for the freehub, with 12 outside splines to the drawing"
+  // rough: the ratchet teeth inside belong to the freehub maker and are not drawn.
+  sketch plan on yz(-17 mm) { outline = circle(r: 21.5 mm) + spin(rect(3.5 mm, 5 mm, center: [21.65 mm, 0]), count: 12) - circle(r: 18.5 mm) }
+  ring = extrude(plan, 7.5 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

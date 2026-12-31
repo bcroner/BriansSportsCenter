@@ -3,9 +3,9 @@ part "Freehub, HG 11/12 speed" {
   material "7075-T6"
   color "#c9ccce"
   bought
-  designation "HG road freehub body with ratchet, 17 mm axle, 6803 bearings; XDR and Micro Spline bodies fit the same seat"
-  // rough: a bought part. Splines, ratchet teeth and pawls are not drawn.
-  sketch half on xy { half = polygon([[-63.5 mm, 14 mm], [-56 mm, 14 mm], [-56 mm, 13 mm], [-51 mm, 13 mm], [-51 mm, 10.2 mm], [-36 mm, 10.2 mm], [-36 mm, 13 mm], [-20 mm, 13 mm], [-20 mm, 24 mm], [-21 mm, 24 mm], [-21 mm, 17 mm], [-63.5 mm, 17 mm]]) }
+  designation "Hope Pro 5 road HG freehub body with its ratchet ring, for a 17 mm axle; XDR and Micro Spline bodies of the same family fit. Get the maker's drawing before cutting the sleeve"
+  // rough: a bought part drawn to its assumed envelope. Splines, ratchet teeth and pawls are not drawn.
+  sketch half on xy { half = polygon([[-68.5 mm, 14 mm], [-61 mm, 14 mm], [-61 mm, 13 mm], [-56 mm, 13 mm], [-56 mm, 10.2 mm], [-41 mm, 10.2 mm], [-41 mm, 13 mm], [-22.5 mm, 13 mm], [-22.5 mm, 15 mm], [-9.8 mm, 15 mm], [-9.8 mm, 18.2 mm], [-23 mm, 18.2 mm], [-23 mm, 24 mm], [-25 mm, 24 mm], [-25 mm, 17 mm], [-68.5 mm, 17 mm]]) }
   body = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

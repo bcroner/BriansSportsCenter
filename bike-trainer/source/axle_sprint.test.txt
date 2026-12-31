@@ -10,15 +10,15 @@
  ],
  "partMaterial": "34CrNiMo6 +QT",
  "madeFor": {
-  "loads": "source=d2mgflj2166136261;axis=z;parts=067zc,7,5 0qeec,1,1 16zj5,1,1 58bse,2,0 9wvoo,1,0 ac20g,1,0 bd1yz,1,1 cie9w,4,0 czyni,44,12 fhvh1,1,1 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,1 lns2y,1,1 mkokk,1,1 modq0,1,1 ojxsz,1,0 ow00m,2,0 pia79,1,1 t58sj,2,2 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 x5hs6,1,1 xcg13,1,0 z8ivv,1,0 ztp37,1,1;067zc:contact=-62,62,-56,-36,-19,-16.5,8.2,-51,-31,-6.5,-3,20.2 -30,30,-30,-21,-16,-13,-13,13,13,16,21,30 -30,30,-30,-21,-16,-13,-13,13,13,16,21,30;0qeec:contact=-62,62,-25.6,-21.5 -30,30,-30,30 -30,30,-30,30;16zj5:contact=-62,62,-62,-20 -30,30,-24,24 -30,30,-24,24;bd1yz:contact=-62,62,-3.7,19.7 -30,30,-30,30 -30,30,-30,30;czyni:contact=-62,62,-2,12,33,48 -30,30,-30,-3.7,3.8,30 -30,30,-30,-3.7,3.7,30;fhvh1:contact=-62,62,-31,-19 -30,30,-11.5,11.5 -30,30,-11.5,11.5;kp6z4:contact=-62,62,-19.5,22 -30,30,-30,30 -30,30,-30,30;lns2y:contact=-62,62,24,34 -30,30,-30,30 -30,30,-30,30;mkokk:contact=-62,62,-62,-25.6 -30,30,-30,30 -30,30,-30,30;modq0:contact=-62,62,-51,-36 -30,30,-9.8,9.8 -30,30,-9.8,9.8;pia79:contact=-62,62,-18,-8 -30,30,-30,30 -30,30,-30,30;t58sj:contact=-62,62,-62,56,-56,62 -30,30,-10.5,-10.5,10.5,10.5 -30,30,-10.5,-10.5,10.5,10.5;x5hs6:contact=-62,62,-5,21 -30,30,-30,30 -30,30,-30,30;ztp37:contact=-62,62,-9.6,25.6 -30,30,-30,30 -30,30,-30,30;lns2y:material=6061-T6;pia79:material=6061-T6;ztp37:material=6061-T6;kp6z4:material=42CrMo4 +QT;067zc:material=52100 steel;160 kg * gravity * 0.6 * 2 @  @ ((160000*9806.65*0.6*2)/1000000)=1882.877;250 N·m / (cap_l.xmax - cap_r.xmin) @ cap_l.xmax:mm1:71 cap_r.xmin:mm1:-71 @ 250000/(cap_l.xmax-cap_r.xmin)=1760.563;axle.xsize @ axle.xsize:mm1:124 @ axle.xsize=124;t58sj:layout=881,63.5,0,0,0,124,60,60;16zj5:layout=2300,0,-41.8,0,0,124,60,60;mkokk:layout=16300,0,-45.3,0,0,124,60,60;067zc:layout=13300,72.2,-11.3,11.4,-45.7,124,60,60;#=11fr1u9",
-  "touches": "0=1;0:lns2y=1;1=1;1:pia79=1;1:ztp37=0.28;1:kp6z4=1;1:067zc=1;2=1;2:t58sj=1;2:16zj5=1;2:mkokk=1;3=1;3:16zj5=1;3:mkokk=1;3:067zc=1;4=1;4:t58sj=1",
+  "loads": "source=d1o6dmwj2166136261;axis=z;parts=067zc,7,5 081e9,1,1 0qeec,1,1 16zj5,1,1 4a94r,4,0 4iv5w,6,0 58bse,2,0 9wvoo,1,0 ac20g,1,0 bd1yz,1,1 bf0vd,1,0 cie9w,4,0 czyni,52,10 dl2g8,2,0 fhvh1,1,1 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 j1yyp,2,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,1 lns2y,1,1 mfo5i,1,1 mkokk,1,1 modq0,1,1 npji3,1,0 ojxsz,1,0 ow00m,2,0 oxvay,1,1 pia79,1,1 t58sj,2,2 tcgj7,1,1 tno38,1,0 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 x5hs6,1,1 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,2,0 z8ivv,1,0 ztp37,1,1;067zc:contact=-67,57,-61,-41,-16.5,-8.8,11.2,-56,-36,-5.5,11.2,23.2 -30,30,-30,-23.5,-19,-13,-13,13,13,19,23.5,30 -30,30,-30,-23.5,-19,-13,-13,13,13,19,23.5,30;081e9:contact=-67,57,-17,-9.5 -30,30,-23.4,23.4 -30,30,-23.4,23.4;0qeec:contact=-67,57,-30.6,-26.5 -30,30,-30,30 -30,30,-30,30;16zj5:contact=-67,57,-67,-9.8 -30,30,-24,24 -30,30,-24,24;bd1yz:contact=-67,57,-2.5,18.5 -30,30,-30,30 -30,30,-30,30;czyni:contact=-67,57,-4,14,36,48 -30,30,-26,-5.1,5.1,26 -30,30,-30,-3,3,30;fhvh1:contact=-67,57,-36,-8.8 -30,30,-14,14 -30,30,-14,14;kp6z4:contact=-67,57,-19.5,23 -30,30,-30,30 -30,30,-30,30;lns2y:contact=-67,57,24,34 -30,30,-30,30 -30,30,-30,30;mfo5i:contact=-67,57,-18.7,-17 -30,30,-24.5,24.5 -30,30,-24.5,24.2;mkokk:contact=-67,57,-67,-30.6 -30,30,-30,30 -30,30,-30,30;modq0:contact=-67,57,-56,-41 -30,30,-9.8,9.8 -30,30,-9.8,9.8;oxvay:contact=-67,57,-21.8,-10 -30,30,-15,15 -30,30,-15,15;pia79:contact=-67,57,-18,-8 -30,30,-30,30 -30,30,-30,30;t58sj:contact=-67,57,-67,51,-61,57 -30,30,-10.5,-10.5,10.5,10.5 -30,30,-10.5,-10.5,10.5,10.5;tcgj7:contact=-67,57,-26.5,-23 -30,30,-30,30 -30,30,-30,30;x5hs6:contact=-67,57,-3.5,19.5 -30,30,-30,30 -30,30,-30,30;ztp37:contact=-67,57,-9.6,25.6 -30,30,-30,30 -30,30,-30,30;lns2y:material=6061-T6;ztp37:material=6061-T6;kp6z4:material=42CrMo4 +QT;x5hs6:material=7075-T6;067zc:material=52100 steel;bd1yz:material=Carbon-cord polyurethane belt;160 kg * gravity * 0.6 * 2 @  @ ((160000*9806.65*0.6*2)/1000000)=1882.877;250 N·m / (cap_l.xmax - cap_r.xmin) @ cap_l.xmax:mm1:66 cap_r.xmin:mm1:-76 @ 250000/(cap_l.xmax-cap_r.xmin)=1760.563;axle.xsize @ axle.xsize:mm1:124 @ axle.xsize=124;t58sj:layout=881,63.5,-5,0,0,124,60,60;16zj5:layout=2820,0,-39.2,0,0,124,60,60;mkokk:layout=16300,0,-50.3,0,0,124,60,60;067zc:layout=16600,76.8,-10.5,14.9,-47.4,124,60,60;#=15n04ym",
+  "touches": "0=1;0:lns2y=1;1=1;1:ztp37=1;1:kp6z4=1;1:x5hs6=0.79;1:067zc=1;1:bd1yz=0.75;2=1;2:t58sj=1;2:16zj5=1;2:mkokk=1;3=1;3:16zj5=1;3:mkokk=1;3:067zc=1;4=1;4:t58sj=1",
   "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=2334619796;yield=800",
-  "answer": "source=d2mgflj2166136261;axis=z;solid=1414096147;strength=2390229477;up=[0,0,1];asked=1244567414;seconds=14",
-  "edges": "qoi26k=x 24~34 22.5~34 near max:34 min:22.5;14ncayl=x -19~-7 -23.09~21.5 near min:-23.09 max:21.5;tghdag=x -68~-68 -62~-62 near min:-62 min:-62,y 0~0 -8.5~8.5 median min0:-6.15 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-62,-6.15,-6.15] to [62,6.15,6.15] 0t7z-lpm3-314-@lewd;15tmupy=x -53.5~-53.5 -62~-31.41 near min:-62 max:-31.41,y 8.5~8.5 -8.5~8.5 near max:8.5 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-62,-6.15,-6.15] to [62,6.15,6.15] 0t7z-lpm3-314-@lewd;to7swj=x 68~68 62~62 near min:62 min:62,y 0~0 -8.5~8.5 median min0:-6.15 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-62,-6.15,-6.15] to [62,6.15,6.15] 0t7z-lpm3-314-@lewd"
+  "answer": "source=d1o6dmwj2166136261;axis=z;solid=3553487364;strength=2390229477;up=[0,0,1];asked=130593075;seconds=10",
+  "edges": "1p2pzx4=x 24~34 23.2~34 middle max:34 min:23.2;1k728a0=x -8.8~11 -13.26~22.7 near min:-13.26 max:22.7;ug4lcr=x -73~-73 -67~-67 near min:-67 min:-67,y 0~0 -8.5~8.5 median min0:-6.15 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-67,-6.15,-6.15] to [57,6.15,6.15] 0t7z-lpm3-314-@lewd;r4hwxi=x -58.5~-58.5 -67~-36.24 near min:-67 max:-36.24,y 8.5~8.5 -8.5~8.5 near max:8.5 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-67,-6.15,-6.15] to [57,6.15,6.15] 0t7z-lpm3-314-@lewd;g4mrn6=x 63~63 57~57 near min:57 min:57,y 0~0 -8.5~8.5 median min0:-6.15 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-67,-6.15,-6.15] to [57,6.15,6.15] 0t7z-lpm3-314-@lewd"
  },
  "partBox": [
-  [-62,-30,-30],
-  [62,30,30]
+  [-67,-30,-30],
+  [57,30,30]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -26,7 +26,7 @@
   {
    "name": "Brake side plate",
    "faces": [
-    "axle convex [1,0,0] from [22.5,-12.5,-12.5] to [34,12.5,12.5] 0t7z-wipg-144-vhy8-zqaa-@ffqd"
+    "axle convex [1,0,0] from [23.2,-14,-14] to [34,14,14] 0t7z-wipg-121-vhy8-fv3k-@ffqd"
    ],
    "between": {
     "x": ["24 mm","34 mm"]
@@ -35,10 +35,10 @@
   {
    "name": "Sleeve bearing",
    "faces": [
-    "axle convex [1,0,0] from [-23.09,-9.99,-9.99] to [21.5,10,10] 0t7z-cmif-314-4xb4-5ks3-@hic6"
+    "axle convex [1,0,0] from [-13.26,-12.5,-12.5] to [22.7,12.5,12.5] 0t7z-cmif-314-qf21-29y2-@hic6"
    ],
    "between": {
-    "x": ["-19 mm","-7 mm"]
+    "x": ["-8.8 mm","11 mm"]
    }
   }
  ],
@@ -46,25 +46,25 @@
   {
    "name": "Right dropout",
    "faces": [
-    "axle flat [-1,0,0] from [-62,-8.5,-8.5] to [-62,8.5,8.5] 0t7z-kx01-37-mo76-84hv-@hszv"
+    "axle flat [-1,0,0] from [-67,-8.5,-8.5] to [-67,8.5,8.5] 0t7z-kx01-37-d62t-84hv-@hszv"
    ],
-   "through": ["-68 mm",0,0],
+   "through": ["-73 mm",0,0],
    "force": [0,"2450 N","-2710 N"]
   },
   {
    "name": "Freehub bearing",
    "faces": [
-    "axle convex [1,0,0] from [-62,-8.5,-8.5] to [-31.41,8.5,8.5] 0t7z-jbrx-314-4xb4-dgcr-@azo4"
+    "axle convex [1,0,0] from [-67,-8.5,-8.5] to [-36.24,8.5,8.5] 0t7z-jbrx-314-29y2-d4r2-@azo4"
    ],
-   "spot": ["-53.5 mm","8.5 mm",0],
+   "spot": ["-58.5 mm","8.5 mm",0],
    "force": [0,"-2160 N",0]
   },
   {
    "name": "Left dropout",
    "faces": [
-    "axle flat [1,0,0] from [62,-8.5,-8.5] to [62,8.5,8.5] 0t7z-e7qj-37-e6m4-x1ex-@5x2m"
+    "axle flat [1,0,0] from [57,-8.5,-8.5] to [57,8.5,8.5] 0t7z-e7qj-37-lkq4-x1ex-@5x2m"
    ],
-   "through": ["68 mm",0,0],
+   "through": ["63 mm",0,0],
    "force": [0,"550 N","810 N"]
   }
  ]

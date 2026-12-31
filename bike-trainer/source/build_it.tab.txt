@@ -7,6 +7,8 @@
   "Hex keys 3, 4, 5 and 6 mm",
   "Torque wrench",
   "24 mm socket",
+  "10 mm spanner",
+  "Belt tension gauge",
   "Bearing press",
   "Cassette lockring tool"
  ],
@@ -17,19 +19,23 @@
   },
   {
    "name": "Trainer control board with Bluetooth Fitness Machine Service and ANT+ FE-C, pre-certified radio",
-   "note": "Drives the brake coils, reads speed, force and temperature. No power must mean no brake current.",
+   "note": "Drives the brake coils, reads speed, force and two temperatures. No power must mean no brake current. Above 2600 rpm it warns and adds brake smoothly.",
    "count": 1
   },
   {
-   "name": "Strain-gauge brake force sensor, 0 to 15 N·m, 0.5% class",
+   "name": "Strain-gauge brake force sensor, 0 to 20 N·m, 0.5% class",
    "count": 1
   },
   {
-   "name": "Hall speed sensor and magnet for the flywheel",
+   "name": "Wall hook and 25 mm storage strap, for the handle",
    "count": 1
   },
   {
-   "name": "Parallel key 6 x 6 x 18 mm",
+   "name": "Self-adhesive wire clips, 125 °C",
+   "count": 6
+  },
+  {
+   "name": "Parallel key 6 x 6 x 15 mm",
    "count": 1
   },
   {
@@ -58,7 +64,7 @@
     },
     {
      "title": "Bore and drill both in one setup",
-     "note": "Bore both plates to one datum so the axle and shaft lines agree within 0.03 mm.\nWheel bearing seat 80 N7, shaft bearing seats 37 N7, axle bore 25 H7.\nTap the marked holes.",
+     "note": "Bore both plates to one datum so the axle and shaft lines agree within 0.03 mm.\nWheel bearing seat 90 N7, axle bore 28 H7. The two carrier windows must line up within 0.03 mm.\nTap the marked holes.",
      "outsourced": true,
      "do": [
       {
@@ -98,6 +104,30 @@
      "note": "Mask the bearing seats and threads.",
      "outsourced": true,
      "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "carrier_right.part",
+    "carrier_left.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill the two belt-tension carriers",
+     "note": "Bearing seats 42 N7. The block must slide in its window with 0.05 to 0.15 mm to spare.\nTap three M8 holes and one M6 hole in each.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "threads"
+      }
+     ]
     }
    ]
   },
@@ -167,12 +197,12 @@
    "parts": [
     "sleeve.part"
    ],
-   "inputs": ["method = Turn"],
+   "inputs": ["method = machine"],
    "mark": false,
    "steps": [
     {
      "title": "Turn and tap the sleeve",
-     "note": "Leave 0.3 mm on every bearing seat. Tap six M6 holes.",
+     "note": "Leave 0.3 mm on every bearing seat. Tap six M8 holes.",
      "outsourced": true,
      "do": [
       "cnc_lathe",
@@ -181,6 +211,14 @@
        "on": "threads"
       }
      ]
+    },
+    {
+     "title": "Cut the twelve drive splines",
+     "note": "Match them to the freehub maker's drawing of its ratchet ring, not to this model.\nNever leave this joint plain: it carries all the pedalling.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
     },
     {
      "title": "Harden and temper",
@@ -193,7 +231,7 @@
     },
     {
      "title": "Grind the seats",
-     "note": "Outside 50 k5, inside 42 N7 and 32 N7.",
+     "note": "Outside 55 k5, inside 47 N7 and 38 N7.",
      "outsourced": true,
      "do": {
       "tool": "cnc_lathe",
@@ -208,12 +246,12 @@
     "axle.part",
     "fly_shaft.part"
    ],
-   "inputs": ["method = Turn"],
+   "inputs": ["axle.method = Turn","fly_shaft.method = machine"],
    "mark": false,
    "steps": [
     {
      "title": "Turn it from bar",
-     "note": "Leave 0.3 mm on every bearing seat. Give no tool marks across the axle's taper: it carries the rider.",
+     "note": "Leave 0.3 mm on every bearing seat. Leave no tool marks across the axle's taper: it carries the rider.\nThe small sprocket's 22 teeth are cut by a licensed Poly Chain 8MGT maker.",
      "outsourced": true,
      "do": "cnc_lathe"
     },
@@ -228,7 +266,7 @@
     },
     {
      "title": "Grind the seats",
-     "note": "Bearing seats k6. Crack-test every axle afterwards.",
+     "note": "Bearing seats k6. Crack-test every one afterwards.",
      "outsourced": true,
      "do": {
       "tool": "cnc_lathe",
@@ -246,8 +284,8 @@
    "mark": false,
    "steps": [
     {
-     "title": "Turn the pulley",
-     "note": "Cut ten PJ belt grooves, which are not in the model, into the rim.",
+     "title": "Turn and cut the sprocket",
+     "note": "90 teeth, Poly Chain 8MGT, 21 mm belt, cut by a licensed maker. The teeth are not in the model.",
      "outsourced": true,
      "do": "cnc_lathe"
     },
@@ -270,7 +308,7 @@
    "steps": [
     {
      "title": "Turn the flywheel",
-     "note": "From solid 1018 bar or plate with an ultrasonic certificate, never from a casting. Broach the keyway.\nBalance to G6.3 at 4500 rpm.",
+     "note": "From solid 1018 bar or plate with an ultrasonic certificate, never from a casting. Broach the keyway.\nBalance to G6.3 at 3000 rpm.",
      "outsourced": true,
      "do": "cnc_lathe"
     },
@@ -286,24 +324,37 @@
    "parts": [
     "drum.part"
    ],
-   "inputs": ["method = Spun, laser slotted, powder coated"],
+   "inputs": ["method = Laser slotted, rolled and welded, powder"],
    "mark": false,
    "steps": [
     {
-     "title": "Spin the drum",
-     "note": "From 2.5 mm sheet.",
-     "outsourced": true,
-     "do": "spinning_lathe"
-    },
-    {
-     "title": "Cut the slots",
-     "note": "4 mm wide at most. Weld in the five posts. Deburr every slot.",
+     "title": "Cut the drum's strip and face",
+     "note": "5 mm S355 steel, with a certificate. Thinner or softer metal may not hold a loose flywheel.\nSlots 4 mm wide at most.",
      "outsourced": true,
      "do": "laser_cutter"
     },
     {
+     "title": "Roll the rim",
+     "outsourced": true,
+     "do": {
+      "tool": "slip_roll",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the seam, face and posts",
+     "note": "Full-penetration welds, inspected. Weld each post along its whole length on both sides. Deburr every slot.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "weld",
+      "on": "posts"
+     }
+    },
+    {
      "title": "Powder coat",
-     "note": "Light color, so it stays cooler in the sun.",
+     "note": "Light color. Mask the rim that sits in the plate's groove.",
      "outsourced": true,
      "do": "spray_booth"
     }
@@ -386,17 +437,41 @@
     },
     {
      "title": "Drill the legs",
-     "note": "Weld M8 nuts inside for the feet.",
+     "note": "The bolt hole's bottom end is a 12.6 mm square, to stop the bolt turning.\nWeld M8 nuts inside for the feet.",
      "outsourced": true,
-     "do": {
-      "tool": "drill_press",
-      "on": "holes"
-     }
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "holes"
+      },
+      {
+       "tool": "file",
+       "on": "square_hole"
+      }
+     ]
     },
     {
      "title": "Powder coat",
      "outsourced": true,
      "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "conduit.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the wire tube",
+     "note": "{conduit.xsize as length} long. Deburr both ends well: wires run through it.",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "ends"
+     }
     }
    ]
   },
@@ -463,13 +538,43 @@
    ]
   },
   {
-   "title": "Add the spacers",
+   "title": "Fit the handle, cover strip and spacers",
+   "note": "On the bench, push the handle's ends through the strip's two holes. Lock a set screw into each of two spacers, then screw a spacer onto each end.\nFit the whole group into the plate's groove. Thread lock on every joint.",
    "moves": [
     {
-     "add": [
-      "spacers",
-      "grip_spacers"
-     ],
+     "add": "belt_cover",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "handle",
+     "on": "belt_cover",
+     "from": [
+      0,
+      0.98802,
+      0.15438
+     ]
+    },
+    {
+     "add": "handle_studs",
+     "on": "handle",
+     "from": [
+      0,
+      -0.98802,
+      -0.15438
+     ]
+    },
+    {
+     "add": "grip_spacers",
+     "on": "handle_studs",
+     "from": [
+      0,
+      -0.98802,
+      -0.15438
+     ]
+    },
+    {
+     "add": "spacers",
      "on": "plate_l",
      "from": "-x"
     },
@@ -505,8 +610,8 @@
    ]
   },
   {
-   "title": "Bolt the pulley to the sleeve",
-   "note": "Thread lock. 9 N·m.",
+   "title": "Bolt the sprocket to the sleeve",
+   "note": "Thread lock. 25 N·m.",
    "moves": [
     {
      "add": "sleeve_bearing",
@@ -535,14 +640,44 @@
    ]
   },
   {
-   "title": "Fit the flywheel shaft and belt",
-   "note": "Slip the belt over both pulleys as the shaft goes in.",
+   "title": "Fit the first carrier, shaft and belt",
+   "note": "Set the carrier near the wheel end of its window, with its three screws loose.\nLay the jacking screw in its pocket, then slide it up through its hole into the carrier.\nSlip the belt over both sprockets as the shaft goes in.",
    "moves": [
     {
      "add": "shaft_bearings[1]",
-     "on": "plate_l",
+     "on": "carrier_left",
      "from": "-x",
      "by": "press"
+    },
+    {
+     "add": "carrier_left",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "clamp_washers[3]",
+      "clamp_washers[4]",
+      "clamp_washers[5]",
+      "clamp_screws[3]",
+      "clamp_screws[4]",
+      "clamp_screws[5]"
+     ],
+     "on": "carrier_left",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "jack_screws[1]",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench",
+     "past": [
+      "plate_l",
+      "carrier_left"
+     ]
     },
     {
      "add": "shaft",
@@ -558,10 +693,12 @@
   },
   {
    "title": "Close the case",
-   "note": "Seat the cover strip in both grooves. Then tighten every plate screw to 20 N·m.",
+   "note": "Glue the wire tube into both plates and seat the cover strip in the second groove. Then tighten every plate screw to 20 N·m.",
    "moves": [
     {
-     "add": "belt_cover",
+     "add": [
+      "conduit"
+     ],
      "on": "plate_l",
      "from": "-x"
     },
@@ -581,6 +718,11 @@
      "by": "press"
     },
     {
+     "add": "carrier_right",
+     "on": "shaft_bearings[0]",
+     "from": "-x"
+    },
+    {
      "add": "plate_r",
      "on": "wide_bearing",
      "from": "-x"
@@ -591,17 +733,64 @@
      "from": "-x",
      "by": "screw",
      "with": "hex_key"
+    },
+    {
+     "add": [
+      "clamp_washers[0]",
+      "clamp_washers[1]",
+      "clamp_washers[2]",
+      "clamp_screws[0]",
+      "clamp_screws[1]",
+      "clamp_screws[2]"
+     ],
+     "on": "carrier_right",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "jack_screws[0]",
+     "on": "plate_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench",
+     "past": [
+      "plate_r",
+      "carrier_right"
+     ]
     }
    ]
   },
   {
-   "title": "Fit the freehub",
-   "note": "The ratchet must drive forward and spin free backward.",
+   "title": "Tension the belt",
+   "note": "A slack belt can jump teeth and drop the rider's foot.\nTurn both jacking screws by the same amount until a belt gauge reads the maker's figure, about 2150 N in each run. Check that the belt runs true.\nThen tighten the six clamp screws to 25 N·m, thread lock, and snap in the pocket cap.",
    "moves": [
+    {
+     "add": "slot_cap",
+     "on": "plate_r",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the ratchet and freehub",
+   "note": "The ring's splines must slide fully home, and the retaining ring must click into its groove.\nThe ratchet must drive forward and spin free backward.",
+   "moves": [
+    {
+     "add": "drive_ring",
+     "on": "sleeve",
+     "from": "-x"
+    },
+    {
+     "add": "circlip",
+     "on": "sleeve",
+     "from": "-x"
+    },
     {
      "add": [
       "taper_spacer",
       "freehub_bearings[0]",
+      "support_bush",
       "freehub"
      ],
      "on": "axle",
@@ -618,9 +807,17 @@
    ]
   },
   {
-   "title": "Mount the brake",
-   "note": "It must have its own heat cut-out. Lead the wires through the plate.",
+   "title": "Mount the brake and sensors",
+   "note": "Lead every wire through the tube, with a grommet at each end. Clip them flat to the plate, away from the flywheel.\nSet the sensors 3 to 5 mm from the flywheel.",
    "moves": [
+    {
+     "add": [
+      "sensors",
+      "grommets"
+     ],
+     "on": "plate_l",
+     "from": "+x"
+    },
     {
      "add": "brake",
      "on": "plate_l",
@@ -637,7 +834,7 @@
   },
   {
    "title": "Key and lock the flywheel",
-   "note": "A loose flywheel could break out and injure someone.\nFit the key. New lock nut every time, 90 N·m, and bend up the tab washer. Check a 1.5 mm gap to the brake.",
+   "note": "A loose flywheel could break out and injure someone.\nFit the key. New lock nut and tab washer every time, 90 N·m, and bend the tab up. Check a 1.5 mm gap to the brake.\nThe nut must end up below the outer face, with a full thread showing.",
    "moves": [
     {
      "add": "fly_spacer",
@@ -660,7 +857,7 @@
   },
   {
    "title": "Close the drum",
-   "note": "Never run the trainer without it.\n5 N·m.",
+   "note": "Never run the trainer without it.\n9 N·m. Spin the flywheel by hand: nothing may touch.",
    "moves": [
     {
      "add": "drum",
@@ -677,9 +874,14 @@
    ]
   },
   {
-   "title": "Fit the control box and handle",
-   "note": "Use only the certified 24 V supply named in the parts list. Nothing at mains voltage goes inside.",
+   "title": "Fit the control box",
+   "note": "Wire the 6 A fuse first, right at the power jack. Use only the certified 24 V supply named in the parts list. Nothing at mains voltage goes inside.",
    "moves": [
+    {
+     "add": "fuse",
+     "on": "plate_r",
+     "from": "-x"
+    },
     {
      "add": "box",
      "on": "plate_r",
@@ -691,19 +893,12 @@
      "from": "-x",
      "by": "screw",
      "with": "hex_key"
-    },
-    {
-     "add": [
-      "handle_studs",
-      "handle"
-     ],
-     "on": "grip_spacers",
-     "from": "+y"
     }
    ]
   },
   {
-   "title": "Fit the feet to the legs",
+   "title": "Fit the feet and warning strips to the legs",
+   "note": "Stick the red strips along the top edge of each leg's sides.",
    "moves": [
     {
      "add": "front_leg",
@@ -714,6 +909,22 @@
      "add": "rear_leg",
      "on": "base",
      "from": "-z"
+    },
+    {
+     "add": [
+      "mark_fa",
+      "mark_fb"
+     ],
+     "on": "front_leg",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "mark_ra",
+      "mark_rb"
+     ],
+     "on": "rear_leg",
+     "from": "+z"
     },
     {
      "add": [
@@ -753,7 +964,7 @@
   },
   {
    "title": "Clamp the legs",
-   "note": "A leg that isn't up in its channel can swing and drop the rider.\nLift each leg fully into its channel, then pull its lever tight.",
+   "note": "A leg that isn't up in its channel can swing and drop the rider.\nLift each leg fully into its channel, with the bolt's square neck in its square hole. Then pull its lever tight.\nIf you can see any red under the base, stop: the leg is not seated.",
    "moves": [
     {
      "add": [
@@ -774,8 +985,13 @@
   },
   {
    "title": "Choose the axle caps and cassette",
-   "note": "Both caps must show your bike's axle size. Tighten the cassette lockring to 40 N·m.",
+   "note": "Clip a chain guard disc to the cassette that is 4 mm larger in radius than its largest cog.\nBoth caps must show your bike's axle size. Tighten the cassette lockring to 40 N·m.",
    "moves": [
+    {
+     "add": "chain_guard",
+     "on": "freehub",
+     "from": "-x"
+    },
     {
      "add": [
       "big_cog",
@@ -803,9 +1019,16 @@
   },
   {
    "title": "Test it before anyone rides",
-   "note": "Run the flywheel to 5000 rpm behind a barrier. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the drag must fall away.\nLimit: rider and bike together 160 kg.",
+   "note": "Run the flywheel to 3000 rpm behind a barrier. Turn the cassette against a locked flywheel with 632 N·m: nothing may slip. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the drag must fall away.\nRide at 250 W for an hour: nothing you can touch may pass 60 °C.\nLimit: rider and bike together 160 kg.",
    "show": [
     "base"
+   ]
+  },
+  {
+   "title": "Store it",
+   "note": "With its legs turned it tips over easily.\nLay it on its cassette side on something soft, or strap its handle to a wall hook, away from children.",
+   "show": [
+    "handle"
    ]
   }
  ],

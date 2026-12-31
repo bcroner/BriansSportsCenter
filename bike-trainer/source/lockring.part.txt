@@ -4,7 +4,7 @@ part "Cassette lockring" {
   color "#a4a8ad"
   bought
   designation ""
-  sketch half on xy { half = polygon([[-68.5 mm, 12 mm], [-65.9 mm, 12 mm], [-65.9 mm, 18 mm], [-68.5 mm, 18 mm]]) }
+  sketch half on xy { half = polygon([[-73.5 mm, 12 mm], [-70.9 mm, 12 mm], [-70.9 mm, 18 mm], [-73.5 mm, 18 mm]]) }
   ring = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

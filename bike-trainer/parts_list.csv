@@ -1,42 +1,58 @@
 part,quantity,make or buy,material,notes
 "Side plate, cassette side",1,make,"6061-T6, 10 mm","waterjet, bored in one setup with the other plate, hard anodized"
-"Side plate, brake side",1,make,"6061-T6, 10 mm",as above
+"Side plate, brake side",1,make,"6061-T6, 10 mm","as above; groove for the drum, recess for the bike's brake caliper"
 Base plate,1,make,"6061-T6, 20 mm",leg channels 5 mm deep
-Foot block,1,make,6061-T6,tapped M8
+Foot block,1,make,6061-T6,"42 mm tall, tapped M8"
+Belt-tension carrier,"1 left, 1 right",make,6061-T6,42 N7 seats
 Spacer bar,3,make,6061-T6,two have an M8 side hole for the handle
 Belt cover,1,make,"6061-T6, 1.6 mm",sits in plate grooves
 Fixed hollow axle,1,make,"34CrNiMo6 +QT, at least 800 MPa yield","ground seats, crack-tested; long taper must stay smooth"
-Wheel sleeve,1,make,42CrMo4 +QT,ground seats
-Flywheel shaft with small pulley,1,make,42CrMo4 +QT,ten PJ grooves; one piece
-Large pulley,1,make,6061-T6,ten PJ grooves
-Flywheel,1,make,"1018 steel, wrought only","5.2 kg, balanced G6.3 at 4500 rpm; copper on brake face if the brake maker asks"
+Wheel sleeve,1,make,42CrMo4 +QT,ground seats; 12 drive splines cut to the freehub maker's drawing
+Flywheel shaft with 22 tooth sprocket,1,make,42CrMo4 +QT,one piece; 13 mm of thread
+"Large sprocket, 90 teeth",1,make,7075-T6,"Poly Chain 8MGT, cut by a licensed maker"
+Flywheel,1,make,"1018 steel, wrought only","6.6 kg, balanced G6.3 at 3000 rpm; recess for the lock nut"
 "Flywheel spacer, taper spacer, race spacer",1 each,make,4140 / 6061,faces square within 0.02 mm
-Drum guard,1,make,"6061 or 3003 sheet, 2.5 mm",slots 4 mm wide at most
-Leg,2,make,"S355 tube 50 x 30 x 4 mm, 650 mm",M8 nuts welded inside
+Drum guard,1,make,"S355 steel, 5 mm",rolled and welded; sits in a groove; slots 4 mm wide at most
+Leg,2,make,"S355 tube 50 x 30 x 4 mm, 650 mm",square bolt hole below; M8 nuts welded inside
 Carrying handle,1,make,"304 stainless bar, 14 mm",ends tapped M8
 Axle caps,4 pairs,make,304 stainless,"130 QR, 135 QR, 12 x 142, 12 x 148; engraved with size"
 Control box,1,make,PC/ABS V-0,vented
-"Freehub, HG 11/12 speed",1,buy,,"17 mm axle, 6803 bearings; XDR and Micro Spline bodies as options"
-Needle bearing NKI 20/16,1,buy,,20 x 32 x 16
-Bearing 6004-2RS,1,buy,,20 x 42 x 12
-Bearing 16010-2RS,1,buy,,50 x 80 x 10
-Bearing 6904-2RS,2,buy,,20 x 37 x 9
-Bearing 6803-2RS,2,buy,,17 x 26 x 5
-"Poly-V belt PJ, 10 ribs",1,buy,EPDM,about 780 mm long; supplier to confirm length and tension
-"Eddy current brake, 24 V DC",1,buy,,"electromagnets only, no permanent magnets; see specification"
-"Brake force sensor, 0 to 15 N·m",1,buy,,0.5% class
-Hall speed sensor,1,buy,,
+Wire tube,1,make,"6061-T6, 13 x 10 mm",52 mm long
+"Freehub Hope Pro 5 HG road, with its ratchet ring",1,buy,,17 mm axle; get the maker's drawing and load rating first. Fit is assumed
+"Retaining ring DIN 472, 47 x 1.75",1,buy,,
+"PTFE-lined bronze bush, 28 x 30 x 12",1,buy,,supports the freehub's inner end
+Needle bearing NKI 25/20,1,buy,,25 x 38 x 20
+Bearing 6005-2RS,1,buy,,25 x 47 x 12
+Bearing 16011-2RS,1,buy,,55 x 90 x 11
+Bearing 6004-2RS,2,buy,,20 x 42 x 12
+Bearing 6803-2RS,2,buy,,17 x 26 x 5; see strength estimates
+"Belt, Gates Poly Chain GT Carbon 8MGT-840-21",1,buy,,maker to confirm load and tension
+"Eddy current brake, 24 V DC, open centre 120 mm",1,buy,,"electromagnets only, no permanent magnets; see specification"
+"Brake force sensor, 0 to 20 N·m",1,buy,,0.5% class
+"Hall speed sensor, M8 barrel",1,buy,,
+"Infrared temperature sensor, M8 barrel, 0 to 200 degC",1,buy,,aimed at the flywheel
 Control board,1,buy,,pre-certified Bluetooth and ANT+ radio
 24 V 120 W power supply,1,buy,,"double insulated, IEC 62368-1 certified, external"
-"M12 clamping lever and 65 mm low-head bolt, class 8.8",2,buy,,
-M16x1.5 all-metal lock nut with tab washer,1,buy,,new one each time
-Key 6 x 6 x 18,1,buy,,
+Fuse holder and 6 A slow-blow fuse,1,buy,,at the power jack
+"Rubber grommet, 7.5 mm bore",2,buy,,wire tube ends
+"Self-adhesive wire clip, 125 degC",6,buy,,
+Chain guard disc,1,buy,polycarbonate,4 mm larger in radius than the largest cog
+M12 clamping lever,2,buy,,
+"Carriage bolt M12 x 70, square neck, class 8.8",2,buy,,
+"Red reflective strip, 4.5 x 120 mm",4,buy,,marks an unseated leg
+Wall hook and storage strap,1,buy,,
+"M16x1.5 all-metal lock nut, 8 mm, with tab washer",1,buy,,"new ones each time, 90 N·m"
+Key 6 x 6 x 15,1,buy,,
 "Levelling foot M8, 40 mm",4,buy,rubber,
 End cap for 50 x 30 x 4 tube,4,buy,PA12,
+"Pocket cap, 16 x 26 mm",1,buy,PA12,
 Screw M8x20 countersunk,14,buy,8.8,"20 N·m, thread lock"
 Screw M8x30 cap,6,buy,8.8,"20 N·m, thread lock"
-Screw M6x16 cap,6,buy,8.8,"9 N·m, thread lock"
-Screw M6x14 cap,9,buy,8.8,"9 N·m, thread lock"
-Screw M5x60 cap,5,buy,8.8,5 N·m
+"Screw M8x20 cap, with washer",6,buy,8.8,"carrier clamps, 25 N·m, thread lock"
+Screw M8x14 cap,6,buy,8.8,"sprocket, 25 N·m, thread lock"
+Screw M6x16 cap,6,buy,8.8,"axle flange, 9 N·m, thread lock"
+Screw M6x14 cap,5,buy,8.8,"brake, 9 N·m, thread lock"
+Screw M6x60 cap,5,buy,8.8,"drum, 9 N·m"
+"Jacking screw M6x20, hexagon head",2,buy,8.8,
 Screw M4x45 cap,4,buy,8.8,2 N·m
-Set screw M8x24,2,buy,8.8,
+Set screw M8x24,2,buy,8.8,thread lock

@@ -1,0 +1,11 @@
+partdown 3
+part "Freehub inner support bush" {
+  material "PTFE-lined bronze" (density: 7500 kg/m3)
+  color "#b08a4a"
+  bought
+  designation "PTFE-lined bronze strip bush, 28 x 30 x 12 mm"
+  // Holds the freehub's inner end beside the largest cog, where the chain pulls hardest.
+  sketch plan on yz(-21.8 mm) { outline = circle(d: 29.95 mm) - circle(d: 28.05 mm) }
+  bush = extrude(plan, 11.8 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

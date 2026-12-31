@@ -1,0 +1,12 @@
+partdown 3
+part "Wire tube" {
+  material "6061-T6"
+  color "#c9ccce"
+  made by saw then drill
+  // Glued into both side plates, so no wire crosses the belt's space loose.
+  sketch plan on yz(-18 mm) { outline = circle(d: 13 mm, center: [114.8983 mm, 109.1444 mm]) - circle(d: 10 mm, center: [114.8983 mm, 109.1444 mm]) }
+  tube = extrude(plan, 52 mm)
+  frame end_a = place(origin: [-18 mm, 114.8983 mm, 109.1444 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame end_b = place(origin: [34 mm, 114.8983 mm, 109.1444 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

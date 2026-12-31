@@ -1,0 +1,11 @@
+partdown 3
+part "Fuse and holder" {
+  material "PA66" (density: 1200 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Inline fuse holder with 6 A slow-blow fuse, 32 V"
+  // First thing on the live wire from the power jack.
+  sketch plan on xz(-150 mm) { outline = circle(d: 11 mm, center: [-42 mm, 100 mm]) }
+  holder = extrude(plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

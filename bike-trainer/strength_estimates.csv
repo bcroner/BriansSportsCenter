@@ -1,12 +1,23 @@
 check,load,safety factor,needed,result,basis
 "Axle, hard sprint","2710 N down and 2450 N back at the right dropout, chain pull 3000 N",2.15,2,estimated pass,"simulated, 800 MPa yield"
 "Axle, jumping on","3330 N down, 500 N sideways",1.91,1.5,estimated pass,simulated
-"Side plate, rocking","6900 N down, 200 N sideways",3.87,2,estimated pass,simulated; moves 1.9 mm against 2 mm allowed
-"Base plate, rocking","2140 N down, 400 N sideways, 250 N·m",2.58,2,estimated pass,simulated
-"Leg, everything on one side",1930 N at one foot,1.63,1.5,estimated pass,simulated
-Tipping sideways,250 N·m and 400 N at the axle with 2140 N down,1.7,1.5,estimate,by hand: 653 N·m holding against 388 N·m
-Wide wheel bearing,7.0 kN,1.7,1.5,estimate,"by hand, 16010 static rating about 12 kN"
-Flywheel rim speed,47 m/s at 4500 rpm,over 20,5,estimate,"by hand, about 7 MPa"
-Belt,1090 N at 120 N·m,about 1,1,no margin,by hand; the belt slips rather than breaks
-Pivot bolt,4.7 kN,10,3,estimate,"by hand, M12 class 8.8"
-Not checked,"fatigue life, welds, screw joints as a group, handle, heat, dropping it, flywheel burst against the drum",,,,
+"Freehub drive joint, sleeve splines","316 N·m, a 3000 N chain pull on a 52 tooth cog",9.26,2,estimated pass,simulated; sharp corners not resolved
+"Freehub drive joint, spline contact",632 N·m,3.2,1,estimate,"by hand, 231 MPa bearing against 750 MPa yield"
+"Belt carrier, cassette side","2300 N, half of the belt pull at 411 N·m",5.91,2,estimated pass,simulated
+"Belt carrier, brake side",2300 N,5.92,2,estimated pass,simulated
+"Carrier clamp screws, slipping",2300 N each side,3.3,1.5,estimate,by hand; the jacking screw also holds it
+"Side plate, cassette side, rocking","6900 N down, 200 N sideways",3.46,2,estimated pass,simulated; moves 1.90 mm against 2 mm allowed. Failed at 2.13 mm until the foot block was made taller
+"Side plate, brake side, rocking","6900 N down, 200 N sideways",3.15,2,estimated pass,simulated; moves 1.85 mm against 2 mm allowed
+"Base plate, rocking","2140 N down, 400 N sideways, 250 N·m",2.76,2,estimated pass,simulated
+"Leg, everything on one side",1930 N at one foot,1.68,1.5,estimated pass,simulated
+"Tipping sideways, legs open",250 N·m and 400 N at the axle with 2140 N down,1.9,1.5,estimate,by hand
+Toothed belt,"3590 N at 411 N·m, 7.3 teeth in mesh",not known,1.3,NOT SHOWN,the belt maker must confirm this size and its tension
+"Sprocket bolts, slipping",632 N·m,0.97,1,JUST SHORT,"by hand; the bolts then carry it in shear at 72 MPa, a small stress for them"
+Wide wheel bearing 16011,8.5 kN,1.65,1.5,estimate,"by hand, static rating about 14 kN"
+Shaft bearings 6004,2.3 kN,2.2,1.5,estimate,by hand
+Freehub outer bearing 6803,1.6 kN,0.8,1,BELOW TARGET,"by hand, static rating about 1.3 kN; the freehub maker must confirm or fit a stronger one"
+Flywheel key and lock nut,100 N·m,2.6,1.5,estimate,by hand; key alone 1.2
+"Drum, holding a loose flywheel at 2600 rpm","273 J, the most of its 1240 J that could throw it sideways",1.6,1.5,estimate,"by hand, very rough. 3 mm mild steel failed at 0.7 and 2000 rpm"
+"Drum, same at 3000 rpm",364 J of 1650 J,1.2,1,estimate,"by hand, very rough"
+Flywheel rim stress at 3000 rpm,8 MPa,over 20,5,estimate,by hand
+Not checked,"fatigue life, welds, handle, dropping it, belt tooth strength, the bought freehub and its ratchet",,,,

@@ -1,0 +1,10 @@
+partdown 3
+part "Washer M8" {
+  material "1018 steel"
+  color "#9ea3a7"
+  bought
+  designation "M8 washer, ISO 7089"
+  sketch plan on xy { outline = circle(d: 16 mm) - circle(d: 8.4 mm) }
+  ring = extrude(plan, 1.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

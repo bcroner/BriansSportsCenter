@@ -1,0 +1,52 @@
+{
+ "title": "Freehub drive joint",
+ "format": "5.163",
+ "target": 2,
+ "body": "sleeve",
+ "inputs": [
+  "3000 N * 105.4 mm",
+  "sleeve.xsize",
+  "drive_ring.xsize"
+ ],
+ "partMaterial": "42CrMo4 +QT",
+ "madeFor": {
+  "loads": "source=d1o6dmwj2166136261;axis=z;parts=067zc,7,3 081e9,1,1 0qeec,1,0 16zj5,1,1 4a94r,4,0 4iv5w,6,0 58bse,2,0 9wvoo,1,0 ac20g,1,0 bd1yz,1,1 bf0vd,1,0 cie9w,4,0 czyni,52,6 dl2g8,2,0 fhvh1,1,1 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 j1yyp,2,0 jcpaa,1,0 k3jhm,1,0 lns2y,1,1 mfo5i,1,1 mkokk,1,0 modq0,1,0 npji3,1,0 nxde6,1,1 ojxsz,1,0 ow00m,2,0 oxvay,1,1 pia79,1,1 t58sj,2,0 tcgj7,1,0 tno38,1,0 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 x5hs6,1,1 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,2,0 z8ivv,1,0 ztp37,1,1;067zc:contact=-19.5,23,-16.5,-8.8,11.2,-5.5,11.2,23 -48,48,-45,-23.5,-19,19,23.5,45 -48,48,-45,-23.5,-19,19,23.5,45;081e9:contact=-19.5,23,-17,-9.5 -48,48,-23.4,23.4 -48,48,-23.4,23.4;16zj5:contact=-19.5,23,-19.5,-9.8 -48,48,-24,24 -48,48,-24,24;bd1yz:contact=-19.5,23,-2.5,18.5 -48,48,-48,48 -48,48,-48,48;czyni:contact=-19.5,23,-4,-4,-4,-4,-4,-4,18,18,18,18,18,18 -48,48,-46,-26,-26,14,14,34,-34,-14,-14,26,26,46 -48,48,-40.6,-40.6,-6,-6,28.6,28.6,-28.6,-28.6,6,6,40.6,40.6;fhvh1:contact=-19.5,23,-19.5,-8.8 -48,48,-14,14 -48,48,-14,14;lns2y:contact=-19.5,23,23,23 -48,48,-48,48 -48,48,-48,48;mfo5i:contact=-19.5,23,-18.7,-17 -48,48,-24.5,24.5 -48,48,-24.5,24.2;nxde6:contact=-19.5,23,-19.5,23 -48,48,-30,30 -48,48,-30,30;oxvay:contact=-19.5,23,-19.5,-10 -48,48,-15,15 -48,48,-15,15;pia79:contact=-19.5,23,-18,-8 -48,48,-48,48 -48,48,-48,48;x5hs6:contact=-19.5,23,-3.5,19.5 -48,48,-48,48 -48,48,-48,48;ztp37:contact=-19.5,23,-9.6,23 -48,48,-48,48 -48,48,-48,48;ztp37:material=6061-T6;nxde6:material=34CrNiMo6 +QT;x5hs6:material=7075-T6;bd1yz:material=Carbon-cord polyurethane belt;3000 N * 105.4 mm @  @ 3000*105.4=316200;sleeve.xsize @ sleeve.xsize:mm1:42.5 @ sleeve.xsize=42.5;drive_ring.xsize @ drive_ring.xsize:mm1:7.5 @ drive_ring.xsize=7.5;pia79:layout=119000,0,-13,22,-82.5,42.5,96,96;nxde6:layout=7440,0,-5,0,0,42.5,96,96;16zj5:layout=2820,0,-39.2,0,0,42.5,96,96;081e9:layout=2190,0,-13.3,0,0,42.5,96,96;067zc:layout=16600,76.8,-10.5,14.9,-47.4,42.5,96,96;#=1huwq1x",
+  "touches": "0=1;0:ztp37=1;0:nxde6=0.27;0:x5hs6=1;0:bd1yz=1;1=1;1:pia79=1;1:nxde6=1;1:16zj5=1;1:081e9=1;1:067zc=1",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=954178706;yield=750",
+  "answer": "source=d1o6dmwj2166136261;axis=z;solid=3844219534;strength=1099006937;up=[0,0,1];asked=818205996;seconds=34"
+ },
+ "partBox": [
+  [-19.5,-48,-48],
+  [23,48,48]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Sprocket bolts",
+   "faces": [
+    "sleeve flat [-1,0,0] from [12,-48,-48] to [12,48,48] 0t7z-xpmj-47-n34e-4etb-@fh31"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Standing start",
+   "faces": [
+    "splines flat [0,0,-1] from [-17,21.45,2.55] to [-9.5,23.5,2.55] 0t7z-b6gb-100-1j4q-2b47-@olaa",
+    "splines flat [0,0.5,-0.87] from [-17,17.3,12.93] to [-9.5,19.08,13.96] 0t7z-vxs8-115-fx8n-iobj-@o42b",
+    "splines flat [0,0.87,-0.5] from [-17,8.52,19.85] to [-9.5,9.54,21.63] 0t7z-kcpd-115-fxrh-vxqr-@oidc",
+    "splines flat [0,1,0] from [-17,-2.55,21.45] to [-9.5,-2.55,23.5] 0t7z-fyrk-100-7jpn-0od4-@lq85",
+    "splines flat [0,0.87,0.5] from [-17,-13.96,17.3] to [-9.5,-12.93,19.08] 0t7z-fyrk-115-4p0o-j9ym-@m4j6",
+    "splines flat [0,0.5,0.87] from [-17,-21.63,8.52] to [-9.5,-19.85,9.54] 0t7z-bqqz-115-p39w-qbri-@miu7",
+    "splines flat [0,0,1] from [-17,-23.5,-2.55] to [-9.5,-21.45,-2.55] 0t7z-beti-100-nh6z-os4v-@mx58",
+    "splines flat [0,-0.5,0.87] from [-17,-19.08,-13.96] to [-9.5,-17.3,-12.93] 0t7z-beti-115-qhtp-qs9v-@k501",
+    "splines flat [0,-0.87,0.5] from [-17,-9.54,-21.63] to [-9.5,-8.52,-19.85] 0t7z-kx01-115-bc9l-rw1l-@kjb2",
+    "splines flat [0,-1,0] from [-17,2.55,-23.5] to [-9.5,2.55,-21.45] 0t7z-kx01-100-6auq-m9ry-@snfm",
+    "splines flat [0,-0.87,-0.5] from [-17,12.93,-19.08] to [-9.5,13.96,-17.3] 0t7z-nq4e-115-w1my-62ag-@s94l",
+    "splines flat [0,-0.5,-0.87] from [-17,19.85,-9.54] to [-9.5,21.63,-8.52] 0t7z-b6gb-115-57g4-rl9i-@tg1o"
+   ],
+   "torque": ["316000 N·mm",0,0]
+  }
+ ]
+}

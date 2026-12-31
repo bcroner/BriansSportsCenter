@@ -1,11 +1,11 @@
 partdown 3
-part "Poly-V belt" {
-  material "EPDM belt" (density: 1200 kg/m3)
+part "Toothed belt" {
+  material "Carbon-cord polyurethane belt" (density: 1250 kg/m3)
   color "#3a3d3f"
   bought
-  designation "Poly-V belt, PJ section, 10 ribs, about 765 mm long; confirm length with the supplier"
-  // why: this belt can slip before it breaks, and a break leaves the pedals free.
-  sketch plan on yz(-3.7 mm) { outline = path([-75.1131 mm, 260.5114 mm], line([26.6783 mm, 170.0155 mm]), arc([58.8060 mm, 178.0474 mm], center: [40 mm, 185 mm], way: ccw), line([106.0356 mm, 305.7986 mm]), arc([-75.1131 mm, 260.5114 mm], center: [0, 345 mm], way: ccw)) - path([-73.1198 mm, 262.7535 mm], line([28.6716 mm, 172.2576 mm]), arc([55.9921 mm, 179.0877 mm], center: [40 mm, 185 mm], way: ccw), line([103.2218 mm, 306.8389 mm]), arc([-73.1198 mm, 262.7535 mm], center: [0, 345 mm], way: ccw)) }
-  belt = extrude(plan, 23.4 mm)
+  designation "Gates Poly Chain GT Carbon 8MGT-840-21: 840 mm long, 21 mm wide"
+  // why: a toothed belt, because a ribbed one would have slipped under a standing rider.
+  sketch plan on yz(-2.5 mm) { outline = path([-78.9160 mm, 259.6515 mm], line([31.8631 mm, 157.2217 mm]), arc([80.9631 mm, 172.6024 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([113.5055 mm, 319.9281 mm]), arc([-78.9160 mm, 259.6515 mm], center: [0, 345 mm], way: ccw)) - path([-77.2866 mm, 261.4136 mm], line([33.4924 mm, 158.9838 mm]), arc([78.6196 mm, 173.1201 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([111.1620 mm, 320.4457 mm]), arc([-77.2866 mm, 261.4136 mm], center: [0, 345 mm], way: ccw)) }
+  belt = extrude(plan, 21 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -12,11 +12,11 @@
  ],
  "partMaterial": "6061-T6",
  "madeFor": {
-  "loads": "source=d2mgflj2166136261;axis=z;parts=067zc,7,0 0qeec,1,0 16zj5,1,0 58bse,2,2 9wvoo,1,0 ac20g,1,0 bd1yz,1,0 cie9w,4,0 czyni,44,6 fhvh1,1,0 fnzsq,1,0 fy5xm,2,0 g30ly,1,1 izt90,1,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,0 lns2y,1,1 mkokk,1,0 modq0,1,0 nxde6,1,0 ow00m,2,2 pia79,1,1 t58sj,2,0 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,2 x5hs6,1,0 xcg13,1,0 z8ivv,1,0 ztp37,1,0;58bse:contact=-70,70,-48,20,-20,48 -175,220,-175,171,-126,220 37,57,57,57,57,57;czyni:contact=-70,70,-7,-7,-7,11,11,11,5,5,5,23,23,23 -175,220,-31,-31,36,36,103,103,-19,-19,48,48,115,115 37,57,38,38,38,38,38,38,57,57,57,57,57,57;g30ly:contact=-70,70,-8,24 -175,220,-75,155 37,57,57,57;lns2y:contact=-70,70,24,34 -175,220,-117.8,159.1 37,57,57,57;ow00m:contact=-70,70,-70,-70,70,70 -175,220,-165,160,-115,210 37,57,37,37,42,42;pia79:contact=-70,70,-18,-8 -175,220,-117.8,159.1 37,57,57,57;wfc6a:contact=-70,70,-45,23,-23,45 -175,220,-151,174,-129,196 37,57,37,37,57,57;ow00m:material=S355 steel tube;wfc6a:material=4140 steel;160 kg * gravity * 0.6 * 2 @  @ ((160000*9806.65*0.6*2)/1000000)=1882.877;250 N·m @  @ 250000=250000;base.wide @ base.wide:mm1:140 @ base.wide=140;base.channel @ base.channel:mm1:5 @ base.channel=5;czyni:layout=13600,136.5,15.6,40.6,197,140,395,20;#=7yrx8o",
+  "loads": "source=d1o6dmwj2166136261;axis=z;parts=067zc,7,0 081e9,1,0 0qeec,1,0 16zj5,1,0 4a94r,4,4 4iv5w,6,0 58bse,2,2 9wvoo,1,0 ac20g,1,0 bd1yz,1,0 bf0vd,1,0 cie9w,4,0 czyni,52,6 dl2g8,2,0 fhvh1,1,0 fnzsq,1,0 fy5xm,2,0 g30ly,1,1 izt90,1,0 j1yyp,2,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,0 lns2y,1,1 mfo5i,1,0 mkokk,1,0 modq0,1,0 npji3,1,0 nxde6,1,0 ow00m,2,2 oxvay,1,0 pia79,1,1 t58sj,2,0 tcgj7,1,0 tno38,1,0 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,2 x5hs6,1,0 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,2,0 z8ivv,1,0 ztp37,1,0;4a94r:contact=-70,70,-60,-60,-60,-60,60,60,60,60 -175,220,-165.2,-115,159.8,210,-165,-114.8,160,210.2 37,57,37.5,37.5,37.5,37.5,41.8,41.8,41.8,41.8;58bse:contact=-70,70,-48,20,-20,48 -175,220,-175,171,-126,220 37,57,57,57,57,57;czyni:contact=-70,70,-7,-7,-7,11,11,11,5,5,5,23,23,23 -175,220,-31,-31,36,36,103,103,-19,-19,48,48,115,115 37,57,38,38,38,38,38,38,57,57,57,57,57,57;g30ly:contact=-70,70,-8,24 -175,220,-75,155 37,57,57,57;lns2y:contact=-70,70,24,34 -175,220,-123,167 37,57,57,57;ow00m:contact=-70,70,-70,-70,70,70 -175,220,-165,160,-115,210 37,57,37,37,42,42;pia79:contact=-70,70,-18,-8 -175,220,-123,167 37,57,57,57;wfc6a:contact=-70,70,-48,20,-20,48 -175,220,-154,171,-126,199 37,57,37,37,57,57;ow00m:material=S355 steel tube;wfc6a:material=4140 steel;160 kg * gravity * 0.6 * 2 @  @ ((160000*9806.65*0.6*2)/1000000)=1882.877;250 N·m @  @ 250000=250000;base.wide @ base.wide:mm1:140 @ base.wide=140;base.channel @ base.channel:mm1:5 @ base.channel=5;czyni:layout=17000,126.9,15.3,43.3,198.9,140,395,20;#=12wkwcc",
   "touches": "0=1;0:ow00m=1;1=1;1:ow00m=1;2=1;2:wfc6a=1;3=1;3:wfc6a=1;4=1;4:czyni=1",
   "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d2mgflj2166136261;axis=z;solid=3593052929;strength=3673184331;up=[0,0,1];asked=935255190;seconds=57",
-  "edges": "mdvc1d=x 50~70 -70~70 near max:70 max0:-27.85|pivots hole [0,0,-1] from [-40.15,-146.15,42] to [-27.85,-133.85,57] 0t7z-m3x4-314-f6ep-@omjw;15w3mni=x 50~70 -70~70 near max:70 max0:40.15|pivots hole [0,0,-1] from [27.85,178.85,42] to [40.15,191.15,57] 0t7z-ahhc-314-nx1h-@v10z;1mc151a=x 8~8 -5.2~21.2 middle min:-5.2 max:21.2,y 0~0 -29.2~113.2 middle min:-29.2 min0:35,z 345~345 46~57 near max:57 max:57|block_screws hole [0,0,-1] from [10,35,37] to [24,49,46] 0t7z-g21p-202-sysq-xhli-@ry9k"
+  "answer": "source=d1o6dmwj2166136261;axis=z;solid=3593052929;strength=3673184331;up=[0,0,1];asked=4140809848;seconds=52",
+  "edges": "mdvc1d=x 50~70 -70~70 near max:70 max0:-27.85|pivots hole [0,0,-1] from [-40.15,-146.15,42] to [-27.85,-133.85,57] 0t7z-m3x4-314-f6ep-@omjw;15w3mni=x 50~70 -70~70 near max:70 max0:40.15|pivots hole [0,0,-1] from [27.85,178.85,42] to [40.15,191.15,57] 0t7z-ahhc-314-nx1h-@v10z;1dn36vm=x -5~-5 -5.2~21.2 near min:-5.2 max:21.2,y 0~0 -29.2~113.2 middle min:-29.2 min0:35,z 345~345 46~57 near max:57 max:57|block_screws hole [0,0,-1] from [-8,35,37] to [6,49,46] 0t7z-i9yn-202-xhli-sysq-@t3y3"
  },
  "partBox": [
   [-70,-175,37],
@@ -67,7 +67,7 @@
     "block_screws hole [0,0,-1] from [-5.2,-29.2,46] to [3.2,-20.8,57] 0t7z-423l-314-csmw-nhmk-@nf96",
     "block_screws hole [0,0,-1] from [12.8,-29.2,46] to [21.2,-20.8,57] 0t7z-ja0b-314-nhmk-csmw-@ri6p"
    ],
-   "through": ["8 mm",0,"345 mm"],
+   "through": ["-5 mm",0,"345 mm"],
    "force": ["400 N",0,"-2140 N"],
    "torque": [0,"250000 N·mm",0]
   }

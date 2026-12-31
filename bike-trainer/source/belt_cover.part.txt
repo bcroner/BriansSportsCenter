@@ -4,7 +4,7 @@ part "Belt cover" {
   color "#1f4e5a"
   made by laser then bend then coat as "Laser cut, rolled and anodized"
   or made by thermoform, material "ABS"
-  let body = formula(is: path([-80 mm, 57 mm], line([159.078 mm, 57 mm]), line([159.078 mm, 199.846 mm]), line([133.877 mm, 401.979 mm]), arc([125.162 mm, 414.308 mm], center: [118 mm, 400 mm], way: ccw), line([52.817 mm, 450.519 mm]), arc([-116.959 mm, 329.359 mm], center: [0, 345 mm], way: ccw)))
+  let body = formula(is: path([-80 mm, 57 mm], line([167 mm, 57 mm]), line([167.000 mm, 200.000 mm]), line([133.789 mm, 402.588 mm]), arc([126.069 mm, 413.817 mm], center: [118 mm, 400 mm], way: ccw), line([62.027 mm, 451.215 mm]), arc([-121.560 mm, 326.235 mm], center: [0, 345 mm], way: ccw)))
   sketch plan on yz(-9.6 mm) {
     ring = offset(body(), -2.2 mm) - offset(body(), -3.8 mm)
     above = rect(400 mm, 420 mm, center: [0, 274.5 mm])
@@ -12,10 +12,10 @@ part "Belt cover" {
   }
   cover = extrude(plan, 35.2 mm)
   // The handle's legs pass through here into the spacer bars.
-  frame upper = place(origin: [8 mm, 200 mm, 400 mm], z: [0, 0.99778, 0.06652], x: [1, 0, 0])
-  frame lower = place(origin: [8 mm, 200 mm, 250 mm], z: [0, 0.99778, 0.06652], x: [1, 0, 0])
-  sketch hole_plan on upper { a = circle(d: 18 mm, center: [0, -5.45 mm])
-    b = circle(d: 18 mm, center: [0, 144.88 mm]) }
+  frame upper = place(origin: [8 mm, 200 mm, 400 mm], z: [0, 0.98802, 0.15438], x: [1, 0, 0])
+  frame lower = place(origin: [8 mm, 200 mm, 250 mm], z: [0, 0.98802, 0.15438], x: [1, 0, 0])
+  sketch hole_plan on upper { a = circle(d: 18 mm, center: [0, -12.66 mm])
+    b = circle(d: 18 mm, center: [0, 116.90 mm]) }
   handle_holes = cut(hole_plan, depth: 90 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

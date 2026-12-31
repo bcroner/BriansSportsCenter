@@ -1,0 +1,10 @@
+partdown 3
+part "Flywheel sensor" {
+  material "304 stainless"
+  color "#c9ccce"
+  bought
+  designation "M8 threaded barrel sensor: one Hall speed sensor, one infrared temperature sensor aimed at the flywheel, 0 to 200 degC"
+  sketch plan on xy(-9 mm) { outline = circle(d: 8 mm) }
+  barrel = extrude(plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

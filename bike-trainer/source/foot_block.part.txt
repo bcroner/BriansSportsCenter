@@ -3,9 +3,9 @@ part "Foot block" {
   material "6061-T6"
   color "#1f4e5a"
   made by mill
-  sketch plan on yz(-8 mm) { outline = rect(230 mm, 30 mm, center: [40 mm, 72 mm]) }
+  sketch plan on yz(-8 mm) { outline = rect(230 mm, 42 mm, center: [40 mm, 78 mm]) }
   block = extrude(plan, 32 mm)
-  cross_screws = hole(block.right, at: [[-55 mm, 72 mm], [10 mm, 72 mm], [75 mm, 72 mm], [135 mm, 72 mm]], thread: "M8")
+  cross_screws = hole(block.right, at: [[-55 mm, 78 mm], [10 mm, 87 mm], [75 mm, 87 mm], [135 mm, 78 mm]], thread: "M8")
   base_screws = hole(block.bottom, at: grid(center: [8 mm, -42 mm], count: [2, 3], step: [18 mm, 67 mm]), thread: "M8", depth: 24 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

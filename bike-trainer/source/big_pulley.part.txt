@@ -1,16 +1,16 @@
 partdown 3
-part "Large belt pulley" {
-  material "6061-T6"
+part "Large belt sprocket, 90 teeth" {
+  material "7075-T6"
   color "#c9ccce"
-  made by turn then mill
-  sketch half on xy { half = polygon([[4 mm, 27.55 mm], [12 mm, 27.55 mm], [12 mm, 98 mm], [21 mm, 98 mm], [21 mm, 110 mm], [-5 mm, 110 mm], [-5 mm, 98 mm], [4 mm, 98 mm]]) }
+  made by turn then mill then coat as "Teeth cut by a licensed belt-sprocket maker, hard anodized"
+  // Poly Chain 8MGT, 90 teeth, for a 21 mm belt.
+  sketch half on xy { half = polygon([[4 mm, 29.55 mm], [12 mm, 29.55 mm], [12 mm, 98 mm], [19.5 mm, 98 mm], [19.5 mm, 113.792 mm], [-3.5 mm, 113.792 mm], [-3.5 mm, 98 mm], [4 mm, 98 mm]]) }
   pulley = revolve(half, axis: x)
   // Windows save weight. They are covered by the side plates.
-  sketch window_plan on yz { windows = spin(circle(d: 34 mm, center: [66 mm, 0]), count: 7) }
+  sketch window_plan on yz { windows = spin(circle(d: 36 mm, center: [73 mm, 0]), count: 7) }
   windows = cut(window_plan)
-  screws = hole(pulley.left.near([4 mm, 0, 35 mm]), at: ring(center: [0, 0], d: 70 mm, count: 6), d: 6.4 mm)
-  frame screw_seats = axis(screws, at: pulley.left.near([4 mm, 0, 35 mm]))
-  // rough: the ten PJ belt grooves are not drawn; the pulley is drawn at its outside diameter.
-  rims = chamfer(edges(pulley.side(half.edge[4]), pulley.side(half.edge[3])) , 1 mm)
+  screws = hole(pulley.left.near([4 mm, 0, 40 mm]), at: ring(center: [0, 0], d: 80 mm, count: 6), d: 8.4 mm)
+  frame screw_seats = axis(screws, at: pulley.left.near([4 mm, 0, 40 mm]))
+  // rough: the 90 belt teeth are not drawn; the sprocket is drawn at its outside diameter.
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

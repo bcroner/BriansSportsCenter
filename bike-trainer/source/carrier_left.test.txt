@@ -1,0 +1,53 @@
+{
+ "title": "Belt pull, brake side",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "0.3 mm",
+ "body": "carrier_left",
+ "inputs": [
+  "316 N·m * 1.3 / 114.6 mm",
+  "carrier_right.xsize"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d1o6dmwj2166136261;axis=z;parts=067zc,7,1 081e9,1,0 0qeec,1,0 16zj5,1,0 4a94r,4,0 4iv5w,6,3 58bse,2,0 9wvoo,1,1 ac20g,1,1 bd1yz,1,1 bf0vd,1,0 cie9w,4,0 czyni,52,5 dl2g8,2,1 fhvh1,1,0 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 j1yyp,2,0 jcpaa,1,0 k3jhm,1,1 kp6z4,1,0 lns2y,1,1 mfo5i,1,0 mkokk,1,0 modq0,1,0 npji3,1,0 nxde6,1,0 ojxsz,1,0 ow00m,2,0 oxvay,1,0 pia79,1,0 t58sj,2,0 tcgj7,1,0 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 x5hs6,1,1 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,2,0 z8ivv,1,1 ztp37,1,1;067zc:contact=14,34,21,33 11.1,105.9,31,73 128.4,232.2,158,200;4iv5w:contact=14,34,34,34,34,34,34,34 11.1,105.9,18.6,30.6,87.3,34.6,46.5,103.3 128.4,232.2,131.6,153.1,213.9,147.6,169.1,229.9;9wvoo:contact=14,34,14,34 11.1,105.9,20,84 128.4,232.2,147,211;ac20g:contact=14,34,32,34 11.1,105.9,11.1,105.9 128.4,232.2,128.4,232.2;bd1yz:contact=14,34,14,18.5 11.1,105.9,11.1,105.9 128.4,232.2,149.5,232.2;czyni:contact=14,34,15.6,15.6,15.6,26,26,34,34,34,34,34 11.1,105.9,11.1,20.6,32.5,86.3,89.3,17.7,32.6,44.5,95.3,101.3 128.4,232.2,128.4,128.4,133.6,155.1,215.9,130.1,130.1,145.6,167.1,227.9;dl2g8:contact=14,34,24.1,33.9 11.1,105.9,54.4,72.3 128.4,232.2,129.6,155.9;k3jhm:contact=14,34,33,34 11.1,105.9,39,65 128.4,232.2,166,192;lns2y:contact=14,34,24,34 11.1,105.9,11.1,105.9 128.4,232.2,128.4,232.2;x5hs6:contact=14,34,14,19.5 11.1,105.9,11.1,105.9 128.4,232.2,231.2,232.2;z8ivv:contact=14,34,34,34 11.1,105.9,11.1,105.9 128.4,232.2,128.4,232.2;ztp37:contact=14,34,14,25.6 11.1,105.9,11.1,105.9 128.4,232.2,128.4,232.2;ztp37:material=6061-T6;bd1yz:material=Carbon-cord polyurethane belt;czyni:material=4140 steel;316 N·m * 1.3 / 114.6 mm @  @ 316000*1.3/114.6=3584.642;carrier_right.xsize @ carrier_right.xsize:mm1:20 @ carrier_right.xsize=20;lns2y:layout=119000,0,29,22,262.5,20,94.8,103.8;ztp37:layout=115000,0,8,22,265.1,20,94.8,103.8;067zc:layout=16600,76.8,-10.5,14.9,297.6,20,94.8,103.8;xogg9:layout=9840,0,-8,58.5,180.3,20,94.8,103.8;9wvoo:layout=6500,0,34.2,52,179,20,94.8,103.8;#=qhdhvy",
+  "touches": "0=1;0:ztp37=1;0:bd1yz=0.56;0:czyni=0.94;1=1;1:ztp37=1;1:czyni=0.94;2=1;2:ztp37=1;2:bd1yz=0.56;2:czyni=0.94;3=1;3:lns2y=0.84;3:ztp37=0.48;3:067zc=1;3:9wvoo=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d1o6dmwj2166136261;axis=z;solid=3824877424;strength=3673184331;up=[0,0,1];asked=419627372;seconds=24"
+ },
+ "partBox": [
+  [14,11.03,128.44],
+  [34,105.84,232.16]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Clamp screw 1",
+   "faces": [
+    "clamps hole [-1,0,0] from [14,91.92,157.73] to [24,98.72,164.53] 0t7z-vxs8-314-mpjb-764e-@sep9"
+   ]
+  },
+  {
+   "name": "Clamp screw 2",
+   "faces": [
+    "clamps hole [-1,0,0] from [14,23.21,136.21] to [24,30.01,143.01] 0t7z-kx01-314-b9i3-764e-@sut2"
+   ]
+  },
+  {
+   "name": "Clamp screw 3",
+   "faces": [
+    "clamps hole [-1,0,0] from [14,35.15,218.54] to [24,41.95,225.34] 0t7z-fyrk-314-mpjb-b9i3-@t8wf"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Belt",
+   "faces": [
+    "seat hole [-1,0,0] from [21,31,158] to [33,73,200] 0t7z-lpm3-90-@5qw4"
+   ],
+   "force": [0,"259.2 N","2287.1 N"]
+  }
+ ]
+}

@@ -28,6 +28,10 @@
    "sleeve": [],
    "pulley": [],
    "freehub": [],
+   "drive_ring": [],
+   "circlip": [],
+   "support_bush": [],
+   "chain_guard": [],
    "taper_spacer": [],
    "race_spacer": [],
    "lockring": [],
@@ -39,6 +43,12 @@
    "freehub_bearings": [],
    "shaft_bearings": [],
    "belt": [],
+   "carrier_right": [],
+   "carrier_left": [],
+   "clamp_screws": [],
+   "clamp_washers": [],
+   "jack_screws": [],
+   "slot_cap": [],
    "shaft": [],
    "flywheel": [],
    "fly_spacer": [],
@@ -46,12 +56,20 @@
    "brake": [],
    "drum": [],
    "box": [],
+   "fuse": [],
+   "conduit": [],
+   "grommets": [],
+   "sensors": [],
    "front_leg": [],
    "rear_leg": [],
    "front_feet": [],
    "rear_feet": [],
    "leg_caps": [],
    "levers": [],
+   "mark_fa": [],
+   "mark_fb": [],
+   "mark_ra": [],
+   "mark_rb": [],
    "bolt_f": [],
    "bolt_r": [],
    "plate_screws_r": [],
@@ -65,7 +83,7 @@
   }
  },
  "let": {
-  "ratio": "pulley.ysize / 34 mm",
+  "ratio": "(pulley.ysize + 1.6 mm) / 56.02 mm",
   "roll": "334 mm",
   "load": "84 kg",
   "brake_need": "load * gravity * (grade / 100 + 0.004) * roll / ratio"
@@ -973,12 +991,12 @@
     {
      "tube": [
       [
-       "-45.25 mm",
+       "-50.25 mm",
        "-0.7576527591132826 mm",
        "379.9917985004573 mm"
       ],
       [
-       "-45.25 mm",
+       "-50.25 mm",
        "-417.0781332821393 mm",
        "370.9775044583972 mm"
       ]
@@ -991,12 +1009,12 @@
     {
      "tube": [
       [
-       "-45.25 mm",
+       "-50.25 mm",
        "10.762169343446386 mm",
        "311.69571032099645 mm"
       ],
       [
-       "-45.25 mm",
+       "-50.25 mm",
        "-385.4809069436899 mm",
        "183.65109116616168 mm"
       ]
@@ -1010,7 +1028,7 @@
   },
   "crank_right": {
    "at": [
-    "-45.25 mm",
+    "-50.25 mm",
     "-415 mm",
     "275 mm"
    ],

@@ -10,11 +10,11 @@
  ],
  "partMaterial": "S355 steel tube",
  "madeFor": {
-  "loads": "source=d2mgflj2166136261;axis=z;parts=067zc,7,0 0qeec,1,0 16zj5,1,0 58bse,2,0 9wvoo,1,0 ac20g,1,0 bd1yz,1,0 cie9w,4,2 czyni,44,0 fhvh1,1,0 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,0 lns2y,1,0 mkokk,1,0 modq0,1,0 nxde6,1,0 ojxsz,1,1 ow00m,1,0 pia79,1,0 t58sj,2,0 uojy0,3,0 ve4w3,1,0 vr09n,4,2 wfc6a,2,1 x5hs6,1,0 xcg13,1,0 z8ivv,1,0 ztp37,1,0;cie9w:contact=-291,359,-291,319,-251,359 -25,25,-20,-20,20,20 -30,0,-30,-30,-30,-30;ojxsz:contact=-291,359,-36,104 -25,25,-25,25 -30,0,-5,0;vr09n:contact=-291,359,-291,347,-279,359 -25,25,-25,-25,25,25 -30,0,-30,-30,0,0;wfc6a:contact=-291,359,-11,11 -25,25,-11,11 -30,0,-30,0;ojxsz:material=6061-T6;wfc6a:material=4140 steel;(160 kg * 2 + 24 kg) * gravity / 2 @  @ (((160000*2+24000)*9806.65/2)/1000000)=1686.744;front_leg.xmax - base.xmax @ front_leg.xmax:mm1:325 base.xmax:mm1:70 @ front_leg.xmax-base.xmax=255;front_leg.ysize @ front_leg.ysize:mm1:50 @ front_leg.ysize=50;ojxsz:layout=55300,0,34,162.5,5,650,50,30;cie9w:layout=6400,345.6,34,162.5,-36,650,50,30;#=1wmqk7i",
+  "loads": "source=d1o6dmwj2166136261;axis=z;parts=067zc,7,0 081e9,1,0 0qeec,1,0 16zj5,1,0 4a94r,4,2 4iv5w,6,0 58bse,2,0 9wvoo,1,0 ac20g,1,0 bd1yz,1,0 bf0vd,1,0 cie9w,4,2 czyni,52,0 dl2g8,2,0 fhvh1,1,0 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 j1yyp,2,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,0 lns2y,1,0 mfo5i,1,0 mkokk,1,0 modq0,1,0 npji3,1,0 nxde6,1,0 ojxsz,1,1 ow00m,1,0 oxvay,1,0 pia79,1,0 t58sj,2,0 tcgj7,1,0 tno38,1,0 uojy0,3,0 ve4w3,1,0 vr09n,4,2 wfc6a,2,1 x5hs6,1,0 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,2,0 z8ivv,1,0 ztp37,1,0;4a94r:contact=-291,359,-26,-26,94,94 -25,25,-25,25,-25,25 -30,0,-4.5,-4.5,-0.2,-0.2;cie9w:contact=-291,359,-291,319,-251,359 -25,25,-20,-20,20,20 -30,0,-30,-30,-30,-30;ojxsz:contact=-291,359,-36,104 -25,25,-25,25 -30,0,-5,0;vr09n:contact=-291,359,-291,347,-279,359 -25,25,-25,-25,25,25 -30,0,-30,-30,0,0;wfc6a:contact=-291,359,-14,14 -25,25,-14,14 -30,0,-30,0;ojxsz:material=6061-T6;wfc6a:material=4140 steel;(160 kg * 2 + 24 kg) * gravity / 2 @  @ (((160000*2+24000)*9806.65/2)/1000000)=1686.744;front_leg.xmax - base.xmax @ front_leg.xmax:mm1:325 base.xmax:mm1:70 @ front_leg.xmax-base.xmax=255;front_leg.ysize @ front_leg.ysize:mm1:50 @ front_leg.ysize=50;ojxsz:layout=55300,0,34,162.5,5,650,50,30;cie9w:layout=6400,345.6,34,162.5,-36,650,50,30;#=1tigrx5",
   "touches": "0=1;0:ojxsz=1;1=1;1:wfc6a=1;2=1;2:cie9w=1",
   "strength": "formed=;settings=1o5yncp;layers=;figures=760273199;yield=355",
-  "answer": "source=d2mgflj2166136261;axis=z;solid=3979866719;strength=691160988;up=[0,0,1];asked=921054381;seconds=25",
-  "edges": "pvg4sn=x 84~104 -291~359 median max0:6.25 max:359|pivot_hole hole [0,0,-1] from [-6.25,-6.25,-4] to [6.25,6.25,0] 0t7z-bt4j-100-j0bz-@tlf2;19pe5gx=x -11~11 -291~359 middle min0:-6.25 max0:6.25,y -11~11 -20~20 middle min0:-6.25 max0:6.25|pivot_hole hole [0,0,-1] from [-6.25,-6.25,-30] to [6.25,6.25,-26] 0t7z-m3x4-100-j0bz-@tlf2;1shrwut=x 335.04~335.04 -291~359 near min0:335 max0:343,y 0.39~0.39 -20~20 middle max0:4 min0:-4,z -30~-30 -30~-30 near min:-30 min:-30|foot_holes hole [0,0,1] from [335,-4,-30] to [343,4,-26] 0t7z-s0yb-157-demp-@qz7m"
+  "answer": "source=d1o6dmwj2166136261;axis=z;solid=1742656842;strength=691160988;up=[0,0,1];asked=4127552712;seconds=34",
+  "edges": "pvg4sn=x 84~104 -291~359 median max0:6.25 max:359|pivot_hole hole [0,0,-1] from [-6.25,-6.25,-4] to [6.25,6.25,0] 0t7z-lpm3-100-@tlf2;6q4m6x=x -14~14 -291~359 middle min0:-6.3 min1:6.3,y -14~14 -20~20 middle min2:6.3 min3:-6.3|square_hole flat [1,0,0] from [-6.3,-6.3,-30] to [-6.3,6.3,-26] 0t7z-lpm3-100-@cu92|square_hole flat [-1,0,0] from [6.3,-6.3,-30] to [6.3,6.3,-26] 0t7z-lpm3-100-@ymg7|square_hole flat [0,-1,0] from [-6.3,6.3,-30] to [6.3,6.3,-26] 0t7z-lpm3-100-@7xsw|square_hole flat [0,1,0] from [-6.3,-6.3,-30] to [6.3,-6.3,-26] 0t7z-lpm3-100-@w1k4;1shrwut=x 335.04~335.04 -291~359 near min0:335 max0:343,y 0.39~0.39 -20~20 middle max0:4 min0:-4,z -30~-30 -30~-30 near min:-30 min:-30|foot_holes hole [0,0,1] from [335,-4,-30] to [343,4,-26] 0t7z-s0yb-157-demp-@qz7m"
  },
  "partBox": [
   [-291,-25,-30],
@@ -38,8 +38,8 @@
     "tube flat [0,0,-1] from [-291,-20,-30] to [359,20,-30] 0t7z-m3x4-99-vqz8-@d1s6"
    ],
    "between": {
-    "x": ["-11 mm","11 mm"],
-    "y": ["-11 mm","11 mm"]
+    "x": ["-14 mm","14 mm"],
+    "y": ["-14 mm","14 mm"]
    }
   }
  ],

@@ -4,7 +4,7 @@ part "Race spacer" {
   color "#c9ccce"
   made by turn
   // Keeps the two freehub bearings apart.
-  sketch plan on yz(-51 mm) { outline = circle(d: 19.6 mm) - circle(d: 17.1 mm) }
+  sketch plan on yz(-56 mm) { outline = circle(d: 19.6 mm) - circle(d: 17.1 mm) }
   tube = extrude(plan, 15 mm)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
