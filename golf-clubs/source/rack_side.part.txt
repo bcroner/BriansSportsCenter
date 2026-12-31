@@ -13,5 +13,8 @@ part "Rack side" {
   plate = extrude(plan, 8)
   soft = chamfer(edges(plate.top, plate.sides) + edges(plate.bottom, plate.sides), 0.6)
   rail_holes = hole(plate.top, at: [[-48, 553], [-38, 553], [96, 581], [106, 581]], d: 5.5)
+  // Threads for the three screws that come up through the base.
+  frame edge = place(origin: [0, 0, 4], z: [0, -1, 0], x: [1, 0, 0])
+  foot_taps = hole(edge, at: [[-110, 0], [0, 0], [110, 0]], thread: "M5", depth: 16)
   frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -3,7 +3,7 @@ assembly "Hers, utility 22" {
   use head = part("fairway_body.part", corner_low: 0.74, loft: 22 deg, lie: 59.5 deg, neck_d: 13, neck_up: 38, bore_d: 9.6, bore_deep: 30, front_strip: 12.5, face_t: 2.6, face_thin: 0.5, back_tilt: 14 deg, weight_d: 18, crown_t: 0.8, half_w: 46, half_d: 31, high: 36.5, face_y: -23.5, split: 24, back_y: 16, wall: 0.998)
   use crown = part("wood_crown.part", loft: 22 deg, front_strip: 12.5, crown_t: 0.8, half_w: 46, half_d: 31, high: 36.5, face_y: -23.5, split: 24)
   use mass_disc = part("sole_weight_hers.part", d: 18)
-  use shaft = part("shaft.part", long: 958.4, tip_d: 9.4, butt_d: 14.7, tip_wall: 1.8, butt_wall: 0.85)
+  use shaft = part("shaft.part", long: 958.4, tip_d: 9.4, butt_d: 14.7, tip_wall: 1.8, butt_wall: 0.9)
   use ferrule = part("ferrule_hers.part", base_d: 13, bore: 9.6, long: 16)
   use grip = part("grip_hers.part", size_d: 25.2, shaft_d: 14.7, slope: 0.00600)
   use cap = part("grip_cap_hers.part", d: 18.2)

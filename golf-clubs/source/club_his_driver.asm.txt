@@ -1,11 +1,11 @@
 partdown 2
 assembly "His, driver" {
-  use head = part("driver_body.part", loft: 10 deg, lie: 58 deg, half_d: 52, face_t: 4.35, face_thin: 1.1, neck_d: 13.8, wall: 0.6)
-  use crown = part("wood_crown.part", loft: 10 deg, half_d: 52)
+  use head = part("driver_body.part", loft: 10 deg, lie: 58 deg, half_d: 50, face_t: 4.35, face_thin: 1.1, neck_d: 13, port_d: 11, foot_d: 23, foot_z: 3.6, wall: 0.6)
+  use crown = part("wood_crown.part", loft: 10 deg, half_d: 50)
   use mass_disc = part("back_weight_his.part", d: 16)
   use sleeve = part("sleeve.part")
   use screw = part("sleeve_screw.part")
-  use shaft = part("shaft.part", long: 1091.1, tip_d: 8.5, butt_d: 15.2, tip_wall: 2.0, butt_wall: 0.85)
+  use shaft = part("shaft.part", long: 1086.1, tip_d: 8.5, butt_d: 15.2, tip_wall: 2.0, butt_wall: 0.9)
   use ferrule = part("ferrule_his.part", base_d: 10.6, bore: 8.7, long: 12)
   use grip = part("grip.part", size_d: 27, shaft_d: 15.2, slope: 0.00659)
   use cap = part("grip_cap_his.part", d: 20)

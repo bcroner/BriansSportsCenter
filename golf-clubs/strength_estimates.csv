@@ -3,10 +3,10 @@ his driver face,"12 kN peak, a centre strike near 110 mph",1.23,1.2,estimated pa
 hers driver face,"10 kN peak, a centre strike near 95 mph",1.24,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 his 3wood face,11 kN peak,1.32,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 hers 3wood face,9 kN peak,1.45,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-his driver toe,"10.8 kN peak, 18 mm toward the toe",1.23,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-his driver low,"10.8 kN peak, 11 mm below centre",1.25,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-hers driver toe,"9 kN peak, 18 mm toward the toe",1.25,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-hers driver low,"9 kN peak, 11 mm below centre",1.42,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his driver toe,"10.8 kN peak, 18 mm toward the toe",1.22,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+his driver low,"10.8 kN peak, 11 mm below centre",1.26,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers driver toe,"9 kN peak, 18 mm toward the toe",1.24,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers driver low,"9 kN peak, 11 mm below centre",1.43,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 his hybrid face,10 kN peak,1.66,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 his iron face,"9.6 kN peak, score lines included",1.28,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 his 6iron face,"9.6 kN peak, score lines included. Weakest of his 5 to 11 irons",1.25,1.2,estimated pass,simulated; faces use 70% of yield for many hits
@@ -18,10 +18,12 @@ his 3wood toe,"9.9 kN peak, 18 mm toward the toe",1.41,1.2,estimated pass,simula
 his 3wood low,"9.9 kN peak, 7 mm below centre",1.52,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 hers 3wood toe,"8.1 kN peak, 18 mm toward the toe",1.5,1.2,estimated pass,simulated; faces use 70% of yield for many hits
 his hybrid toe,"9 kN peak, 15 mm toward the toe",1.81,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-his hybrid low,"9 kN peak, 7 mm below centre",2.18,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-hers hybrid toe,"7.5 kN peak, 15 mm toward the toe",2.12,1.2,estimated pass,simulated; faces use 70% of yield for many hits
-his driver neck,"65 N m, where the shaft tip should break first",1.68,1.5,estimated pass,simulated; against full yield
-hers driver neck,"61 N m, as above",1.8,1.5,estimated pass,simulated; against full yield
+his hybrid low,"9 kN peak, 7 mm below centre. Run on 31 December; not kept as a test in the design",2.18,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+hers hybrid toe,"7.5 kN peak, 15 mm toward the toe. Run on 31 December; not kept as a test in the design",2.12,1.2,estimated pass,simulated; faces use 70% of yield for many hits
+sleeve bend,"65 N m through the collar, bonded shaft not counted. Hers sees 61 N m",1.59,1.5,estimated pass,simulated; against full yield
+sleeve twist,20 N m on the two end flats,2.78,1.5,estimated pass,simulated; against full yield
+his driver neck,"65 N m, where the shaft tip should break first",1.97,1.5,estimated pass,simulated; against full yield
+hers driver neck,"61 N m, as above",2.11,1.5,estimated pass,simulated; against full yield
 his hybrid neck,"88 N m, as above",2.07,1.5,estimated pass,simulated; against full yield
 hers hybrid neck,"82 N m, as above",2.16,1.5,estimated pass,simulated; against full yield
 his iron neck,"91 N m, as above",3.26,1.5,estimated pass,simulated; against full yield
@@ -33,4 +35,4 @@ his putter neck,"88 N m, as above",2.42,1.5,estimated pass,simulated; against fu
 "Driver and fairway glue joint, by hand",600 N pull and 20 N m twist together,1.6,1.5,estimate,"28 mm bond at 8.5 mm; stress 6.3 MPa against 10 MPa allowed (25 MPa epoxy cut to 40% for heat, damp and repeated hits)"
 "Hybrid sole weight thread, by hand",450 N in a hard strike,14,5,estimate,"M6 with 5.5 mm engaged, 52 mm2 in shear, 304 stainless at 205 MPa yield. Loosening is the real risk, so thread lock and torque matter more"
 "Driver sleeve screw, by hand",600 N pull on the head,20,5,estimate,"M5 titanium, 14.2 mm2 at 830 MPa yield, not counting bending"
-Not checked,"shafts, crown bond, putter faces, wedge faces, his 5 wood toe and low hits, off-centre hits on irons, repeated real impact, faster swings than marked",,,,
+Not checked,"shafts, repeated bending of the sleeve, crown bond, putter faces, wedge faces, his 5 wood toe and low hits, off-centre hits on irons, repeated real impact, faster swings than marked",,,,
