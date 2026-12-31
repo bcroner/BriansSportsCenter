@@ -1,5 +1,5 @@
 const W = require('../js/world.js'); let bad = 0;
-for (const [id, c] of Object.entries(W.COURSES)) {
+for (const [id, c] of [...Object.entries(W.COURSES), ...require("../js/samples.js").map(g => ["made " + g.id, g.course]), ...(process.argv[2] ? JSON.parse(require("fs").readFileSync(process.argv[2])).map(g => ["made " + g.id, g.course]) : [])]) {
   const L = W.makeLine(c); let g = 0, block = 0, close = 1e9;
   L.S.forEach((s, i) => { g = Math.max(g, Math.abs(s.grade)); const h = W.heightAt(c, L, s.x, s.z);
     if (c.on === 'water') for (const o of [-5, 0, 5]) if (W.heightAt(c, L, s.x + s.tz * o, s.z - s.tx * o) > -1) block++;

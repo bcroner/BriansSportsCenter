@@ -112,5 +112,13 @@
       man.pose([0, .14, -.18], [Math.sin(a) * .03, .68, -.08], { [-1]: [-.12, .08, .62], 1: [.12, .08, .62] }, { [-1]: H(-1), 1: H(1) }, [0, 1, 0]); g.rotation.z = Math.sin(a) * .03 - s.lean * .3;
     } };
   }
-  root.Craft = { bike, plane, copter, shell, kayak, mat, box, ball, add, tube };
+  function walker(kit = '#ef5a2a') {
+    const g = new T.Group(), man = person(g, kit); let a = 0;
+    return { group: g, eye: 1.6, move(s, dt) {
+      a += (s.cadence / 60) * Math.PI * dt; const run = Math.max(0, Math.min(1, (s.v - 1.8) / 1.2)), go = Math.min(1, s.v / 1.2), F = {}, H = {}, bob = Math.abs(Math.sin(a)) * .05 * go * (1 + run);
+      for (const q of [-1, 1]) { const w = a + (q > 0 ? Math.PI : 0), c = Math.cos(w), up = Math.max(0, -Math.sin(w)); F[q] = [q * .1, .07 + up * (.12 + .2 * run) * go, c * (.3 + .12 * run) * go]; H[q] = [q * (.27 - .05 * run), .92 + .22 * run + Math.abs(c) * .05, -c * .24 * go + .08 + .1 * run]; }
+      man.pose([0, .9 + bob, 0], [0, 1.43 + bob, .04 + .1 * run], F, H, [0, .2, 1], [0, -.6, -1]);
+    } };
+  }
+  root.Craft = { walker, bike, plane, copter, shell, kayak, mat, box, ball, add, tube };
 })(self);

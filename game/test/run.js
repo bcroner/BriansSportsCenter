@@ -22,3 +22,11 @@ A(D.parseHeart(dv(0, 151)).heart === 151);
 const b = D.msgSimulation(-5.25); A(b.getUint8(0) === 0x11 && b.getInt16(3, true) === -525 && b.getUint8(5) === 40 && b.getUint8(6) === 51);
 A(D.msgTargetPower(250).getInt16(1, true) === 250);
 console.log('All physics and device tests passed');
+{ // on foot, treadmill messages, made-game segments
+  const s = { v: 0 }; for (let i = 0; i < 100; i++) P.stepFoot(s, { kmh: 5.4 }, .1); near(s.v, 1.5, .01, 'belt speed'); for (let i = 0; i < 100; i++) P.stepFoot(s, { kmh: 0 }, .1); A(s.v === 0);
+  A(P.trainerGrade('walker', s, .3, 1) === 8 && P.trainerGrade('walker', s, -.1, 1) === 0);
+  const t = D.parseTreadmill(dv(0x0C, 0, 0x1C, 2, 1, 0, 0, 25, 0, 0, 0)); near(t.speed, 5.4, .001, 'belt'); near(t.incline, 2.5, .001, 'incline');
+  A.deepStrictEqual([...new Uint8Array(D.msgIncline(2.5).buffer)], [3, 25, 0]);
+  for (const g of require('../js/samples.js')) { A(P.segmentAt(g.segments, 0).label === 'Warm up' && P.segmentAt(g.segments, g.minutes * 60 - 1).label === 'Cool down' && P.segmentAt(g.segments, g.minutes * 60).done); }
+  console.log('Foot and made-game tests passed');
+}

@@ -6,10 +6,11 @@
     plane: '<path d="M4 12h54M31 12v10M22 22h18l-6 8h-8zM31 12l24 20M50 32h10M12 6v12"/><circle cx="30" cy="34" r="3"/>',
     copter: '<path d="M4 6h50M29 6v8M18 14h20c6 6 6 12 0 14H22c-6-4-6-10-4-14zM38 20h20M58 13v14M18 34h26M24 28v6M38 28v6"/>',
     shell: '<path d="M4 26c14 8 40 8 54 0zM31 26 12 10M31 26l19-16M8 12l7-5M54 12l-7-5"/><circle cx="31" cy="14" r="4"/>',
+    walker: '<circle cx="33" cy="6" r="4"/><path d="M32 13 29 24l7 5 1 9M29 24l-4 7-7 3M32 13l8 5 5-2M32 14l-7 3-2 6"/>',
     kayak: '<path d="M4 24c10 10 44 10 54 0-16 4-38 4-54 0zM16 6l30 14M12 8l6-5M44 23l6-5"/><circle cx="31" cy="9" r="4"/>',
   };
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('solmara.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('solmara.' + k, JSON.stringify(v)); } catch (e) { /* private window */ } } };
-  const cfg = Object.assign({ craft: 'bike', course: 'coastroad', kg: 75, ftp: 200, workout: 'free', diff: '0.5' }, store.get('cfg', {}));
+  const cfg = Object.assign({ craft: 'bike', course: 'coastroad', kg: 75, ftp: 200, pace: 6, minutes: 20, workout: 'free', diff: '0.5' }, store.get('cfg', {}));
   if (!Physics.CRAFT[cfg.craft]) cfg.craft = 'bike';
   const framed = (() => { try { return self !== top; } catch (e) { return true; } })();
 
@@ -19,33 +20,83 @@
   const cam = new T.PerspectiveCamera(58, 1, .1, 5200), eye = new T.Vector3(0, 40, 0), look = new T.Vector3();
 
   let world, line, course, me, others = [], S = null, playing = false, clock = 0, view = 0, keys = {}, log = [];
-  const live = { at: -1e9 }, NAMES = [['Koa', 1.6, '#ffc93c'], ['Mira', 2.1, '#1d9a8f'], ['Tavi', 2.6, '#7a4fb0'], ['Suri', 3.1, '#e0407b']];
+  const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), foot = () => Physics.CRAFT[cfg.craft].medium === 'foot';
+  let game = null;                                // the automatically made game, if one is loaded
+  const live = { at: -1e9 }, NAMES = [['Koa', 1.6, '#ffc93c', 4.6], ['Mira', 2.1, '#1d9a8f', 5.6], ['Tavi', 2.6, '#7a4fb0', 7.5], ['Suri', 3.1, '#e0407b', 9.5]];
 
   // ---- Menu -------------------------------------------------------------
-  const coursesFor = c => Object.entries(World.COURSES).filter(([, k]) => k.on === Physics.CRAFT[c].medium);
+  const coursesFor = c => Object.entries(World.COURSES).filter(([, k]) => World.mediumOf(k) === Physics.CRAFT[c].medium);
   function menu() {
     if (!coursesFor(cfg.craft).some(([id]) => id === cfg.course)) cfg.course = coursesFor(cfg.craft)[0][0];
     $('crafts').innerHTML = Object.entries(Physics.CRAFT).map(([id, c]) => `<button type="button" data-id="${id}" aria-pressed="${id === cfg.craft}"><svg viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]}</svg>${c.name}</button>`).join('');
-    $('courses').innerHTML = coursesFor(cfg.craft).map(([id, c]) => { const L = lines[id] || (lines[id] = World.makeLine(c)); return `<button type="button" data-id="${id}" aria-pressed="${id === cfg.course}">${c.name}<small>${(L.len / 1000).toFixed(1)} km${c.on === 'road' ? ', ' + Math.round(L.climb) + ' m up' : ''}. ${c.note}.</small></button>`; }).join('');
+    $('courses').innerHTML = coursesFor(cfg.craft).map(([id, c]) => { const L = lines[id] || (lines[id] = World.makeLine(c)); return `<button type="button" data-id="${id}" aria-pressed="${id === cfg.course}">${esc(c.name)}<small>${(L.len / 1000).toFixed(L.len < 1000 ? 2 : 1)} km${c.on === 'road' ? ', ' + Math.round(L.climb) + ' m up' : ''}. ${esc(c.note)}.</small></button>`; }).join('');
     $('workout').innerHTML = Object.entries(Physics.WORKOUTS).map(([id, w]) => `<option value="${id}">${w.name}</option>`).join('');
-    for (const k of ['kg', 'ftp', 'workout', 'diff']) $(k).value = cfg[k];
+    for (const k of ['kg', 'ftp', 'pace', 'minutes', 'workout', 'diff']) $(k).value = cfg[k];
+    $('ftpBox').hidden = $('workoutBox').hidden = foot(); $('paceBox').hidden = $('slopeBox').hidden = !foot(); $('diffBox').hidden = Physics.CRAFT[cfg.craft].medium === 'water';
+    $('make').textContent = { road: 'Make me a biking game', air: 'Make me a biking game', water: 'Make me a rowing game', foot: 'Make me a walking game' }[Physics.CRAFT[cfg.craft].medium];
+    const on = game && cfg.course === 'made'; $('made').hidden = !on; if (on) $('made').textContent = game.title + '. ' + game.goal + ' ' + game.minutes + ' minutes.';
   }
   const lines = {};
   const save = () => store.set('cfg', cfg);
   $('crafts').onclick = e => { const b = e.target.closest('button'); if (b) { cfg.craft = b.dataset.id; menu(); save(); load(); } };
   $('courses').onclick = e => { const b = e.target.closest('button'); if (b) { cfg.course = b.dataset.id; menu(); save(); load(); } };
-  for (const k of ['kg', 'ftp', 'workout', 'diff']) $(k).onchange = () => { const v = $(k).value; cfg[k] = k === 'kg' ? clamp(+v || 75, 30, 200) : k === 'ftp' ? clamp(+v || 200, 50, 500) : v; $(k).value = cfg[k]; save(); };
+  for (const k of ['kg', 'ftp', 'pace', 'minutes', 'workout', 'diff']) $(k).onchange = () => { const v = $(k).value, lim = { kg: [75, 30, 200], ftp: [200, 50, 500], pace: [6, 2, 16], minutes: [20, 5, 90] }[k]; cfg[k] = lim ? clamp(+v || lim[0], lim[1], lim[2]) : v; $(k).value = cfg[k]; save(); };
 
   // ---- Machines ---------------------------------------------------------
   const status = t => { $('link').textContent = t; if (playing) say(t, 4); };
-  const machine = new Devices.Machine(d => { if (d.lost) { live.at = -1e9; return; } if (d.watts !== undefined) { live.watts = Math.max(0, d.watts); live.at = performance.now(); } if (d.cadence !== undefined) { live.cadence = d.cadence; live.cadAt = performance.now(); } if (d.heart) live.heart = d.heart; }, status);
+  const machine = new Devices.Machine(d => { if (d.lost) { live.at = -1e9; return; } if (d.watts !== undefined) { live.watts = Math.max(0, d.watts); live.at = performance.now(); } if (d.speed !== undefined && machine.kind === 'treadmill') { live.speed = d.speed; live.at = performance.now(); live.belt = true; } if (d.cadence !== undefined) { live.cadence = d.cadence; live.cadAt = performance.now(); } if (d.heart) live.heart = d.heart; }, status);
   if (!Devices.Machine.available()) {
     $('pair').disabled = $('strap').disabled = true; $('pair').style.opacity = $('strap').style.opacity = .45;
     $('link').textContent = (framed ? 'Machines cannot connect inside this preview. Run the copy in the project repository in Chrome or Edge to pair one.' : 'This browser has no Web Bluetooth. Use Chrome or Edge to pair a trainer or rower.') + ' Meanwhile, set your power with the up and down arrows or the on-screen buttons.';
   }
   const attempt = async f => { try { return await f(); } catch (e) { status(e.name === 'NotFoundError' ? 'No machine chosen.' : e.name === 'SecurityError' ? 'Machines cannot connect inside this preview. Run the copy in the project repository in Chrome or Edge.' : 'Could not connect: ' + e.message); } };
-  $('pair').onclick = () => attempt(async () => { status('Looking for a machine…'); const k = await machine.connect(); if (k === 'rower' && Physics.CRAFT[cfg.craft].medium !== 'water') { cfg.craft = 'shell'; menu(); load(); } });
+  $('pair').onclick = () => attempt(async () => { status('Looking for a machine…'); const k = await machine.connect(), want = { rower: ['shell', 'water'], treadmill: ['walker', 'foot'] }[k] || ['bike', 'road', 'air'], had = Physics.CRAFT[cfg.craft].medium; live.belt = false; if (!want.includes(had)) { cfg.craft = want[0]; game = null; } $('slope').disabled = !(k === 'treadmill' && machine.footControl); if (!playing) { menu(); load(); await make(); } });
   $('strap').onclick = () => attempt(async () => status(await Devices.Machine.heart(d => live.heart = d.heart) + ' connected'));
+
+  // ---- Made games -------------------------------------------------------
+  // GenerativeGaming makes the game. Without it, one of a few it made earlier is used, and the page says so.
+  const HOME = location.pathname.startsWith('/play') ? '' : 'http://localhost:8081';
+  let online = false;
+  const sportOf = () => ({ water: 'row', foot: cfg.pace > 7 ? 'jog' : 'walk' })[Physics.CRAFT[cfg.craft].medium] || 'bike';
+  async function make() {
+    const sport = sportOf(), stop = new AbortController(), late = setTimeout(() => stop.abort(), 12000); $('make').disabled = true;
+    try {
+      const last = store.get('last.' + sport, null), r = await fetch(HOME + '/fitness/game', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal, body: JSON.stringify({ sport, minutes: Math.round(cfg.minutes), last_effort: last }) });
+      if (!r.ok) throw new Error('refused'); game = await r.json(); online = true; status('A new game is ready: ' + game.title + '.');
+    } catch (e) {
+      const all = (self.SAMPLES || []).filter(g => g.sport === sport), at = all.indexOf(game); online = false; if (!all.length) { status('Start GenerativeGaming on this computer to make a new game.'); $('make').disabled = false; clearTimeout(late); return; }
+      game = all[(at + 1 + (at < 0 ? Math.floor(Math.random() * all.length) : 0)) % all.length]; status('GenerativeGaming is not running here, so this is a ready-made example. Start it on this computer to get a new game each time.');
+    }
+    clearTimeout(late); $('make').disabled = false;
+    if (sport === 'bike' && Physics.CRAFT[cfg.craft].medium === 'air') cfg.craft = 'bike';
+    World.COURSES.made = game.course; delete lines.made; cfg.course = 'made'; menu(); load();
+  }
+  $('make').onclick = () => attempt(make);
+  $('slope').onchange = () => attempt(async () => { await machine.allowIncline($('slope').checked); });
+
+  // Lights to gather. The craft drifts toward the next one by itself while you hold your effort, so nobody has to press keys while moving.
+  let orbs = [];
+  function hang() {
+    const P = game.pickups, geo = new T.IcosahedronGeometry(course.on === 'water' ? .75 : .42, 1), mat = new T.MeshPhongMaterial({ color: P.color, emissive: P.color, emissiveIntensity: .55 }), rand = World.rng(P.seed), wide = foot() ? 1.2 : course.on === 'water' ? 5 : 2.4;
+    orbs = Array.from({ length: 12 }, (_, i) => { const m = new T.Mesh(geo, mat); world.scene.add(m); return { m, k: i }; });
+    const seat = o => { o.d = (o.k + 1) * P.spacing; o.off = (rand() - .5) * 2 * wide; const q = line.at(o.d); o.x = q.x - q.tz * o.off; o.z = q.z + q.tx * o.off; o.y = (course.on === 'water' ? 1 : q.y + 1.1); o.m.position.set(o.x, o.y, o.z); };
+    orbs.seat = seat; orbs.forEach(seat);
+  }
+  function play(dt, linked) {
+    const g = Physics.segmentAt(game.segments, S.t), mine = foot() ? S.v * 3.6 / cfg.pace : S.watts / cfg.ftp; S.seg = g; S.mine = mine;
+    if (g.done) { if (!S.over) { S.over = true; say(S.got >= game.pickups.goal ? 'Goal reached. Beautifully done.' : `Session done with ${S.got} gathered. Carry on or finish.`, 8); } }
+    else if (g.index !== S.segAt) { S.segAt = g.index; say(`${g.label}: ${aimText(g.effort)} for ${time(g.left)}`, 5); }
+    S.zone = g.done || mine >= g.effort * .9; if (!g.done) { S.aimed += g.effort * dt; S.made += mine * dt; }
+    const beat = game.beats.filter(b => S.t >= b.at * game.minutes * 60).length; if (beat > S.beat && performance.now() > sayTill) { S.beat = beat; say(game.beats[beat - 1].text, 7); }
+    let next = null;
+    for (const o of orbs) { const gap = o.d - S.dist; o.m.rotation.y += dt * 2; o.m.position.y = o.y + Math.sin(clock * 2 + o.k) * .12;
+      if (Math.hypot(S.x - o.x, S.z - o.z) < { road: foot() ? .9 : 1.3, water: 3 }[course.on] + S.v * dt) { S.got++; if (S.got === game.pickups.goal) say(`Goal reached: ${S.got} ${game.pickups.thing}s. Everything now is extra.`, 5); o.k += orbs.length; orbs.seat(o); }
+      else if (gap < -6) { o.k += orbs.length; orbs.seat(o); } else if (gap > 0 && (!next || o.d < next.d)) next = o; }
+    if (next && S.zone && !S.free && next.d - S.dist < Math.max(12, S.v * 6)) S.off += clamp(next.off - S.off, -1, 1) * dt * Math.min(1.6, S.v * .5);
+    if (game.chase && !g.done) { S.lead = Math.min(60, S.lead + clamp(mine / g.effort - 1, -.6, .4) * dt); if (S.lead <= 0) { const n = Math.min(3, S.got); S.got -= n; S.lead = 20; say(`${game.chase.name} caught up${n ? ` and took ${n}` : ''}. You are clear again.`, 4); } }
+    if (online && S.t - S.told > 5) { S.told = S.t; fetch(HOME + '/fitness/telemetry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game_id: game.id, seconds: S.t, effort: clamp(mine, 0, 5), target: g.effort || 0, collected: S.got }) }).then(r => { if (!r.ok) online = false; }).catch(() => { online = false; }); }
+  }
+  const aimText = e => foot() ? `about ${(e * cfg.pace).toFixed(1)} km/h` : `${Math.round(e * cfg.ftp)} W`;
 
   // ---- World ------------------------------------------------------------
   function load() {
@@ -53,7 +104,7 @@
     course = World.COURSES[cfg.course]; line = lines[cfg.course] || (lines[cfg.course] = World.makeLine(course));
     world = Scenery.build(course, line);
     me = Craft[cfg.craft](); world.scene.add(me.group);
-    others = NAMES.map(([name, wkg, c], i) => { const m = Craft[cfg.craft](c); world.scene.add(m.group); return { name, wkg, m, st: fresh(12 + i * (cfg.craft === 'shell' ? 13 : 9), (i % 2 ? 1 : -1) * lane() * (.5 + (i >> 1) * .35)), seed: i * 40 }; });
+    others = NAMES.map(([name, wkg, c, kmh], i) => { const m = Craft[cfg.craft](c); world.scene.add(m.group); return { name, wkg, kmh, m, st: fresh(12 + i * (cfg.craft === 'shell' ? 13 : 9), (i % 2 ? 1 : -1) * lane() * (.5 + (i >> 1) * .35)), seed: i * 40 }; });
     S = fresh(playing ? 0 : 46, 0);
     if (!playing) others.forEach((o, i) => { o.st.dist = 58 + i * 9; });
   }
@@ -64,7 +115,8 @@
 
   function advance(s, o, dt) {                    // move one craft; o: { watts, kg, turn, brake, draft }
     const q = line.at(s.dist), p = { watts: o.watts, riderKg: o.kg, craft: cfg.craft, grade: q.grade, brake: o.brake, draft: o.draft, boost: s.boost || 0, floor: 0, ceiling: 420 };
-    if (course.on === 'road') Physics.stepBike(s, p, dt);
+    p.kmh = o.kmh; if (foot()) Physics.stepFoot(s, p, dt);
+    else if (course.on === 'road') Physics.stepBike(s, p, dt);
     else if (course.on === 'water') Physics.stepBoat(s, p, dt);
     else { p.floor = Math.max(0, world.hAt(s.x, s.z)) + 3.5; Physics.stepAir(s, p, dt); }
     s.boost = Math.max(0, (s.boost || 0) - dt);
@@ -72,7 +124,7 @@
     if (!s.free) {
       const w = { road: 3.1, water: 7.5, air: 42 }[course.on]; s.off = clamp(s.off + o.turn * dt * Math.min(s.v, { road: 2.4, water: 2, air: 13 }[course.on]), -w, w);
       s.dist += go * dt; pose(s);
-      const b = line.at(s.dist + 14), a = Math.atan2(b.tx, b.tz) - s.h, bend = Math.atan2(Math.sin(a), Math.cos(a)); s.lean += (clamp(-bend * s.v * .09 + o.turn * .35, -.55, .55) - s.lean) * Math.min(1, dt * 2.5);
+      const b = line.at(s.dist + 14), a = Math.atan2(b.tx, b.tz) - s.h, bend = foot() ? 0 : Math.atan2(Math.sin(a), Math.cos(a)); s.lean += (clamp(-bend * s.v * .09 + o.turn * .35, -.55, .55) - s.lean) * Math.min(1, dt * 2.5);
     } else {
       s.lean += (o.turn * .5 - s.lean) * Math.min(1, dt * 2.5); s.h -= s.lean * dt * (course.on === 'air' ? 1.1 : 1.3);
       const nx = s.x + Math.sin(s.h) * go * dt, nz = s.z + Math.cos(s.h) * go * dt, edge = Math.hypot(nx, nz) > 1380;
@@ -88,24 +140,28 @@
   // ---- Session ----------------------------------------------------------
   function start() {
     playing = true; clock = 0; log = []; $('menu').hidden = true; $('done').hidden = true; $('hud').hidden = false;
-    load(); Object.assign(S, { t: 0, joules: 0, climb: 0, lapAt: 0, laps: 0, rings: 0, manual: Math.round(cfg.ftp * .75), last: 0, peak: 0, travelled: 0 });
+    load(); Object.assign(S, { t: 0, joules: 0, climb: 0, lapAt: 0, laps: 0, rings: 0, manual: foot() ? cfg.pace * .55 : Math.round(cfg.ftp * .75), got: 0, beat: 0, segAt: -1, told: 0, aimed: 0, made: 0, lead: game?.chase?.lead || 0, last: 0, peak: 0, travelled: 0 });
+    if (game && cfg.course === 'made') hang(); else orbs = [];
     pose(S); eye.set(S.x - Math.sin(S.h) * 12, S.y + 6, S.z - Math.cos(S.h) * 12);
     $('auto').hidden = course.on === 'road'; $('auto').textContent = 'Free steering'; $('stop').textContent = cfg.craft === 'copter' ? 'Hover' : 'Brake';
     $('profile').hidden = course.on === 'water'; size();
-    say({ road: 'Up and down arrows set power, left and right move across the road.', air: 'Push above your hover power to climb through the rings, ease off to sink.', water: 'Find your rhythm. Left and right arrows move you across the channel.' }[course.on], 7);
+    $('stop').hidden = foot();
+    say(foot() ? (live.belt ? 'Set the belt speed on the treadmill itself, and keep its safety clip on.' : 'Up and down arrows set your speed.') : { road: 'Up and down arrows set power, left and right move across the road.', air: 'Push above your hover power to climb through the rings, ease off to sink.', water: 'Find your rhythm. Left and right arrows move you across the channel.' }[course.on], 7);
     $('view').focus?.();
   }
   function finish() {
     playing = false; $('hud').hidden = true; $('done').hidden = false; const m = Math.max(1, S.t);
     $('doneTitle').textContent = course.name;
     const km = S.travelled / 1000, rows = [['Time', time(S.t)], ['Distance', km.toFixed(2) + ' km'], ['Average power', Math.round(S.joules / m) + ' W'], course.on === 'water' ? ['Average pace', pace(S.travelled / m)] : ['Average speed', (km / m * 3600).toFixed(1) + ' km/h'], course.on === 'air' ? ['Rings', S.rings] : course.on === 'road' ? ['Climbed', Math.round(S.climb) + ' m'] : ['Peak power', Math.round(S.peak) + ' W'], ['Work', Math.round(S.joules / 1000) + ' kJ']];
+    if (foot()) { rows.splice(2, 1); rows.pop(); }
+    if (game && cfg.course === 'made' && S.seg) { rows.unshift([game.pickups.thing[0].toUpperCase() + game.pickups.thing.slice(1) + 's gathered', `${S.got} of ${game.pickups.goal}`]); if (S.t > 240 && S.aimed) store.set('last.' + game.sport, clamp(S.made / S.aimed, 0, 3)); }
     $('sum').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
     $('tcx').hidden = framed || log.length < 2;
   }
   $('go').onclick = start; $('quit').onclick = finish; $('again').onclick = () => { $('done').hidden = true; $('menu').hidden = false; load(); };
   $('tcx').onclick = () => {
     const pts = log.map(p => `<Trackpoint><Time>${new Date(p.at).toISOString()}</Time><DistanceMeters>${p.d.toFixed(1)}</DistanceMeters><AltitudeMeters>${p.y.toFixed(1)}</AltitudeMeters>${p.hr ? `<HeartRateBpm><Value>${p.hr}</Value></HeartRateBpm>` : ''}<Cadence>${Math.min(254, Math.round(p.c))}</Cadence><Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Watts>${Math.round(p.w)}</Watts></TPX></Extensions></Trackpoint>`).join('');
-    const id = new Date(log[0].at).toISOString(), xml = `<?xml version="1.0" encoding="UTF-8"?><TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="${course.on === 'water' ? 'Other' : 'Biking'}"><Id>${id}</Id><Lap StartTime="${id}"><TotalTimeSeconds>${S.t.toFixed(0)}</TotalTimeSeconds><DistanceMeters>${S.travelled.toFixed(0)}</DistanceMeters><Calories>${Math.round(S.joules / 1000)}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>${pts}</Track></Lap></Activity></Activities></TrainingCenterDatabase>`;
+    const id = new Date(log[0].at).toISOString(), xml = `<?xml version="1.0" encoding="UTF-8"?><TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="${foot() ? 'Running' : course.on === 'water' ? 'Other' : 'Biking'}"><Id>${id}</Id><Lap StartTime="${id}"><TotalTimeSeconds>${S.t.toFixed(0)}</TotalTimeSeconds><DistanceMeters>${S.travelled.toFixed(0)}</DistanceMeters><Calories>${Math.round(S.joules / 1000)}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>${pts}</Track></Lap></Activity></Activities></TrainingCenterDatabase>`;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml' })); a.download = `solmara-${id.slice(0, 10)}.tcx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   const time = s => `${s >= 3600 ? Math.floor(s / 3600) + ':' : ''}${String(Math.floor(s / 60) % 60).padStart(s >= 3600 ? 2 : 1, '0')}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
@@ -114,20 +170,21 @@
 
   function step(dt) {
     clock += dt; const now = performance.now(), linked = now - live.at < 4000;
-    if (keys.ArrowUp || keys.w || keys.more) S.manual = Math.min(1500, S.manual + 90 * dt); if (keys.ArrowDown || keys.s || keys.less) S.manual = Math.max(0, S.manual - 130 * dt);
-    const aim = linked ? live.watts : S.manual; S.watts += (aim - S.watts) * Math.min(1, dt * 3);
-    S.cadence = linked && now - live.cadAt < 4000 ? live.cadence : cadenceFor(S.watts);
+    const f = foot(), hi = f ? 16 : 1500, up = f ? 1.5 : 90; if (keys.ArrowUp || keys.w || keys.more) S.manual = Math.min(hi, S.manual + up * dt); if (keys.ArrowDown || keys.s || keys.less) S.manual = Math.max(0, S.manual - up * 1.4 * dt);
+    const kmh = live.belt ? (linked ? live.speed : 0) : S.manual, aim = f ? 0 : linked && live.watts !== undefined ? live.watts : S.manual; S.watts += (aim - S.watts) * Math.min(1, dt * 3);
+    S.cadence = f ? Physics.stepsPerMinute(S.v) : linked && now - live.cadAt < 4000 ? live.cadence : cadenceFor(S.watts);
     const turn = (keys.ArrowRight || keys.d || keys.right ? 1 : 0) - (keys.ArrowLeft || keys.a || keys.left ? 1 : 0), brake = !!(keys[' '] || keys.brake);
-    const draft = course.on === 'road' && others.some(o => { const g = o.st.dist - S.dist; return g > 1 && g < 8 && Math.abs(o.st.off - S.off) < 1.2; });
-    const x0 = S.x, y0 = S.y, z0 = S.z, d0 = S.dist, q = advance(S, { watts: S.watts, kg: cfg.kg, turn, brake, draft }, dt);
+    const draft = course.on === 'road' && !f && others.some(o => { const g = o.st.dist - S.dist; return g > 1 && g < 8 && Math.abs(o.st.off - S.off) < 1.2; });
+    const x0 = S.x, y0 = S.y, z0 = S.z, d0 = S.dist, q = advance(S, { watts: S.watts, kmh, kg: cfg.kg, turn, brake, draft }, dt);
     S.t += dt; S.joules += S.watts * dt; S.peak = Math.max(S.peak, S.watts); S.travelled += Math.hypot(S.x - x0, S.z - z0); S.climb += Math.max(0, S.y - y0); S.draft = draft;
-    others.forEach(o => { const h = Physics.CRAFT[cfg.craft].hoverWkg || 0, w = 75 * (o.wkg + .25 * Math.sin((S.t + o.seed) / 23)); o.st.watts = course.on === 'air' ? 75 * h * (.72 + o.wkg * .13) : w; o.st.cadence = cadenceFor(o.st.watts) * (.95 + o.seed / 1200); advance(o.st, { watts: o.st.watts, kg: 75, turn: 0 }, dt); if (course.on === 'air') o.st.y += (line.at(o.st.dist).y + 5 - o.st.y) * Math.min(1, dt); });
+    others.forEach(o => { const h = Physics.CRAFT[cfg.craft].hoverWkg || 0, w = 75 * (o.wkg + .25 * Math.sin((S.t + o.seed) / 23)); o.st.watts = course.on === 'air' ? 75 * h * (.72 + o.wkg * .13) : w; o.st.cadence = f ? Physics.stepsPerMinute(o.st.v) : cadenceFor(o.st.watts) * (.95 + o.seed / 1200); advance(o.st, { watts: o.st.watts, kmh: o.kmh, kg: 75, turn: 0 }, dt); if (course.on === 'air') o.st.y += (line.at(o.st.dist).y + 5 - o.st.y) * Math.min(1, dt); });
     // rings, laps, workout, trainer
     for (const r of world.rings) { r.m.rotation.z += dt; if (r.near === undefined) r.near = 1e9; const dx = S.x - r.s.x, dy = S.y + .6 - r.s.y, dz = S.z - r.s.z, along = dx * r.s.tx + dz * r.s.tz; if (!r.got && Math.abs(along) < Math.max(2.5, S.v * dt * 1.5) && Math.hypot(dx - along * r.s.tx, dy, dz - along * r.s.tz) < 13) { r.got = true; r.m.visible = false; S.rings++; S.boost = 3.5; say('Ring ' + S.rings + '! Tailwind.', 1.6); } }
     const lap = Math.floor(S.dist / line.len); if (lap > S.laps) { const lt = S.t - S.lapAt, key = 'best.' + cfg.craft + '.' + cfg.course, best = store.get(key, null); S.laps = lap; S.lapAt = S.t; world.rings.forEach(r => { r.got = false; r.m.visible = true; }); if (!best || lt < best) store.set(key, lt); say(`Lap in ${time(lt)}${!best ? '' : lt < best ? ', a new best' : ', best ' + time(best)}`, 5); }
-    const job = Physics.workoutAt(cfg.workout, S.t, cfg.ftp); S.job = job;
+    const made = game && cfg.course === 'made'; if (made) play(dt, linked);
+    const job = f || made ? null : Physics.workoutAt(cfg.workout, S.t, cfg.ftp); S.job = job;
     if (job && !job.done && job.index !== S.jobAt) { S.jobAt = job.index; say(`Hold ${job.watts} W for ${time(job.left)}`, 4); } if (job?.done && !S.jobDone) { S.jobDone = true; say('Workout complete. Carry on or finish.', 6); }
-    if (job && !job.done) machine.target(job.watts, now); else machine.grade(Physics.trainerGrade(cfg.craft, S, q.grade, +cfg.diff), now);
+    if (f) machine.incline(Physics.trainerGrade(cfg.craft, S, q.grade, +cfg.diff), now); else if (job && !job.done) machine.target(job.watts, now); else machine.grade(Physics.trainerGrade(cfg.craft, S, q.grade, +cfg.diff), now);
     if (S.t - S.last >= 1) { S.last = S.t; log.push({ at: Date.now(), d: S.travelled, y: S.y, w: S.watts, c: S.cadence, hr: live.heart }); }
   }
 
@@ -145,9 +202,10 @@
   function dash() {
     const water = course.on === 'water', go = S.v + (S.free ? 0 : course.current || 0), rel = ((S.dist % line.len) + line.len) % line.len, g = line.at(S.dist).grade;
     const next = world.rings.find(r => !r.got && r.d > rel);
-    $('main').innerHTML = `<div class="big"><b>${Math.round(S.watts)}</b> <span>W</span></div><div><b>${water ? (go > .3 ? time(500 / go) : '0:00') : (go * 3.6).toFixed(1)}</b> <span>${water ? '/500 m' : 'km/h'}</span></div><div><b>${Math.round(S.cadence)}</b> <span>${water ? 'spm' : 'rpm'}</span></div>`;
-    const rows = [['Time', time(S.t)], ['Distance', (S.travelled / 1000).toFixed(2) + ' km'], ['Per kilo', (S.watts / cfg.kg).toFixed(1) + ' W/kg'], ['Average', Math.round(S.joules / Math.max(1, S.t)) + ' W']];
-    if (course.on === 'road') rows.push(['Gradient', (g * 100).toFixed(1) + '%'], ['Climbed', Math.round(S.climb) + ' m'], ['Drafting', S.draft ? 'yes' : 'no']);
+    $('main').innerHTML = foot() ? `<div class="big"><b>${(go * 3.6).toFixed(1)}</b> <span>km/h</span></div><div><b>${go > .3 ? time(1000 / go) : '0:00'}</b> <span>/km</span></div><div><b>${Math.round(S.cadence)}</b> <span>steps/min</span></div>` : `<div class="big"><b>${Math.round(S.watts)}</b> <span>W</span></div><div><b>${water ? (go > .3 ? time(500 / go) : '0:00') : (go * 3.6).toFixed(1)}</b> <span>${water ? '/500 m' : 'km/h'}</span></div><div><b>${Math.round(S.cadence)}</b> <span>${water ? 'spm' : 'rpm'}</span></div>`;
+    const rows = [['Time', time(S.t)], ['Distance', (S.travelled / 1000).toFixed(2) + ' km'], ...(foot() ? [['Average', (S.travelled / Math.max(1, S.t) * 3.6).toFixed(1) + ' km/h']] : [['Per kilo', (S.watts / cfg.kg).toFixed(1) + ' W/kg'], ['Average', Math.round(S.joules / Math.max(1, S.t)) + ' W']])];
+    if (S.seg) { rows.unshift([game.pickups.thing[0].toUpperCase() + game.pickups.thing.slice(1) + 's', `${S.got} of ${game.pickups.goal}`]); if (!S.seg.done) rows.unshift([S.seg.label, time(S.seg.left)], ['Target', aimText(S.seg.effort).replace('about ', '')]); if (game.chase) rows.push([game.chase.name, Math.round(S.lead) + ' s behind']); }
+    if (course.on === 'road') rows.push(['Gradient', (g * 100).toFixed(1) + '%'], ['Climbed', Math.round(S.climb) + ' m'], ...(foot() ? [] : [['Drafting', S.draft ? 'yes' : 'no']]));
     if (course.on === 'air') rows.push(['Height', Math.round(S.y) + ' m'], ['Hover power', Math.round(Physics.CRAFT[cfg.craft].hoverWkg * cfg.kg) + ' W'], ['Rings', S.rings], ['Next ring', next ? (d => Math.abs(d) < 6 ? 'level' : Math.abs(d) + (d > 0 ? ' m up' : ' m down'))(Math.round(next.s.y - S.y)) : 'at the start']);
     if (live.heart) rows.push(['Heart rate', live.heart + ' bpm']); if (S.job && !S.job.done) rows.push(['Target', S.job.watts + ' W'], ['Step ' + (S.job.index + 1) + ' of ' + S.job.of, time(S.job.left)]);
     $('stats').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
@@ -175,7 +233,7 @@
     requestAnimationFrame(frame); let dt = Math.min(.25, (ms - before) / 1000 || 0); before = ms; tick(dt, ms);
   }
   function tick(dt, ms) {
-    if (playing) { let left = dt; while (left > 0) { step(Math.min(left, .05)); left -= .05; } } else { clock += dt; if (!$('done').hidden) dt = 0; S.watts = 160; S.cadence = cadenceFor(160); S.v = 0; pose(S); if (course.on === 'air') S.y = line.at(S.dist).y; }
+    if (playing) { let left = dt; while (left > 0) { step(Math.min(left, .05)); left -= .05; } } else { clock += dt; if (!$('done').hidden) dt = 0; if (machine.kind === 'treadmill') machine.incline(0, ms); S.watts = 160; S.cadence = foot() ? 0 : cadenceFor(160); S.v = 0; pose(S); if (course.on === 'air') S.y = line.at(S.dist).y; }
     place(me, S, dt); if (!playing) S.v = 0;
     others.forEach(o => { if (!playing) pose(o.st); place(o.m, o.st, playing ? dt : dt * .7); });
     camera(dt, playing ? undefined : clock); world.tick(clock, dt, cam, S.dist); renderer.render(world.scene, cam);
@@ -183,7 +241,7 @@
     if (dt > .045 && ++slow === 90) renderer.setPixelRatio(1), size();   // slow machine: draw fewer pixels
   }
   menu(); load(); size(); requestAnimationFrame(frame);
-  self.solmara = { get state() { return S; }, start, finish, tick, set: o => { Object.assign(cfg, o); menu(); load(); size(); }, view: v => { view = v; }, get course() { return course; }, get line() { return line; }, get world() { return world; }, others: () => others };
+  self.solmara = { get state() { return S; }, start, finish, tick, set: o => { Object.assign(cfg, o); menu(); load(); size(); }, view: v => { view = v; }, get course() { return course; }, get line() { return line; }, get world() { return world; }, get game() { return game; }, make, live, machine, others: () => others };
   const keep = () => ({ cfg, on: playing, s: playing ? { dist: S.dist, t: S.t, joules: S.joules, travelled: S.travelled, climb: S.climb, manual: S.manual, y: S.y, v: S.v, rings: S.rings, laps: S.laps, lapAt: S.lapAt } : null });
   self.claude?.hot?.snapshot?.(keep);
   const back = d => { if (d?.cfg && World.COURSES[d.cfg.course]) { Object.assign(cfg, d.cfg); menu(); load(); if (d.on && d.s) { start(); Object.assign(S, d.s); pose(S); } } };

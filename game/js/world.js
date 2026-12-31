@@ -31,6 +31,10 @@
     coastroad: { name: 'Solmara coast road', on: 'road', look: 'solmara', note: 'Rolling, beach to headland', pts: loop(14, (a, i) => 800 + 90 * Math.sin(a * 3) + (i % 2) * 40) },
     volcano:   { name: 'Mount Ember climb', on: 'road', look: 'solmara', note: 'One long climb and a fast way down', pts: [[-760, 60], [-560, 330], [-250, 420], [40, 300], [180, 90], [120, -130], [-60, -120], [-150, 40], [-300, 60], [-380, -160], [-250, -420], [-420, -640], [-700, -430], [-820, -160]] },
     jungle:    { name: 'Jungle gravel loop', on: 'road', look: 'solmara', note: 'Short, twisty, steep in places', gravel: true, pts: loop(12, (a, i) => 330 + (i % 2 ? 75 : -55), -280, 330) },
+    // On foot
+    oval:      { name: 'Seaside track', on: 'road', foot: true, track: true, look: 'solmara', note: 'A flat 400 m running track', terrain: { seed: 12, relief: 5 }, pts: [[36.5, -42.2], [36.5, -21.1], [36.5, 0], [36.5, 21.1], [36.5, 42.2], [33.7, 56.2], [25.8, 68], [14, 75.9], [0, 78.7], [-14, 75.9], [-25.8, 68], [-33.7, 56.2], [-36.5, 42.2], [-36.5, 21.1], [-36.5, 0], [-36.5, -21.1], [-36.5, -42.2], [-33.7, -56.2], [-25.8, -68], [-14, -75.9], [0, -78.7], [14, -75.9], [25.8, -68], [33.7, -56.2]] },
+    garden:    { name: 'Palm garden trail', on: 'road', foot: true, gravel: true, look: 'solmara', note: 'Gentle hills under the palms', terrain: { seed: 41, relief: 26 }, pts: loop(11, (a, i) => 260 + 40 * Math.sin(a * 2) + (i % 2) * 22) },
+    clifftop:  { name: 'Clifftop path', on: 'road', foot: true, gravel: true, look: 'coast', note: 'Longer, with steady climbs', terrain: { seed: 77, relief: 55 }, pts: loop(12, (a, i) => 380 + 60 * Math.sin(a * 3) + (i % 2) * 25) },
     // Air
     airisland: { name: 'Island ring tour', on: 'air', look: 'solmara', note: 'Around the crater and out over the bay', alt: [60, 210], pts: loop(9, (a, i) => 620 + (i % 3) * 170) },
     airreef:   { name: 'Reef skimmer', on: 'air', look: 'reef', note: 'Low over the lagoon', alt: [18, 70], pts: loop(9, (a, i) => 560 + (i % 2) * 180) },
@@ -51,7 +55,14 @@
     const v = Math.hypot(x - 60, z - 20), cone = 270 * Math.exp(-(v * v) / (2 * 190 * 190)), crater = 75 * Math.exp(-(v * v) / (2 * 42 * 42));
     return -14 + land * (20 + 62 * fbm(x / 210, z / 210) * smooth(0, .8, land) + cone - crater);
   }
+  // Rolling land for made courses: hills from a seed, falling to the sea at the edge.
+  function hills(T, x, z) {
+    const r = Math.hypot(x, z), o = T.seed * 1.37, edge = 1060 + 120 * (noise(x / 260 + o, z / 260) - .5) * 2, land = 1 - smooth(edge - 190, edge + 60, r);
+    return -14 + land * (21 + T.relief * Math.max(0, fbm(x / 230 + o, z / 230 + o) - .22) * 1.5);
+  }
+  const natural = (course, x, z) => course.terrain ? hills(course.terrain, x, z) : island(x, z);
   function ground(course, x, z, d, sd, t) {
+    if (course.terrain) return hills(course.terrain, x, z);
     const n = fbm(x / 120, z / 120), big = fbm(x / 330 + 3, z / 330);
     switch (course.look) {
       case 'solmara': return island(x, z);
@@ -81,7 +92,7 @@
     }
     const ds = len / N;
     if (course.on === 'road') {
-      let h = S.map(s => Math.max(3.5, island(s.x, s.z))); const W = Math.round(55 / ds);
+      let h = S.map(s => Math.max(3.5, natural(course, s.x, s.z))); const W = Math.round(55 / ds);
       for (let pass = 0; pass < 3; pass++) h = h.map((_, i) => { let q = 0; for (let k = -W; k <= W; k++) q += h[(i + k + N) % N]; return q / (2 * W + 1); });
       // Keep every gradient under 11%: average the highest and lowest profiles that obey the limit.
       const top = .11 * ds, lo = h.slice(), hi = h.slice();
@@ -89,6 +100,11 @@
       for (let k = 2 * N; k > 0; k--) { const i = k % N, j = (i + N - 1) % N; lo[j] = Math.min(lo[j], lo[i] + top); hi[j] = Math.max(hi[j], hi[i] - top); }
       h = h.map((_, i) => (lo[i] + hi[i]) / 2);
       S.forEach((s, i) => s.y = Math.max(2.5, h[i]));
+    }
+    if (course.terrain) {                         // start a made course on its gentlest stretch, so the warm-up is easy
+      const n = Math.min(N >> 1, Math.round(350 / ds)); let best = 1e9, k = 0;
+      for (let i = 0; i < N; i++) { let up = 0; for (let j = 0; j < n; j++) up += Math.max(0, S[(i + j + 1) % N].y - S[(i + j) % N].y); if (up < best - .01) { best = up; k = i; } }
+      S.push(...S.splice(0, k));
     }
     if (course.on === 'air') S.forEach((s, i) => { const a = i / N * Math.PI * 2, [lo, hi] = course.alt; s.y = mix(lo, hi, .5 + .3 * Math.sin(a * 2) + .15 * Math.sin(a * 3 + 1)); });
     S.forEach((s, i) => { const q = S[(i + 1) % N], p = S[(i + N - 1) % N], l = Math.hypot(q.x - p.x, q.z - p.z); s.tx = (q.x - p.x) / l; s.tz = (q.z - p.z) / l; s.grade = (q.y - p.y) / (2 * ds); });
@@ -113,6 +129,7 @@
     return course.on === 'road' ? mix(q.y - .35, h, smooth(17, 75, q.d)) : h;
   }
 
-  const api = { COURSES, LOOKS, makeLine, heightAt, nearest, noise, fbm, rng, mix, smooth, clamp };
+  const mediumOf = c => c.foot ? 'foot' : c.on;
+  const api = { mediumOf, COURSES, LOOKS, makeLine, heightAt, nearest, noise, fbm, rng, mix, smooth, clamp };
   if (typeof module !== 'undefined') module.exports = api; else root.World = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -45,7 +45,7 @@
       if (h < 2.2 + n * 1.6) t.copy(pal[0]); else t.copy(pal[1]).lerp(pal[2], clamp(n * 1.3 - .15 + h / 300, 0, 1));
       if (course.look === 'canyon' && steep > .2) t.copy(pal[3]).lerp(pal[4], Math.sin(h * .55) * .5 + .5);
       else if (steep > .3) t.lerp(pal[3], smooth(.3, .45, steep));
-      if (course.look === 'arctic') t.lerp(pal[4], smooth(28, 75, h + n * 30) * (1 - smooth(.45, .7, steep) * .6));
+      if (course.look === 'arctic') t.lerp(pal[4], (course.terrain ? smooth(6, 26, h + n * 14) : smooth(28, 75, h + n * 30)) * (1 - smooth(.45, .7, steep) * .6));
       if (course.look === 'solmara' && h > 150) t.lerp(pal[4], smooth(150, 215, h + n * 20));
       const s = .93 + n * .12; cols.set([t.r * s, t.g * s, t.b * s], i * 3);
     }
@@ -74,7 +74,8 @@
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); scene.add(new T.Mesh(g, new T.MeshLambertMaterial({ color: c, side: 2 })));
     }
     if (course.on === 'road') {
-      ribbon(4, .02, course.gravel ? '#c8a878' : '#565b60');
+      ribbon(4, .02, course.track ? '#c4573a' : course.gravel ? '#c8a878' : '#565b60');
+      if (course.track) for (const s of [-3.9, -1.95, 0, 1.95, 3.9]) ribbon(.045, .05, '#ffffff', 0, N, 0, s); else
       if (!course.gravel) { ribbon(.07, .05, '#ffffff', 0, N, 4); for (const s of [-3.7, 3.7]) ribbon(.07, .05, '#ffffff', 0, N, 0, s); } else for (const s of [-1.3, 1.3]) ribbon(.45, .05, '#b28f60', 0, N, 0, s);
     }
 

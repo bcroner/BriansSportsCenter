@@ -1,4 +1,4 @@
-// Bluetooth fitness devices: smart trainers, bikes and rowers that speak the standard
+// Bluetooth fitness devices: smart trainers, bikes, rowers and treadmills that speak the standard
 // Fitness Machine Service (FTMS), plus plain power meters and heart-rate straps.
 // Needs a browser with Web Bluetooth (Chrome or Edge) on https:// or http://localhost.
 (function (root) {
@@ -34,6 +34,14 @@
     if (r.watts === undefined && r.pace) r.watts = r.pace < 65535 ? 2.8 / Math.pow(r.pace / 500, 3) : 0;
     return r;
   }
+  function parseTreadmill(d) {                     // speed and incline come first, so nothing after them is read
+    const f = u16(d, 0), r = {}; let o = 2;
+    if (!(f & 1)) { r.speed = u16(d, o) * 0.01; o += 2; }
+    if (f & 2) o += 2;
+    if (f & 4) o += 3;
+    if (f & 8) { r.incline = s16(d, o) * 0.1; o += 4; }
+    return r;
+  }
   function parsePower(d, last) {
     const f = u16(d, 0), r = { watts: s16(d, 2) }; let o = 4;
     if (f & 1) o += 1;
@@ -65,6 +73,14 @@
     return b;
   }
 
+  function msgIncline(pct) {
+    const b = new DataView(new ArrayBuffer(3));
+    b.setUint8(0, 0x03); b.setInt16(1, Math.round(pct * 10), true);
+    return b;
+  }
+
+  // A treadmill's belt is only ever started, stopped or sped up by the person on it, using its own buttons.
+  // This file has no message that does so, and must not gain one.
   class Machine {
     constructor(onData, onStatus) { this.onData = onData; this.onStatus = onStatus; this.control = null; this.busy = false; this.sent = 0; }
     static available() { return typeof navigator !== 'undefined' && !!navigator.bluetooth; }
@@ -73,13 +89,13 @@
       const dev = await navigator.bluetooth.requestDevice({
         filters: [{ services: [0x1826] }, { services: [0x1818] }], optionalServices: [0x1826, 0x1818],
       });
-      this.dev = dev;
+      this.dev = dev; this.control = this.footControl = null; this.slope = 0; this.kind = null;
       dev.addEventListener('gattserverdisconnected', () => { this.control = null; this.onData({ lost: true }); this.onStatus('Lost the connection to ' + (dev.name || 'the machine')); });
       const gatt = await dev.gatt.connect();
       let kind = null;
       try {
         const svc = await gatt.getPrimaryService(0x1826);
-        for (const [id, parse, k] of [[0x2ad2, parseIndoorBike, 'bike'], [0x2ad1, parseRower, 'rower']]) {
+        for (const [id, parse, k] of [[0x2ad2, parseIndoorBike, 'bike'], [0x2ad1, parseRower, 'rower'], [0x2acd, parseTreadmill, 'treadmill']]) {
           try { await this.listen(await svc.getCharacteristic(id), parse); kind = k; break; } catch (e) { /* not this kind of machine */ }
         }
         if (kind === 'bike') try {
@@ -89,6 +105,8 @@
           await cp.writeValue(Uint8Array.of(0x07));   // start
           this.control = cp;
         } catch (e) { /* reports power but cannot be controlled */ }
+        // For the incline alone. The start command (0x07) is never sent to a treadmill.
+        if (kind === 'treadmill') try { const cp = await svc.getCharacteristic(0x2ad9); await cp.startNotifications(); this.footControl = cp; } catch (e) { /* speed only */ }
       } catch (e) { /* no fitness service: try a power meter */ }
       if (!kind) {
         const svc = await gatt.getPrimaryService(0x1818), last = {};
@@ -109,8 +127,20 @@
       try { await this.control.writeValue(view.buffer); } catch (e) { /* next one will do */ }
       this.busy = false;
     }
-    grade(pct, now) { return this.send(msgSimulation(pct), now); }
-    target(w, now) { return this.send(msgTargetPower(w), now); }
+    grade(pct, now) { return this.kind === 'treadmill' ? undefined : this.send(msgSimulation(pct), now); }
+    // Off until the player asks for it. Moves by at most half a percent every five seconds.
+    async allowIncline(on) {
+      if (!this.footControl) return false;
+      if (on) await this.footControl.writeValue(Uint8Array.of(0x00));
+      this.control = on ? this.footControl : null; this.slope = this.slope || 0; return true;
+    }
+    incline(pct, now) {
+      if (this.kind !== 'treadmill' || !this.control || now - this.sent < 5000) return;
+      const next = Math.max(0, Math.min(8, this.slope + Math.max(-.5, Math.min(.5, pct - this.slope))));
+      if (Math.abs(next - this.slope) < .1) return;
+      this.slope = next; return this.send(msgIncline(next), now);
+    }
+    target(w, now) { return this.kind === 'treadmill' ? undefined : this.send(msgTargetPower(w), now); }
     static async heart(onData) {
       const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x180d] }] });
       const svc = await (await dev.gatt.connect()).getPrimaryService(0x180d);
@@ -120,6 +150,6 @@
       return dev.name || 'Heart strap';
     }
   }
-  const api = { parseIndoorBike, parseRower, parsePower, parseHeart, msgSimulation, msgTargetPower, Machine };
+  const api = { parseTreadmill, msgIncline, parseIndoorBike, parseRower, parsePower, parseHeart, msgSimulation, msgTargetPower, Machine };
   if (typeof module !== 'undefined') module.exports = api; else root.Devices = api;
 })(typeof self !== 'undefined' ? self : this);
