@@ -1,5 +1,11 @@
 # His and hers golf clubs
 
+> **Do not make or swing this version.** A safety check on 31 December 2026 found faults that are being redesigned:
+>
+> - both drivers' adjustable sleeves are too weak where the shaft enters the head, so the head could fly off
+> - the shaft tests only cover the tip, so a shaft could pass them and still snap higher up
+> - the impact tests leave out fairway woods, hybrids, wedges and complete clubs
+>
 > **Nothing here has been built. Do not assemble or swing any club until its shafts have been designed by a lay-up shop and have passed the tests in `shaft_requirements.csv`.** A qualified engineer should review the design, and sample heads should pass repeated-impact testing, before anyone uses one.
 
 - **His, 14 clubs:** driver, 3 and 5 woods, 22 degree hybrid, irons 5 to 11, approach and sand wedges, putter
@@ -9,7 +15,7 @@
 
 ## Strength estimates
 
-> **Safety check pending.** The irons, hybrids and putters changed on 31 December 2026, and a new safety check of this version is still running. The version before this one had iron faces that were too weak at the score lines: do not make heads from it.
+Superseded files: the version before 31 December 2026 had iron faces that were too weak at the score lines. Do not make heads from it.
 
 Every figure is a computer estimate, with the score lines included on irons.
 
