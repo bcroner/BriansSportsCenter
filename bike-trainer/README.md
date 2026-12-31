@@ -1,6 +1,12 @@
 # Smart bike trainer
 
-> **Do not build or use this yet.** A new safety check of this version is running, and several safety-critical figures are rough hand estimates or depend on bought parts that are not proven (see below). Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
+> **Do not build or use this version.** Its latest safety check found heat faults that are being redesigned:
+>
+> - the flywheel may run hotter than the belt and bearings on its hub can take, so the belt could fail under a standing rider
+> - with no power, a rider can spin it up to the overspeed brake and then ride against it, which could overheat it within minutes
+> - the electronic overspeed switch could apply the brake hard in the middle of a sprint
+>
+> **Never ride it unplugged.** Several other figures are rough hand estimates or depend on bought parts that are not proven (see below). Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
 
 The bike's rear wheel comes off and the frame clamps to the trainer, which drives two toothed belt stages, a flywheel and an electromagnetic brake.
 
