@@ -19,7 +19,7 @@
 | Standing on the edge of a foot rail | 2.71 | 1.5 |
 | Handrail, 1000 N sideways | 2.52 | 1.5 |
 | Handrail, 1500 N down | 2.78 | 1.5 |
-| Handrail post socket | 2.0 | 1.5 |
+| Handrail post socket | 2.0, rough estimate | 1.5 |
 | Front bar | 6.11 | 1.5 |
 | Rear guard, kicked | 2.76 | 1.5 |
 | Rear roller shaft | 3.29 | 2.0 |
