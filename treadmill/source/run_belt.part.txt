@@ -1,0 +1,11 @@
+partdown 3
+part "Walking belt" {
+  material "PVC on polyester" (density: 1200 kg/m3)
+  color "#3a3d40"
+  bought
+  designation "Treadmill belt, 500 mm wide, 2.5 mm thick, 3028 mm around, antistatic, seam bevelled"
+  sketch plan on yz(-250 mm) { loop = slot(from: [-700 mm, 161 mm], to: [700 mm, 161 mm], width: 75 mm) - slot(from: [-700 mm, 161 mm], to: [700 mm, 161 mm], width: 70 mm) }
+  belt = extrude(plan, 500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

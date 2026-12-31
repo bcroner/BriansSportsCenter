@@ -1,0 +1,71 @@
+{
+ "title": "Jogging, deck frame",
+ "format": "5.163",
+ "target": 2.5,
+ "maxDeflection": "6 mm",
+ "body": "deck_frame",
+ "inputs": [
+  "150 kg * gravity * 2.5",
+  "deck_frame.ysize"
+ ],
+ "partMaterial": "S355 steel",
+ "madeFor": {
+  "loads": "source=d1d4e59a2166136261;axis=z;parts=05s8d,1,0 067zc,4,4 10ck4,2,2 2cxaa,2,2 2exv5,1,1 2w0xw,1,1 3wrfa,1,0 5gjkq,1,1 6cmw2,1,1 al1va,2,2 aukwf,1,1 cie9w,10,0 czyni,24,16 ddj9l,1,0 gv02i,2,2 i0zo4,1,1 jjmic,1,1 kgsxf,1,1 m5nyt,1,1 mpdrh,1,1 r03eh,1,0 rfz6d,1,0 rqrq4,4,2 rycub,1,1 sdxnv,2,2 syq3g,1,0 us0gj,2,0 uzi12,1,0 vgf6h,2,2 wbizb,2,2 wiyr7,2,2 xid74,2,0 zoqr1,1,1;067zc:contact=-342,342,-318,-253,241,306,-306,-241,253,318 -775,950,-721,-721,679,679,-679,-679,721,721 62,360,140,140,140,140,182,182,182,182;10ck4:contact=-342,342,-265,168.1,-168,265 -775,950,877,877,923,923 62,360,62,62,270,270;2cxaa:contact=-342,342,-342,246,-246,342 -775,950,-775,-775,950,950 62,360,62,62,207.8,207.8;2exv5:contact=-342,342,-20,290 -775,950,750,860 62,360,104,216;2w0xw:contact=-342,342,-342,342 -775,950,-775,-736.6 62,360,62,201;5gjkq:contact=-342,342,-342,342 -775,950,704,950 62,360,201.6,360;6cmw2:contact=-342,342,-286,286 -775,950,-655,655 62,360,171,196;al1va:contact=-342,342,-342,290,-290,342 -775,950,-761,-761,-729,-729 62,360,116,116,148,148;aukwf:contact=-342,342,-262,262 -775,950,-734.8,-665 62,360,126,196;czyni:contact=-342,342,-319.5,-5.8,5.8,319.5 -775,950,-775,-101.7,-80.5,656 62,360,153.5,178.8,198.9,207;gv02i:contact=-342,342,-215,185,-185,215 -775,950,-775,-775,-762,-762 62,360,62,62,80,80;i0zo4:contact=-342,342,-320,320 -775,950,665.2,735 62,360,126.1,195.9;jjmic:contact=-342,342,269,287 -775,950,660.1,824 62,360,121,201;kgsxf:contact=-342,342,-330,330 -775,950,-710,-690 62,360,151.1,170.9;m5nyt:contact=-342,342,-250,250 -775,950,-737,737.5 62,360,123.5,198.5;mpdrh:contact=-342,342,-342,342 -775,950,-775,950 62,360,62,195;rqrq4:contact=-342,342,-254.5,213.5,-213.5,254.5 -775,950,891,891,909,909 62,360,291,291,309,309;rycub:contact=-342,342,-342,342 -775,950,950,950 62,360,62,207;sdxnv:contact=-342,342,-288,262,-262,288 -775,950,-635,-635,635,635 62,360,163,163,171,171;vgf6h:contact=-342,342,-247.7,222.3,-222.2,247.8 -775,950,887.2,887.2,912.8,912.8 62,360,75,75,311,311;wbizb:contact=-342,342,-342,332.5,-332.5,342 -775,950,-762,-762,-728,-728 62,360,115,115,149,149;wiyr7:contact=-342,342,268,268,288,288 -775,950,663,789,737,821 62,360,124,145,177,198;zoqr1:contact=-342,342,-187.5,-22.5 -775,950,750,860 62,360,102,207;mpdrh:material=S235 steel;2cxaa:material=6061-T6;2w0xw:material=S235 steel;al1va:material=42CrMo4 +QT;5gjkq:material=ABS;vgf6h:material=304 stainless;rqrq4:material=42CrMo4 +QT;150 kg * gravity * 2.5 @  @ ((150000*9806.65*2.5)/1000000)=3677.494;deck_frame.ysize @ deck_frame.ysize:mm1:1725 @ deck_frame.ysize=1725;mpdrh:layout=1490000,0,0,102,101.5,684,1725,298;2cxaa:layout=674000,300.5,0,83.5,110.9,684,1725,298;6cmw2:layout=749000,0,0,0,183.5,684,1725,298;sdxnv:layout=66000,275,0,0,167,684,1725,298;#=f0bhfw",
+  "touches": "0=1;0:mpdrh=1;0:2cxaa=1;0:2w0xw=1;0:al1va=1;1=1;1:mpdrh=1;1:2cxaa=1;1:2w0xw=1;1:al1va=1;2=1;2:5gjkq=1;2:vgf6h=1;2:rqrq4=1;3=1;3:5gjkq=1;3:vgf6h=1;3:rqrq4=1;4=1;4:mpdrh=1;4:2cxaa=1;4:6cmw2=1;4:sdxnv=1;5=1;5:mpdrh=1;5:2cxaa=1;5:6cmw2=1;5:sdxnv=1",
+  "strength": "formed=weld as welded and powder coated;settings=1o5yncp;layers=;figures=1440318287;yield=355",
+  "answer": "source=d1p0yzqa2166136261;axis=z;solid=2952275983;strength=357838450;up=[0,0,1];asked=2709436637;seconds=141",
+  "edges": "xuxm01=x 277~277 262~292 middle min:262 max:292,y 0~0 -640~640 middle max0:-597.5 min1:597.5,z 163~163 163~163 near min:163 min:163|deck_screws hole [0,0,-1] from [274.5,-602.5,144.5] to [279.5,-597.5,163] 0t7z-m3x4-288-b6jw-@kc2c|deck_screws hole [0,0,-1] from [274.5,597.5,144.5] to [279.5,602.5,163] 0t7z-o4ff-288-ptq9-@7t4r;z0nzwt=x -277~-277 -292~-262 middle min:-292 max:-262,y 0~0 -640~640 middle max0:-597.5 min1:597.5,z 163~163 163~163 near min:163 min:163|deck_screws_left hole [0,0,-1] from [-279.5,-602.5,144.5] to [-274.5,-597.5,163] 0t7z-m3x4-288-holt-@1c8c|deck_screws_left hole [0,0,-1] from [-279.5,597.5,144.5] to [-274.5,602.5,163] 0t7z-o4ff-288-yawy-@7qpf"
+ },
+ "partBox": [
+  [-342,-775,62],
+  [342,950,360]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Rear pivot right",
+   "faces": [
+    "pivot_holes hole [-1,0,0] from [292,-755.05,121.95] to [332,-734.95,142.05] 0t7z-s0yb-314-egvc-@svr4"
+   ]
+  },
+  {
+   "name": "Rear pivot left",
+   "faces": [
+    "pivot_holes hole [-1,0,0] from [-332,-755.05,121.95] to [-292,-734.95,142.05] 0t7z-m3x4-314-egvc-@svr4"
+   ]
+  },
+  {
+   "name": "Actuator right",
+   "faces": [
+    "lug_a hole [1,0,0] from [221,893.9,293.9] to [227,906.1,306.1] 0t7z-lpm3-154-@329l",
+    "lugs_right hole [1,0,0] from [243,893.9,293.9] to [249,906.1,306.1] 0t7z-lpm3-154-@jeql"
+   ]
+  },
+  {
+   "name": "Actuator left",
+   "faces": [
+    "lugs_left hole [1,0,0] from [-227,893.9,293.9] to [-221,906.1,306.1] 0t7z-s0yb-154-ff8m-@y0n4",
+    "lugs_left hole [1,0,0] from [-249,893.9,293.9] to [-243,906.1,306.1] 0t7z-m3x4-154-ff8m-@iv0s"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Footfall",
+   "faces": [
+    "ledges flat [0,0,1] from [262,-640,163] to [292,640,163] 0t7z-s0yb-100-6ctr-@b78u"
+   ],
+   "spot": ["277 mm",0,"163 mm"],
+   "force": [0,0,"-2700 N"]
+  },
+  {
+   "name": "Footfall, far side",
+   "faces": [
+    "ledges flat [0,0,1] from [-292,-640,163] to [-262,640,163] 0t7z-m3x4-100-1oxk-@cgo6"
+   ],
+   "spot": ["-277 mm",0,"163 mm"],
+   "force": [0,0,"-980 N"]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Rear roller guard" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 235 MPa)
+  color "#ece6d9"
+  made by laser then bend then weld then coat
+  or made by injection_mold, material "PA6 GF30" (density: 1360 kg/m3)
+  // why: the lip follows the roller with a 3.3 mm gap, too small for a child's finger.
+  sketch lip_plan on yz(-288 mm) { lip = stroke([[-737 mm, 181.5 mm], [-770 mm, 172 mm], [-788.5 mm, 148 mm], [-788.5 mm, 25 mm]], width: 3 mm) }
+  lip = extrude(lip_plan, 576 mm)
+  sketch wall_plan on xz(787 mm) { wall = rect(67 mm, 176 mm, center: [321.5 mm, 113 mm]) + rect(67 mm, 176 mm, center: [-321.5 mm, 113 mm]) + rect(50 mm, 60 mm, center: [265 mm, 171 mm]) + rect(50 mm, 60 mm, center: [-265 mm, 171 mm]) }
+  walls = extrude(wall_plan, 3 mm)
+  // Cheeks shut the openings beside the lip, below the foot rails.
+  sketch cheek_plan on yz(243 mm) { cheek = polygon([[-789 mm, 201 mm], [-789 mm, 147 mm], [-770 mm, 171 mm], [-738 mm, 180.5 mm], [-738 mm, 201 mm]]) }
+  cheek = extrude(cheek_plan, 3 mm)
+  cheek_left = mirror(cheek, across: yz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

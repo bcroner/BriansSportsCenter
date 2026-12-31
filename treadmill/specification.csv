@@ -1,0 +1,23 @@
+item,value,status
+Use,home walking and jogging,design intent
+Walker limit,150 kg,estimated by the stress tests; must be proved on a sample
+Speed,0.8 to 12 km/h,target; motor turns about 1960 rpm at 12 km/h with these pulleys
+Start,0.8 km/h or slower; speeds up by at most 0.5 km/h each second,requirement for the drive unit
+Incline,0 to 10% (5.7 degrees) in about 25 s,from the model at 7 mm/s
+Walking surface,1400 x 500 mm,from the model
+Foot rails,109 mm wide each side,from the model
+Step up,207 mm to the foot rails,from the model
+Size,"820 mm wide (828 over bolts), 1819 mm long",from the model
+Height,about 1360 mm,from the model
+Mass,about 221 kg,from the model; needs a hoist and two people to place it
+Gap between moving deck and fixed sills,5 mm at the sides,from the model at both ends of the travel
+Rear guard gap to the belt,3.3 mm,from the model; check on every unit
+Stop button and safety key,"each opens both motor contactors by hardware, not software",requirement; test on every unit
+After a power cut,belt stays stopped until Start is pressed,requirement; test on every unit
+Child lock,no motor power without the magnetic key; start needs a code,requirement
+Radio,"Bluetooth Fitness Machine treadmill service: reports speed and incline, accepts incline 0 to 10% only, refuses every speed, start and resume command",requirement; no firmware written yet
+Lift,"two actuators, self-locking screw and second safety nut, matched within 3 mm or they stop",requirement for the bought parts
+Rear guard switches,cut the motor if the guard is pushed 2 mm,requirement
+Mains,"C14 inlet, earthed, fused, residual-current device, all in closed certified units",requirement; electrician only
+Free space,2 m behind and 0.5 m at each side,warning
+Standard to test against,ISO 20957-1 and ISO 20957-6,not tested; no claim is made

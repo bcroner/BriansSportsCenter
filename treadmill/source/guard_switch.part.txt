@@ -1,0 +1,13 @@
+partdown 3
+part "Rear guard switch" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#d3202a"
+  bought
+  designation "Force-opened limit switch. Cuts motor power if the rear guard is pushed 2 mm or taken off"
+  sketch plan on xy { case = rect(30 mm, 18 mm, corner: 2 mm) }
+  case = extrude(plan, 28 mm)
+  sketch plunger_plan on case.front { plunger = circle(d: 6 mm, center: [0, 14 mm]) }
+  plunger = extrude(plunger_plan, 1.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

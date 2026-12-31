@@ -1,0 +1,15 @@
+partdown 3
+part "Drive and mains unit" {
+  material "ABS"
+  color "#f0b429"
+  bought
+  mass 2.4 kg
+  designation "Certified, earthed, fused treadmill drive in a closed case: residual-current device, two force-guided contactors in the motor circuit, no restart after power loss"
+  sketch plan on xy(102 mm) { case = rect(165 mm, 110 mm, center: [-105 mm, 805 mm], corner: 6 mm) }
+  case = extrude(plan, 100 mm)
+  rim = fillet(edges(case.top, case.sides), 4 mm)
+  sketch rib_plan on case.top { ribs = repeat(rect(140 mm, 4 mm), at: [[-105 mm, 765 mm], [-105 mm, 780 mm], [-105 mm, 795 mm], [-105 mm, 810 mm], [-105 mm, 825 mm], [-105 mm, 840 mm]]) }
+  ribs = extrude(rib_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

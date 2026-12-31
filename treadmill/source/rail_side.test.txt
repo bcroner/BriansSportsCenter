@@ -1,0 +1,53 @@
+{
+ "title": "Falling against the rail",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "handrail_r",
+ "inputs": [
+  "handrail_r.zmax - base.zmax"
+ ],
+ "partMaterial": "S355 steel",
+ "madeFor": {
+  "loads": "source=d1p0yzqa2166136261;axis=z;parts=05s8d,1,0 067zc,4,0 10ck4,2,0 2cxaa,2,1 2exv5,1,0 2w0xw,1,0 3wrfa,1,0 5gjkq,1,1 6cmw2,1,0 al1va,2,0 aukwf,1,0 cie9w,10,2 czyni,24,4 ddj9l,1,0 gv02i,2,0 i0zo4,1,0 ivygt,1,0 jjmic,1,0 kgsxf,1,0 m5nyt,1,0 mpdrh,1,1 r03eh,1,1 rfz6d,1,0 rqrq4,4,0 rycub,1,0 sdxnv,2,0 syq3g,1,0 us0gj,1,0 uzi12,1,0 vgf6h,2,0 wbizb,2,0 wiyr7,2,0 xid74,2,1 zoqr1,1,0;2cxaa:contact=363.8,406.2,363.8,363.8 -660.9,851.2,-660.9,851.2 14,1078.4,14,207.8;5gjkq:contact=363.8,406.2,363.8,363.8 -660.9,851.2,704,851.2 14,1078.4,201.6,372;cie9w:contact=363.8,406.2,363.8,363.8,406.2,406.2 -660.9,851.2,-185,400,-135,450 14,1078.4,14,14,14,14;czyni:contact=363.8,406.2,398,398,398,398,406.2,406.2,406.2,406.2 -660.9,851.2,-647.5,-647.5,822.5,822.5,-632.5,-632.5,837.5,837.5 14,1078.4,32.5,32.5,157.5,157.5,47.5,47.5,172.5,172.5;mpdrh:contact=363.8,406.2,363.8,406.2 -660.9,851.2,-660.9,851.2 14,1078.4,14,195;r03eh:contact=363.8,406.2,363.8,406.2 -660.9,851.2,661,726.7 14,1078.4,993.3,1078.4;xid74:contact=363.8,406.2,363.8,406.2 -660.9,851.2,-351.1,351.1 14,1078.4,886.9,969.8;mpdrh:material=S235 steel;handrail_r.zmax - base.zmax @ handrail_r.zmax:mm1:1078.407 base.zmax:mm1:195 @ handrail_r.zmax-base.zmax=883.407;mpdrh:layout=1490000,0,0,102,101.5,42.4,1512.1,1064.4;xid74:layout=116000,385,0,0,928.3,42.4,1512.1,1064.4;#=10bbkjt",
+  "touches": "0=1;0:mpdrh=1;1=1;1:mpdrh=1;2=1;2:xid74=1",
+  "strength": "formed=bend and weld as bent, welded and powder coated;settings=1o5yncp;layers=;figures=1440318287;yield=355",
+  "answer": "source=d1p0yzqa2166136261;axis=z;solid=1498722698;strength=357838450;up=[0,0,1];asked=3442419606;seconds=37",
+  "edges": "1kq8azd=z 14~195 14~243.82 middle min0:160.76 max1:44.24|bolts_front hole [-1,0,0] from [401.67,825.76,160.76] to [406.2,834.24,169.24] 0t7z-bt4j-150-ww3s-@o3q4|bolts_front hole [-1,0,0] from [401.67,825.76,35.76] to [406.2,834.24,44.24] 0t7z-m3x4-150-kg62-@y9pf;o9clkv=z 14~195 14~775.63 middle min0:160.76 max1:44.24|bolts_rear hole [-1,0,0] from [402.49,-644.24,160.76] to [406.2,-635.76,169.24] 0t7z-bt4j-120-841l-@dckp|bolts_rear hole [-1,0,0] from [402.49,-644.24,35.76] to [406.2,-635.76,44.24] 0t7z-m3x4-120-3hut-@i40i;p1sao4=x 406.12~406.12 363.8~406.2 near max:406.2 max0:403,y 0~0 -516.68~716 middle min:-516.68 min1:691.79,z 928~928 884.33~980.12 middle min0:887.52 max0:976.94|rail hole [0,1,0.04] from [367,-516.54,887.52] to [403,704.9,976.94] 0t7z-lpm3-126-@d9jf|post convex [0,-0.16,0.99] from [367.01,691.79,941.17] to [403,704.9,976.94] 0t7z-bqqz-90-gaf2-yxjq-@4xgx"
+ },
+ "partBox": [
+  [363.8,-661.2,14],
+  [406.2,851.2,1078.41]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Front post",
+   "faces": [
+    "post convex [0,0,1] from [363.8,808.8,14] to [406.2,851.2,243.82] 0t7z-b6gb-313-gaf2-oq2n-@z3ss"
+   ],
+   "between": {
+    "z": ["14 mm","195 mm"]
+   }
+  },
+  {
+   "name": "Rear post",
+   "faces": [
+    "rail convex [0,0,1] from [363.8,-661.2,14] to [406.2,-618.8,775.63] 0t7z-lpm3-314-@v4ai"
+   ],
+   "between": {
+    "z": ["14 mm","195 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Falling person",
+   "faces": [
+    "rail convex [0,1,0.04] from [363.8,-516.68,884.33] to [406.2,716,980.12] 0t7z-kx01-137-5djn-56u2-@1wt3"
+   ],
+   "spot": ["406.12 mm",0,"928 mm"],
+   "force": ["1000 N",0,0]
+  }
+ ]
+}

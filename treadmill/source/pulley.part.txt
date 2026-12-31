@@ -1,0 +1,14 @@
+partdown 3
+part "Belt pulley" {
+  material "6061-T6"
+  color "#c9ccce"
+  bought
+  param across: length = 74 mm
+  param bore: length = 20 mm
+  designation "Poly-V pulley, 8 PJ ribs, {across:mm} mm, bore {bore:mm} mm with taper bush, balanced"
+  sketch plan on yz(-10 mm) { wheel = circle(d: across) - circle(d: bore) }
+  wheel = extrude(plan, 20 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

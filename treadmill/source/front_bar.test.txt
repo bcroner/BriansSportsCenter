@@ -1,0 +1,47 @@
+{
+ "title": "Pulling back on the bar",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "front_bar",
+ "inputs": [
+  "front_bar.xsize"
+ ],
+ "partMaterial": "S355 steel",
+ "madeFor": {
+  "loads": "source=d1p0yzqa2166136261;axis=z;parts=05s8d,1,0 067zc,4,0 10ck4,2,0 2cxaa,2,0 2exv5,1,0 2w0xw,1,0 3wrfa,1,0 5gjkq,1,0 6cmw2,1,0 al1va,2,0 aukwf,1,0 cie9w,10,0 czyni,24,0 ddj9l,1,1 gv02i,2,0 i0zo4,1,0 ivygt,1,0 jjmic,1,0 kgsxf,1,0 m5nyt,1,0 mpdrh,1,0 rfz6d,1,0 rqrq4,4,0 rycub,1,0 sdxnv,2,0 syq3g,1,0 us0gj,2,2 uzi12,1,0 vgf6h,2,0 wbizb,2,0 wiyr7,2,0 xid74,2,0 zoqr1,1,0;ddj9l:contact=-407,407,-310,310 661,726.7,661,726.7 993.3,1152.7,1140,1152.7;us0gj:contact=-407,407,-406.2,363.8,-363.8,406.2 661,726.7,661,661,726.7,726.7 993.3,1152.7,993.3,993.3,1078.4,1078.4;us0gj:material=S355 steel;front_bar.xsize @ front_bar.xsize:mm1:814 @ front_bar.xsize=814;#=5qf595",
+  "touches": "0=1;0:us0gj=1;1=1;1:us0gj=1;2=0",
+  "strength": "formed=weld;settings=1o5yncp;layers=;figures=1440318287;yield=355",
+  "answer": "source=d1p0yzqa2166136261;axis=z;solid=1366918142;strength=357838450;up=[0,0,1];asked=3526085090;seconds=25",
+  "edges": "1oum035=x 0~0 -385~385 middle min0:193 min1:-193,y 671.88~671.88 671.87~709.87 near min:671.87 min2:675.07,z 1114~1114 1095.48~1133.48 middle min2:1098.68 max2:1130.28|tab flat [-1,0,0] from [193,677.09,1111] to [193,701,1130.28] 0t7z-o4ff-82-iv4o-@8o1y|tab_left flat [1,0,0] from [-193,677.09,1111] to [-193,701,1130.28] 0t7z-o4ff-82-j6sz-@uorv|bar hole [1,0,0] from [-369.69,675.07,1098.68] to [369.69,706.67,1130.28] 0t7z-lpm3-308-@axsz"
+ },
+ "partBox": [
+  [-406.98,661,993.31],
+  [406.98,726.94,1152.67]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right post",
+   "faces": [
+    "spigot convex [0,0.16,-0.99] from [368,680.36,993.31] to [402,726.94,1078.72] 0t7z-lpm3-217-@z5vy"
+   ]
+  },
+  {
+   "name": "Left post",
+   "faces": [
+    "spigot_left convex [0,0.16,-0.99] from [-402,680.36,993.31] to [-368,726.94,1078.72] 0t7z-lpm3-217-@980w"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Stumbling person",
+   "faces": [
+    "bar convex [1,0,0] from [-385,671.87,1095.48] to [385,709.87,1133.48] 0t7z-lpm3-299-@y4o5"
+   ],
+   "spot": [0,"671.88 mm","1114 mm"],
+   "force": [0,"-1000 N","-500 N"]
+  }
+ ]
+}

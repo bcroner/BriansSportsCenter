@@ -1,0 +1,64 @@
+partdown 3
+part "Moving deck frame" {
+  material "S355 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 355 MPa)
+  color "#66757a"
+  made by weld then coat as "Welded and powder coated"
+  // Two hollow sides carry the deck, the rollers and the motor.
+  sketch side_plan on xz(-925 mm) { right = rect(40 mm, 100 mm, center: [312 mm, 152 mm]) - rect(34 mm, 94 mm, center: [312 mm, 152 mm])
+    left = rect(40 mm, 100 mm, center: [-312 mm, 152 mm]) - rect(34 mm, 94 mm, center: [-312 mm, 152 mm]) }
+  sides = extrude(side_plan, 1700 mm)
+  // End plates take the belt's tension bolts.
+  sketch end_plan on xz(767 mm) { plates = rect(36 mm, 96 mm, center: [312 mm, 152 mm]) + rect(36 mm, 96 mm, center: [-312 mm, 152 mm]) }
+  ends = extrude(end_plan, 8 mm)
+  // Cross tubes run under the returning belt.
+  sketch cross_plan on yz(-332 mm) { a = rect(40 mm, 40 mm, center: [-560 mm, 82 mm]) - rect(34 mm, 34 mm, center: [-560 mm, 82 mm])
+    b = rect(40 mm, 40 mm, center: [0, 82 mm]) - rect(34 mm, 34 mm, center: [0, 82 mm])
+    c = rect(40 mm, 40 mm, center: [560 mm, 82 mm]) - rect(34 mm, 34 mm, center: [560 mm, 82 mm]) }
+  crosses = extrude(cross_plan, 664 mm)
+  // Ledges carry the deck board on its rubber cushions.
+  sketch ledge_plan on xz(-640 mm) { right = polygon([[262 mm, 155 mm], [292 mm, 137 mm], [292 mm, 163 mm], [262 mm, 163 mm]])
+    left = polygon([[-262 mm, 155 mm], [-262 mm, 163 mm], [-292 mm, 163 mm], [-292 mm, 137 mm]]) }
+  ledges = extrude(ledge_plan, 1280 mm)
+  // The lift bridge: the two actuators push up on it.
+  sketch post_plan on xy(200 mm) { right = rect(40 mm, 40 mm, center: [312 mm, 900 mm]) - rect(32 mm, 32 mm, center: [312 mm, 900 mm])
+    left = rect(40 mm, 40 mm, center: [-312 mm, 900 mm]) - rect(32 mm, 32 mm, center: [-312 mm, 900 mm]) }
+  posts = extrude(post_plan, 155 mm)
+  sketch bridge_plan on yz(-312 mm) { tube = rect(40 mm, 40 mm, center: [900 mm, 335 mm]) - rect(32 mm, 32 mm, center: [900 mm, 335 mm]) }
+  bridge = extrude(bridge_plan, 624 mm)
+  sketch corner_plan on yz(292 mm) { caps = rect(40 mm, 40 mm, center: [900 mm, 335 mm]) }
+  corner_right = extrude(corner_plan, 40 mm)
+  corner_left = mirror(corner_right, across: yz)
+  sketch lug_plan on yz(221 mm) { lug = path([882 mm, 318 mm], line([882 mm, 300 mm]), arc([918 mm, 300 mm], through: [900 mm, 282 mm]), line([918 mm, 318 mm])) + rect(52 mm, 47 mm, center: [900 mm, 336.5 mm]) - rect(30 mm, 30 mm, center: [900 mm, 335 mm]) - circle(d: 12.2 mm, center: [900 mm, 300 mm]) }
+  lug_a = extrude(lug_plan, 6 mm)
+  lugs_right = repeat(lug_a, count: 2, by: [22 mm, 0, 0])
+  lugs_left = mirror(lug_a + lugs_right, across: yz)
+  // The motor plate, cut out around both actuators.
+  sketch motor_plate_plan on xy(98 mm) { plate = rect(664 mm, 180 mm, center: [0, 835 mm]) - rect(112 mm, 90 mm, center: [217 mm, 900 mm]) - rect(112 mm, 90 mm, center: [-217 mm, 900 mm])
+    strips = rect(60 mm, 205 mm, center: [312 mm, 847.5 mm]) + rect(60 mm, 205 mm, center: [-312 mm, 847.5 mm]) - rect(112 mm, 90 mm, center: [217 mm, 900 mm]) - rect(112 mm, 90 mm, center: [-217 mm, 900 mm])
+    outline = plate + strips }
+  motor_plate = extrude(motor_plate_plan, 4 mm)
+  // Solid bosses at the front roller's bearings and at the rear pivots.
+  sketch boss_plan on yz(292 mm) { front = circle(d: 56 mm, center: [700 mm, 161 mm])
+    rear = circle(d: 34 mm, center: [-745 mm, 132 mm]) }
+  bosses = extrude(boss_plan, 40 mm)
+  bosses_left = mirror(bosses, across: yz)
+  sketch seat_plan on yz(-340 mm) { seat = circle(d: 42 mm, center: [700 mm, 161 mm]) }
+  bearing_seats = cut(seat_plan)
+  sketch pivot_plan on yz { hole = circle(d: 20.1 mm, center: [-745 mm, 132 mm]) }
+  pivot_holes = cut(pivot_plan)
+  // The rear roller's shaft slides in slots so the belt can be tightened and centred.
+  sketch slot_plan on yz { slot = slot(from: [-706 mm, 161 mm], to: [-688 mm, 161 mm], width: 20.2 mm) }
+  shaft_slots = cut(slot_plan)
+  tension_right = hole(ends.front.near([312 mm, -775 mm, 180 mm]), at: [312 mm, 161 mm], thread: "M10", depth: 10 mm)
+  tension_left = hole(ends.front.near([-312 mm, -775 mm, 180 mm]), at: [-312 mm, 161 mm], thread: "M10", depth: 10 mm)
+  rail_screws = hole(sides.top.near([312 mm, 0, 202 mm]), at: [[312 mm, -650 mm], [312 mm, -330 mm], [312 mm, 0], [312 mm, 330 mm], [312 mm, 650 mm]], thread: "M6", depth: 6 mm)
+  rail_screws_left = hole(sides.top.near([-312 mm, 0, 202 mm]), at: [[-312 mm, -650 mm], [-312 mm, -330 mm], [-312 mm, 0], [-312 mm, 330 mm], [-312 mm, 650 mm]], thread: "M6", depth: 6 mm)
+  deck_screws = hole(ledges.top.near([277 mm, 0, 163 mm]), at: [[277 mm, -600 mm], [277 mm, 600 mm]], thread: "M6")
+  deck_screws_left = hole(ledges.top.near([-277 mm, 0, 163 mm]), at: [[-277 mm, -600 mm], [-277 mm, 600 mm]], thread: "M6")
+  frame pivot = place(origin: [0, -745 mm, 132 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame top_pin_r = place(origin: [235 mm, 900 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame top_pin_l = place(origin: [-235 mm, 900 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail_screw_seats = place(origin: [312 mm, 0, 205 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

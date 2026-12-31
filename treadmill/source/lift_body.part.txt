@@ -1,0 +1,28 @@
+partdown 3
+part "Lift actuator" {
+  material "6061-T6"
+  color "#8f9aa0"
+  bought
+  mass 3.1 kg
+  designation "Linear actuator, 165 mm stroke, 260 mm between pins, 6 kN, self-locking trapezoidal screw, second safety nut, position sensor, 7 mm/s, matched pair"
+  // The origin is the lower pin.
+  sketch eye_plan on yz(-8 mm) { eye = path([-11 mm, 0], arc([11 mm, 0], through: [0, -11 mm]), line([11 mm, 20 mm]), line([-11 mm, 20 mm])) - circle(d: 12.1 mm) }
+  eye = extrude(eye_plan, 16 mm)
+  sketch base_plan on xy(18 mm) { base = rect(46 mm, 46 mm, corner: 5 mm) }
+  base = extrude(base_plan, 44 mm)
+  sketch tube_plan on xy(60 mm) { tube = circle(d: 42 mm) }
+  tube = extrude(tube_plan, 170 mm)
+  // Its gear motor sits on the inner side.
+  param side: count = 1 in -1..1
+  sketch gear_plan on xy(24 mm) { gear = rect(60 mm, 40 mm, corner: 5 mm) }
+  gear_a = extrude(gear_plan, 32 mm)
+  sketch motor_plan on xy(56 mm) { motor = circle(d: 34 mm, center: [side * 48 mm, 0]) + rect(30 mm, 20 mm, center: [side * 30 mm, 0]) }
+  motor = extrude(motor_plan, 30 mm)
+  sketch can_plan on xy(24 mm) { can = circle(d: 38 mm, center: [side * 48 mm, 0]) }
+  can = extrude(can_plan, 110 mm)
+  bore = hole(tube.top, at: [0, 0], d: 26 mm, depth: 205 mm)
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

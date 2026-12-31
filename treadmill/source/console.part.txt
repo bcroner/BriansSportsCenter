@@ -1,0 +1,20 @@
+partdown 3
+part "Console" {
+  material "ABS"
+  color "#ece6d9"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  sketch side_plan on yz(-310 mm) { side = polygon([[648 mm, 1157 mm], [708 mm, 1137 mm], [793 mm, 1285 mm], [768 mm, 1355 mm]], corner: [14 mm, 14 mm, 18 mm, 14 mm]) }
+  body = extrude(side_plan, 620 mm)
+  soft = fillet(edges(body.left + body.right, body.sides), 5 mm)
+  // The tablet stands on this shelf.
+  frame face = place(origin: [0, 648 mm, 1157 mm], z: [0, -0.85517, 0.51835], x: [1, 0, 0])
+  sketch shelf_plan on face { shelf = rect(300 mm, 8 mm, center: [0, 88 mm], corner: 3 mm) }
+  shelf = extrude(shelf_plan, 34 mm)
+  sketch edge_plan on face { edge = rect(300 mm, 16 mm, center: [0, 92 mm], corner: 3 mm) }
+  edge = extrude(edge_plan, 4 mm, from: 30 mm)
+  frame screen_seat = place(origin: [0, 727.9 mm, 1288.9 mm], z: [0, -0.85517, 0.51835], x: [1, 0, 0])
+  frame c = place(origin: [0, 648 mm, 1157 mm], z: [0, -0.85517, 0.51835], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

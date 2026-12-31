@@ -1,0 +1,15 @@
+check,load,safety factor,needed,result,basis
+"Deck board, jogging","3680 N on one foot (2.5 x 150 kg)",3.64,3,estimated pass,simulated
+"Deck frame, jogging","3680 N, 73% on one side",2.77,2.5,estimated pass,simulated; moves 0.65 mm
+"Deck frame, one actuator alone",3680 N near the front,1.84,1.5,estimated pass,simulated
+"Foot rail, standing on its edge",2200 N,2.72,1.5,estimated pass,simulated
+"Handrail, falling against it",1000 N sideways at mid-length,2.53,1.5,estimated pass,simulated; moves 6.6 mm
+"Handrail, whole weight on it",1500 N down at mid-length,2.83,1.5,estimated pass,simulated
+"Front bar, stumble",1000 N back and 500 N down,9.6,1.5,estimated pass,simulated
+"Rear roller shaft","1200 N belt pull and 3680 N footfall",3.29,2,estimated pass,simulated
+"Rear pivot in the sill",3000 N,6.4,2,estimated pass,simulated
+Rear pivot pin,"3000 N, 30 mm lever",6.5,3,estimate,by hand
+One actuator alone,"3.6 kN against 6 kN rated",1.7,1.5,estimate,by hand; the maker must prove the rating with the drive nut removed
+"Tipping sideways, leaning out steadily","150 kg person pulling with half their weight at 950 mm",2.1,1.5,estimate,by hand
+"Tipping sideways, 1000 N shove held on the empty machine","1000 N at 950 mm",0.93,1.5,FAILS as a steady load,"by hand; a real shove lasts a fraction of a second, but nobody has tested this"
+Not checked,"fatigue life of welds and belt, screws as a group, motor braking time, heat, electrical safety, noise, vibration, belt tracking, dropping, console strength",,,,

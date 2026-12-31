@@ -1,0 +1,11 @@
+partdown 3
+part "Drive belt" {
+  material "EPDM rubber" (density: 1250 kg/m3)
+  color "#2f3336"
+  bought
+  designation "Poly-V belt PJ 384, 8 ribs"
+  sketch plan on yz(269 mm) { loop = path([708.000 mm, 200.192 mm], line([808.800 mm, 179.616 mm]), arc([808.800 mm, 142.384 mm], through: [824 mm, 161 mm]), line([708.000 mm, 121.808 mm]), arc([708.000 mm, 200.192 mm], through: [660 mm, 161 mm])) - path([707.500 mm, 197.742 mm], line([808.300 mm, 177.167 mm]), arc([808.300 mm, 144.833 mm], through: [821.5 mm, 161 mm]), line([707.500 mm, 124.258 mm]), arc([707.500 mm, 197.742 mm], through: [662.5 mm, 161 mm])) }
+  belt = extrude(plan, 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Safety key" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#d3202a"
+  bought
+  designation "Magnetic safety key with 1 m cord and clothing clip. Pulls off at 5 to 15 N. The belt has no power without it"
+  sketch plan on xy { key = rect(44 mm, 30 mm, center: [120 mm, 44 mm], corner: 10 mm) }
+  key = extrude(plan, 9 mm)
+  soft = fillet(edges(key.top, key.sides), 3 mm)
+  sketch eye_plan on key.top { eye = circle(d: 14 mm, center: [120 mm, 44 mm]) - circle(d: 7 mm, center: [120 mm, 44 mm]) }
+  eye = extrude(eye_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

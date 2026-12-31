@@ -1,0 +1,62 @@
+{
+ "title": "Belt and foot, rear shaft",
+ "format": "5.163",
+ "target": 2,
+ "body": "rear_shaft",
+ "inputs": [
+  "150 kg * gravity * 2.5",
+  "600 N * 2"
+ ],
+ "partMaterial": "C45 steel +N",
+ "madeFor": {
+  "loads": "source=d1p0yzqa2166136261;axis=z;parts=05s8d,1,0 067zc,4,2 10ck4,2,0 2cxaa,2,2 2exv5,1,0 2w0xw,1,0 3wrfa,1,0 5gjkq,1,0 6cmw2,1,0 al1va,2,0 aukwf,1,1 cie9w,10,0 czyni,24,2 ddj9l,1,0 gv02i,2,0 i0zo4,1,0 ivygt,1,1 jjmic,1,0 m5nyt,1,1 mpdrh,1,1 r03eh,1,0 rfz6d,1,0 rqrq4,4,0 rycub,1,0 sdxnv,2,0 syq3g,1,0 us0gj,2,0 uzi12,1,0 vgf6h,2,0 wbizb,2,0 wiyr7,2,0 xid74,2,0 zoqr1,1,0;067zc:contact=-330,330,-253,241,-241,253 -10,10,-10,-10,10,10 -9.9,9.9,-9.9,-9.9,9.9,9.9;2cxaa:contact=-330,330,-330,246,-246,330 -10,10,-10,-10,10,10 -9.9,9.9,-9.9,-9.9,9.9,9.9;aukwf:contact=-330,330,-262,262 -10,10,-10,10 -9.9,9.9,-9.9,9.9;czyni:contact=-330,330,-319.5,304.5,-304.5,319.5 -10,10,-10,-10,10,10 -9.9,9.9,-7.5,-7.5,7.5,7.5;ivygt:contact=-330,330,-330,330 -10,10,-10,10 -9.9,9.9,-9.9,9.9;m5nyt:contact=-330,330,-250,250 -10,10,-10,10 -9.9,9.9,-9.9,9.9;mpdrh:contact=-330,330,-330,330 -10,10,-10,10 -9.9,9.9,-9.9,9.9;mpdrh:material=S235 steel;ivygt:material=S355 steel;2cxaa:material=6061-T6;czyni:material=4140 steel;150 kg * gravity * 2.5 @  @ ((150000*9806.65*2.5)/1000000)=3677.494;600 N * 2 @  @ 600*2=1200;mpdrh:layout=1490000,0,0,802,-59.5,660,20,19.9;ivygt:layout=1180000,0,0,787.5,50,660,20,19.9;2cxaa:layout=674000,300.5,0,783.5,-50.1,660,20,19.9;m5nyt:layout=737000,0,0,700.3,0,660,20,19.9;aukwf:layout=36600,0,0,0.1,0,660,20,19.9;067zc:layout=7050,754.3,0,700,0,660,20,19.9;#=ypmyk3",
+  "touches": "0=1;0:mpdrh=1;0:ivygt=1;0:2cxaa=1;0:czyni=0.55;1=1;1:mpdrh=1;1:ivygt=1;1:2cxaa=1;1:czyni=0.53;2=1;2:mpdrh=1;2:ivygt=1;2:2cxaa=1;2:m5nyt=1;2:aukwf=1;2:067zc=1;3=1;3:mpdrh=1;3:ivygt=1;3:2cxaa=1;3:m5nyt=1;3:aukwf=1;3:067zc=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1557158862;yield=340",
+  "answer": "source=d1p0yzqa2166136261;axis=z;solid=415112411;strength=3106517728;up=[0,0,1];asked=4291636550;seconds=14",
+  "edges": "184wc1q=x 292~330 -330~330 near min0:307.76 max0:316.24|taps_r hole [0,1,0] from [307.76,-10,-4.24] to [316.24,10,4.24] 0t7z-lpm3-300-@8t1a;1sn9bmw=x -330~-292 -330~330 near max0:-307.76 min0:-316.24|taps_l hole [0,1,0] from [-316.24,-10,-4.24] to [-307.76,10,4.24] 0t7z-lpm3-300-@pq4g;zptxge=x 247~247 -330~330 median min0:307.76 max1:-307.76,y 0~0 -10~10 middle min:-10 max:10,z 9.98~9.98 -10~10 near max:10 min:-10|taps_r hole [0,1,0] from [307.76,-10,-4.24] to [316.24,10,4.24] 0t7z-lpm3-300-@8t1a|taps_l hole [0,1,0] from [-316.24,-10,-4.24] to [-307.76,10,4.24] 0t7z-lpm3-300-@pq4g;1mbvph8=x -247~-247 -330~330 median max0:-307.76 min1:307.76,y 0~0 -10~10 middle min:-10 max:10,z 10~10 -10~10 near max:10 max:10|taps_l hole [0,1,0] from [-316.24,-10,-4.24] to [-307.76,10,4.24] 0t7z-lpm3-300-@pq4g|taps_r hole [0,1,0] from [307.76,-10,-4.24] to [316.24,10,4.24] 0t7z-lpm3-300-@8t1a"
+ },
+ "partBox": [
+  [-330,-10,-10],
+  [330,10,10]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right slot",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "between": {
+    "x": ["292 mm","330 mm"]
+   }
+  },
+  {
+   "name": "Left slot",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "between": {
+    "x": ["-330 mm","-292 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Right bearing",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "spot": ["247 mm",0,"9.98 mm"],
+   "force": [0,"600 N","-1840 N"]
+  },
+  {
+   "name": "Left bearing",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "spot": ["-247 mm",0,"10 mm"],
+   "force": [0,"600 N","-1840 N"]
+  }
+ ]
+}

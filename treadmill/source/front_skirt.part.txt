@@ -1,0 +1,11 @@
+partdown 3
+part "Front skirt" {
+  material "5754-H22" (density: 2670 kg/m3, modulus: 70 GPa, yield: 130 MPa)
+  color "#c9ccce"
+  made by laser then bend then coat as "Rolled sheet, anodized"
+  // why: an arc about the rear pivots, so its gap to the front sill never changes.
+  sketch plan on yz(-355 mm) { band = path([955.91181 mm, 14 mm], arc([958.34964 mm, 207 mm], center: [-745 mm, 132 mm], way: ccw), line([955.34964 mm, 207 mm]), arc([952.91181 mm, 14 mm], radius: 1702 mm, way: cw)) }
+  band = extrude(plan, 710 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

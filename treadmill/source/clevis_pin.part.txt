@@ -1,0 +1,15 @@
+partdown 3
+part "Lift pin" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#b9bdc1"
+  bought
+  designation "Clevis pin 12 x 40 mm, hardened, with split pin"
+  sketch plan on yz(-17.5 mm) { pin = circle(d: 12 mm) }
+  pin = extrude(plan, 37 mm)
+  sketch head_plan on yz(-21.5 mm) { head = circle(d: 18 mm) }
+  head = extrude(head_plan, 4 mm)
+  frame c2 = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

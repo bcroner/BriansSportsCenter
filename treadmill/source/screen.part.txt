@@ -1,0 +1,15 @@
+partdown 3
+part "Screen" {
+  material "ABS"
+  color "#23292c"
+  bought
+  mass 650 g
+  designation "10 inch touch display with Bluetooth Fitness Machine board. Must refuse every speed or start command by radio"
+  sketch plan on xy { case = rect(250 mm, 118 mm, center: [0, 160 mm], corner: 8 mm) }
+  case = extrude(plan, 9 mm)
+  sketch glass_plan on case.top { glass = rect(234 mm, 102 mm, center: [0, 160 mm], corner: 4 mm) }
+  glass = extrude(glass_plan, 0.6 mm)
+  color glass.top "#1f6f78"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

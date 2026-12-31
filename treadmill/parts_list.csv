@@ -1,0 +1,39 @@
+part,size,count,make or buy,material,order as
+Fixed base,,1,make,S235 steel,
+Moving deck frame,,1,make,S355 steel,
+Foot rail and skirt,,2,make,6061-T6,
+Front skirt,,1,make,5754-H22,
+Motor hood,,1,make,ABS,
+Rear roller guard,,1,make,S235 steel,
+Deck board,,1,make,Phenolic-faced birch plywood,
+Walking belt,,1,buy,PVC on polyester,"Treadmill belt, 500 mm wide, 2.5 mm thick, 3028 mm around, antistatic, seam bevelled"
+Drive belt,,1,buy,EPDM rubber,"Poly-V belt PJ 384, 8 ribs"
+Drive motor,,1,buy,1018 steel,"Certified treadmill motor, 1.5 kW continuous, thermal cut-out, brake to stop within 2 s"
+Drive and mains unit,,1,buy,ABS,"Certified, earthed, fused treadmill drive in a closed case: residual-current device, two force-guided contactors in the motor circuit, no restart after power loss"
+Deck cushion strip,,2,buy,Rubber 60 Shore A,"Rubber strip 26 x 8 mm, 60 Shore A, 1270 mm long"
+Drive roller,,1,make,C45 steel +N,
+Rear roller,,1,make,C45 steel +N,
+Rear shaft,,1,make,C45 steel +N,
+Belt pulley,,1,buy,6061-T6,"Poly-V pulley, 8 PJ ribs, 74 mm, bore 20 mm with taper bush, balanced"
+Belt pulley,"across: 32 mm, bore: 14 mm",1,buy,6061-T6,"Poly-V pulley, 8 PJ ribs, 32 mm, bore 14 mm with taper bush, balanced"
+Sealed ball bearing,"bore: 20 mm, od: 42 mm, wide: 12 mm",4,buy,52100 steel,"Deep groove ball bearing, 20 x 42 x 12 mm, two seals"
+Handrail,,2,make,S355 steel,
+Rail grip,,2,buy,EVA foam,"Foam grip sleeve, 42 mm inside, 5 mm thick, 700 mm long"
+Rear pivot pin,,2,make,42CrMo4 +QT,
+Pivot spacer,,2,make,POM,
+Lift actuator,,2,buy,6061-T6,"Linear actuator, 165 mm stroke, 260 mm between pins, 6 kN, self-locking trapezoidal screw, second safety nut, position sensor, 7 mm/s, matched pair"
+Actuator rod,,2,buy,304 stainless,
+Lift pin,,4,buy,42CrMo4 +QT,"Clevis pin 12 x 40 mm, hardened, with split pin"
+Front bar and console bracket,,1,make,S355 steel,
+Console,,1,make,ABS,
+Mains inlet,,1,buy,ABS,IEC 60320 C14 inlet with double-pole switch and two fuses
+Screen,,1,buy,ABS,10 inch touch display with Bluetooth Fitness Machine board. Must refuse every speed or start command by radio
+Stop button,,1,buy,PA6,"Latching emergency stop, 60 mm head, two force-opened contacts, wired straight into both contactors"
+Safety key,,1,buy,PA6,Magnetic safety key with 1 m cord and clothing clip. Pulls off at 5 to 15 N. The belt has no power without it
+Speed and incline buttons,,1,buy,Silicone,"Sealed keypad: speed up and down, incline up and down, start, child code"
+Rubber foot,,10,buy,Rubber,"Bonded rubber foot, 50 mm across, 8 mm high"
+Screw,"d: 6 mm, long: 14 mm, flat: 1, key: 4 mm",10,buy,4140 steel,"6 mm x 14 mm class 8.8 screw, metric coarse"
+Screw,"d: 6 mm, long: 32 mm, key: 5 mm",4,buy,4140 steel,"6 mm x 32 mm class 8.8 screw, metric coarse"
+Screw,"d: 10 mm, long: 12 mm, key: 8 mm",8,buy,4140 steel,"10 mm x 12 mm class 8.8 screw, metric coarse"
+Screw,"d: 10 mm, long: 92 mm, key: 8 mm",2,buy,4140 steel,"10 mm x 92 mm class 8.8 screw, metric coarse"
+Rear guard switch,,2,buy,PA6,Force-opened limit switch. Cuts motor power if the rear guard is pushed 2 mm or taken off
