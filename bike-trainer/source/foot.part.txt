@@ -1,0 +1,12 @@
+partdown 3
+part "Levelling foot" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Levelling foot, M8 stud, 40 mm rubber pad, 12 mm high"
+  mass 45 g
+  sketch half on xz { half = polygon([[0, 0], [20 mm, 0], [20 mm, 6 mm], [12 mm, 12 mm], [0, 12 mm]], corner: [0, 1 mm, 2 mm, 0, 0]) }
+  pad = revolve(half, axis: y)
+  frame top = place(pad.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

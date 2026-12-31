@@ -1,0 +1,11 @@
+partdown 3
+part "Clamping lever" {
+  material "1018 steel"
+  color "#e4572e"
+  bought
+  designation "M12 indexed clamping lever, female thread, with washer"
+  sketch half on xz { half = polygon([[6 mm, 0], [14 mm, 0], [14 mm, 18 mm], [11 mm, 28 mm], [0, 28 mm], [0, 20 mm], [6 mm, 20 mm]]) }
+  hub = revolve(half, axis: y)
+  arm = tube(along: [[0, -8 mm, 20 mm], [0, -24 mm, 24 mm], [0, -72 mm, 40 mm]], d: 12 mm, bend: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

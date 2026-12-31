@@ -1,0 +1,15 @@
+partdown 3
+part "Flywheel" {
+  material "1018 steel"
+  color "#b3541e"
+  made by turn then coat as "Turned, balanced and painted, copper plate on the brake side"
+  param r_out: length = 100 mm in 90..100 mm "Outside radius"
+  sketch half on xy { half = polygon([[57 mm, 10 mm], [57 mm, 30 mm], [55.5 mm, 30 mm], [55.5 mm, r_out], [78 mm, r_out], [78 mm, 10 mm]], corner: [0, 0, 0, 1.5 mm, 1.5 mm, 0]) }
+  wheel = revolve(half, axis: x)
+  sketch key_plan on yz { slot = rect(6 mm, 6 mm, center: [0, 10 mm]) }
+  key_way = cut(key_plan)
+  // Fins of a shallow dished face stir the air over the brake.
+  sketch dish_plan on yz(78 mm) { dishes = spin(slot(from: [40 mm, 0], to: [84 mm, 10 mm], width: 12 mm), count: 10) }
+  dishes = cut(dish_plan, depth: 4 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

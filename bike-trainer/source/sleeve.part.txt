@@ -1,0 +1,11 @@
+partdown 3
+part "Wheel sleeve" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then heat_treat then grind
+  // Turns on the fixed axle and carries the pulley and the freehub.
+  sketch half on xy { half = polygon([[-19.5 mm, 16 mm], [-2.9 mm, 16 mm], [-2.9 mm, 14.5 mm], [8 mm, 14.5 mm], [8 mm, 21 mm], [22 mm, 21 mm], [22 mm, 27.5 mm], [18 mm, 27.5 mm], [18 mm, 42 mm], [12 mm, 42 mm], [12 mm, 27.5 mm], [-5.5 mm, 27.5 mm], [-5.5 mm, 25 mm], [-19.5 mm, 25 mm]]) }
+  sleeve = revolve(half, axis: x)
+  pulley_screws = hole(sleeve.left.near([12 mm, 35 mm, 0]), at: ring(center: [0, 0], d: 70 mm, count: 6), thread: "M6")
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

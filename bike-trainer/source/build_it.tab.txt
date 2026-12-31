@@ -1,0 +1,819 @@
+{
+ "title": "Build it",
+ "about": "What each shop makes, what to buy, and assembly",
+ "show": "build",
+ "format": "4.163",
+ "tools": [
+  "Hex keys 3, 4, 5 and 6 mm",
+  "Torque wrench",
+  "24 mm socket",
+  "Bearing press",
+  "Cassette lockring tool"
+ ],
+ "buy": [
+  {
+   "name": "24 V DC power supply, 120 W, double insulated, IEC 62368-1 certified, plug-in lead",
+   "count": 1
+  },
+  {
+   "name": "Trainer control board with Bluetooth Fitness Machine Service and ANT+ FE-C, pre-certified radio",
+   "note": "Drives the brake coils, reads speed, force and temperature. No power must mean no brake current.",
+   "count": 1
+  },
+  {
+   "name": "Strain-gauge brake force sensor, 0 to 15 N·m, 0.5% class",
+   "count": 1
+  },
+  {
+   "name": "Hall speed sensor and magnet for the flywheel",
+   "count": 1
+  },
+  {
+   "name": "Parallel key 6 x 6 x 18 mm",
+   "count": 1
+  },
+  {
+   "name": "Medium thread lock",
+   "count": 1
+  },
+  {
+   "name": "Rider and bike limit label, 160 kg",
+   "count": 1
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "plate_cassette_side.part",
+    "plate_brake_side.part"
+   ],
+   "inputs": ["method = Waterjet, bored, hard anodized"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the side plates",
+     "note": "6061-T6 plate, {plate_r.xsize as length} thick, by waterjet.",
+     "outsourced": true,
+     "do": "waterjet"
+    },
+    {
+     "title": "Bore and drill both in one setup",
+     "note": "Bore both plates to one datum so the axle and shaft lines agree within 0.03 mm.\nWheel bearing seat 80 N7, shaft bearing seats 37 N7, axle bore 25 H7.\nTap the marked holes.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "threads"
+      }
+     ]
+    },
+    {
+     "title": "Hard anodize",
+     "note": "Mask the bearing seats and threads.",
+     "outsourced": true,
+     "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "base.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill the base",
+     "note": "Leg channels 0.4 to 0.8 mm wider than the leg. The channels are what stops a leg turning, so keep them full depth.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Hard anodize",
+     "note": "Mask the bearing seats and threads.",
+     "outsourced": true,
+     "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "foot_block.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill and tap the foot block",
+     "note": "Tap every hole M8.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "threads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spacer.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the spacers",
+     "note": "All three the same length within 0.05 mm. Tap them M8.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "tap",
+       "on": "threads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "race_spacer.part",
+    "taper_spacer.part",
+    "fly_spacer.part",
+    "axle_cap.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the small rings",
+     "note": "Faces square within 0.02 mm. Engrave each cap with its axle size.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sleeve.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn and tap the sleeve",
+     "note": "Leave 0.3 mm on every bearing seat. Tap six M6 holes.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "tap",
+       "on": "threads"
+      }
+     ]
+    },
+    {
+     "title": "Harden and temper",
+     "note": "To the strength on the drawing, with a certificate.",
+     "outsourced": true,
+     "do": {
+      "tool": "oven",
+      "does": "heat_treat"
+     }
+    },
+    {
+     "title": "Grind the seats",
+     "note": "Outside 50 k5, inside 42 N7 and 32 N7.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe",
+      "does": "grind",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "axle.part",
+    "fly_shaft.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn it from bar",
+     "note": "Leave 0.3 mm on every bearing seat. Give no tool marks across the axle's taper: it carries the rider.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Harden and temper",
+     "note": "To the strength on the drawing, with a certificate and a hardness check.",
+     "outsourced": true,
+     "do": {
+      "tool": "oven",
+      "does": "heat_treat"
+     }
+    },
+    {
+     "title": "Grind the seats",
+     "note": "Bearing seats k6. Crack-test every axle afterwards.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_lathe",
+      "does": "grind",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "big_pulley.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the pulley",
+     "note": "Cut ten PJ belt grooves, which are not in the model, into the rim.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Mill windows and holes",
+     "note": "Then balance it.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "flywheel.part"
+   ],
+   "inputs": ["method = Turned, balanced and painted, copper pla"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the flywheel",
+     "note": "From solid 1018 bar or plate with an ultrasonic certificate, never from a casting. Broach the keyway.\nBalance to G6.3 at 4500 rpm.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Paint it",
+     "note": "Leave the brake face and the bore bare.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drum.part"
+   ],
+   "inputs": ["method = Spun, laser slotted, powder coated"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Spin the drum",
+     "note": "From 2.5 mm sheet.",
+     "outsourced": true,
+     "do": "spinning_lathe"
+    },
+    {
+     "title": "Cut the slots",
+     "note": "4 mm wide at most. Weld in the five posts. Deburr every slot.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    },
+    {
+     "title": "Powder coat",
+     "note": "Light color, so it stays cooler in the sun.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "belt_cover.part"
+   ],
+   "inputs": ["method = Laser cut, rolled and anodized"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the cover strip",
+     "note": "1.6 mm sheet.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    },
+    {
+     "title": "Roll it to shape",
+     "note": "Match it to the groove in a side plate.",
+     "outsourced": true,
+     "do": {
+      "tool": "slip_roll",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Anodize it",
+     "note": "To match the plates.",
+     "outsourced": true,
+     "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "handle.part"
+   ],
+   "inputs": ["method = Bent bar, tapped M8 ends"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Bend the handle",
+     "note": "Two 22 mm bends.",
+     "outsourced": true,
+     "do": {
+      "tool": "tube_bender",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Tap both ends M8",
+     "note": "16 mm deep.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "tap_a + tap_b"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leg.part"
+   ],
+   "inputs": ["method = Cut tube, drilled, powder coated"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Saw the legs",
+     "note": "50 x 30 x 4 mm S355 tube, {front_leg.long as length} long.",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "ends"
+     }
+    },
+    {
+     "title": "Drill the legs",
+     "note": "Weld M8 nuts inside for the feet.",
+     "outsourced": true,
+     "do": {
+      "tool": "drill_press",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "control_box.part"
+   ],
+   "inputs": ["method = Injection mold"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mold the box",
+     "note": "Flame-rated V-0 plastic only.",
+     "outsourced": true,
+     "do": "injection_molder"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Bolt the foot block to the base",
+   "note": "Thread lock. 20 N·m.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "block",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "base_screws",
+     "on": "block",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the brake-side plate",
+   "note": "Finger tight for now.",
+   "moves": [
+    {
+     "add": "plate_l",
+     "on": "block",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "plate_screws_l[3]",
+      "plate_screws_l[4]",
+      "plate_screws_l[5]",
+      "plate_screws_l[6]"
+     ],
+     "on": "block",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Add the spacers",
+   "moves": [
+    {
+     "add": [
+      "spacers",
+      "grip_spacers"
+     ],
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "plate_screws_l[0]",
+      "plate_screws_l[1]",
+      "plate_screws_l[2]"
+     ],
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the fixed axle on",
+   "note": "Clean, dry flange. Thread lock. 9 N·m, crosswise.",
+   "moves": [
+    {
+     "add": "axle",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "axle_screws",
+     "on": "axle",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the pulley to the sleeve",
+   "note": "Thread lock. 9 N·m.",
+   "moves": [
+    {
+     "add": "sleeve_bearing",
+     "on": "axle",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "sleeve",
+     "on": "sleeve_bearing",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "pulley",
+     "on": "sleeve",
+     "from": "-x"
+    },
+    {
+     "add": "pulley_screws",
+     "on": "pulley",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the flywheel shaft and belt",
+   "note": "Slip the belt over both pulleys as the shaft goes in.",
+   "moves": [
+    {
+     "add": "shaft_bearings[1]",
+     "on": "plate_l",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "shaft",
+     "on": "shaft_bearings[1]",
+     "from": "-x"
+    },
+    {
+     "add": "belt",
+     "on": "pulley",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Close the case",
+   "note": "Seat the cover strip in both grooves. Then tighten every plate screw to 20 N·m.",
+   "moves": [
+    {
+     "add": "belt_cover",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "wide_bearing",
+      "needle_bearing"
+     ],
+     "on": "sleeve",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "shaft_bearings[0]",
+     "on": "shaft",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "plate_r",
+     "on": "wide_bearing",
+     "from": "-x"
+    },
+    {
+     "add": "plate_screws_r",
+     "on": "plate_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the freehub",
+   "note": "The ratchet must drive forward and spin free backward.",
+   "moves": [
+    {
+     "add": [
+      "taper_spacer",
+      "freehub_bearings[0]",
+      "freehub"
+     ],
+     "on": "axle",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "race_spacer",
+      "freehub_bearings[1]"
+     ],
+     "on": "axle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Mount the brake",
+   "note": "It must have its own heat cut-out. Lead the wires through the plate.",
+   "moves": [
+    {
+     "add": "brake",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "brake_screws",
+     "on": "brake",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Key and lock the flywheel",
+   "note": "A loose flywheel could break out and injure someone.\nFit the key. New lock nut every time, 90 N·m, and bend up the tab washer. Check a 1.5 mm gap to the brake.",
+   "moves": [
+    {
+     "add": "fly_spacer",
+     "on": "shaft",
+     "from": "+x"
+    },
+    {
+     "add": "flywheel",
+     "on": "shaft",
+     "from": "+x"
+    },
+    {
+     "add": "nut",
+     "on": "shaft",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Close the drum",
+   "note": "Never run the trainer without it.\n5 N·m.",
+   "moves": [
+    {
+     "add": "drum",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "drum_screws",
+     "on": "drum",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the control box and handle",
+   "note": "Use only the certified 24 V supply named in the parts list. Nothing at mains voltage goes inside.",
+   "moves": [
+    {
+     "add": "box",
+     "on": "plate_r",
+     "from": "-x"
+    },
+    {
+     "add": "box_screws",
+     "on": "box",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "handle_studs",
+      "handle"
+     ],
+     "on": "grip_spacers",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the feet to the legs",
+   "moves": [
+    {
+     "add": "front_leg",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "rear_leg",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "front_feet"
+     ],
+     "on": "front_leg",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "rear_feet"
+     ],
+     "on": "rear_leg",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "leg_caps[0]",
+      "leg_caps[2]"
+     ],
+     "on": "front_leg",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "leg_caps[1]",
+      "leg_caps[3]"
+     ],
+     "on": "rear_leg",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the legs",
+   "note": "A leg that isn't up in its channel can swing and drop the rider.\nLift each leg fully into its channel, then pull its lever tight.",
+   "moves": [
+    {
+     "add": [
+      "bolt_f",
+      "bolt_r"
+     ],
+     "on": "front_leg",
+     "from": "-z"
+    },
+    {
+     "add": "levers",
+     "on": "base",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Choose the axle caps and cassette",
+   "note": "Both caps must show your bike's axle size. Tighten the cassette lockring to 40 N·m.",
+   "moves": [
+    {
+     "add": [
+      "big_cog",
+      "cassette"
+     ],
+     "on": "freehub",
+     "from": "-x"
+    },
+    {
+     "add": "lockring",
+     "on": "freehub",
+     "from": "-x"
+    },
+    {
+     "add": "cap_l",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "cap_r",
+     "on": "axle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Test it before anyone rides",
+   "note": "Run the flywheel to 5000 rpm behind a barrier. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the drag must fall away.\nLimit: rider and bike together 160 kg.",
+   "show": [
+    "base"
+   ]
+  }
+ ],
+ "inputs": [
+  "main.fit = 1"
+ ],
+ "flexible": [
+  "belt",
+  "belt_cover"
+ ]
+}

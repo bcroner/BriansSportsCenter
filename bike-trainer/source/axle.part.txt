@@ -1,0 +1,16 @@
+partdown 3
+part "Fixed hollow axle" {
+  material "34CrNiMo6 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 800 MPa)
+  color "#8a8f94"
+  made by turn then heat_treat then grind
+  // The bike's own thru-axle or skewer passes through the middle.
+  sketch half on xy { half = polygon([[-62 mm, 6.15 mm], [62 mm, 6.15 mm], [62 mm, 8.5 mm], [50 mm, 8.5 mm], [50 mm, 12.5 mm], [42 mm, 12.5 mm], [42 mm, 30 mm], [34 mm, 30 mm], [34 mm, 12.5 mm], [22.5 mm, 12.5 mm], [22.5 mm, 10 mm], [-24 mm, 10 mm], [-30.5 mm, 8.5 mm], [-62 mm, 8.5 mm]]) }
+  axle = revolve(half, axis: x)
+  flange_screws = hole(axle.right.near([42 mm, 25 mm, 0]), at: ring(center: [0, 0], d: 46 mm, count: 6, start: 30 deg), d: 6.4 mm)
+  // The step into the thick part is rounded, since the axle bends there.
+  relief = fillet(edges(near: [22.5 mm, 0, 10 mm]), 1 mm)
+  // why: a long taper instead of a step, because a step here failed its strength test.
+  taper_ends = fillet(edges(near: [-24 mm, 0, 10 mm]) + edges(near: [-30.5 mm, 0, 8.5 mm]), 8 mm)
+  frame flange_seats = axis(flange_screws, at: axle.right.near([42 mm, 25 mm, 0]))
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Taper spacer" {
+  material "4140 steel"
+  color "#8a8f94"
+  made by turn
+  // Passes the end caps' clamp force from the freehub bearing to the sleeve bearing, clear of the axle's taper.
+  sketch half on xy { half = polygon([[-19 mm, 10.1 mm], [-24 mm, 10.1 mm], [-31 mm, 8.6 mm], [-31 mm, 11.5 mm], [-19 mm, 11.5 mm]]) }
+  ring = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

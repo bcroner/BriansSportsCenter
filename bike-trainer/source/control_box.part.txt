@@ -1,0 +1,21 @@
+partdown 3
+part "Control box" {
+  material "PC/ABS V-0" (density: 1180 kg/m3)
+  color "#efeae0"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  // Holds the bought control board. The power supply stays outside, by the wall socket.
+  sketch plan on yz(-56 mm) { outline = rect(96 mm, 88 mm, center: [106 mm, 124 mm], corner: 9 mm) }
+  box = extrude(plan, 38 mm)
+  soft = fillet(edges(box.left, box.sides), 4 mm)
+  hollow = shell(open: box.right, wall: 2.5 mm)
+  sketch vent_plan on yz { vents = repeat(slot(from: [88 mm, 0], to: [124 mm, 0], width: 3 mm), at: row(from: [0, 104 mm], to: [0, 144 mm], count: 6)) }
+  vents = cut(vent_plan)
+  sketch post_plan on yz(-53.6 mm) { posts = repeat(circle(d: 10 mm), at: [[66 mm, 100 mm], [146 mm, 100 mm], [66 mm, 148 mm], [146 mm, 148 mm]]) }
+  posts = extrude(post_plan, 35.6 mm)
+  screws = hole(box.left, at: [[-66 mm, 100 mm], [-146 mm, 100 mm], [-66 mm, 148 mm], [-146 mm, 148 mm]], d: 4.4 mm)
+  frame screw_seats = axis(screws, at: box.left)
+  // Low-voltage power comes in at the back, and a small light shows the state.
+  jack = hole(box.back, at: [37 mm, 96 mm], d: 11 mm, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

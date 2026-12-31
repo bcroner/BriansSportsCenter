@@ -1,0 +1,71 @@
+{
+ "title": "Axle in a sprint",
+ "format": "5.163",
+ "target": 2,
+ "body": "axle",
+ "inputs": [
+  "160 kg * gravity * 0.6 * 2",
+  "250 N·m / (cap_l.xmax - cap_r.xmin)",
+  "axle.xsize"
+ ],
+ "partMaterial": "34CrNiMo6 +QT",
+ "madeFor": {
+  "loads": "source=d2mgflj2166136261;axis=z;parts=067zc,7,5 0qeec,1,1 16zj5,1,1 58bse,2,0 9wvoo,1,0 ac20g,1,0 bd1yz,1,1 cie9w,4,0 czyni,44,12 fhvh1,1,1 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 izt90,1,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,1 lns2y,1,1 mkokk,1,1 modq0,1,1 ojxsz,1,0 ow00m,2,0 pia79,1,1 t58sj,2,2 uojy0,3,0 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 x5hs6,1,1 xcg13,1,0 z8ivv,1,0 ztp37,1,1;067zc:contact=-62,62,-56,-36,-19,-16.5,8.2,-51,-31,-6.5,-3,20.2 -30,30,-30,-21,-16,-13,-13,13,13,16,21,30 -30,30,-30,-21,-16,-13,-13,13,13,16,21,30;0qeec:contact=-62,62,-25.6,-21.5 -30,30,-30,30 -30,30,-30,30;16zj5:contact=-62,62,-62,-20 -30,30,-24,24 -30,30,-24,24;bd1yz:contact=-62,62,-3.7,19.7 -30,30,-30,30 -30,30,-30,30;czyni:contact=-62,62,-2,12,33,48 -30,30,-30,-3.7,3.8,30 -30,30,-30,-3.7,3.7,30;fhvh1:contact=-62,62,-31,-19 -30,30,-11.5,11.5 -30,30,-11.5,11.5;kp6z4:contact=-62,62,-19.5,22 -30,30,-30,30 -30,30,-30,30;lns2y:contact=-62,62,24,34 -30,30,-30,30 -30,30,-30,30;mkokk:contact=-62,62,-62,-25.6 -30,30,-30,30 -30,30,-30,30;modq0:contact=-62,62,-51,-36 -30,30,-9.8,9.8 -30,30,-9.8,9.8;pia79:contact=-62,62,-18,-8 -30,30,-30,30 -30,30,-30,30;t58sj:contact=-62,62,-62,56,-56,62 -30,30,-10.5,-10.5,10.5,10.5 -30,30,-10.5,-10.5,10.5,10.5;x5hs6:contact=-62,62,-5,21 -30,30,-30,30 -30,30,-30,30;ztp37:contact=-62,62,-9.6,25.6 -30,30,-30,30 -30,30,-30,30;lns2y:material=6061-T6;pia79:material=6061-T6;ztp37:material=6061-T6;kp6z4:material=42CrMo4 +QT;067zc:material=52100 steel;160 kg * gravity * 0.6 * 2 @  @ ((160000*9806.65*0.6*2)/1000000)=1882.877;250 N·m / (cap_l.xmax - cap_r.xmin) @ cap_l.xmax:mm1:71 cap_r.xmin:mm1:-71 @ 250000/(cap_l.xmax-cap_r.xmin)=1760.563;axle.xsize @ axle.xsize:mm1:124 @ axle.xsize=124;t58sj:layout=881,63.5,0,0,0,124,60,60;16zj5:layout=2300,0,-41.8,0,0,124,60,60;mkokk:layout=16300,0,-45.3,0,0,124,60,60;067zc:layout=13300,72.2,-11.3,11.4,-45.7,124,60,60;#=11fr1u9",
+  "touches": "0=1;0:lns2y=1;1=1;1:pia79=1;1:ztp37=0.28;1:kp6z4=1;1:067zc=1;2=1;2:t58sj=1;2:16zj5=1;2:mkokk=1;3=1;3:16zj5=1;3:mkokk=1;3:067zc=1;4=1;4:t58sj=1",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=2334619796;yield=800",
+  "answer": "source=d2mgflj2166136261;axis=z;solid=1414096147;strength=2390229477;up=[0,0,1];asked=1244567414;seconds=14",
+  "edges": "qoi26k=x 24~34 22.5~34 near max:34 min:22.5;14ncayl=x -19~-7 -23.09~21.5 near min:-23.09 max:21.5;tghdag=x -68~-68 -62~-62 near min:-62 min:-62,y 0~0 -8.5~8.5 median min0:-6.15 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-62,-6.15,-6.15] to [62,6.15,6.15] 0t7z-lpm3-314-@lewd;15tmupy=x -53.5~-53.5 -62~-31.41 near min:-62 max:-31.41,y 8.5~8.5 -8.5~8.5 near max:8.5 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-62,-6.15,-6.15] to [62,6.15,6.15] 0t7z-lpm3-314-@lewd;to7swj=x 68~68 62~62 near min:62 min:62,y 0~0 -8.5~8.5 median min0:-6.15 max:8.5,z 0~0 -8.5~8.5 median min0:-6.15 max:8.5|axle hole [1,0,0] from [-62,-6.15,-6.15] to [62,6.15,6.15] 0t7z-lpm3-314-@lewd"
+ },
+ "partBox": [
+  [-62,-30,-30],
+  [62,30,30]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Brake side plate",
+   "faces": [
+    "axle convex [1,0,0] from [22.5,-12.5,-12.5] to [34,12.5,12.5] 0t7z-wipg-144-vhy8-zqaa-@ffqd"
+   ],
+   "between": {
+    "x": ["24 mm","34 mm"]
+   }
+  },
+  {
+   "name": "Sleeve bearing",
+   "faces": [
+    "axle convex [1,0,0] from [-23.09,-9.99,-9.99] to [21.5,10,10] 0t7z-cmif-314-4xb4-5ks3-@hic6"
+   ],
+   "between": {
+    "x": ["-19 mm","-7 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Right dropout",
+   "faces": [
+    "axle flat [-1,0,0] from [-62,-8.5,-8.5] to [-62,8.5,8.5] 0t7z-kx01-37-mo76-84hv-@hszv"
+   ],
+   "through": ["-68 mm",0,0],
+   "force": [0,"2450 N","-2710 N"]
+  },
+  {
+   "name": "Freehub bearing",
+   "faces": [
+    "axle convex [1,0,0] from [-62,-8.5,-8.5] to [-31.41,8.5,8.5] 0t7z-jbrx-314-4xb4-dgcr-@azo4"
+   ],
+   "spot": ["-53.5 mm","8.5 mm",0],
+   "force": [0,"-2160 N",0]
+  },
+  {
+   "name": "Left dropout",
+   "faces": [
+    "axle flat [1,0,0] from [62,-8.5,-8.5] to [62,8.5,8.5] 0t7z-e7qj-37-e6m4-x1ex-@5x2m"
+   ],
+   "through": ["68 mm",0,0],
+   "force": [0,"550 N","810 N"]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "title": "Standing and rocking",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "plate_r",
+ "inputs": [
+  "250 N·m / (plate_l.xmax - plate_r.xmax)",
+  "160 kg * gravity * 0.6 * 2",
+  "plate_r.zmax"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d2mgflj2166136261;axis=z;parts=067zc,7,3 0qeec,1,0 16zj5,1,1 58bse,2,0 9wvoo,1,1 ac20g,1,0 bd1yz,1,0 cie9w,4,0 czyni,44,14 fhvh1,1,1 fnzsq,1,0 fy5xm,2,0 g30ly,1,1 izt90,1,0 jcpaa,1,0 k3jhm,1,0 kp6z4,1,1 lns2y,1,0 mkokk,1,0 modq0,1,0 nxde6,1,1 ojxsz,1,1 ow00m,2,0 t58sj,2,0 uojy0,3,3 ve4w3,1,0 vr09n,4,0 wfc6a,2,0 x5hs6,1,0 xcg13,1,1 z8ivv,1,0 ztp37,1,1;067zc:contact=-18,-8,-18,-17,-16.5,-8,-8,-8 -117.8,159.1,-40,-16,21.5,16,40,58.5 57,463,166.5,305,329,203.5,361,385;16zj5:contact=-18,-8,-18,-18 -117.8,159.1,-24,24 57,463,321,369;9wvoo:contact=-18,-8,-17.5,-8 -117.8,159.1,23,57 57,463,168,202;czyni:contact=-18,-8,-18,-15.9,-8.9,-8 -117.8,159.1,-70,58.1,70.4,149 57,463,57,125.9,139.6,408;fhvh1:contact=-18,-8,-18,-18 -117.8,159.1,-11.5,11.5 57,463,333.5,356.5;g30ly:contact=-18,-8,-8,-8 -117.8,159.1,-75,155 57,463,57,87;kp6z4:contact=-18,-8,-18,-8 -117.8,159.1,-42,42 57,463,303,387;nxde6:contact=-18,-8,-18,-8 -117.8,159.1,-30,30 57,463,315,375;ojxsz:contact=-18,-8,-18,-8 -117.8,159.1,-117.8,159.1 57,463,57,57;uojy0:contact=-18,-8,-8,-8,-8,-8,-8,-8 -117.8,159.1,-72,107.4,117.4,-52,128.6,138.6 57,463,215,239.4,389.4,235,260.6,410.6;xcg13:contact=-18,-8,-18,-18 -117.8,159.1,58,154 57,463,80,168;ztp37:contact=-18,-8,-9.6,-8 -117.8,159.1,-115.8,156.9 57,463,64.5,460.8;g30ly:material=6061-T6;ztp37:material=6061-T6;czyni:material=4140 steel;250 N·m / (plate_l.xmax - plate_r.xmax) @ plate_l.xmax:mm1:34 plate_r.xmax:mm1:-8 @ 250000/(plate_l.xmax-plate_r.xmax)=5952.381;160 kg * gravity * 0.6 * 2 @  @ ((160000*9806.65*0.6*2)/1000000)=1882.877;plate_r.zmax @ plate_r.zmax:mm1:462.9996 @ plate_r.zmax=462.9996;lns2y:layout=112000,0,29,20.6,260,10,276.9,406;ztp37:layout=108000,0,8,20.5,262.6,10,276.9,406;kp6z4:layout=7050,0,1.3,0,345,10,276.9,406;067zc:layout=13300,72.2,-11.3,11.4,299.3,10,276.9,406;#=34t59c",
+  "touches": "0=0.99;0:g30ly=0.98;0:ztp37=0.82;0:czyni=0.38;1=1;1:ztp37=0.48;1:kp6z4=1;1:067zc=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d2mgflj2166136261;axis=z;solid=372768610;strength=3673184331;up=[0,0,1];asked=101943812;seconds=18",
+  "edges": "abnfqr=z 57~87 57~462.99 middle min0:67.8 max0:76.2|screw_holes hole [-1,0,0] from [-13.9,130.8,67.8] to [-8,139.2,76.2] 0t7z-z2ff-220-xn1q-ww64-@0qy9"
+ },
+ "partBox": [
+  [-18,-118,57],
+  [-8,159.08,462.99]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Foot block",
+   "faces": [
+    "plate flat [1,0,0] from [-8,-118,57] to [-8,159.08,462.99] 0t7z-lpm3-79-@69vo"
+   ],
+   "between": {
+    "z": ["57 mm","87 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rider rocking",
+   "faces": [
+    "axle_seat hole [-1,0,0] from [-16.5,-40,305] to [-8,40,385] 0t7z-lpm3-33-@8103"
+   ],
+   "force": ["200 N",0,"-6900 N"]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Eddy current brake" {
+  material "Laminated steel and copper" (density: 7700 kg/m3)
+  color "#5a5f63"
+  bought
+  designation "Electromagnetic eddy brake, 24 V DC, 10 poles, no permanent magnets, 110 degC cut-out in the winding"
+  // rough: a bought unit; only its envelope and mounting are drawn. With no current it makes no drag.
+  sketch ring_plan on yz(34 mm) { ring = circle(r: 60 mm) - circle(r: 20 mm) }
+  yoke = extrude(ring_plan, 6 mm)
+  sketch arm_plan on yz(34 mm) { arms = spin(slot(from: [50 mm, 0], to: [78 mm, 0], width: 24 mm), count: 10) }
+  arms = extrude(arm_plan, 6 mm)
+  sketch pole_plan on yz(40 mm) { poles = spin(circle(d: 17 mm, center: [79 mm, 0]), count: 10) }
+  poles = extrude(pole_plan, 14 mm)
+  sketch coil_plan on yz(40 mm) { coils = spin(circle(d: 27 mm, center: [79 mm, 0]) , count: 10) }
+  coils = extrude(coil_plan, 11 mm)
+  mounts = hole(yoke.right, at: ring(center: [0, 0], d: 90 mm, count: 3, start: 60 deg), d: 6.4 mm)
+  frame mount_seats = axis(mounts, at: yoke.right)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

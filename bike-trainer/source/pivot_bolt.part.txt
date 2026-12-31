@@ -1,0 +1,11 @@
+partdown 3
+part "Pivot bolt" {
+  material "4140 steel"
+  color "#8a8f94"
+  bought
+  designation "M12 x 65 mm low-head cap screw, class 8.8, with thread lock on its last two turns so the lever cannot come right off"
+  // The head stays under the leg, so the leg can't fall off when the lever is loose. The origin is the top of the leg.
+  sketch half on xz { half = polygon([[0, -37 mm], [11 mm, -37 mm], [11 mm, -30 mm], [6 mm, -30 mm], [6 mm, 34 mm], [0, 34 mm]]) }
+  bolt = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

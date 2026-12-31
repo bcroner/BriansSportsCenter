@@ -1,0 +1,11 @@
+partdown 3
+part "Poly-V belt" {
+  material "EPDM belt" (density: 1200 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "Poly-V belt, PJ section, 10 ribs, about 765 mm long; confirm length with the supplier"
+  // why: this belt can slip before it breaks, and a break leaves the pedals free.
+  sketch plan on yz(-3.7 mm) { outline = path([-75.1131 mm, 260.5114 mm], line([26.6783 mm, 170.0155 mm]), arc([58.8060 mm, 178.0474 mm], center: [40 mm, 185 mm], way: ccw), line([106.0356 mm, 305.7986 mm]), arc([-75.1131 mm, 260.5114 mm], center: [0, 345 mm], way: ccw)) - path([-73.1198 mm, 262.7535 mm], line([28.6716 mm, 172.2576 mm]), arc([55.9921 mm, 179.0877 mm], center: [40 mm, 185 mm], way: ccw), line([103.2218 mm, 306.8389 mm]), arc([-73.1198 mm, 262.7535 mm], center: [0, 345 mm], way: ccw)) }
+  belt = extrude(plan, 23.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

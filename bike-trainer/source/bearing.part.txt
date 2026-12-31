@@ -1,0 +1,19 @@
+partdown 3
+part "Sealed ball bearing" {
+  material "52100 steel" (density: 7810 kg/m3)
+  color "#b9bdc1"
+  bought
+  param bore: length = 17 mm "Bore"
+  param od: length = 40 mm "Outside diameter"
+  param wide: length = 12 mm "Width"
+  param needle: count = 0 in 0..1 "1 is a needle roller bearing"
+  // why: rocking puts 7 kN on the cassette side, too much for a small ball bearing there.
+  designation "Rolling bearing, {bore:mm} x {od:mm} x {wide:mm} mm. 32 mm outside is needle roller NKI 20/16; the rest are deep groove ball, two seals"
+  let t = (od - bore) / 2
+  sketch plan on yz { inner = circle(d: bore + t * 0.55) - circle(d: bore)
+    outer = circle(d: od) - circle(d: od - t * 0.55) }
+  rings = extrude(plan, wide)
+  sketch seal_plan on yz(0.6 mm) { seal = circle(d: od - t * 0.4) - circle(d: bore + t * 0.4) }
+  seals = extrude(seal_plan, wide - 1.2 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Carrying handle" {
+  material "304 stainless"
+  color "#d9dbdc"
+  made by bend then thread as "Bent bar, tapped M8 ends"
+  bar = tube(along: [[8 mm, 127.978 mm, 400.665 mm], [8 mm, 175.871 mm, 403.858 mm], [8 mm, 185.871 mm, 253.858 mm], [8 mm, 137.978 mm, 250.665 mm]], d: 14 mm, bend: 22 mm)
+  frame end_a = place(origin: [8 mm, 127.978 mm, 400.665 mm], z: [0, -0.99778, -0.06652], x: [1, 0, 0])
+  frame end_b = place(origin: [8 mm, 137.978 mm, 250.665 mm], z: [0, -0.99778, -0.06652], x: [1, 0, 0])
+  tap_a = hole(end_a, at: [0, 0], thread: "M8", depth: 16 mm)
+  tap_b = hole(end_b, at: [0, 0], thread: "M8", depth: 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

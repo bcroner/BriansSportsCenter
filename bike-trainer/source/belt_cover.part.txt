@@ -1,0 +1,21 @@
+partdown 3
+part "Belt cover" {
+  material "6061-T6"
+  color "#1f4e5a"
+  made by laser then bend then coat as "Laser cut, rolled and anodized"
+  or made by thermoform, material "ABS"
+  let body = formula(is: path([-80 mm, 57 mm], line([159.078 mm, 57 mm]), line([159.078 mm, 199.846 mm]), line([133.877 mm, 401.979 mm]), arc([125.162 mm, 414.308 mm], center: [118 mm, 400 mm], way: ccw), line([52.817 mm, 450.519 mm]), arc([-116.959 mm, 329.359 mm], center: [0, 345 mm], way: ccw)))
+  sketch plan on yz(-9.6 mm) {
+    ring = offset(body(), -2.2 mm) - offset(body(), -3.8 mm)
+    above = rect(400 mm, 420 mm, center: [0, 274.5 mm])
+    outline = ring & above
+  }
+  cover = extrude(plan, 35.2 mm)
+  // The handle's legs pass through here into the spacer bars.
+  frame upper = place(origin: [8 mm, 200 mm, 400 mm], z: [0, 0.99778, 0.06652], x: [1, 0, 0])
+  frame lower = place(origin: [8 mm, 200 mm, 250 mm], z: [0, 0.99778, 0.06652], x: [1, 0, 0])
+  sketch hole_plan on upper { a = circle(d: 18 mm, center: [0, -5.45 mm])
+    b = circle(d: 18 mm, center: [0, 144.88 mm]) }
+  handle_holes = cut(hole_plan, depth: 90 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Flywheel lock nut" {
+  material "4140 steel"
+  color "#8a8f94"
+  bought
+  designation "M16x1.5 all-metal lock nut, half height, with tab washer"
+  sketch plan on yz(78 mm) { outline = ngon(6, across: 24 mm) - circle(d: 16 mm) }
+  nut = extrude(plan, 4.8 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

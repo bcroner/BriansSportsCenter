@@ -1,0 +1,26 @@
+partdown 3
+part "Base plate" {
+  material "6061-T6"
+  color "#1f4e5a"
+  made by mill then coat as "Milled and hard anodized"
+  or made by cast then machine, material "A356-T6"
+  param long: length = 395 mm in 360..460 mm "Length"
+  param wide: length = 140 mm in 120..160 mm "Width"
+  param channel: length = 5 mm in 4..6 mm "Depth of the leg channels"
+  sketch plan on xy(37 mm) { outline = rect(wide, long, center: [0, 22.5 mm], corner: 14 mm) }
+  plate = extrude(plan, 20 mm)
+  // Each leg sits up in a channel, so it can't turn until it has dropped clear of it.
+  sketch channel_plan on plate.bottom { front_channel = rect(200 mm, 50.6 mm, center: [0, 140 mm])
+    rear_channel = rect(200 mm, 50.6 mm, center: [0, -185 mm]) }
+  channels = cut(channel_plan, depth: channel)
+  // Clamp bolts.
+  pivots = hole(plate.top, at: [[-34 mm, -140 mm], [34 mm, 185 mm]], d: 12.3 mm)
+  frame pivot = axis(pivots, at: plate.top)
+  // Six screws up into the foot block.
+  block_screws = hole(plate.bottom, at: grid(center: [8 mm, -42 mm], count: [2, 3], step: [18 mm, 67 mm]), d: 8.4 mm, counterbore_d: 14 mm, counterbore_depth: 9 mm)
+  frame block_screw_seats = axis(block_screws, at: block_screws[0].counterbore_floor)
+  soft = fillet(edges(plate.top, plate.sides), 2 mm)
+  frame front_leg = place(origin: [-34 mm, -140 mm, 42 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_leg = place(origin: [34 mm, 185 mm, 42 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

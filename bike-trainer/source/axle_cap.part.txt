@@ -1,0 +1,16 @@
+partdown 3
+part "Axle end cap" {
+  material "304 stainless"
+  color "#d9dbdc"
+  made by turn
+  // why: four pairs of caps make one trainer fit all the usual rear axles.
+  param fit: count = 1 in 0..3 "0 is 130 QR, 1 is 142x12, 2 is 148x12, 3 is 135 QR"
+  let face = [65 mm, 71 mm, 74 mm, 67.5 mm][fit]
+  let bore = [5.2 mm, 12.2 mm, 12.2 mm, 5.2 mm][fit]
+  sketch half on xy { half = polygon([[56 mm, 8.55 mm], [62.05 mm, 8.55 mm], [62.05 mm, bore / 2], [face, bore / 2], [face, 10.5 mm], [56 mm, 10.5 mm]]) }
+  cap = revolve(half, axis: x)
+  // Quick-release caps have a stub that sits in the open dropout.
+  sketch stub_plan on yz(face - 0.5 mm) { stub = circle(d: [9.9 mm, 20.9 mm, 20.9 mm, 9.9 mm][fit]) - circle(d: bore) }
+  stub = extrude(stub_plan, [4.5 mm, 0.4 mm, 0.4 mm, 4.5 mm][fit])
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

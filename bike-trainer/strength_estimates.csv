@@ -1,0 +1,12 @@
+check,load,safety factor,needed,result,basis
+"Axle, hard sprint","2710 N down and 2450 N back at the right dropout, chain pull 3000 N",2.15,2,estimated pass,"simulated, 800 MPa yield"
+"Axle, jumping on","3330 N down, 500 N sideways",1.91,1.5,estimated pass,simulated
+"Side plate, rocking","6900 N down, 200 N sideways",3.87,2,estimated pass,simulated; moves 1.9 mm against 2 mm allowed
+"Base plate, rocking","2140 N down, 400 N sideways, 250 N·m",2.58,2,estimated pass,simulated
+"Leg, everything on one side",1930 N at one foot,1.63,1.5,estimated pass,simulated
+Tipping sideways,250 N·m and 400 N at the axle with 2140 N down,1.7,1.5,estimate,by hand: 653 N·m holding against 388 N·m
+Wide wheel bearing,7.0 kN,1.7,1.5,estimate,"by hand, 16010 static rating about 12 kN"
+Flywheel rim speed,47 m/s at 4500 rpm,over 20,5,estimate,"by hand, about 7 MPa"
+Belt,1090 N at 120 N·m,about 1,1,no margin,by hand; the belt slips rather than breaks
+Pivot bolt,4.7 kN,10,3,estimate,"by hand, M12 class 8.8"
+Not checked,"fatigue life, welds, screw joints as a group, handle, heat, dropping it, flywheel burst against the drum",,,,

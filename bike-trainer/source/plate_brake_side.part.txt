@@ -1,0 +1,38 @@
+partdown 3
+part "Side plate, brake side" {
+  material "6061-T6"
+  color "#1f4e5a"
+  made by waterjet then machine then coat as "Waterjet, bored, hard anodized"
+  or made by laser then machine
+  // The outline covers the whole belt, so the two plates are also its guard.
+  let body = formula(is: path([-80 mm, 57 mm], line([159.078 mm, 57 mm]), line([159.078 mm, 199.846 mm]), line([133.877 mm, 401.979 mm]), arc([125.162 mm, 414.308 mm], center: [118 mm, 400 mm], way: ccw), line([52.817 mm, 450.519 mm]), arc([-116.959 mm, 329.359 mm], center: [0, 345 mm], way: ccw)))
+  sketch plan on yz(24 mm) { outline = body() }
+  plate = extrude(plan, 10 mm)
+  // The fixed axle is a close fit here, and its flange is screwed on outside.
+  sketch axle_plan on yz { bore = circle(d: 25 mm, center: [0, 345 mm]) }
+  axle_bore = cut(axle_plan)
+  axle_screws = hole(plate.right, at: ring(center: [0, 345 mm], d: 46 mm, count: 6, start: 30 deg), thread: "M6")
+  frame axle_screw_seats = axis(axle_screws, at: plate.right)
+  // Long screws hold the flywheel drum.
+  drum_screws = hole(plate.right, at: ring(center: [40 mm, 185 mm], d: 220 mm, count: 1, start: 90 deg), thread: "M5")
+  more_drum_screws = hole(plate.right, at: [[149.58 mm, 175.41 mm], [-63.37 mm, 147.38 mm], [40 mm, 75 mm], [124.26 mm, 114.29 mm]], thread: "M5")
+  // The bought brake is held by three screws.
+  brake_screws = hole(plate.right, at: ring(center: [40 mm, 185 mm], d: 90 mm, count: 3, start: 60 deg), thread: "M6")
+  // Flywheel shaft bearings are pushed in from inside, against a 1 mm lip.
+  sketch shaft_plan on yz { bore = circle(d: 31 mm, center: [40 mm, 185 mm]) }
+  shaft_bore = cut(shaft_plan)
+  sketch shaft_seat_plan on yz(33 mm) { seat = circle(d: 37 mm, center: [40 mm, 185 mm]) }
+  shaft_seat = cut(shaft_seat_plan, depth: 9 mm)
+  // The belt cover sits in a groove in both plates, so no screw has to hold it.
+  sketch groove_plan on yz(26 mm) {
+    ring = offset(body(), -2 mm) - offset(body(), -4 mm)
+    above = rect(400 mm, 420 mm, center: [0, 274 mm])
+    outline = ring & above
+  }
+  cover_groove = cut(groove_plan, depth: 2 mm)
+  // Flush screws into the spacers and the foot block. Nothing stands proud beside the largest cog.
+  screw_holes = hole(plate.right, at: [[-62 mm, 225 mm], [128 mm, 250 mm], [118 mm, 400 mm], [-55 mm, 72 mm], [10 mm, 72 mm], [75 mm, 72 mm], [135 mm, 72 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
+  frame screw_seats = axis(screw_holes, at: plate.right)
+  wire_way = hole(plate.right, at: [100 mm, 185 mm], d: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

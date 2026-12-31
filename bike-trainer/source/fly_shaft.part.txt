@@ -1,0 +1,12 @@
+partdown 3
+part "Flywheel shaft and small pulley" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then heat_treat then grind
+  // One piece, so the small pulley can't slip on the shaft.
+  sketch half on xy { half = polygon([[-17.5 mm, 0 mm], [83 mm, 0 mm], [83 mm, 8 mm], [78 mm, 8 mm], [78 mm, 9.9 mm], [57 mm, 9.9 mm], [57 mm, 10 mm], [24 mm, 10 mm], [24 mm, 13 mm], [21 mm, 13 mm], [21 mm, 17 mm], [-5 mm, 17 mm], [-5 mm, 13 mm], [-8 mm, 13 mm], [-8 mm, 10 mm], [-17.5 mm, 10 mm]]) }
+  shaft = revolve(half, axis: x)
+  sketch key_plan on xy(10 mm) { slot = rect(18 mm, 6 mm, center: [67 mm, 0], corner: 2.9 mm) }
+  key_way = cut(key_plan, depth: 3.5 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

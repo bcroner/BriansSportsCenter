@@ -1,0 +1,19 @@
+item,value,status
+Rider plus bike limit,160 kg,estimated by the stress tests; must be proved on a sample at 3200 N on the axle
+Mass,"26.3 kg with cassette, without power supply",from the model
+Size in use,660 x 481 x 463 mm (wide x long x high),"from the model, levers included"
+Size with legs turned,about 1053 x 142 x 463 mm,from the model
+Bikes that fit,"12x142, 12x148, 130 QR, 135 QR",by axle size; clearance to every frame and brake caliper not checked
+Largest cog,52 teeth,"6 mm from the case, by calculation"
+Belt ratio,110:17 = 6.47,by design
+Flywheel,"5.2 kg, 1009 rpm at 19.6 km/h, about 3100 rpm at 60 km/h",by calculation
+Resistance,2000 W peak at 90 rpm in a middle gear,target for the bought brake
+Hill,20% for an 84 kg rider and bike,"target: brake must give 8.7 N·m at 340 rpm; an eddy brake is weak at low speed, so the maker must prove this"
+Belt grip,about 120 N·m at the cassette before it may slip,hand estimate; may slip in the hardest standing starts
+Power accuracy,within 1%,"target, not shown; needs calibration on a dynamometer"
+Wireless,"Bluetooth Fitness Machine Service and Cycling Power, ANT+ FE-C and power",requirement for the control board; no firmware written yet
+If power is lost,brake current stops and the drag falls away; pedals must stay free,requirement; test on every unit
+Heat,cut-out at 110 degC in the winding; board lowers resistance from 90 degC,requirement; no heat test or simulation done
+Touch temperature,under 60 degC after 1 hour at 250 W,"requirement, not checked"
+Guards,4 mm slots; belt fully enclosed,from the model
+Children and pets,"keep away while it turns; the cassette and chain are open, as on any bike",warning

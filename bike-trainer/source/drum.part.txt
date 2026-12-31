@@ -1,0 +1,20 @@
+partdown 3
+part "Flywheel drum guard" {
+  material "6061-T6"
+  color "#efeae0"
+  made by spin then laser then coat as "Spun, laser slotted, powder coated"
+  or made by cast then machine, material "A356-T6"
+  // Slots are 4 mm wide, too narrow for a finger, and let the brake heat out.
+  sketch half on xy { half = polygon([[34 mm, 117.5 mm], [83 mm, 117.5 mm], [83 mm, 0], [85.5 mm, 0], [85.5 mm, 120 mm], [34 mm, 120 mm]], corner: [0, 6 mm, 0, 0, 8.5 mm, 0]) }
+  shell = revolve(half, axis: x)
+  sketch face_slots on yz { outer = spin(slot(from: [66 mm, 0], to: [96 mm, 12 mm], width: 4 mm), count: 36)
+    inner = spin(slot(from: [30 mm, 0], to: [54 mm, 8 mm], width: 4 mm), count: 18) }
+  vents = cut(face_slots)
+  // Posts let the long screws clamp the drum without bending it.
+  let post_at = [[0, 110 mm], [109.58 mm, -9.59 mm], [-103.37 mm, -37.62 mm], [0, -110 mm], [84.26 mm, -70.71 mm]]
+  sketch post_plan on yz(34 mm) { posts = repeat(circle(d: 11 mm), at: post_at) }
+  posts = extrude(post_plan, 50 mm)
+  screws = hole(shell.right, at: post_at, d: 5.4 mm)
+  frame screw_seats = axis(screws, at: shell.right)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
