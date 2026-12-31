@@ -15,9 +15,12 @@
   "Three 1 mm shims, 4 mm wide",
   "Ball-end 4 mm hex key 150 mm long",
   "3 mm hex key 200 mm long",
-  "10 mm gauge rod",
+  "10 mm and 5 mm gauge rods",
   "Bearing press",
-  "Cassette lockring tool"
+  "Cassette lockring tool",
+  "Torque arm for the cassette, to 940 N·m, and a pin to lock the flywheel",
+  "Vane anemometer",
+  "Spring balance to 300 N"
  ],
  "buy": [
   {
@@ -83,8 +86,8 @@
   },
   {
    "name": "Steel thread inserts, M8",
-   "note": "10 mm long round the flywheel's slot, 7 mm long for the guard.",
-   "count": 9
+   "note": "10 mm long round the flywheel's slot, 7 mm long for the guard, 12 mm long for the three under the base.",
+   "count": 12
   },
   {
    "name": "High-temperature adhesive, rated 200 °C, for the brake ring",
@@ -99,8 +102,9 @@
    "count": 1
   },
   {
-   "name": "Wall hook and 25 mm storage strap, for the handle",
-   "count": 1
+   "name": "Wall hook and 25 mm storage strap for the handle, each rated 1 kN working load, 5 kN breaking load",
+   "count": 1,
+   "note": "With two 8 x 60 mm coach screws for a wall stud, or two M8 anchors for brick or concrete."
   },
   {
    "name": "Label for the cover: do not lift here; hot if the patch is red",
@@ -112,6 +116,19 @@
   },
   {
    "name": "Limit label: rider 115 kg, rider and bike 160 kg",
+   "count": 1
+  },
+  {
+   "name": "Steel rivet nuts, M8, for a 4 mm wall",
+   "note": "In the front frame's cross tube.",
+   "count": 2
+  },
+  {
+   "name": "Steel rivet nuts M5 with M5 x 12 countersunk screws, for the frame's pads",
+   "count": 4
+  },
+  {
+   "name": "No-step label for the fluid brake's cover",
    "count": 1
   }
  ],
@@ -161,10 +178,19 @@
    "steps": [
     {
      "title": "Mill the base",
-     "note": "Leg channels 0.4 to 0.8 mm wider than the leg. The channels are what stops a leg turning, so keep them full depth.\nReam two holes 8 H7, 10 mm deep, underneath for the leg stop pins.",
+     "note": "One channel for the rear leg, 0.4 to 0.8 mm wider than the leg. The channel is what stops the leg turning, so keep it full depth.\nReam one hole 8 H7, 10 mm deep, underneath for the leg's stop pin.\nDrill and counterbore two 8.4 mm holes from the top for the front frame's screws.",
      "outsourced": true,
      "do": {
       "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Tap for the three inserts",
+     "note": "Three holes underneath for M8 steel thread inserts, 12 mm long. Fit the inserts after anodizing.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "frame_taps"
      }
     },
     {
@@ -601,7 +627,7 @@
    "steps": [
     {
      "title": "Cut the guard's strips, face and tabs",
-     "note": "S700MC steel with a mill certificate: 11 mm for the rim round the flywheel and its two straight runs, 8 mm round the second sprocket, 3 mm for the face, with its two small ears.\nThe model shows the straight runs tapering from 11 to 8 mm. Make them 11 mm and step down where the small arc begins.\nSlots 4 mm wide at most, in the face only, and only inside 62 mm radius. No holes in the rim but the one for the fan's lead.",
+     "note": "S700MC steel with a mill certificate: 11 mm for the rim round the flywheel and its two straight runs, 8 mm round the second sprocket, 3 mm for the face, with its small ears for the cover's screws.\nBeyond the second belt, from 62 mm out from the plate, the rim round the second sprocket is cut flat in front: an 8 mm flat wall 60 mm ahead of the middle shaft's centre, and a 3 mm step plate that closes the gap to the full rim. Weld both in all round.\nThe model shows the straight runs tapering from 11 to 8 mm. Make them 11 mm and step down where the small arc begins.\nSlots 4 mm wide at most, in the face only, and only inside 62 mm radius. No holes in the rim but the one for the fan's lead.",
      "outsourced": true,
      "do": {
       "tool": "laser_cutter",
@@ -677,20 +703,19 @@
    "parts": [
     "brake_cover.part"
    ],
-   "inputs": ["method = 1 2 mm sheet, rolled and welded, powder"],
    "mark": false,
    "steps": [
     {
      "title": "Cut the cover's wall, end and ring",
-     "note": "1.2 mm 5052 aluminium. 48 slots 4 mm wide in the upper part of the end only, six 4 mm key holes and one rivet hole. Six 4.5 mm holes in the ring.",
+     "note": "3 mm 6061-T6 aluminium sheet. Also a 30 mm strap for the seam and 24 angle clips 20 x 20 x 15 mm from 2 mm 5052. One flat, 60 mm from the centre, on the side that faces the rider's heel. 39 slots 4 mm wide in the upper part of the end only, six 4 mm key holes and one rivet hole. Six 4.5 mm holes in the ring.",
      "outsourced": true,
      "do": {
       "tool": "none"
      }
     },
     {
-     "title": "Roll and weld it",
-     "note": "Deburr every slot inside and out.",
+     "title": "Roll, rivet and bond it",
+     "note": "Do not weld it: welding softens this sheet to under half its strength beside the seam.\nRoll the wall with its flat. Close the seam, at the bottom rear, over the strap inside with two rows of 4 mm solid rivets at 25 mm pitch and structural epoxy. Fix the end and the ring inside the wall with twelve angle clips each, one 4 mm rivet into each leg, bonded.\nDeburr every slot inside and out.",
      "outsourced": true,
      "do": [
       {
@@ -699,36 +724,38 @@
        "on": "all"
       },
       {
-       "tool": "welder",
-       "does": "weld",
+       "tool": "rivet_gun",
+       "does": "fasten",
        "on": "end"
       }
      ]
     },
     {
      "title": "Powder coat",
-     "note": "Light color. Then stick the colour-change label on the end.",
+     "note": "Light color. Then stick the colour-change label on the end and the no-step label on top.",
      "outsourced": true,
      "do": "spray_booth"
     }
+   ],
+   "inputs": [
+    "method = 3 mm sheet, rolled with one flat, rivete"
    ]
   },
   {
    "parts": [
     "brake_duct.part"
    ],
-   "inputs": ["method = 1 mm sheet, rolled and seam welded, pan"],
    "mark": false,
    "steps": [
     {
      "title": "Cut the duct's wall and the pan's pieces",
-     "note": "1 mm 304 stainless. Four 4.5 mm holes in the wall.",
+     "note": "1 mm 304 stainless, with one flat 52 mm from the centre to match the fins. Four 4.5 mm holes in the wall.",
      "outsourced": true,
      "do": "laser_cutter"
     },
     {
      "title": "Roll and weld it",
-     "note": "Seam weld the wall. Weld the pan fluid-tight, and its strip to the wall.\nFill the pan with water to the rim: it must hold 125 mL or more and not leak.",
+     "note": "Seam weld the wall. Weld the pan fluid-tight, and its strip to the wall.\nFill the pan with water to the rim: it must hold 120 mL or more and not leak.",
      "outsourced": true,
      "do": [
       {
@@ -743,6 +770,9 @@
       }
      ]
     }
+   ],
+   "inputs": [
+    "method = 1 mm sheet, rolled with one flat, seam w"
    ]
   },
   {
@@ -829,14 +859,63 @@
   },
   {
    "parts": [
+    "front_frame.part"
+   ],
+   "inputs": ["method = 50 x 30 x 4 mm tube a 60 x 30 x 4 mm cr"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Saw the frame's tubes",
+     "note": "S355 tube with a mill certificate. Cross tube 60 x 30 x 4 mm, 642 mm long. Two runners 50 x 30 x 4 mm, 465 mm long. Two spine pieces 50 x 30 x 4 mm, 60 and 145 mm long.",
+     "outsourced": true,
+     "do": {
+      "tool": "cutoff_band_saw",
+      "on": "tubes"
+     }
+    },
+    {
+     "title": "Cut the plates",
+     "note": "4 mm S355: two end plates for the cross tube, four triangles with 82 mm legs and two webs 30 x 119 mm for the boxed gussets.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    },
+    {
+     "title": "Drill the frame",
+     "note": "Three 9 mm holes in the spine's top wall with 17 mm holes below them. Two 11 mm holes in the cross tube's top wall only, for M8 steel rivet nuts. No other hole in the cross tube: it carries the runners' load in twisting.\nFour 7 mm holes underneath for the pads' M5 rivet nuts, in the runners only and within 30 mm of a pad's centre.",
+     "outsourced": true,
+     "do": {
+      "tool": "drill_press",
+      "on": "top_holes + reach_holes + nut_holes"
+     }
+    },
+    {
+     "title": "Weld the frame",
+     "note": "On a flat jig. A written weld procedure, welds all round every joint and inspected. The runners' inside corners get the boxed gussets: plate on top, plate below, web across.\nThe top face must be flat within 0.5 mm where it meets the base.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "does": "weld",
+      "on": "gus_web"
+     }
+    },
+    {
+     "title": "Powder coat and fit the rivet nuts",
+     "note": "Light color, with red and white bands on the runners. Then set the two M8 and four M5 rivet nuts.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
     "leg.part"
    ],
    "inputs": ["method = Cut tube, drilled, powder coated"],
    "mark": false,
    "steps": [
     {
-     "title": "Saw the legs",
-     "note": "50 x 30 x 4 mm S355 tube, {front_leg.long as length} long.",
+     "title": "Saw the leg",
+     "note": "50 x 30 x 4 mm S355 tube, {rear_leg.long as length} long.",
      "outsourced": true,
      "do": {
       "tool": "cutoff_band_saw",
@@ -844,7 +923,7 @@
      }
     },
     {
-     "title": "Drill the legs",
+     "title": "Drill the leg",
      "note": "The bolt hole's bottom end is a 12.6 mm square, to stop the bolt turning.\nWeld M8 nuts inside for the feet.",
      "outsourced": true,
      "do": [
@@ -902,17 +981,14 @@
  "steps": [
   {
    "title": "Bolt the foot block to the base",
-   "note": "Press the two stop pins into the underside first, 10 mm deep.\nThread lock. 20 N·m.",
+   "note": "Press the rear leg's stop pin into the underside first, 10 mm deep, and check the three M8 thread inserts are in.\nThread lock. 20 N·m.\nThe front frame covers four of these screws later, so check their torque now.",
    "moves": [
     {
      "on": "base",
      "up": "+z"
     },
     {
-     "add": [
-      "stop_pin_f",
-      "stop_pin_r"
-     ],
+     "add": "stop_pin_r",
      "on": "base",
      "from": "-z",
      "by": "press"
@@ -1591,7 +1667,7 @@
   },
   {
    "title": "Fit the fluid brake",
-   "note": "The fluid brake is what limits the speed when the power is off. Never ride without it, and never open it.\nClamp one coupling hub on the shaft's 12 mm end and stand the four posts on the guard. Push the unit's shaft into the other hub and fit the four M5 screws loose, each with a PEEK washer under its head, so the unit centres itself on the coupling. Centre each screw in its slot. Then tighten them to 4 N·m with thread lock, through the four ways in the fins with the long 4 mm ball-end key, and the coupling's clamp screws to the maker's figure.\nSlide the duct over the fins, pan at the bottom, and fit its four M4 screws: 2 N·m, thread lock. Then fit the plug's elbow: offer it up with its leg pointing up, over the pan's wall, turn it straight down into the pan and tighten its nut.\nPlug in the housing's two leads, for its thermistor and its 120 °C thermostat.\nTurn the cassette by hand: the brake must turn freely, with no rubbing.\nWhenever the first belt is set again, take the cover off, loosen these four M5 screws first and tighten them after.",
+   "note": "The fluid brake is what limits the speed when the power is off. Never ride without it, and never open it.\nClamp one coupling hub on the shaft's 12 mm end and stand the four posts on the guard. Push the unit's shaft into the other hub and fit the four M5 screws loose, each with a PEEK washer under its head, so the unit centres itself on the coupling. Centre each screw in its slot. Then tighten them to 4 N·m with thread lock, through the four ways in the fins with the long 4 mm ball-end key, and the coupling's clamp screws to the maker's figure.\nSlide the duct over the fins, its flat to the front and the pan at the bottom, and fit its four M4 screws: 2 N·m, thread lock. Then fit the plug's elbow: offer it up with its leg pointing up, over the pan's wall, turn it straight down into the pan and tighten its nut.\nPlug in the housing's two leads, for its thermistor and its 120 °C thermostat.\nTurn the cassette by hand: the brake must turn freely, with no rubbing.\nWhenever the first belt is set again, take the cover off, loosen these four M5 screws first and tighten them after.",
    "moves": [
     {
      "add": "coupling",
@@ -1644,8 +1720,8 @@
      "on": "brake_duct",
      "from": [
       0,
-      0.86603,
-      0.5
+      0.93969,
+      0.34202
      ],
      "by": "screw",
      "with": "hex_key"
@@ -1655,8 +1731,8 @@
      "on": "brake_duct",
      "from": [
       0,
-      -0.5,
-      0.86603
+      -0.17365,
+      0.98481
      ],
      "by": "screw",
      "with": "hex_key"
@@ -1666,8 +1742,8 @@
      "on": "brake_duct",
      "from": [
       0,
-      -0.86603,
-      -0.5
+      -0.17365,
+      -0.98481
      ],
      "by": "screw",
      "with": "hex_key"
@@ -1677,8 +1753,8 @@
      "on": "brake_duct",
      "from": [
       0,
-      0.5,
-      -0.86603
+      0.93969,
+      -0.34202
      ],
      "by": "screw",
      "with": "hex_key"
@@ -1695,7 +1771,7 @@
   },
   {
    "title": "Hang the cover on the guard",
-   "note": "The cover is the only skin anyone can touch. It must touch nothing but the guard.\nOn the bench, rivet the leaving-air thermostat on its standoff inside the cover's end. Push the six M4 screws into the ring from inside, each held by a push-on retaining washer. Lead the thermostat's wires along the inside of the wall and out through a 3 mm notch filed in the ring's edge at the bottom.\nSlide the cover over the duct without touching it. Tighten the six screws to 2 N·m, thread lock, through the 4 mm holes in the end with the long 3 mm key.\nCheck with a 10 mm rod through the end's slots that the cover clears the duct all round.",
+   "note": "The cover is the only skin anyone can touch. It must touch nothing but the guard.\nOn the bench, rivet the leaving-air thermostat on its standoff inside the cover's end. Push the six M4 screws into the ring from inside, each held by a push-on retaining washer. Lead the thermostat's wires along the inside of the wall and out through a 3 mm notch filed in the ring's edge at the bottom.\nSlide the cover over the duct without touching it, its flat to the front. Tighten the six screws to 2 N·m, thread lock, through the 4 mm holes in the end with the long 3 mm key.\nCheck through the end's slots that the cover clears the duct: a 10 mm rod must pass round the curve and a 5 mm rod along the flat front.\nThe cover is meant to take a foot that lands on it by mistake. It is not a step: fit its no-step label on top.",
    "moves": [
     {
      "add": "brake_cover",
@@ -1727,7 +1803,7 @@
   },
   {
    "title": "Fit the control box",
-   "note": "Wire the 10 A fuse first, right at the power jack. Use only the certified 24 V supply named in the parts list. Nothing at mains voltage goes inside.",
+   "note": "Wire the electronic circuit breaker first, right at the power jack, and set it to 9 A. Then the three fast fuses: 0.5 A for the fan, 1 A for the sensors and the chain, 0.5 A for the buzzer and lamp.\nUse only the certified 24 V 200 W supply named in the parts list. Nothing at mains voltage goes inside.",
    "moves": [
     {
      "add": "fuse",
@@ -1749,26 +1825,63 @@
    ]
   },
   {
-   "title": "Fit the feet and warning strips to the legs",
-   "note": "Stick the red strips along the top edge of each leg's sides.",
+   "title": "Bolt the front frame under the base",
+   "note": "The front frame is what is meant to stop the trainer pitching onto its nose under hard pedalling. Never ride without it, and never shorten its runners.\nLay the trainer on its right side on a padded bench. Offer the frame up under the base, runners forward.\nThree M8 x 16 screws with washers go up through the 17 mm holes in the spine into the base's thread inserts. Two M8 x 25 screws go down through the base into the cross tube's rivet nuts. Thread lock, 22 N·m, in two passes.\nStick the four pads on and fit their screws. Push in the four end caps.",
    "moves": [
     {
-     "add": "front_leg",
-     "on": "base",
-     "from": "-z"
-    },
-    {
-     "add": "rear_leg",
+     "add": "front_frame",
      "on": "base",
      "from": "-z"
     },
     {
      "add": [
-      "mark_fa",
-      "mark_fb"
+      "frame_washers",
+      "frame_screws"
      ],
-     "on": "front_leg",
-     "from": "+z"
+     "on": "front_frame",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key",
+     "past": [
+      "front_frame"
+     ]
+    },
+    {
+     "add": "frame_top_screws",
+     "on": "base",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "frame_pads",
+     "on": "front_frame",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "leg_caps[0]",
+      "leg_caps[1]",
+      "leg_caps[4]"
+     ],
+     "on": "front_frame",
+     "from": "-y"
+    },
+    {
+     "add": "leg_caps[5]",
+     "on": "front_frame",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Fit and clamp the rear leg",
+   "note": "A leg that isn't up in its channel can swing and drop the rider.\nStick the red strips along the top edge of the leg's sides. Lift the leg fully into its channel, with the bolt's square neck in its square hole. Then pull the lever tight.\nIf you can see any red under the base, stop: the leg is not seated.",
+   "moves": [
+    {
+     "add": "rear_leg",
+     "on": "base",
+     "from": "-z"
     },
     {
      "add": [
@@ -1777,15 +1890,6 @@
      ],
      "on": "rear_leg",
      "from": "+z"
-    },
-    {
-     "add": [
-      "front_feet"
-     ],
-     "on": "front_leg",
-     "from": "-z",
-     "by": "screw",
-     "with": "hand"
     },
     {
      "add": [
@@ -1798,43 +1902,25 @@
     },
     {
      "add": [
-      "leg_caps[0]",
       "leg_caps[2]"
      ],
-     "on": "front_leg",
+     "on": "rear_leg",
      "from": "-x"
     },
     {
      "add": [
-      "leg_caps[1]",
       "leg_caps[3]"
      ],
      "on": "rear_leg",
      "from": "+x"
-    }
-   ]
-  },
-  {
-   "title": "Clamp the legs",
-   "note": "A leg that isn't up in its channel can swing and drop the rider.\nLift each leg fully into its channel, with the bolt's square neck in its square hole. Then pull its lever tight.\nIf you can see any red under the base, stop: the leg is not seated.",
-   "moves": [
+    },
     {
-     "add": [
-      "bolt_f",
-      "bolt_r"
-     ],
-     "on": "front_leg",
+     "add": "bolt_r",
+     "on": "rear_leg",
      "from": "-z"
     },
     {
-     "add": "levers[0]",
-     "on": "base",
-     "from": "+z",
-     "by": "screw",
-     "with": "hand"
-    },
-    {
-     "add": "levers[1]",
+     "add": "levers",
      "on": "base",
      "from": "+y",
      "by": "screw",
@@ -1878,14 +1964,14 @@
   },
   {
    "title": "Test it before anyone rides",
-   "note": "These tests can throw parts. Run them behind a barrier.\nNone of the figures below has been measured yet. A qualified engineer should check the design before it is built or used.\nUnplugged, drive the cassette with a motor: the fluid brake must take 1290 to 1510 W at 70 km/h, cold, and no less than 1160 W with its fluid at 180 °C. Record its curve from 20 to 90 km/h.\nUnplugged, in a 25 °C room, hold 500 W for an hour: the housing must stay under 85 °C (the estimate is 53 °C, or 70 °C if the cooling estimate is out by half), the leaving air under 60 °C, and the cover under 60 °C everywhere, its end too. The buzzer must stay silent and the hub under 70 °C. Then hold 750 W for 20 minutes and 1000 W for 5 minutes and record the same places: by estimate the cover's end can pass 60 °C at 1000 W.\nTape over half the guard's inlet slots and hold 500 W again: the housing must stay under 120 °C. If the leaving air passes 70 °C the buzzer and lamp must come on.\nClose each of the fluid brake's two thermostats by hand, plugged in and riding: buzzer and lamp only. The magnet brake's current must not change.\nAt the fluid brake maker's, melt the plug of one sample unit in its duct and pan: all the fluid must stay in the pan, and none may reach the outside of the cover.\nWith the fluid brake taken off and the power off, drive the flywheel up: no shoe may touch below 7550 rpm, and the shoes must hold it under 8450 rpm with 3.4 kW driving it. Hold 300 W on the shoes for 5 minutes: the drum must stay within the shoe maker's limit, and the hub under 70 °C.\nPowered, with the fluid brake off: the overspeed relay must bring the magnet brake on over 1.5 seconds from 7300 rpm.\nOpen each switch of the chain in turn, and pull each lead, while riding a 10% hill at 200 W: every time the brake's current must fade to nothing over about 3 seconds, never at once, with the control board unplugged as well, and the supply relay must open about 5 seconds later. Ride on for 20 minutes after each cut: no part may get hotter than in the unplugged tests.\nWarm the copper ring with the brake at 6.6 km/h: the current must ease from 85 °C and be gone by 100 °C, and the hub must stay under 70 °C.\nShort the fan's lead, a sensor lead and the buzzer's lead in turn: its fuse must open and the others stay whole. Short the brake's lead: the electronic breaker must trip.\nThe guard has not had a burst test. It needs one at a test house, at 8450 rpm, before anyone rides.\nWith the flywheel locked, turn the cassette forwards with 940 N·m: no joint may slip, and neither belt may jump below 611 N·m. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the magnet drag must fall away and the fluid brake's drag must stay.\nPut a bike on with the longest cranks and the shortest chainstays it is sold with, and a size 48 shoe with its cleat set fully back and heel swung in: the heel must clear the cover and the strap by 10 mm or more.\nPush the stored trainer over on a tilting table: it must not tip below 20 degrees in any direction.\nAfter all of it the brake gap must still be 0.6 mm or more, hot and cold.\nLimits: rider 115 kg; rider and bike together 160 kg.",
+   "note": "These tests can throw parts. Run them behind a barrier.\nNone of the figures below has been measured yet. A qualified engineer should check the design before it is built or used.\nThere is no firmware yet, so every ride is an unpowered ride: all of the rider's power goes into the fluid brake. The unplugged heat run below therefore comes before anyone rides at all, not after.\nUnplugged, drive the cassette with a motor: the fluid brake must take 1290 to 1510 W at 70 km/h, cold, and no less than 1160 W with its fluid at 180 °C. Record its curve from 20 to 90 km/h.\nUnplugged, in a 25 °C room, hold 500 W for an hour: the housing must stay under 85 °C (the estimate is 53 °C, or 70 °C if the cooling estimate is out by half), the leaving air under 60 °C, and the cover under 60 °C everywhere, its end too. The buzzer must stay silent and the hub under 70 °C. Measure the air leaving the cover's slots with a vane anemometer in a short duct held over them: at 500 W it must be 10 L/s or more (the estimate is 33 L/s; by estimate the housing reaches 120 °C if it falls to about 4.7 L/s, and 150 °C at a tenth of the estimate). At 1000 W it must be 25 L/s or more (estimate 42; 120 °C at about 13 L/s). Then hold 750 W for 20 minutes and 1000 W for 5 minutes and record the same places: by estimate the cover's end can pass 60 °C at 1000 W.\nTape over half the guard's inlet slots and hold 500 W again: the housing must stay under 120 °C. If the leaving air passes 70 °C the buzzer and lamp must come on.\nClose each of the fluid brake's two thermostats by hand, plugged in and riding: buzzer and lamp only. The magnet brake's current must not change.\nAt the fluid brake maker's, melt the plug of one sample unit in its duct and pan: all the fluid must stay in the pan, and none may reach the outside of the cover.\nWith the fluid brake taken off and the power off, drive the flywheel up: no shoe may touch below 7550 rpm, and the shoes must hold it under 8450 rpm with 3.4 kW driving it. Hold 300 W on the shoes for 5 minutes: the drum must stay within the shoe maker's limit, and the hub under 70 °C.\nPowered, with the fluid brake off: the overspeed relay must bring the magnet brake on over 1.5 seconds from 7300 rpm.\nOpen each switch of the chain in turn, and pull each lead, while riding a 10% hill at 200 W: every time the brake's current must fade to nothing over about 3 seconds, never at once, with the control board unplugged as well, and the supply relay must open about 5 seconds later. Ride on for 20 minutes after each cut: no part may get hotter than in the unplugged tests.\nWarm the copper ring with the brake at 6.6 km/h: the current must ease from 85 °C and be gone by 100 °C, and the hub must stay under 70 °C.\nShort the fan's lead, a sensor lead and the buzzer's lead in turn: its fuse must open and the others stay whole. Short the brake's lead: the electronic breaker must trip.\nThe guard has not had a burst test. It needs one at a test house, at 8450 rpm, before anyone rides.\nPull test, trainer free on a level floor with no bike: lock the flywheel and turn the cassette forwards with a torque arm. The rear feet must stay down to 250 N·m (the estimate is 279 N·m). Then fit a bike, its front wheel on the floor, with 115 kg of weights placed as a rider out of the saddle, centred 0.65 m ahead of the axle, and raise the torque to 705 N·m, which is 1.5 times the drive's rating: a sheet of paper under each rear foot must stay gripped, and nothing may stay bent. Repeat with 50 kg and 310 N·m.\nWith the flywheel locked and the front frame and rear leg clamped down to the test bed, turn the cassette forwards with 940 N·m: no joint may slip, and neither belt may jump below 611 N·m. This is more than a free trainer can react, by estimate about 780 N·m with a 115 kg rider, so it must be clamped down. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the magnet drag must fall away and the fluid brake's drag must stay.\nPut a bike on with the longest cranks and the shortest chainstays it is sold with, and a size 48 shoe with its cleat set fully back and heel swung in: the heel must clear the cover, the guard and the strap by 25 mm or more on our own bikes. On any other bike it must clear by 10 mm or more, or that bike must not be used on this trainer.\nStand 100 kg on the far end of the cover, and press 100 kg against its flat front: it must not touch the duct inside, and must spring back.\nPush the stored trainer over on a tilting table: it must not tip below 25 degrees in any direction (the estimate is 34). Pull backward at the handle with a spring balance, in use and stored: it must take 170 N or more to lift the front pads (estimates 204 N and 198 N).\nAfter all of it the brake gap must still be 0.6 mm or more, hot and cold.\nLimits: rider 115 kg; rider and bike together 160 kg.",
    "show": [
     "base"
    ]
   },
   {
    "title": "Store it",
-   "note": "Loosen each lever, let the leg drop, and turn it until it rests on its stop pin. Then tighten the lever again.\nThe legs stop 35 degrees from where they stand for riding, not parallel to the trainer, so it keeps a wide footprint.\nIt weighs about 42 kg. Lift it with two hands, one on the handle and one on the carry strap, or with two people. Never lift it by the fluid brake's cover. If the label on the cover's end is red, wait until it has turned back.\nBy estimate it tips at about 21 degrees when stored, so it can still be pulled over. Strap its handle to a wall hook wherever children could reach it.",
+   "note": "Loosen the rear leg's lever, let the leg drop, and turn it until it rests on its stop pin. Then tighten the lever again. The front frame does not fold: stored, the trainer covers about 650 x 900 mm of floor.\nIt weighs about 48 kg. Lift it with two people, one at the handle and one at a runner, or with two hands on the handle and the carry strap for a short move. Never lift it by the fluid brake's cover. If the label on the cover's end is red, wait until it has turned back.\nBy estimate it tips at about 34 degrees when stored, and a steady pull of about 200 N backward at the handle starts to tip it, so it can still be pulled over. Strap its handle to the wall hook wherever children could reach it.\nHook and strap: each rated for a working load of 1 kN or more, breaking load 5 kN or more. Fix the hook level with the handle with two 8 x 60 mm coach screws into a wall stud, or two M8 anchors in brick or concrete. Never into plasterboard alone.",
    "show": [
     "handle"
    ]

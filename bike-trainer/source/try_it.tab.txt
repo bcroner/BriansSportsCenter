@@ -116,17 +116,17 @@
    "overspeed_sensor": [],
    "heat_sensor": [],
    "wire_clips": [],
-   "front_leg": [],
+   "front_frame": [],
+   "frame_pads": [],
+   "frame_screws": [],
+   "frame_washers": [],
+   "frame_top_screws": [],
    "rear_leg": [],
-   "front_feet": [],
    "rear_feet": [],
    "leg_caps": [],
    "levers": [],
-   "mark_fa": [],
-   "mark_fb": [],
    "mark_ra": [],
    "mark_rb": [],
-   "bolt_f": [],
    "bolt_r": [],
    "plate_screws_r": [],
    "plate_screws_l": [],
@@ -137,7 +137,6 @@
    "drum_screws": [],
    "fan": [],
    "fan_screws": [],
-   "stop_pin_f": [],
    "stop_pin_r": [],
    "box_screws": []
   }
@@ -1329,7 +1328,7 @@
        0,
        0
       ],
-      "text": "{fluid * v as power}, housing settles near {28 + fluid * v / 19.6 W} degC (estimate; it could be half as much again above the room)"
+      "text": "{fluid * v as power}, housing settles near {28 + fluid * v / 20.0 W} degC (estimate; it could be half as much again above the room)"
      },
      {
       "change": "box",

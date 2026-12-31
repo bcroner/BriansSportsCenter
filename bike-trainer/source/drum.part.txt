@@ -6,9 +6,14 @@ part "Flywheel and belt guard" {
   // why: a rim of S700MC steel, 11 mm thick around the flywheel and 8 mm around the second sprocket, set 3 mm into a groove in the plate, meant to hold a flywheel that has come loose at 8450 rpm, the most the shoe brake is meant to allow.
   // rough: that is a hand estimate only. A guard like this has to be proven by a burst test.
   sketch rim_plan on yz(31 mm) { rim = path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.7425 mm, 338.8401 mm], line([1.5412 mm, 237.1628 mm]), arc([77.1411 mm, 106.2200 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7969 mm, 156.8807 mm]), arc([118.7425 mm, 338.8401 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
-  rim = extrude(rim_plan, 71 mm)
-  // Two small ears on the face take the cover's screws on the side away from the flywheel.
-  sketch face_plan on yz(102 mm) { face = path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) + repeat(circle(r: 8 mm), at: [[-36.6613 mm, 186.7569 mm], [14.3870 mm, 98.3386 mm]]) }
+  rim = extrude(rim_plan, 31 mm)
+  // why: beyond the second belt the guard is cut flat in front, 60 mm from the middle shaft, so a dropped heel on a bike with short chainstays is meant to pass at least 25 mm clear.
+  sketch step_plan on yz(62 mm) { step = path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) & rect(200 mm, 400 mm, center: [-108 mm, 179 mm]) }
+  step = extrude(step_plan, 3 mm)
+  sketch rim2_plan on yz(62 mm) { rim2 = (path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - path([118.7425 mm, 338.8401 mm], line([1.5412 mm, 237.1628 mm]), arc([77.1411 mm, 106.2200 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.7969 mm, 156.8807 mm]), arc([118.7425 mm, 338.8401 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) - rect(200 mm, 400 mm, center: [-108 mm, 179 mm])) + (path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) & rect(8 mm, 400 mm, center: [-4 mm, 179 mm])) }
+  rim2 = extrude(rim2_plan, 40 mm)
+  // Small ears on the face take the cover's screws where they fall outside the rim.
+  sketch face_plan on yz(102 mm) { face = (path([109.8220 mm, 345.6345 mm], line([-4.9346 mm, 242.1146 mm]), arc([78.1916 mm, 98.1359 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([225.2207 mm, 145.7581 mm]), arc([109.8220 mm, 345.6345 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) + repeat(circle(r: 8 mm), at: [[134.6930 mm, 209.0978 mm], [74.7761 mm, 264.0015 mm], [8.0000 mm, 255.2102 mm], [8.0000 mm, 102.7898 mm], [74.7761 mm, 93.9985 mm], [134.6930 mm, 148.9022 mm]])) - rect(200 mm, 400 mm, center: [-108 mm, 179 mm]) }
   face = extrude(face_plan, 3 mm)
   // why: air comes in only at the middle of the flywheel, through slots 4 mm wide, too narrow for a finger. There are none in the rim, and none over the rim of the flywheel.
   sketch slot_plan on yz(105 mm) {
@@ -17,7 +22,7 @@ part "Flywheel and belt guard" {
   }
   vents = cut(slot_plan, depth: 3 mm)
   // why: the air leaves through this hole into the fluid brake's cover, so the same air cools that brake.
-  sketch out_plan on yz(105 mm) { outlet = circle(r: 62 mm, center: [52.0 mm, 179.0 mm]) }
+  sketch out_plan on yz(105 mm) { outlet = circle(r: 62 mm, center: [52.0 mm, 179.0 mm]) - rect(100 mm, 200 mm, center: [-48 mm, 179 mm]) }
   outlet = cut(out_plan, depth: 3 mm)
   // Tabs outside the rim take six M8 screws.
   sketch tab_plan on yz(34 mm) { tabs = repeat(circle(r: 11 mm), at: [[297.1138 mm, 320.5165 mm], [146.1081 mm, 375.4781 mm], [269.2090 mm, 162.2609 mm], [-27.6743 mm, 133.0000 mm], [-18.4761 mm, 238.1365 mm], [43.9817 mm, 87.3501 mm]]) - path([112.5013 mm, 342.6644 mm], line([-2.2553 mm, 239.1445 mm]), arc([76.9590 mm, 101.9413 mm], center: [52.0 mm, 179.0 mm], way: ccw), line([223.9881 mm, 149.5635 mm]), arc([112.5013 mm, 342.6644 mm], center: [188.8606 mm, 258.0165 mm], way: ccw)) }
@@ -31,12 +36,12 @@ part "Flywheel and belt guard" {
   sketch shoe_plan on yz(105 mm) { ways = slot(from: [199.6315 mm, 309.1424 mm], to: [206.5597 mm, 313.1424 mm], width: 5.5 mm) + slot(from: [132.2706 mm, 270.2515 mm], to: [139.1988 mm, 274.2515 mm], width: 5.5 mm) + slot(from: [171.1614 mm, 202.8906 mm], to: [178.0896 mm, 206.8906 mm], width: 5.5 mm) + slot(from: [238.5224 mm, 241.7815 mm], to: [245.4506 mm, 245.7815 mm], width: 5.5 mm) }
   shoe_ways = cut(shoe_plan, depth: 3 mm)
   // Four weld nuts inside the face take the fluid brake's screws.
-  sketch nut_plan on yz(96 mm) { nuts = repeat(circle(d: 11 mm), at: [[70.3762 mm, 247.5807 mm], [-16.5807 mm, 197.3762 mm], [33.6238 mm, 110.4193 mm], [120.5807 mm, 160.6238 mm]]) }
+  sketch nut_plan on yz(96 mm) { nuts = repeat(circle(d: 11 mm), at: [[70.3762 mm, 247.5807 mm], [11.2761 mm, 237.1598 mm], [11.2761 mm, 120.8402 mm], [70.3762 mm, 110.4193 mm]]) }
   nuts = extrude(nut_plan, 6 mm)
-  cart_taps = hole(face.right, at: [[70.3762 mm, 247.5807 mm], [-16.5807 mm, 197.3762 mm], [33.6238 mm, 110.4193 mm], [120.5807 mm, 160.6238 mm]], thread: "M5", depth: 9 mm)
+  cart_taps = hole(face.right, at: [[70.3762 mm, 247.5807 mm], [11.2761 mm, 237.1598 mm], [11.2761 mm, 120.8402 mm], [70.3762 mm, 110.4193 mm]], thread: "M5", depth: 9 mm)
   frame cart_seats = axis(cart_taps, at: face.right)
   // why: the cover hangs from the guard by six screws, and touches no part of the fluid brake.
-  cover_taps = hole(face.right, at: [[109.2081 mm, 247.1780 mm], [36.5453 mm, 266.6479 mm], [-36.6613 mm, 186.7569 mm], [14.3870 mm, 98.3386 mm], [120.1780 mm, 121.7919 mm], [139.6479 mm, 194.4547 mm]], thread: "M4")
+  cover_taps = hole(face.right, at: [[134.6930 mm, 209.0978 mm], [74.7761 mm, 264.0015 mm], [8.0000 mm, 255.2102 mm], [8.0000 mm, 102.7898 mm], [74.7761 mm, 93.9985 mm], [134.6930 mm, 148.9022 mm]], thread: "M4")
   frame cover_seats = axis(cover_taps, at: face.right)
   // The fan's lead comes in here, close to the plate and clear of the flywheel's plane. Fit a grommet.
   frame lead = place(origin: [42 mm, 111.4047 mm, 350.3249 mm], z: [0, -0.642788, 0.766044], x: [1, 0, 0])

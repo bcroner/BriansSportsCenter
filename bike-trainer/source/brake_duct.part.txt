@@ -2,29 +2,29 @@ partdown 3
 part "Fluid brake air duct" {
   material "304 stainless" (density: 7900 kg/m3, modulus: 193 GPa, yield: 215 MPa)
   color "#c9ccce"
-  made by laser then bend then weld as "1 mm sheet, rolled and seam welded, pan welded on fluid-tight"
+  made by laser then bend then weld as "1 mm sheet, rolled with one flat, seam welded, pan welded on fluid-tight"
   // why: the inner skin. It is a sliding fit over the fins' tips, screwed to four ribs, and moves with the housing when the belt is set, so all the air from the guard has to pass between the fins.
-  // why: it is the only skin the fins can heat directly, and nobody can touch it: the cover stands at least 10 mm clear all round.
-  sketch wall_plan on yz(106.5 mm) { wall = circle(r: 81.25 mm) - circle(r: 80.25 mm) }
-  wall = extrude(wall_plan, 140.5 mm)
+  // why: it is flat in front like the fins. Nobody can touch it: the cover stands 5 mm clear of the flat and 10 mm clear elsewhere.
+  sketch wall_plan on yz(110 mm) { wall = (circle(r: 81.25 mm) - rect(200 mm, 300 mm, center: [-152 mm, 0])) - (circle(r: 80.25 mm) - rect(200 mm, 300 mm, center: [-151 mm, 0])) }
+  wall = extrude(wall_plan, 137 mm)
   // A strip along the bottom carries the drip pan 15 mm beyond the fins, so the air can still leave.
   sketch bridge_plan on yz(247 mm) { bridge = (circle(r: 81.25 mm) - circle(r: 80.25 mm)) & rect(40 mm, 20 mm, center: [0, -80 mm]) }
   bridge = extrude(bridge_plan, 15 mm)
-  // why: the pan holds 129 mL below its rim, and the fluid brake holds not more than 100 mL. The elbow ends 25 mm below the rim.
-  sketch pan_plan on yz(262 mm) { pan = circle(r: 81.25 mm) & rect(170 mm, 60 mm, center: [0, -60 mm]) }
+  // why: the pan holds about 128 mL below its rim, and the fluid brake holds not more than 100 mL. Its rim is 3 mm higher than before, to make up for the flat front. The elbow ends 28 mm below the rim.
+  sketch pan_plan on yz(262 mm) { pan = (circle(r: 81.25 mm) & rect(170 mm, 63 mm, center: [0, -58.5 mm])) - rect(200 mm, 300 mm, center: [-152 mm, 0]) }
   pan = extrude(pan_plan, 26 mm)
-  sketch well_plan on yz(287 mm) { well = circle(r: 80.25 mm) & rect(170 mm, 62 mm, center: [0, -60 mm]) }
+  sketch well_plan on yz(287 mm) { well = (circle(r: 80.25 mm) & rect(170 mm, 65 mm, center: [0, -58.5 mm])) - rect(200 mm, 300 mm, center: [-151 mm, 0]) }
   well = cut(well_plan, depth: 24 mm)
-  frame seat0 = place(origin: [191 mm, 70.3646 mm, 40.6250 mm], z: [0, 0.866025, 0.500000], x: [1, 0, 0])
+  frame seat0 = place(origin: [191 mm, 76.3500 mm, 27.7891 mm], z: [0, 0.939693, 0.342020], x: [1, 0, 0])
   sketch fix_plan0 on seat0 { fix0 = circle(d: 4.5 mm) }
   fix0 = cut(fix_plan0, depth: 4 mm)
-  frame seat1 = place(origin: [191 mm, -40.6250 mm, 70.3646 mm], z: [0, -0.500000, 0.866025], x: [1, 0, 0])
+  frame seat1 = place(origin: [191 mm, -14.1089 mm, 80.0156 mm], z: [0, -0.173648, 0.984808], x: [1, 0, 0])
   sketch fix_plan1 on seat1 { fix1 = circle(d: 4.5 mm) }
   fix1 = cut(fix_plan1, depth: 4 mm)
-  frame seat2 = place(origin: [191 mm, -70.3646 mm, -40.6250 mm], z: [0, -0.866025, -0.500000], x: [1, 0, 0])
+  frame seat2 = place(origin: [191 mm, -14.1089 mm, -80.0156 mm], z: [0, -0.173648, -0.984808], x: [1, 0, 0])
   sketch fix_plan2 on seat2 { fix2 = circle(d: 4.5 mm) }
   fix2 = cut(fix_plan2, depth: 4 mm)
-  frame seat3 = place(origin: [191 mm, 40.6250 mm, -70.3646 mm], z: [0, 0.500000, -0.866025], x: [1, 0, 0])
+  frame seat3 = place(origin: [191 mm, 76.3500 mm, -27.7891 mm], z: [0, 0.939693, -0.342020], x: [1, 0, 0])
   sketch fix_plan3 on seat3 { fix3 = circle(d: 4.5 mm) }
   fix3 = cut(fix_plan3, depth: 4 mm)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

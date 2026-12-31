@@ -2,31 +2,33 @@ partdown 3
 part "Base plate" {
   material "6061-T6"
   color "#1f4e5a"
-  made by mill then coat as "Milled and hard anodized"
+  made by mill then thread then coat as "Milled and hard anodized, three M8 steel thread inserts 1.5 d long in the underside"
   or made by cast then machine, material "A356-T6"
   param long: length = 395 mm in 360..460 mm "Length"
   param wide: length = 140 mm in 120..160 mm "Width"
   param channel: length = 5 mm in 4..6 mm "Depth of the leg channels"
   sketch plan on xy(37 mm) { outline = rect(wide, long, center: [0, 22.5 mm], corner: 14 mm) }
   plate = extrude(plan, 20 mm)
-  // Each leg sits up in a channel, so it can't turn until it has dropped clear of it.
-  sketch channel_plan on plate.bottom { front_channel = rect(200 mm, 50.6 mm, center: [0, 140 mm])
-    rear_channel = rect(200 mm, 50.6 mm, center: [0, -185 mm]) }
+  // The rear leg sits up in a channel, so it can't turn until it has dropped clear of it.
+  sketch channel_plan on plate.bottom { rear_channel = rect(200 mm, 50.6 mm, center: [0, -185 mm]) }
   channels = cut(channel_plan, depth: channel)
-  // Clamp bolts.
-  pivots = hole(plate.top, at: [[-34 mm, -140 mm], [34 mm, 185 mm]], d: 12.3 mm)
+  // The rear leg's clamp bolt.
+  pivots = hole(plate.top, at: [[34 mm, 185 mm]], d: 12.3 mm)
   frame pivot = axis(pivots, at: plate.top)
+  // Two screws go down through the plate into rivet nuts in the front frame's cross tube.
+  frame_holes = hole(plate.top, at: [[52 mm, -92 mm], [-62 mm, -92 mm]], d: 8.4 mm, counterbore_d: 14 mm, counterbore_depth: 9 mm)
+  frame top_screw0 = place(origin: [52 mm, -92 mm, 48 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_screw1 = place(origin: [-62 mm, -92 mm, 48 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // why: three M8 screws hold the front frame's spine up against the underside. Steel thread inserts, because these screws carry the pitching moment and aluminium threads wear.
+  frame_taps = hole(plate.bottom, at: [[-5 mm, 150 mm], [-5 mm, -8.5 mm], [-5 mm, -75 mm]], thread: "M8", depth: 13 mm)
   // Six screws up into the foot block.
   block_screws = hole(plate.bottom, at: grid(center: [8 mm, -42 mm], count: [2, 3], step: [18 mm, 67 mm]), d: 8.4 mm, counterbore_d: 14 mm, counterbore_depth: 9 mm)
   frame block_screw_seats = axis(block_screws, at: block_screws[0].counterbore_floor)
-  // why: two pins stop the stored legs 55 degrees short of parallel, so the trainer stands on a wider footprint when put away.
-  sketch pin_plan on xy(47 mm) { pin_f = circle(d: 8 mm, center: [-58.32 mm, -87.57 mm])
-    pin_r = circle(d: 8 mm, center: [58.32 mm, 132.57 mm]) }
+  // why: a pin stops the stored rear leg 55 degrees short of parallel, so it still gives some width when put away.
+  sketch pin_plan on xy(47 mm) { pin_r = circle(d: 8 mm, center: [58.32 mm, 132.57 mm]) }
   pin_holes = cut(pin_plan, depth: 10 mm)
-  frame pin_f = place(origin: [-58.32 mm, -87.57 mm, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame pin_r = place(origin: [58.32 mm, 132.57 mm, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
   soft = fillet(edges(plate.top, plate.sides), 2 mm)
-  frame front_leg = place(origin: [-34 mm, -140 mm, 42 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame rear_leg = place(origin: [34 mm, 185 mm, 42 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
