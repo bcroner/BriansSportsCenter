@@ -10,11 +10,11 @@ Longest club,48 in; 46 in where the local rule applies,45 in,inside,measured on 
 Shortest club,18 in,33 in,inside,measured on the model
 Putter head heel to toe,177.8 mm,"118 mm his, 114 mm hers, without the neck",inside,measured on the model
 Putter head height,63.5 mm,"about 24 mm, without the neck",inside,measured on the model
-Groove width,0.9 mm by the 30 degree method,0.80 mm with 0.30 mm edge radius,inside,calculated from the drawing
-Groove depth,0.508 mm,0.38 mm,inside,measured on the model
-Groove separation,3 x width and 1.905 mm,2.80 mm against 2.40,inside,calculated from the drawing
+Groove width,0.9 mm by the 30 degree method,0.82 mm with 0.28 mm edge radius,inside,calculated from the drawing
+Groove depth,0.508 mm,"0.25 mm irons, 0.38 mm wedges",inside,measured on the model
+Groove separation,3 x width and 1.905 mm,2.78 mm against 2.46,inside,calculated from the drawing
 Groove area / pitch,0.0762 mm2/mm,0.0635,inside,calculated from the drawing
-"Groove edge radius, lofts of 25 degrees or more",0.254 to 0.508 mm,0.30 mm specified; not drawn in the model,to be made and inspected,specification
+"Groove edge radius, lofts of 25 degrees or more",0.254 to 0.508 mm,0.28 to 0.30 mm specified; not drawn in the model,to be made and inspected,specification
 Driver spring effect (characteristic time),239 microseconds (+18 tolerance),unknown,needs a pendulum test on real heads,not calculable here
 Clubs in the bag,14,"14 his, 13 hers",inside,measured on the model
 Conformance ruling,submit samples to the USGA or The R&A,not done,needed before any claim of conformity,

@@ -1,6 +1,6 @@
 partdown 2
 assembly "His, utility 22" {
-  use head = part("fairway_body.part", loft: 22 deg, lie: 59.5 deg, neck_d: 13, neck_up: 38, bore_d: 9.6, bore_deep: 30, front_strip: 12, face_t: 2.6, face_thin: 0.5, back_tilt: 14 deg, weight_d: 18, crown_t: 0.8, half_w: 46, half_d: 30, high: 37, face_y: -23, split: 24.5, back_y: 15, wall: 1.313)
+  use head = part("fairway_body.part", corner_low: 0.74, loft: 22 deg, lie: 59.5 deg, neck_d: 13, neck_up: 38, bore_d: 9.6, bore_deep: 30, front_strip: 12, face_t: 2.6, face_thin: 0.5, back_tilt: 14 deg, weight_d: 18, crown_t: 0.8, half_w: 46, half_d: 30, high: 37, face_y: -23, split: 24.5, back_y: 15, wall: 1.234)
   use crown = part("wood_crown.part", loft: 22 deg, front_strip: 12, crown_t: 0.8, half_w: 46, half_d: 30, high: 37, face_y: -23, split: 24.5)
   use mass_disc = part("sole_weight_his.part", d: 18)
   use shaft = part("shaft.part", long: 983.8, tip_d: 9.4, butt_d: 15.2, tip_wall: 2.2, butt_wall: 1.15)

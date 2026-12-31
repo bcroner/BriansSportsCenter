@@ -10,6 +10,8 @@ part "Fairway and utility body" {
   param high: length = 58 in 25..70 "Height"
   param face_y: length = -42 in -60..-10 "Face centre from the middle"
   param lie: angle = 58 in 50..64 "Lie"
+  param corner_low: ratio = 0.84 in 0.6..0.95 "Start of that slope, up the face"
+  param corner_run: length = 16 in 5..30 "Slope between face and crown"
   param wall: length = 0.7 in 0.5..4 "Body wall"
   param face_t: length = 3.2 in 1.6..6 "Face thickness"
   param face_thin: length = 0.8 in 0..3 "Face thinning toward the rim"
@@ -29,9 +31,9 @@ part "Fairway and utility body" {
   param back_tilt: angle = 17 in 0..40 "Back weight tilt"
   param weight_d: length = 16 in 8..24 "Back weight diameter"
   use form_out = part("wood_form.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y)
-  use thick = part("fairway_front_cavity.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, wall: wall + front_wall, face_t: face_t, face_thin: face_thin, root_x: half_w - 17 - 20 / tan(lie), root_d: foot_d, root_z: foot_z)
+  use thick = part("fairway_front_cavity.part", corner_run: corner_run, corner_low: corner_low, loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, wall: wall + front_wall, face_t: face_t, face_thin: face_thin, root_x: half_w - 17 - 20 / tan(lie), root_d: foot_d, root_z: foot_z)
   use panel = part("wood_crown_seat.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, split: split, front_strip: front_strip, crown_t: crown_t, gap: 0, grow: 1)
-  use hollow = part("fairway_cavity.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, split: split, front_strip: front_strip, wall: wall, face_t: face_t, face_thin: face_thin, cup: cup, front_extra: front_wall, fade: fade, root_x: half_w - 17 - 20 / tan(lie), root_d: foot_d, root_z: foot_z)
+  use hollow = part("fairway_cavity.part", corner_run: corner_run, corner_low: corner_low, loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, split: split, front_strip: front_strip, wall: wall, face_t: face_t, face_thin: face_thin, cup: cup, front_extra: front_wall, fade: fade, root_x: half_w - 17 - 20 / tan(lie), root_d: foot_d, root_z: foot_z)
   let cy = face_y + front_strip
   let notch = half_w - 30
   outer = import(form_out)

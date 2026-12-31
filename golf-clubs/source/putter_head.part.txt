@@ -1,9 +1,9 @@
 partdown 2
 part "Putter head" {
-  material "17-4PH stainless" (density: 0.0078 g/mm3)
+  material "17-4PH stainless" (density: 7800 kg/m3, modulus: 197 GPa, yield: 1000 MPa)
   color "#c9cccf"
   made by machine then heat_treat
-  or made by print(process: "LPBF"), material "17-4PH stainless" (density: 0.0078 g/mm3)
+  or made by print(process: "LPBF"), material "17-4PH stainless" (density: 7800 kg/m3, modulus: 197 GPa, yield: 1000 MPa)
   param loft: angle = 3 in 1..6 "Loft"
   param lie: angle = 70 in 66..78 "Lie"
   param long: length = 118 in 100..140 "Heel to toe"
@@ -32,7 +32,9 @@ part "Putter head" {
   corners = cut(top_view, outside: true)
   // Straight neck on the shaft axis.
   let hx = long / 2 - 20
-  frame neck_top = place(origin: [hx + neck_up * cos(lie), 7.5, 10 + neck_up * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  // Set back, so the neck and its rounded root stay clear of the face edge.
+  let neck_y = neck_d / 2 + 2.6
+  frame neck_top = place(origin: [hx + neck_up * cos(lie), neck_y, 10 + neck_up * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
   sketch neck_plan on neck_top { outline = circle(d: neck_d) }
   neck = extrude(neck_plan, neck_up + 2, down: true)
   neck_root = fillet(edges(neck.sides, blade, concave), 2)
@@ -52,7 +54,7 @@ part "Putter head" {
   // Sight line on the shelf.
   sketch sight_plan on xy(shelf + 6) { outline = rect(1.6, deep - 18, center: [0, 14 + (deep - 18) / 2], corner: 0.7) }
   sight = cut(sight_plan, depth: 6.8)
-  frame shaft_seat = place(origin: [hx + (neck_up - bore_deep) * cos(lie), 7.5, 10 + (neck_up - bore_deep) * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
+  frame shaft_seat = place(origin: [hx + (neck_up - bore_deep) * cos(lie), neck_y, 10 + (neck_up - bore_deep) * sin(lie)], z: [cos(lie), 0, sin(lie)], x: [0, 1, 0])
   frame plate_place = place(origin: [0, deep / 2 + 1, 3.2], z: [0, 0, 1])
   frame ground = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

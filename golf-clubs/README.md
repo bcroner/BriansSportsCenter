@@ -9,21 +9,32 @@
 
 ## Strength estimates
 
+> **Safety check pending.** The irons, hybrids and putters changed on 31 December 2026, and a new safety check of this version is still running. The version before this one had iron faces that were too weak at the score lines: do not make heads from it.
+
+Every figure is a computer estimate, with the score lines included on irons.
+
 | Check | His | Hers | Target |
 |---|---|---|---|
 | Driver, centre hit | 1.23 | 1.24 | 1.2 |
 | Driver, 18 mm toward the toe | 1.23 | 1.25 | 1.2 |
 | Driver, 11 mm low | 1.25 | 1.42 | 1.2 |
-| 3 wood face | 1.32 | 1.45 | 1.2 |
-| Hybrid face | 1.50 | not tested | 1.2 |
+| 3 wood, centre hit | 1.32 | 1.45 | 1.2 |
+| 3 wood, 18 mm toward the toe | 1.41 | 1.50 | 1.2 |
+| 3 wood, 7 mm low | 1.52 | not tested | 1.2 |
+| 5 wood, centre hit | 1.35 (trial) | 1.47 | 1.2 |
+| 22 degree hybrid, centre hit | 1.66 | 1.95 | 1.2 |
+| 22 degree hybrid, 15 mm toward the toe | 1.81 | 2.12 | 1.2 |
+| 25 degree hybrid, centre hit | not in the set | 1.98 | 1.2 |
+| Weakest iron face | 1.25 (6 iron) | 1.32 (8 iron) | 1.2 |
 | Driver neck | 1.68 | 1.80 | 1.5 |
-| Hybrid neck | 2.08 | 2.21 | 1.5 |
-| 5 iron neck | 2.84 | no 5 iron | 1.5 |
+| Hybrid neck | 2.07 | 2.16 | 1.5 |
+| Weakest iron neck tested | 2.75 (11 iron) | 2.77 (11 iron) | 1.5 |
 | Sand wedge neck | 2.03 | not tested | 1.5 |
+| Putter neck | 2.42 | 2.42 (trial) | 1.5 |
 
-**Not a pass:** the 5 iron face reads 1.24 against 1.2, but only as a rough estimate.
+"Trial" means it was tested while designing and has no saved test in `source/`.
 
-Not tested: irons 6 to 11, her 5 wood and hybrid faces, putters, shafts, crown bond, off-centre hits on clubs other than the drivers, and real repeated impact.
+Not tested: shafts, crown bond, wedge and putter faces, off-centre hits on irons, faster swings than the clubs are marked for, heat, and real repeated impact.
 
 ## Rules of golf
 

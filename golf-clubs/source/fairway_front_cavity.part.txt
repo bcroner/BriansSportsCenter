@@ -6,6 +6,8 @@ part "Fairway cavity, thicker shell" {
   param half_d: length = 53.5 in 25..63 "Half of front to back"
   param high: length = 58 in 25..70 "Height"
   param face_y: length = -42 in -60..-10 "Face centre from the middle"
+  param corner_low: ratio = 0.84 in 0.6..0.95 "Start of that slope, up the face"
+  param corner_run: length = 16 in 5..30 "Slope between face and crown"
   param wall: length = 0.7 in 0.5..4 "Body wall"
   param face_t: length = 3.2 in 1.6..6 "Face thickness"
   param face_thin: length = 0.8 in 0..3 "Face thinning toward the rim"
@@ -18,6 +20,6 @@ part "Fairway cavity, thicker shell" {
   sketch foot_zone on xy(-5) { outline = circle(d: root_d, center: [root_x, face_y + 17]) }
   keep_foot = cut(foot_zone, depth: root_z + 5, from: -root_z - 5)
   // Sloped metal in the corner between the face and the crown.
-  sketch corner_zone on yz(-100) { corner = polygon([[face_y - 20, high * 0.84 - 12], [face_y + 3, high * 0.84], [face_y + 19, high * 0.995], [face_y + 19, high + 20], [face_y - 20, high + 20]]) }
+  sketch corner_zone on yz(-100) { corner = polygon([[face_y - 20, high * corner_low - 23 * (0.995 - corner_low) * high / corner_run], [face_y + 3, high * corner_low], [face_y + 3 + corner_run, high * 0.995], [face_y + 3 + corner_run, high + 20], [face_y - 20, high + 20]]) }
   keep_corner = cut(corner_zone, depth: 200, from: -200)
 }

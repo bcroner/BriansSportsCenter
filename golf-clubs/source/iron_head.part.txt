@@ -17,6 +17,9 @@ part "Iron head" {
   param back_t: length = 6 in 4..20 "Thickness of the lower back"
   param step: length = 9 in 4..45 "Slope above the lower back"
   param rise: length = 3 in 1.5..8 "Back edge of the sole above the ground"
+  param line_r: length = 0.45 in 0.3..0.6 "Score line radius"
+  param line_deep: length = 0.25 in 0.15..0.4 "Score line depth"
+  param root_r: length = 1.2 in 0.5..1.4 "Corner radius behind the face"
   param offset: length = 3 in 0..6 "Neck ahead of the leading edge"
   param neck_d: length = 13 in 11..15 "Neck diameter"
   param neck_up: length = 56 in 30..75 "Neck above the heel point"
@@ -39,6 +42,8 @@ part "Iron head" {
     side = path(fp(1.6, 0), line(fp(80, 0)), line(fp(80, top_t)), line(fp(mu + step, top_t + 0.8)), line(fp(mu, mt)), line([sole_w, rise]), arc([sole_w * 0.3, 0], through: [sole_w * 0.68, rise * 0.24]), line([sole_w * 0.12, 0.3]))
   }
   blade = extrude(side_view, 130, both: true, from: 0)
+  // Rounded where the thick lower back meets the thin top, so the heel side is less likely to crack.
+  back_round = fillet(edges(near: [0, (mu + step) * s + (top_t + 0.8) * c, (mu + step) * c - (top_t + 0.8) * s]), 6)
   frame face = place(origin: [0, 0, 0], z: [0, -c, s], x: [1, 0, 0])
   sketch face_view on face {
     outline = polygon([[heel, 1.5], [toe * 0.5, 0], [toe, 7], [toe * 0.985, toe_h * 0.9], [toe * 0.66, toe_h], [heel, heel_h]], corner: [6, 30, 14, 9, 11, 3])
@@ -58,17 +63,25 @@ part "Iron head" {
   sketch heel_side on yz(heel - 5) { outline = polygon([fp(2, 0.3), [sole_w * 0.95, rise + 0.6], fp(hh, max(top_t, 4.5)), fp(hh, 0.3)], corner: 1.2) }
   heel_blend = loft([heel_side, heel_top])
 
-  // Hollowed back, which moves mass to the rim.
+  // Hollowed back, which moves mass to the rim, and a slot low behind the face, so it can flex. The resin bar sits in the slot.
   let up_slope = (toe_h - heel_h) / (heel - toe * 0.66)
-  let xh = min(heel - 6, heel - (mu + 11 - heel_h) / up_slope)
-  sketch hollow_plan on face {
-    outline = polygon([[xh, mu + 1], [toe + 7, mu + 1], [toe + 7, toe_h * 0.86], [toe * 0.66 + 1, toe_h - 6.5], [xh, mu + 5]], corner: [1.5, 4, 4, 5, 1.5])
-  }
-  hollow = cut(hollow_plan, depth: 60, from: face_t)
-  // Slot behind the lower face, so it can flex. The resin bar sits in it.
+  let xh = min(heel - 6, heel - (mu + 12.5 - heel_h) / up_slope)
   let u0 = max(5.5, (face_t + 5) * tan(loft))
-  sketch slot_plan on face { outline = rect(heel - toe - 26, mu + 2 - u0, center: [(heel + toe) / 2 - 2, (mu + 2 + u0) / 2], corner: 2) }
-  lower_slot = cut(slot_plan, depth: 3, from: face_t)
+  sketch pan_plan on face {
+    upper = polygon([[xh, mu + 1], [toe + 7, mu + 1], [toe + 7, toe_h * 0.86], [toe * 0.66 + 1, toe_h - 6.5], [xh, mu + 5]], corner: [1.5, 4, 4, 5, 1.5])
+    lower = rect(heel - toe - 26, mu + 2 - u0, center: [(heel + toe) / 2 - 2, (mu + 2 + u0) / 2], corner: 2)
+    outline = round(upper + lower, 2.6)
+  }
+  pan = cut(pan_plan, depth: 3, from: face_t)
+  // Rounded corner where the face meets the thick rim, so a crack is less likely to start.
+  root_round = fillet(edges(pan.start, pan.walls), root_r)
+  sketch hollow_plan on face {
+    upper = polygon([[xh, mu + 1], [toe + 7, mu + 1], [toe + 7, toe_h * 0.86], [toe * 0.66 + 1, toe_h - 6.5], [xh, mu + 5]], corner: [1.5, 4, 4, 5, 1.5])
+    lower = rect(heel - toe - 26, mu + 2 - u0, center: [(heel + toe) / 2 - 2, (mu + 2 + u0) / 2], corner: 2)
+    outline = round(upper + lower, 2.6) & rect(2 * long, 100, center: [0, mu + 51])
+  }
+  hollow = cut(hollow_plan, depth: 60, from: face_t + 1.5)
+  root_back = fillet(edges(pan.floor, pan.walls, near: [(heel + toe) / 2 - 2, u0 * s + (face_t + 3) * c, u0 * c - (face_t + 3) * s]), root_r, run_on: false)
   let bu = (mu + 2 + u0) / 2
   frame bar_seat = place(origin: [(heel + toe) / 2 - 2, bu * s + (face_t + 0.1) * c, bu * c - (face_t + 0.1) * s], z: [0, -c, s], x: [1, 0, 0])
   // Tungsten slug low in the toe.
@@ -79,11 +92,12 @@ part "Iron head" {
   sketch slug_plan on slug_seat { outline = circle(d: 9.1) }
   slug_hole = cut(slug_plan, depth: 5)
 
-  // Fine score lines, inside the groove limits.
-  sketch line_plan on face {
-    lines = repeat(rect(0.52 * long, 0.5, center: [-0.03 * long, 7]), at: row(from: [0, 0], to: [0, 3.6 * (floor((heel_h * 0.5 + toe_h * 0.5 - 14) / 3.6))], count: floor((heel_h * 0.5 + toe_h * 0.5 - 14) / 3.6) + 1))
+  // Shallow score lines with a round bottom, inside the groove limits.
+  let line_n = floor((heel_h * 0.5 + toe_h * 0.5 - 14) / 3.6)
+  sketch line_plan on yz(-0.03 * long) {
+    lines = repeat(circle(d: 2 * line_r, center: fp(max(7, min(u0 + 3, 9)), line_deep - line_r)), at: row(from: [0, 0], to: [3.6 * line_n * s, 3.6 * line_n * c], count: line_n + 1))
   }
-  score_lines = cut(line_plan, depth: 0.38)
+  score_lines = cut(line_plan, depth: 0.52 * long, both: true)
   sketch bore_plan on neck_top { outline = circle(d: bore_d) }
   bore = cut(bore_plan, depth: bore_deep)
   // Coned, rounded mouth, so no edge can cut the carbon shaft.

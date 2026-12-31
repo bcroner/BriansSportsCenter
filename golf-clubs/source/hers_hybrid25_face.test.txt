@@ -1,0 +1,110 @@
+{
+ "title": "Hers 25 hybrid face",
+ "format": "5.163",
+ "target": 1.2,
+ "body": "hers_util25.head",
+ "inputs": [],
+ "partMaterial": "Maraging steel C300",
+ "madeFor": {
+  "loads": "source=dsvsx672166136261@3;axis=z;parts=14mqu,6,1 29nj3,2,0 5l8dk,6,0 6pyxn,3,0 8fa01,1,0 brc4f,1,0 bwdm3,9,1 cjy31,2,0 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,0 gwfyi,7,0 hq6t7,1,0 kp6z4,2,0 ldj12,13,0 le9ah,2,1 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,0 oi8ex,2,1 p8cxo,13,1 pdygl,13,0 qtx73,3,0 t839t,3,0 tfnma,1,0 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,1 z8awf,2,1;14mqu:contact=-45,52.6,-45,-31.9 -28.3,30.1,4.1,30.1 -0.1,58.2,49.9,58.2;bwdm3:contact=-45,52.6,-43.5,40.6 -28.3,30.1,-10.9,26.3 -0.1,58.2,24.1,37.4;le9ah:contact=-45,52.6,-9,9 -28.3,30.1,3.5,23.7 -0.1,58.2,-0.1,15.2;nkvge:contact=-45,52.6,25.7,52.6 -28.3,30.1,-13.1,1.3 -0.1,58.2,25.3,58.2;oi8ex:contact=-45,52.6,-45,52.6 -28.3,30.1,-28.3,30.1 -0.1,58.2,-0.1,58.2;p8cxo:contact=-45,52.6,41.4,52.6 -28.3,30.1,-12.5,0.5 -0.1,58.2,51.7,58.2;xrlg0:contact=-45,52.6,-45,52.6 -28.3,30.1,-28.3,30.1 -0.1,58.2,-0.1,58.2;z8awf:contact=-45,52.6,21.7,52.6 -28.3,30.1,-28.3,-27 -0.1,58.2,-0.1,36.9;bwdm3:material=Carbon/epoxy laminate;nkvge:material=Carbon/epoxy laminate;xrlg0:material=Wool felt;le9ah:material=304 stainless;#=y9kh65",
+  "touches": "0=0;1=1;1:bwdm3=1;2=0;3=0;4=0;5=0;6=0;7=0;8=0",
+  "strength": "formed=weld and heat_treat;settings=1o5yncp;layers=;figures=1791554682;yield=1600",
+  "answer": "source=dsvsx672166136261@3;axis=z;solid=2022128608;strength=186828212;up=[0.5,0,0.866];asked=4117835308;seconds=20",
+  "edges": "jhgdsb=y 0~30.1 -28.33~30.1 near max0:16.12 max1:11|tap hole [0,-0.24,0.97] from [-2.5,9.7,6.57] to [2.5,16.12,14.09] 0t7z-lpm3-211-k@3-@58cu|opening convex [0,0,-1] from [17.63,8.44,29] to [23.49,11,32.35] 0t7z-lpm3-41-k@3-@xdpf;yqnm78=x 9~9 -40.07~39.11 median min0:11.99 min1:-38.83,y -22.88~-22.88 -28.33~-12.55 near min:-28.33 min2:-15.4,z 18.19~18.19 6.1~37.18 median min3:19 min:6.1|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|cavity flat [0,1,0] from [-39.52,-15.4,2.16] to [13.04,-15.4,19] 0t7z-m3x4-0-xjwl-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3;8z411f=x 4.5~4.5 -40.07~39.11 median min0:11.99 min1:-38.83,y -19.57~-19.57 -28.33~-12.55 near max:-12.55 min:-28.33,z 25.25~25.25 6.1~37.18 median min2:30.32 min3:19|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|ledge_cavity flat [0,0.5,-0.86] from [-32.78,-14.31,30.32] to [25.27,-5.74,35.31] 0t7z-lpm3-76-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3;3v59kq=x -4.5~-4.5 -40.07~39.11 median min0:11.99 min1:-38.83,y -19.56~-19.56 -28.33~-12.55 near max:-12.55 min:-28.33,z 25.24~25.24 6.1~37.18 median min2:30.32 min3:19|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|ledge_cavity flat [0,0.5,-0.86] from [-32.78,-14.31,30.32] to [25.27,-5.74,35.31] 0t7z-lpm3-76-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3;1boh5i1=x -9~-9 -40.07~39.11 median min0:11.99 min1:-38.83,y -22.85~-22.85 -28.33~-12.55 near min:-28.33 min2:-15.4,z 18.18~18.18 6.1~37.18 median min3:19 min:6.1|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|cavity flat [0,1,0] from [-39.52,-15.4,2.16] to [13.04,-15.4,19] 0t7z-m3x4-0-xjwl-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3;1gsqcjs=x -4.5~-4.5 -40.07~39.11 median min0:11.99 min1:-38.83,y -26.17~-26.17 -28.33~-12.55 near min:-28.33 min2:-15.4,z 11.13~11.13 6.1~37.18 near min:6.1 min3:19|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|cavity flat [0,1,0] from [-39.52,-15.4,2.16] to [13.04,-15.4,19] 0t7z-m3x4-0-xjwl-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3;13370kb=x 4.5~4.5 -40.07~39.11 median min0:11.99 min1:-38.83,y -26.13~-26.13 -28.33~-12.55 near min:-28.33 min2:-15.4,z 11.11~11.11 6.1~37.18 near min:6.1 min3:19|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|cavity flat [0,1,0] from [-39.52,-15.4,2.16] to [13.04,-15.4,19] 0t7z-m3x4-0-xjwl-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3;14rscif=x 0~0 -40.07~39.11 median min0:11.99 min1:-38.83,y -22.96~-22.96 -28.33~-12.55 near min:-28.33 min2:-15.4,z 18.23~18.23 6.1~37.18 median min3:19 min:6.1|neck convex [-0.5,0,-0.87] from [11.99,-12.5,2.6] to [37.93,0.5,31.34] 0t7z-m3x4-153-d90v-k@3-@wsxu|ledge_cavity curved [0,0.9,-0.43] from [-38.83,-25.63,6.19] to [38.06,-11.79,31.78] 0t7z-bt4j-93-zqtu-k@3|cavity flat [0,1,0] from [-39.52,-15.4,2.16] to [13.04,-15.4,19] 0t7z-m3x4-0-xjwl-k@3|cavity flat [0,0,-1] from [-43.61,-15.4,19] to [43.24,27.84,19] 0t7z-lpm3-3-k@3"
+ },
+ "partBox": [
+  [-45,-28.33,-0.07],
+  [52.63,30.1,58.16]
+ ],
+ "partUp": [0.5,0,0.866],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "after many hits",
+   "strength": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Shell behind",
+   "faces": [
+    "outer curved [0.01,0.15,-0.38] from [-45,-28.33,0] to [45.04,30.1,37.32] 0t7z-ahhc-141-31fp"
+   ],
+   "between": {
+    "y": [0,"30.1 mm"]
+   }
+  },
+  {
+   "name": "Bonded crown",
+   "faces": [
+    "rebate curved [-0.04,0.3,0.79] from [-42.65,-11.54,24] to [39.77,25.42,36.57] 0t7z-lpm3-46",
+    "rebate flat [0,0,1] from [-43.52,-11,24] to [40.78,26.35,24] 0t7z-o4ff-3-socc"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ball 1",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": ["9 mm","-22.88 mm","18.19 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 2",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": ["4.5 mm","-19.57 mm","25.25 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 3",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": ["-4.5 mm","-19.56 mm","25.24 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 4",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": ["-9 mm","-22.85 mm","18.18 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 5",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": ["-4.5 mm","-26.17 mm","11.13 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 6",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": ["4.5 mm","-26.13 mm","11.11 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 7",
+   "faces": [
+    "outer curved [-0.01,-0.9,0.43] from [-40.07,-28.33,6.1] to [39.11,-12.55,37.18] 0t7z-bt4j-91-punn"
+   ],
+   "spot": [0,"-22.96 mm","18.23 mm"],
+   "force": [0,"1074.6 N","-501.1 N"],
+   "supports": false
+  }
+ ]
+}

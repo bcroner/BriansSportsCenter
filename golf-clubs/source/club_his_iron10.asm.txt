@@ -1,8 +1,8 @@
 partdown 2
 assembly "His, 10 iron" {
-  use head = part("iron_head.part", loft: 43 deg, lie: 63 deg, sole_w: 24, rise: 4.8, long: 80, toe_h: 58, heel_h: 30.5, offset: 2, muscle: 22, top_t: 5.5, step: 38, face_t: 3.2, back_t: 16.145)
+  use head = part("iron_head.part", loft: 43 deg, lie: 63 deg, sole_w: 24, rise: 4.8, long: 80, toe_h: 58, heel_h: 30.5, offset: 2, muscle: 22, top_t: 5.5, step: 38, face_t: 3.5, back_t: 14.96)
   use slug = part("toe_slug.part")
-  use bar = part("resin_bar_his.part", long: 53, tall: 19.93)
+  use bar = part("resin_bar_his.part", long: 53, tall: 19.65)
   use shaft = part("shaft.part", long: 861.1, tip_d: 9.4, butt_d: 15.2, tip_wall: 2.3, butt_wall: 1.35)
   use ferrule = part("ferrule_his.part", base_d: 13, bore: 9.6, long: 16)
   use grip = part("grip.part", size_d: 27, shaft_d: 15.2, slope: 0.00738)

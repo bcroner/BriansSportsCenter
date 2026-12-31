@@ -1,0 +1,100 @@
+{
+ "title": "Hers 8 iron face",
+ "format": "5.163",
+ "target": 1.2,
+ "body": "hers_iron8.head",
+ "inputs": [],
+ "partMaterial": "Maraging steel C300",
+ "madeFor": {
+  "loads": "source=dsvsx672166136261@3;axis=z;parts=14mqu,7,0 29nj3,2,0 5l8dk,6,1 6pyxn,3,0 8fa01,1,0 brc4f,1,0 bwdm3,9,0 cjy31,2,0 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,0 gwfyi,7,0 hq6t7,1,0 kp6z4,2,0 ldj12,13,1 le9ah,2,0 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,0 oi8ex,2,1 p8cxo,13,1 pdygl,12,0 qtx73,3,0 t839t,3,0 tfnma,1,0 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,1 z8awf,2,0;5l8dk:contact=-42,71.9,-30.6,20.4 -2.9,35.9,6.1,21.4 0,68.5,1.4,21.3;ldj12:contact=-42,71.9,-33.6,-24.6 -2.9,35.9,16,25 0,68.5,3.8,14;nkvge:contact=-42,71.9,44.7,71.9 -2.9,35.9,-2.9,10.9 0,68.5,33.7,68.5;oi8ex:contact=-42,71.9,-42,71.9 -2.9,35.9,-2.9,35.9 0,68.5,0,68.5;p8cxo:contact=-42,71.9,60.4,71.9 -2.9,35.9,-2.9,10.1 0,68.5,62.4,68.5;xrlg0:contact=-42,71.9,-42,71.9 -2.9,35.9,-2.9,35.9 0,68.5,0,68.5;ldj12:material=Tungsten alloy 95W;#=1lhjdro",
+  "strength": "formed=forge and heat_treat;settings=1o5yncp;layers=;figures=1791554682;yield=1600",
+  "answer": "source=dsvsx672166136261@3;axis=z;solid=3561446038;strength=186828212;up=[0.469,0,0.883];asked=448141557;seconds=11",
+  "edges": "kn0gyq=x 6~6 -22.62~17.94 middle max:17.94 min:-22.62,y 11.61~11.61 11.16~11.68 near max:11.68 min:11.16,z 16.28~16.28 15.64~16.3 near max:16.3 min:15.64;bfv1xx=x 1.5~1.5 -41.97~35.88 near min0:9.96 min1:-2.67,y 16.14~16.14 0.93~31.43 near max2:15.86 min3:17.28,z 22.63~22.63 1.3~44.07 near max2:22.16 min4:24.43|root_round curved [-0.36,0.3,-0.73] from [9.96,18.47,20.47] to [13.73,21.44,23.14] 0t7z-8ged-73-73t2-p29f-k@3-@kg6x|back_round concave [1,0,0] from [-2.67,25.58,23.45] to [23.76,26.61,27.39] 0t7z-s0yb-70-am7d-k@3-@25ul|score_lines concave [-1,0,0] from [-22.62,15.34,21.5] to [17.94,15.86,22.16] 0t7z-dvj6-151-a3jq-20e3-k@3-@h2va|trimmed flat [0.38,0.54,0.75] from [-23.67,17.28,17.95] to [34.01,35.42,43.41] 0t7z-lpm3-27-k@3-@4qgn|score_lines concave [-1,0,0] from [-22.62,17.43,24.43] to [17.94,17.95,25.09] 0t7z-ywve-151-005d-agc3-k@3-@jbs7;qtpw6i=x -7.5~-7.5 -41.97~35.88 median min0:-2.67 min1:-22.62,y 16.14~16.14 0.93~31.43 near max2:15.86 min3:17.28,z 22.63~22.63 1.3~44.07 near max2:22.16 min4:24.43|back_round concave [1,0,0] from [-2.67,25.58,23.45] to [23.76,26.61,27.39] 0t7z-s0yb-70-am7d-k@3-@25ul|score_lines flat [1,0,0] from [-22.62,15.34,21.5] to [-22.62,15.86,22.16] 0t7z-dvj6-41-6chb-tez6-k@3-@ncht|score_lines concave [-1,0,0] from [-22.62,15.34,21.5] to [17.94,15.86,22.16] 0t7z-dvj6-151-a3jq-20e3-k@3-@h2va|trimmed flat [0.38,0.54,0.75] from [-23.67,17.28,17.95] to [34.01,35.42,43.41] 0t7z-lpm3-27-k@3-@4qgn|score_lines concave [-1,0,0] from [-22.62,17.43,24.43] to [17.94,17.95,25.09] 0t7z-ywve-151-005d-agc3-k@3-@jbs7;1b640wc=x -12~-12 -22.62~17.94 middle min:-22.62 max:17.94,y 11.61~11.61 11.16~11.68 near max:11.68 min:11.16,z 16.28~16.28 15.64~16.3 near max:16.3 min:15.64;1ui93gw=x -7.5~-7.5 -22.62~17.94 middle min:-22.62 max:17.94,y 7.13~7.13 6.97~7.49 near min:6.97 max:7.49,z 9.78~9.78 9.78~10.43 near min:9.78 min:9.78;1f08kq3=x 1.5~1.5 -22.62~17.94 middle max:17.94 min:-22.62,y 7.13~7.13 6.97~7.49 near min:6.97 max:7.49,z 9.78~9.78 9.78~10.43 near min:9.78 min:9.78;1sgngh4=x -3~-3 -22.62~17.94 middle min:-22.62 max:17.94,y 11.61~11.61 11.16~11.68 near max:11.68 min:11.16,z 16.28~16.28 15.64~16.3 near max:16.3 min:15.64"
+ },
+ "partBox": [
+  [-41.97,-2.9,-0.01],
+  [71.91,35.88,68.5]
+ ],
+ "partUp": [0.469,0,0.883],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "after many hits",
+   "strength": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Lower back",
+   "faces": [
+    "blade flat [0,0.85,-0.53] from [-41.97,20,3.5] to [35.88,26.46,13.79] 0t7z-s0yb-110-wzwp-@yblr",
+    "blade flat [0,1,0.09] from [-41.83,25.58,13.79] to [35.88,26.46,23.45] 0t7z-lpm3-43-@q73y"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ball 1",
+   "faces": [
+    "score_lines concave [-1,0,0] from [-22.62,11.16,15.64] to [17.94,11.68,16.3] 0t7z-hn7e-151-g29h-a3jq-@xq78"
+   ],
+   "spot": ["6 mm","11.61 mm","16.28 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 2",
+   "faces": [
+    "blade flat [0,-0.81,0.58] from [-41.97,0.93,1.3] to [35.88,31.43,44.07] 0t7z-lpm3-85-@fedv"
+   ],
+   "spot": ["1.5 mm","16.14 mm","22.63 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 3",
+   "faces": [
+    "blade flat [0,-0.81,0.58] from [-41.97,0.93,1.3] to [35.88,31.43,44.07] 0t7z-lpm3-85-@fedv"
+   ],
+   "spot": ["-7.5 mm","16.14 mm","22.63 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 4",
+   "faces": [
+    "score_lines concave [-1,0,0] from [-22.62,11.16,15.64] to [17.94,11.68,16.3] 0t7z-hn7e-151-g29h-a3jq-@xq78"
+   ],
+   "spot": ["-12 mm","11.61 mm","16.28 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 5",
+   "faces": [
+    "score_lines concave [-1,0,0] from [-22.62,6.97,9.78] to [17.94,7.49,10.43] 0t7z-kp5u-151-g29h-j2zz-@38gq"
+   ],
+   "spot": ["-7.5 mm","7.13 mm","9.78 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 6",
+   "faces": [
+    "score_lines concave [-1,0,0] from [-22.62,6.97,9.78] to [17.94,7.49,10.43] 0t7z-kp5u-151-g29h-j2zz-@38gq"
+   ],
+   "spot": ["1.5 mm","7.13 mm","9.78 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Ball 7",
+   "faces": [
+    "score_lines concave [-1,0,0] from [-22.62,11.16,15.64] to [17.94,11.68,16.3] 0t7z-hn7e-151-g29h-a3jq-@xq78"
+   ],
+   "spot": ["-3 mm","11.61 mm","16.28 mm"],
+   "force": [0,"930.4 N","-663.7 N"],
+   "supports": false
+  }
+ ]
+}

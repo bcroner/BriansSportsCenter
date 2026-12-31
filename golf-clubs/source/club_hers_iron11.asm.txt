@@ -1,6 +1,6 @@
 partdown 2
 assembly "Hers, 11 iron" {
-  use head = part("iron_head.part", loft: 50 deg, lie: 63.5 deg, sole_w: 26.5, rise: 5.6, long: 78, toe_h: 57.5, heel_h: 30.5, offset: 1.8, muscle: 24, top_t: 5.5, step: 38, face_t: 3.6, back_t: 16.585)
+  use head = part("iron_head.part", loft: 50 deg, lie: 63.5 deg, sole_w: 26.5, rise: 5.6, long: 78, toe_h: 57.5, heel_h: 30.5, offset: 1.8, muscle: 24, top_t: 5.5, step: 38, face_t: 3.6, back_t: 15.99)
   use slug = part("toe_slug.part")
   use bar = part("resin_bar_hers.part", long: 51, tall: 21.35)
   use shaft = part("shaft.part", long: 829.4, tip_d: 9.4, butt_d: 14.7, tip_wall: 1.9, butt_wall: 1.0)

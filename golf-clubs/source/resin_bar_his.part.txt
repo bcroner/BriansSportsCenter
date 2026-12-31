@@ -6,7 +6,9 @@ part "Resin bar, his" {
   or made by print, material "TPU"
   param long: length = 52 in 30..70 "Length"
   param tall: length = 10 in 3..30 "Height"
-  sketch plan on xy { outline = rect(long, tall, corner: 1.6) }
+  sketch plan on xy { outline = rect(long, tall, corner: 2.8) }
   bar = extrude(plan, 2.7, down: true)
+  // Rounded to fit the corners of the slot.
+  soft = fillet(edges(bar.start, bar.sides) + edges(bar.end, bar.sides), 1.25)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

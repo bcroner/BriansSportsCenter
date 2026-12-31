@@ -8,6 +8,8 @@ part "Fairway cavity" {
   param face_y: length = -42 in -60..-10 "Face centre from the middle"
   param split: length = 40 in 10..120 "Height of the crown joint"
   param front_strip: length = 17 in 6..40 "Metal strip above the face"
+  param corner_low: ratio = 0.84 in 0.6..0.95 "Start of that slope, up the face"
+  param corner_run: length = 16 in 5..30 "Slope between face and crown"
   param wall: length = 0.7 in 0.5..4 "Body wall"
   param face_t: length = 3.2 in 1.6..6 "Face thickness"
   param face_thin: length = 0.8 in 0..3 "Face thinning toward the rim"
@@ -28,7 +30,7 @@ part "Fairway cavity" {
   sketch cup_zone on xy(-5) { outline = rect(260, 100, center: [0, face_y + cup - 50]) }
   keep_cup = cut(cup_zone, depth: 100, from: -100)
   // Sloped metal in the corner between the face and the crown.
-  sketch corner_zone on yz(-100) { corner = polygon([[face_y - 20, high * 0.84 - 12], [face_y + 3, high * 0.84], [face_y + 19, high * 0.995], [face_y + 19, high + 20], [face_y - 20, high + 20]]) }
+  sketch corner_zone on yz(-100) { corner = polygon([[face_y - 20, high * corner_low - 23 * (0.995 - corner_low) * high / corner_run], [face_y + 3, high * corner_low], [face_y + 3 + corner_run, high * 0.995], [face_y + 3 + corner_run, high + 20], [face_y - 20, high + 20]]) }
   keep_corner = cut(corner_zone, depth: 200, from: -200)
   // Stops short of the crown joint, which keeps a thicker ledge.
   sketch ledge on xy(split - 5) { outline = polygon([[-90, cy + (-5)], [notch - (-5), cy + (-5)], [notch + 13 - (-5), cy + 14 + (-5)], [90, cy + 14 + (-5)], [90, 90], [-90, 90]], corner: [0, 8, 8, 0, 0, 0]) }
