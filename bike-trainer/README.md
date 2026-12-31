@@ -1,6 +1,15 @@
 # Smart bike trainer
 
-> **Do not build or use this yet.** Its safety check is still running. Nothing here has been built, and a qualified engineer must review the design before anyone makes or uses it.
+> **Do not build or use this version.** Its safety check found faults that are being redesigned:
+>
+> - nothing joins the cassette's freehub to the drive, so the pedals could suddenly give way
+> - the belt cannot be tensioned, so it could slip under hard pedalling
+> - the flywheel's lock nut and washer do not fit under the guard
+> - the brake wires have no clear route, and there is no fuse
+> - the case could get hot enough to burn skin
+> - it topples easily when stored upright
+>
+> Nothing here has been built. A qualified engineer must review the design before anyone makes or uses it.
 
 The bike's rear wheel comes off and the frame clamps to the trainer, which drives a belt, a flywheel and an electric brake.
 
