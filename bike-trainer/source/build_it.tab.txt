@@ -13,6 +13,9 @@
   "Belt tension gauge",
   "Feeler gauges",
   "Three 1 mm shims, 4 mm wide",
+  "Ball-end 4 mm hex key 150 mm long",
+  "3 mm hex key 200 mm long",
+  "10 mm gauge rod",
   "Bearing press",
   "Cassette lockring tool"
  ],
@@ -32,18 +35,32 @@
    "count": 1
   },
   {
-   "name": "Brake supply relay, 24 V coil, 10 A contacts, held by the thermal chain",
-   "note": "Its coil is fed through the five winding thermostats, the stub switch, the ring switch and the cover thermostat in series. No software.",
+   "name": "Brake supply relay with a fixed 5 second off-delay, 24 V coil, 10 A contacts, held by the thermal chain",
+   "note": "Its coil is fed through the five winding thermostats, the stub switch and the ring switch in series. When the chain opens, the driver fades the current out first and this relay opens 5 seconds later, as a backstop. No software.",
    "count": 1
   },
   {
    "name": "Brake driver with an analog current limit set by a thermistor on the brake's back plate and the ring sensor's 0 to 10 V output",
-   "note": "Full current up to 85 °C at the ring, half at 95 °C, none at 100 °C, by its own circuit. So the resistance eases before the chain cuts it. No software in this path.",
+   "note": "Full current up to 85 °C at the ring, half at 95 °C, none at 100 °C, by its own circuit. So the resistance eases before the chain cuts it. Its enable input is fed by the thermal chain: when that opens, a resistor and capacitor on the board bring the current down to nothing over 3 seconds. No software in either path.",
    "count": 1
   },
   {
-   "name": "Thermostat, normally closed, opens at 90 °C, for the fluid brake's cover",
+   "name": "Buzzer, 24 V piezo, 85 dB, and a red 24 V panel lamp, on the control box",
+   "note": "Fed through the leaving-air thermostat (70 °C) or the housing thermostat (120 °C) of the fluid brake, either one. Also lit by the driver while it is easing or fading the brake. A warning only: it cuts nothing.",
    "count": 1
+  },
+  {
+   "name": "Three blade fuse holders with fast fuses: 0.5 A for the fan, 1 A for the sensors and the chain, 0.5 A for the buzzer and lamp",
+   "note": "In the control box, straight after the breaker. Each opens in under 0.1 second on a short, well within what the supply gives.",
+   "count": 1
+  },
+  {
+   "name": "Silicone-insulated wire: 16 AWG (1.3 mm²) for the supply, driver and coils; 22 AWG (0.33 mm²) for everything else",
+   "count": 1
+  },
+  {
+   "name": "Push-on retaining washers for M4, for the cover's six captive screws",
+   "count": 6
   },
   {
    "name": "Hall-effect current sensor, 0 to 10 A, 0.5% class, on the brake coils' lead",
@@ -86,6 +103,10 @@
    "count": 1
   },
   {
+   "name": "Label for the cover: do not lift here; hot if the patch is red",
+   "count": 1
+  },
+  {
    "name": "Medium thread lock",
    "count": 1
   },
@@ -111,7 +132,7 @@
     },
     {
      "title": "Bore and drill both in one setup",
-     "note": "Bore both plates to one datum so the axle and shaft lines agree within 0.03 mm.\nWheel bearing seat 90 N7, axle bore 28 H7. The two carrier windows must line up within 0.03 mm.\nMill the guard's groove 3 mm deep. Break the inner edge of the brake-side carrier window 1.3 mm.\nTap the marked holes, and fit steel thread inserts in the three M8 holes round the flywheel's slot and the six M8 holes for the guard. Countersink the two front grip holes from the inside face.",
+     "note": "Bore both plates to one datum so the axle and shaft lines agree within 0.03 mm.\nWheel bearing seat 90 N7, axle bore 28 H7. The two carrier windows must line up within 0.03 mm.\nMill the guard's groove 3 mm deep. Break the inner edge of the brake-side carrier window 1.3 mm.\nTap the marked holes, and fit steel thread inserts in the three M8 holes round the flywheel's slot and the six M8 holes for the guard. Countersink the two carry strap holes from the inside face.",
      "outsourced": true,
      "do": [
       {
@@ -580,7 +601,7 @@
    "steps": [
     {
      "title": "Cut the guard's strips, face and tabs",
-     "note": "S700MC steel with a mill certificate: 11 mm for the rim round the flywheel and its two straight runs, 8 mm round the second sprocket, 3 mm for the face.\nThe model shows the straight runs tapering from 11 to 8 mm. Make them 11 mm and step down where the small arc begins.\nSlots 4 mm wide at most, in the face only, and only inside 51 mm radius. No holes in the rim but the one for the fan's lead.",
+     "note": "S700MC steel with a mill certificate: 11 mm for the rim round the flywheel and its two straight runs, 8 mm round the second sprocket, 3 mm for the face, with its two small ears.\nThe model shows the straight runs tapering from 11 to 8 mm. Make them 11 mm and step down where the small arc begins.\nSlots 4 mm wide at most, in the face only, and only inside 62 mm radius. No holes in the rim but the one for the fan's lead.",
      "outsourced": true,
      "do": {
       "tool": "laser_cutter",
@@ -607,11 +628,12 @@
      }
     },
     {
-     "title": "Tap four M4 holes for the fan",
+     "title": "Tap the M4 holes",
+     "note": "Four for the fan and six for the fluid brake's cover.",
      "outsourced": true,
      "do": {
       "tool": "tap",
-      "on": "fan_taps"
+      "on": "fan_taps + cover_taps"
      }
     },
     {
@@ -659,13 +681,16 @@
    "mark": false,
    "steps": [
     {
-     "title": "Cut the cover's wall and end",
-     "note": "1.2 mm 5052 aluminium. Forty slots 4 mm wide in the end, and three screw holes.",
+     "title": "Cut the cover's wall, end and ring",
+     "note": "1.2 mm 5052 aluminium. 48 slots 4 mm wide in the upper part of the end only, six 4 mm key holes and one rivet hole. Six 4.5 mm holes in the ring.",
      "outsourced": true,
-     "do": "laser_cutter"
+     "do": {
+      "tool": "none"
+     }
     },
     {
      "title": "Roll and weld it",
+     "note": "Deburr every slot inside and out.",
      "outsourced": true,
      "do": [
       {
@@ -682,7 +707,7 @@
     },
     {
      "title": "Powder coat",
-     "note": "Light color. Then rivet the 90 °C thermostat inside the end, in the leaving air.",
+     "note": "Light color. Then stick the colour-change label on the end.",
      "outsourced": true,
      "do": "spray_booth"
     }
@@ -690,28 +715,55 @@
   },
   {
    "parts": [
-    "grip.part"
+    "brake_duct.part"
    ],
-   "inputs": ["method = Bent bar, tapped M8 ends"],
+   "inputs": ["method = 1 mm sheet, rolled and seam welded, pan"],
    "mark": false,
    "steps": [
     {
-     "title": "Bend the front grip",
-     "note": "Two 15 mm bends in 14 mm bar.",
+     "title": "Cut the duct's wall and the pan's pieces",
+     "note": "1 mm 304 stainless. Four 4.5 mm holes in the wall.",
      "outsourced": true,
-     "do": {
-      "tool": "tube_bender",
-      "does": "bend",
-      "on": "all"
-     }
+     "do": "laser_cutter"
     },
     {
-     "title": "Tap both ends M8",
-     "note": "16 mm deep.",
+     "title": "Roll and weld it",
+     "note": "Seam weld the wall. Weld the pan fluid-tight, and its strip to the wall.\nFill the pan with water to the rim: it must hold 125 mL or more and not leak.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "slip_roll",
+       "does": "bend",
+       "on": "all"
+      },
+      {
+       "tool": "welder",
+       "does": "weld",
+       "on": "pan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "strap_boss.part"
+   ],
+   "inputs": ["method = Turned disc, edges rounded 2 mm, tapped"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the strap clamps",
+     "note": "Round every edge 2 mm, so nothing can cut the strap.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Tap M8 through",
      "outsourced": true,
      "do": {
       "tool": "tap",
-      "on": "tap_a + tap_b"
+      "on": "tap"
      }
     }
    ]
@@ -881,7 +933,7 @@
   },
   {
    "title": "Screw on the brake-side plate",
-   "note": "First, on the bench, screw the front grip to the plate from inside with two flush M8 screws: thread lock, 20 N·m. The foot block covers part of the lower screw afterwards.\nThen screw the plate to the block, finger tight for now.",
+   "note": "First, on the bench, lay the carry strap on the plate's outer face and a clamp disc on each end. Two flush M8 screws from inside, each through the plate and the strap's eyelet into its disc: thread lock, 20 N·m. The foot block covers part of the lower screw afterwards.\nThe strap must lie flat by its elastic, and pull out about 35 mm for a hand.\nThen screw the plate to the block, finger tight for now.",
    "moves": [
     {
      "add": "plate_l",
@@ -889,8 +941,13 @@
      "from": "+x"
     },
     {
-     "add": "grip",
+     "add": "carry_strap",
      "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "strap_bosses",
+     "on": "carry_strap",
      "from": "+x"
     },
     {
@@ -1294,7 +1351,7 @@
   },
   {
    "title": "Mount the brake and sensors",
-   "note": "The brake's five screws go in from inside, thread lock, 9 N·m. The second speed sensor is wired only to the overspeed relay.\nThe brake's supply runs through one chain of switches that need no program: the five winding thermostats, the stub's thermal switch, the ring temperature switch and the cover's thermostat, all in series, holding a relay. If any one opens, or a wire breaks, the brake's current is cut. This chain comes before everything else, the overspeed relay too.\nLead every wire along the plate under the two clips and through the tube, with a grommet at each end. No wire may stand more than 6 mm off the plate.",
+   "note": "The brake's five screws go in from inside, thread lock, 9 N·m. The second speed sensor is wired only to the overspeed relay.\nThe magnet brake's driver is enabled through one chain of switches that need no program: the five winding thermostats, the stub's thermal switch and the ring temperature switch, in series. If any one opens, or a wire breaks, the driver's own circuit brings the brake's current down to nothing over 3 seconds, and a delay relay opens the supply 5 seconds after that. The resistance fades away; it is not dropped at once. The fluid brake then takes all the rider's power, which it is sized for. This chain comes before everything else, the overspeed relay too.\nThe fluid brake's two thermostats (leaving air 70 °C, housing 120 °C) are not in this chain. They only sound the buzzer and light the red lamp on the control box, from their own fused branch, so they cannot push more power into the fluid brake.\nWire and protection: 16 AWG silicone wire from the jack through the 9 A electronic breaker to the driver and the coils. 22 AWG silicone wire for the fan (0.5 A fast fuse), for the sensors and the chain (1 A fast fuse) and for the buzzer and lamp (0.5 A fast fuse). The three fuses sit in the control box, straight after the breaker.\nLead every wire along the plate under the two clips and through the tube, with a grommet at each end. No wire may stand more than 6 mm off the plate.",
    "moves": [
     {
      "add": "brake",
@@ -1534,7 +1591,7 @@
   },
   {
    "title": "Fit the fluid brake",
-   "note": "The fluid brake is what limits the speed when the power is off. Never ride without it, and never open it.\nClamp one coupling hub on the shaft's 12 mm end and stand the four posts on the guard. Push the unit's shaft into the other hub with the spider between, and fit the four M5 screws loose, so the unit centres itself on the coupling. Then tighten them to 4 N·m with thread lock, and the coupling's clamp screws to the maker's figure.\nPlug in its temperature lead. Screw the cover on: three M4 screws, 2 N·m.\nTurn the cassette by hand: the brake must turn freely, with no rubbing.\nWhenever the first belt is set again, loosen these four screws first and tighten them after.",
+   "note": "The fluid brake is what limits the speed when the power is off. Never ride without it, and never open it.\nClamp one coupling hub on the shaft's 12 mm end and stand the four posts on the guard. Push the unit's shaft into the other hub and fit the four M5 screws loose, each with a PEEK washer under its head, so the unit centres itself on the coupling. Centre each screw in its slot. Then tighten them to 4 N·m with thread lock, through the four ways in the fins with the long 4 mm ball-end key, and the coupling's clamp screws to the maker's figure.\nSlide the duct over the fins, pan at the bottom, and fit its four M4 screws: 2 N·m, thread lock. Then fit the plug's elbow: offer it up with its leg pointing up, over the pan's wall, turn it straight down into the pan and tighten its nut.\nPlug in the housing's two leads, for its thermistor and its 120 °C thermostat.\nTurn the cassette by hand: the brake must turn freely, with no rubbing.\nWhenever the first belt is set again, take the cover off, loosen these four M5 screws first and tighten them after.",
    "moves": [
     {
      "add": "coupling",
@@ -1560,23 +1617,111 @@
      ]
     },
     {
-     "add": "cart_screws",
+     "add": "post_washers",
      "on": "fluid_brake",
      "from": "+x",
+     "past": [
+      "fluid_brake"
+     ]
+    },
+    {
+     "add": "cart_screws",
+     "on": "post_washers",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key",
+     "past": [
+      "fluid_brake"
+     ]
+    },
+    {
+     "add": "brake_duct",
+     "on": "fluid_brake",
+     "from": "+x"
+    },
+    {
+     "add": "duct_screws[0]",
+     "on": "brake_duct",
+     "from": [
+      0,
+      0.86603,
+      0.5
+     ],
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "brake_cover",
+     "add": "duct_screws[1]",
+     "on": "brake_duct",
+     "from": [
+      0,
+      -0.5,
+      0.86603
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "duct_screws[2]",
+     "on": "brake_duct",
+     "from": [
+      0,
+      -0.86603,
+      -0.5
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "duct_screws[3]",
+     "on": "brake_duct",
+     "from": [
+      0,
+      0.5,
+      -0.86603
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "vent_elbow",
      "on": "fluid_brake",
+     "from": "+x",
+     "past": [
+      "brake_duct"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hang the cover on the guard",
+   "note": "The cover is the only skin anyone can touch. It must touch nothing but the guard.\nOn the bench, rivet the leaving-air thermostat on its standoff inside the cover's end. Push the six M4 screws into the ring from inside, each held by a push-on retaining washer. Lead the thermostat's wires along the inside of the wall and out through a 3 mm notch filed in the ring's edge at the bottom.\nSlide the cover over the duct without touching it. Tighten the six screws to 2 N·m, thread lock, through the 4 mm holes in the end with the long 3 mm key.\nCheck with a 10 mm rod through the end's slots that the cover clears the duct all round.",
+   "moves": [
+    {
+     "add": "brake_cover",
+     "on": "drum",
      "from": "+x"
+    },
+    {
+     "add": "air_switch",
+     "on": "brake_cover",
+     "from": "+x",
+     "past": [
+      "brake_cover"
+     ]
     },
     {
      "add": "cover_screws",
      "on": "brake_cover",
      "from": "+x",
      "by": "screw",
-     "with": "hex_key"
+     "with": "hex_key",
+     "past": [
+      "brake_cover",
+      "air_switch",
+      "brake_duct",
+      "fluid_brake"
+     ]
     }
    ]
   },
@@ -1733,14 +1878,14 @@
   },
   {
    "title": "Test it before anyone rides",
-   "note": "These tests can throw parts. Run them behind a barrier.\nNone of the figures below has been measured yet. A qualified engineer should check the design before it is built or used.\nUnplugged, drive the cassette with a motor: the fluid brake must take 1290 to 1510 W at 70 km/h, cold, and no less than 1160 W with its housing at 180 °C. Record its curve from 20 to 90 km/h.\nUnplugged, hold 400 W for an hour and then 500 W for 20 minutes: the housing must stay under 180 °C, the cover under 60 °C and the hub under 70 °C.\nWith the fluid brake taken off and the power off, drive the flywheel up: no shoe may touch below 7550 rpm, and the shoes must hold it under 8450 rpm with 3.4 kW driving it. Hold 300 W on the shoes for 5 minutes: the drum must stay within the shoe maker's limit, and the hub under 70 °C.\nPowered, with the fluid brake off: the overspeed relay must bring the magnet brake on over 1.5 seconds from 7300 rpm.\nOpen each switch of the chain in turn, and pull each lead: the brake's current must fall to nothing every time, with the control board unplugged as well.\nWarm the copper ring with the brake at 6.6 km/h: the current must ease from 85 °C and be cut by 100 °C, and the hub must stay under 70 °C.\nThe guard has not had a burst test. It needs one at a test house, at 8450 rpm, before anyone rides.\nWith the flywheel locked, turn the cassette forwards with 940 N·m: no joint may slip, and neither belt may jump below 611 N·m. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the magnet drag must fall away and the fluid brake's drag must stay.\nAfter all of it the brake gap must still be 0.6 mm or more, hot and cold.\nLimits: rider 115 kg; rider and bike together 160 kg.",
+   "note": "These tests can throw parts. Run them behind a barrier.\nNone of the figures below has been measured yet. A qualified engineer should check the design before it is built or used.\nUnplugged, drive the cassette with a motor: the fluid brake must take 1290 to 1510 W at 70 km/h, cold, and no less than 1160 W with its fluid at 180 °C. Record its curve from 20 to 90 km/h.\nUnplugged, in a 25 °C room, hold 500 W for an hour: the housing must stay under 85 °C (the estimate is 53 °C, or 70 °C if the cooling estimate is out by half), the leaving air under 60 °C, and the cover under 60 °C everywhere, its end too. The buzzer must stay silent and the hub under 70 °C. Then hold 750 W for 20 minutes and 1000 W for 5 minutes and record the same places: by estimate the cover's end can pass 60 °C at 1000 W.\nTape over half the guard's inlet slots and hold 500 W again: the housing must stay under 120 °C. If the leaving air passes 70 °C the buzzer and lamp must come on.\nClose each of the fluid brake's two thermostats by hand, plugged in and riding: buzzer and lamp only. The magnet brake's current must not change.\nAt the fluid brake maker's, melt the plug of one sample unit in its duct and pan: all the fluid must stay in the pan, and none may reach the outside of the cover.\nWith the fluid brake taken off and the power off, drive the flywheel up: no shoe may touch below 7550 rpm, and the shoes must hold it under 8450 rpm with 3.4 kW driving it. Hold 300 W on the shoes for 5 minutes: the drum must stay within the shoe maker's limit, and the hub under 70 °C.\nPowered, with the fluid brake off: the overspeed relay must bring the magnet brake on over 1.5 seconds from 7300 rpm.\nOpen each switch of the chain in turn, and pull each lead, while riding a 10% hill at 200 W: every time the brake's current must fade to nothing over about 3 seconds, never at once, with the control board unplugged as well, and the supply relay must open about 5 seconds later. Ride on for 20 minutes after each cut: no part may get hotter than in the unplugged tests.\nWarm the copper ring with the brake at 6.6 km/h: the current must ease from 85 °C and be gone by 100 °C, and the hub must stay under 70 °C.\nShort the fan's lead, a sensor lead and the buzzer's lead in turn: its fuse must open and the others stay whole. Short the brake's lead: the electronic breaker must trip.\nThe guard has not had a burst test. It needs one at a test house, at 8450 rpm, before anyone rides.\nWith the flywheel locked, turn the cassette forwards with 940 N·m: no joint may slip, and neither belt may jump below 611 N·m. Load the axle with 3200 N and look for cracks or movement.\nPull the plug at speed: the magnet drag must fall away and the fluid brake's drag must stay.\nPut a bike on with the longest cranks and the shortest chainstays it is sold with, and a size 48 shoe with its cleat set fully back and heel swung in: the heel must clear the cover and the strap by 10 mm or more.\nPush the stored trainer over on a tilting table: it must not tip below 20 degrees in any direction.\nAfter all of it the brake gap must still be 0.6 mm or more, hot and cold.\nLimits: rider 115 kg; rider and bike together 160 kg.",
    "show": [
     "base"
    ]
   },
   {
    "title": "Store it",
-   "note": "Loosen each lever, let the leg drop, and turn it until it rests on its stop pin. Then tighten the lever again.\nIt weighs about 40 kg. Lift it with two hands, one on the handle and one on the front grip, or with two people. Let the fluid brake cool first: its cover can be hot after a ride.\nBy estimate it tips at about 16 degrees when stored, so it can still be pulled over. Strap its handle to a wall hook wherever children could reach it.",
+   "note": "Loosen each lever, let the leg drop, and turn it until it rests on its stop pin. Then tighten the lever again.\nThe legs stop 35 degrees from where they stand for riding, not parallel to the trainer, so it keeps a wide footprint.\nIt weighs about 42 kg. Lift it with two hands, one on the handle and one on the carry strap, or with two people. Never lift it by the fluid brake's cover. If the label on the cover's end is red, wait until it has turned back.\nBy estimate it tips at about 21 degrees when stored, so it can still be pulled over. Strap its handle to a wall hook wherever children could reach it.",
    "show": [
     "handle"
    ]

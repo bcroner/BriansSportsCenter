@@ -90,10 +90,16 @@
    "fluid_brake": [],
    "cart_posts": [],
    "cart_screws": [],
+   "post_washers": [],
+   "brake_duct": [],
+   "duct_screws": [],
+   "vent_elbow": [],
    "brake_cover": [],
    "cover_screws": [],
+   "air_switch": [],
    "ring_switch": [],
-   "grip": [],
+   "strap_bosses": [],
+   "carry_strap": [],
    "grip_screws": [],
    "overspeed_rotor": [],
    "stub_nut": [],
@@ -1323,7 +1329,7 @@
        0,
        0
       ],
-      "text": "{fluid * v as power}"
+      "text": "{fluid * v as power}, housing settles near {28 + fluid * v / 19.6 W} degC (estimate; it could be half as much again above the room)"
      },
      {
       "change": "box",

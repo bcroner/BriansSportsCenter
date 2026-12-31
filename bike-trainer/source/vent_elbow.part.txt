@@ -1,0 +1,11 @@
+partdown 3
+part "Vent elbow" {
+  material "304 stainless"
+  color "#c9ccce"
+  bought
+  designation "Stainless tube elbow, 8 mm across, with a union nut to fit the fusible plug's outlet: 29 mm out, then 35 mm down"
+  // why: it points down into the drip pan, so fluid that the plug lets out is meant to stay inside the cover, away from the belts, the clutch and the slots.
+  // It goes on after the duct: offer it up with its leg pointing up, over the pan's wall, then turn it down and tighten the nut.
+  elbow = tube(along: [[246 mm, 0, -20 mm], [275 mm, 0, -20 mm], [275 mm, 0, -55 mm]], d: 8 mm, bend: 7 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

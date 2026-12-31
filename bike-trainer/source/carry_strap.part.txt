@@ -1,0 +1,12 @@
+partdown 3
+part "Carry strap" {
+  material "Polyester webbing" (density: 1380 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "20 mm polyester webbing, breaking load at least 8 kN, 145 mm between two 8.5 mm brass eyelets (20 mm longer than the hole spacing), ends hot cut and folded, with an elastic sewn along it so it lies flat until a hand pulls it out"
+  // why: a soft strap low at the front in place of a rigid grip. It lies within 16 mm of the plate, so there is nothing hard for a heel to strike.
+  // rough: drawn flat and taut; its 20 mm of slack and the elastic are not drawn.
+  sketch plan on yz(34 mm) { band = slot(from: [-66.0000 mm, 100.0000 mm], to: [-85.1000 mm, 223.5000 mm], width: 20 mm) - repeat(circle(d: 8.5 mm), at: [[-66.0000 mm, 100.0000 mm], [-85.1000 mm, 223.5000 mm]]) }
+  band = extrude(plan, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

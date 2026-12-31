@@ -1,18 +1,12 @@
 # Smart bike trainer
 
-> **Do not build or use this version.** Its latest safety check found faults around the fluid brake that are being redesigned:
->
-> - the fluid brake's cover is bolted straight to its hot housing and could reach about 85 to 100 °C in ordinary riding, where a leg, child or pet could touch it
-> - a heat switch on that cover could cut the resistance suddenly in mid-effort, and cutting it makes the fluid brake hotter
-> - nothing limits the fluid brake's own heat except a plug that vents hot fluid, and its direction is not set
->
-> Every heat and speed figure is a hand estimate that could be half or double. Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
+> **Do not build or use this yet.** The fluid brake heat faults from its last safety check have been redesigned and a new check is running. Every heat and speed figure is a hand estimate, the fan's air flow has never been measured, and several margins are thin (see below). Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
 
 The bike's rear wheel comes off and the frame clamps to the trainer. Two toothed belt stages drive a flywheel with an electromagnetic brake. A sealed fluid brake adds drag that needs no power, and a centrifugal shoe brake is the last stop against overspeed.
 
 - **Fits:** 12x142 and 12x148 thru-axles, 130 and 135 mm quick releases. Swappable cassette carriers for HG, XDR and XD (not Micro Spline). In the models it clears the frame and brake caliper of our three size M bikes by at least 5.5 mm; other sizes and bikes are unchecked.
 - **Limits:** rider 115 kg (drive); rider and bike together 160 kg (frame). Estimated only.
-- **Weight:** 39.8 kg
+- **Weight:** 41.6 kg
 - **Least resistance:** the fluid brake is always there, about 110 W at 30 km/h and 260 W at 40 km/h
 - **Games and apps:** the control board must provide the Bluetooth Fitness Machine Service and ANT+, which Zwift and `../game` use. No firmware has been written.
 
@@ -28,13 +22,14 @@ The bike's rear wheel comes off and the frame clamps to the trainer. Two toothed
 
 ## Strength estimates
 
-All 13 simulated tests are estimated passes (`strength_estimates.csv`). The closest are the leg with all the weight on one side (1.66 against 1.5) and the side plates' stiffness (1.87 mm against 2 mm allowed).
+All 13 simulated tests are estimated passes (`strength_estimates.csv`). The closest are the leg with all the weight on one side (1.65 against 1.5) and the side plates' stiffness (1.87 mm against 2 mm allowed).
 
 **Rough or unproven**
 
 - Holding a loose flywheel at the 102 km/h hard limit: 1.74 against 1.5, by a very rough hand estimate. It needs a burst test.
 - Speed with no power: at its weakest the fluid brake keeps a 2500 W sprint only just below the shoe brake's first touch.
-- Heat with no power: the fluid brake's housing is estimated at about 100 to 170 °C against a 200 °C limit. It needs a heat run.
+- Heat with no power: the fluid brake's housing is estimated at about 53 °C at 500 W, or 70 °C if the estimate is out by half, and its cover at about 40 °C. In the worst cases the cover end reads 64 to 66 °C, above the 60 °C aim. It needs a heat run.
+- Stored, it is estimated to tip at about 22°, good to 2 or 3 degrees. Strap it to a wall hook or lay it down.
 - The overspeed brake is a made-to-order part whose maker must certify it.
 - Both belts need their maker's confirmation.
 - Cassette carrier dimensions are assumed and must be checked against the makers' drawings. Their splines and threads are not drawn.

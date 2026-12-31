@@ -19,12 +19,12 @@ part "Base plate" {
   // Six screws up into the foot block.
   block_screws = hole(plate.bottom, at: grid(center: [8 mm, -42 mm], count: [2, 3], step: [18 mm, 67 mm]), d: 8.4 mm, counterbore_d: 14 mm, counterbore_depth: 9 mm)
   frame block_screw_seats = axis(block_screws, at: block_screws[0].counterbore_floor)
-  // why: two pins stop the stored legs 35 degrees short of parallel, so the trainer stands on a wider footprint when put away.
-  sketch pin_plan on xy(47 mm) { pin_f = circle(d: 8 mm, center: [-38.92 mm, -82.41 mm])
-    pin_r = circle(d: 8 mm, center: [38.92 mm, 127.41 mm]) }
+  // why: two pins stop the stored legs 55 degrees short of parallel, so the trainer stands on a wider footprint when put away.
+  sketch pin_plan on xy(47 mm) { pin_f = circle(d: 8 mm, center: [-58.32 mm, -87.57 mm])
+    pin_r = circle(d: 8 mm, center: [58.32 mm, 132.57 mm]) }
   pin_holes = cut(pin_plan, depth: 10 mm)
-  frame pin_f = place(origin: [-38.92 mm, -82.41 mm, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame pin_r = place(origin: [38.92 mm, 127.41 mm, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_f = place(origin: [-58.32 mm, -87.57 mm, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_r = place(origin: [58.32 mm, 132.57 mm, 37 mm], z: [0, 0, 1], x: [1, 0, 0])
   soft = fillet(edges(plate.top, plate.sides), 2 mm)
   frame front_leg = place(origin: [-34 mm, -140 mm, 42 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame rear_leg = place(origin: [34 mm, 185 mm, 42 mm], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,14 +1,15 @@
 partdown 3
-part "Jaw coupling" {
-  material "Aluminium and polyester elastomer" (density: 2600 kg/m3)
+part "Disc coupling" {
+  material "Aluminium hubs and stainless steel discs" (density: 3000 kg/m3)
   color "#e4572e"
   bought
-  designation "Jaw coupling size 14: 30 mm across, 35 mm long, two clamping hubs bored 12 mm H7, rated 12.5 N·m, with a polyester (Hytrel) spider rated 150 degC"
-  // why: the spider takes up the small misalignment and keeps the fluid brake's heat out of the shaft.
-  // rough: a bought part drawn as plain rings; the jaws are not drawn.
-  sketch half on xy { hubs = polygon([[95 mm, 6 mm], [106 mm, 6 mm], [106 mm, 15 mm], [95 mm, 15 mm]]) + polygon([[119 mm, 6 mm], [130 mm, 6 mm], [130 mm, 15 mm], [119 mm, 15 mm]])
-    spider = polygon([[106 mm, 7 mm], [119 mm, 7 mm], [119 mm, 14 mm], [106 mm, 14 mm]]) }
+  designation "All-metal single-disc shaft coupling, no elastomer or adhesive joint: about 44 mm across and 35 mm long, two clamping hubs bored 12 mm H7, rated at least 12 N·m and at least 200 degC. Size and rating are from memory: confirm with the maker"
+  // why: an all-metal coupling has no spider to soften if the fluid brake's shaft runs hot.
+  // why: without the spider some heat reaches the middle shaft, estimated under 10 W, which should warm its bearings by under 10 degC.
+  // rough: a bought part drawn as plain rings.
+  sketch half on xy { hubs = polygon([[95 mm, 6 mm], [107 mm, 6 mm], [107 mm, 22 mm], [95 mm, 22 mm]]) + polygon([[118 mm, 6 mm], [130 mm, 6 mm], [130 mm, 22 mm], [118 mm, 22 mm]])
+    discs = polygon([[107 mm, 12 mm], [118 mm, 12 mm], [118 mm, 21 mm], [107 mm, 21 mm]]) }
   hubs = revolve(half.hubs, axis: x)
-  spider = revolve(half.spider, axis: x)
+  discs = revolve(half.discs, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }
