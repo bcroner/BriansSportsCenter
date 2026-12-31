@@ -6,14 +6,17 @@ part "Replaceable hanger" {
   // It bends before the frame does. It sits round the dropout's axle boss, and two M4 screws hold it.
   sketch plan on xz {
     eye = circle(d: 37 mm)
-    tail = slot(from: [0, 0], to: [-8 mm, -28 mm], width: 24 mm, end_width: 19 mm)
+    tail = slot(from: [0, 0], to: [-8 mm, -28 mm], width: 33 mm, end_width: 22 mm)
     outline = round(eye + tail, 2 mm) - circle(d: 20.1 mm)
   }
-  plate = extrude(plan, 7 mm)
-  mech_thread = hole(plate.front, at: [-8 mm, -28 mm], thread: "M10x1")
-  screws = hole(plate.front, at: [[-14.05 mm, 6.55 mm], [-10 mm, -11.7 mm]], d: 4.3 mm, counterbore_d: 7.4 mm, counterbore_depth: 4 mm)
+  plate = extrude(plan, 8 mm)
+  // Extra thickness round the screws, where it bends first. It stops short of the derailleur.
+  sketch pad_plan on xz(8 mm) { pad = circle(d: 37 mm) & rect(40 mm, 33 mm, center: [0, 3.5 mm]) - circle(d: 20.1 mm) }
+  screw_pad = extrude(pad_plan, 2 mm)
+  mech_thread = hole(plate.front.near([-8 mm, -8 mm, -37 mm]), at: [-8 mm, -28 mm], thread: "M10x1")
+  screws = hole(screw_pad.front, at: [[-14.05 mm, 6.55 mm], [-10 mm, -11.7 mm]], d: 4.3 mm, counterbore_d: 7.4 mm, counterbore_depth: 6.5 mm)
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_a = place(origin: [-14.05 mm, -3 mm, 6.55 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame screw_b = place(origin: [-10 mm, -3 mm, -11.7 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame mech_seat = place(origin: [-8 mm, -14 mm, -28 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_a = place(origin: [-14.05 mm, -3.5 mm, 6.55 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_b = place(origin: [-10 mm, -3.5 mm, -11.7 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame mech_seat = place(origin: [-8 mm, -15 mm, -28 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

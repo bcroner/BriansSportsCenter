@@ -2,7 +2,8 @@ partdown 3
 part "Hub axle and end caps" {
   material "7075-T6"
   color "#8a8f96"
-  made by turn
+  bought
+  designation "Part of the complete bought wheel: axle and end caps, {width:mm} mm for a {bore:mm} mm axle"
   param width: length = 100 mm in 100..148 mm "Hub width"
   param bore: length = 12 mm in 12..15 mm "Through axle"
   // A plain sleeve; the caps set the hub's width in the dropouts.

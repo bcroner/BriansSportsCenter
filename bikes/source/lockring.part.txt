@@ -2,7 +2,8 @@ partdown 3
 part "Lockring" {
   material "7075-T6"
   color "#8a8f96"
-  made by turn then thread
+  bought
+  designation "Lockring M{thread_d:mm}x1, sold with the rotor or cassette"
   param thread_d: length = 30 mm in 22..30 mm "Thread, 1 mm pitch"
   param flange_d: length = 40 mm in 30..42 mm "Flange"
   param bore: length = 24 mm in 17..26 mm "Bore"

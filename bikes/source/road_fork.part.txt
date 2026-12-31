@@ -2,7 +2,9 @@ partdown 3
 part "Road fork" {
   material "6061-T6"
   color "#6a6e74"
-  made by forge then machine then weld then heat_treat as "Forged crown and blades, welded steerer, aged to T6"
+  // why: the fork is bought, because a home-made one was too weak under its disc brake. The drawing only matches its sizes.
+  bought
+  designation "Road disc fork tested to ISO 4210-6 for disc brakes, {fork_l:mm} mm axle to crown, {rake:mm} mm offset, 28.6 to 40 mm tapered steerer at least {steer_l:mm} mm long, 12x100 axle with M12x1.5 thread, 160 mm flat mount, room for 30 mm tyres"
   param fork_l: length = 368 mm in 330..420 mm "Crown to axle, along the steerer"
   param rake: length = 48 mm in 40..56 mm "Offset"
   param steer_l: length = 215 mm in 120..330 mm "Steerer length"

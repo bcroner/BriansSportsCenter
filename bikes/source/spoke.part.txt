@@ -15,7 +15,7 @@ part "Spoke" {
   let ez = rim_r * sin(phase + lead)
   let ey = hub_y / abs(hub_y) * 2 mm
   let reach = sqrt((ex - sx) * (ex - sx) + (ez - sz) * (ez - sz) + (ey - hub_y - side * 2.9 mm) * (ey - hub_y - side * 2.9 mm))
-  designation "J-bend spoke 2.0/1.6 with a brass nipple, {reach:mm} mm"
+  designation "Part of the complete bought wheel: J-bend spoke 2.0/1.6 with a brass nipple, {reach:mm} mm"
   let ux = (ex - sx) / reach
   let uy = (ey - hub_y - side * 2.9 mm) / reach
   let uz = (ez - sz) / reach

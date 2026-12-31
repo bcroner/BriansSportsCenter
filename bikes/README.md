@@ -1,37 +1,32 @@
 # Aluminum road, gravel and mountain bikes
 
-> **Do not build or ride this version.** A second safety check found faults that are being redesigned:
->
-> - the road and gravel forks can bend or crack at the brake mount under hard braking
-> - the cranks rely on a glued cover plate, and the chainring bolts can shear
-> - the hubs have no wheel bearings or ratchet drawn
-> - headset play cannot be adjusted out
-> - the brake rotors may be too weak
->
-> Nothing here has been built. A bicycle engineer must review the design, and frames, forks and parts must pass ISO 4210 lab tests, before anyone rides one.
+> **Do not build or ride these yet.** The faults from the second safety check have been redesigned, and a third check is running. Nothing here has been built. A bicycle engineer must review the design, and complete bikes must pass ISO 4210 lab tests, before anyone rides one.
 
 - Eight sizes of each bike, for riders from 147 to 200 cm. The same frames serve men and women, with cranks and bars chosen by body size (`size_chart.csv`).
-- **Our own parts:** frames, rigid forks, stem, seat post, cranks, chainrings, cassettes and hubs
-- **Bought parts, certified to ISO 4210:** mountain suspension fork, handlebars, brakes and levers
-- **Maximum tyre pressure:** road 5 bar, gravel 3.5 bar, mountain 2.2 bar
+- **Our own parts:** frames, stem, seat post, cranks, chainrings and cassettes
+- **Bought, each with its own certificate:** forks, complete wheels, rotors, handlebars, brakes and levers (`bought_parts.csv`)
+- **Provisional limits:** rider 85 kg; bike, rider and load 100 kg (road, gravel) or 105 kg (mountain). No racks, child seats, trailers or jumps.
+- **Tyres:** hookless-rated tubeless only, at most 5.0 bar (road), 3.5 bar (gravel) and 2.2 bar (mountain). See `limits_and_tyres.csv`.
 
 ## Strength estimates
 
-114 of 115 computer estimates reach the target safety factor of 1.3. Several have no margin to spare, such as the size M road frame under hard pedalling (1.30). The size S gravel frame in the pothole test is only a rough estimate and does not count as a pass. See `strength_estimates.csv`.
+Of 166 computer estimates, 159 are estimated passes at a target safety factor of 1.3. The other 7 are only rough estimates and do not count as passes: gravel XL in a sprint, the mountain chainring at three sizes, the mountain chainring collar at two sizes, and the road collar at 2XL. None fail.
 
-**Not tested:** wheels, brake mounts, rotors under braking, saddle clamp, chainrings, cassettes, pedals, hanger, frame twist, side loads, drops, and every bolted or pressed joint.
+Several have no margin to spare, such as the mountain ML frame in the pothole test (1.30). Results moved by up to about 15% with tiny changes of shape. See `strength_estimates.csv`.
+
+**Not tested:** drops, crashes, cassettes, derailleur, chain, the left crank arm on its own, and bolted, pressed and splined joints beyond hand sums.
 
 ## Weight
 
-These bikes do not beat the top Shimano or SRAM parts. Size M comes to about 12.0 kg (road), 12.8 kg (gravel) and 16.1 kg (mountain). See `weights.csv`.
+These bikes do not beat the top Shimano or SRAM parts. Size M comes to about 12.6 kg (road), 13.5 kg (gravel) and 16.8 kg (mountain). See `weights.csv`.
 
 ## Before a shop makes anything
 
-- The left pedal, the left crank arm, and the drive-side bottom bracket cup and shell need **left-hand threads**. The model draws both sides alike.
-- `threads_and_torques.csv` gives starting torques worked out by hand. Someone qualified must confirm them.
+- `threads_and_torques.csv` lists the left-hand threads, and starting torques worked out by hand. Someone qualified must confirm them.
 - Welded frames need heat treatment after welding.
+- Certified forks short enough for the road and gravel 2XS and XS may be hard to find. Without them, those sizes need new frames.
 - The rear axles match the sizes listed for the KICKR CORE, but clearance around its body is unknown. Test-fit first.
 
 ## Files
 
-`step/` has the size M bikes, all 24 frames and the parts. `source/` is the editable model.
+`step/` has the size M bikes, all 24 frames and the size M parts. `source/` is the editable model.

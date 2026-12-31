@@ -7,25 +7,32 @@ part "Chainring" {
   param teeth: count = 44 in 28..54 "Teeth"
   param reach: length = 12 mm in 4..30 mm "Middle of the teeth to the crank arm"
   let pr = 6.35 mm / sin(180 deg / teeth)
-  // Alternating wide teeth are left as a note: this shows one thickness.
-  // rough: tooth flanks are round roller seats, without the wide and narrow pattern.
-  sketch tooth_plan on xy { outline = circle(r: pr + 3 mm) - spin(circle(d: 8.1 mm, center: [pr, 0]), count: teeth) - circle(r: pr - 13 mm) }
+  // rough: tooth flanks are plain round roller seats.
+  sketch tooth_plan on xy { outline = circle(r: pr + 2.2 mm) - spin(circle(d: 8.1 mm, center: [pr, 0]), count: teeth) - circle(r: pr - 16 mm) }
   tooth_ring = extrude(tooth_plan, 2.2 mm, both: true)
+  // Every second tooth is wider. It fills the wide links, which keeps the chain on and stiffens the roller seats.
+  let half_step = 180 deg / teeth
+  sketch wide_plan on xy { wide = spin(turn(rect(16 mm, 7.2 mm, center: [pr, 0]), half_step), count: teeth / 2) & (circle(r: pr + 2 mm) - spin(circle(d: 8.1 mm, center: [pr, 0]), count: teeth) - circle(r: pr - 16 mm)) }
+  wide_teeth = extrude(wide_plan, 3.4 mm, both: true)
   sketch web_plan on xy {
-    band = circle(r: pr - 6 mm) - circle(r: pr - 13 mm)
-    arms = spin(slot(from: [20 mm, 0], to: [pr - 10 mm, 0], width: 15 mm, end_width: 9 mm), count: 5)
-    core = circle(r: 29.5 mm)
+    band = circle(r: pr - 4.4 mm) - circle(r: pr - 16 mm)
+    arms = spin(slot(from: [20 mm, 0], to: [pr - 18 mm, 0], width: 30 mm, end_width: 18 mm), count: 5)
+    core = circle(r: 36 mm)
     outline = band + arms + core - circle(r: 15.2 mm)
   }
-  web = extrude(web_plan, 4.4 mm, both: true)
-  sketch core_plan on xy { outline = circle(r: 29.5 mm) - circle(r: 15.2 mm) }
+  web = extrude(web_plan, 5 mm, both: true)
+  sketch core_plan on xy { outline = circle(r: 34 mm) - circle(r: 15.2 mm) }
   core_tube = extrude(core_plan, reach)
-  // Five M4 screws go through into the right crank arm, with their heads sunk in the back.
-  bolts = hole(web.bottom, at: [[-4.168 mm, 23.635 mm], [-18.385 mm, 15.427 mm], [-24.0 mm, 0.0 mm], [-18.385 mm, -15.427 mm], [-4.168 mm, -23.635 mm]], d: 4.3 mm, counterbore_d: 7.2 mm, counterbore_depth: 4 mm)
-  frame bolt_a = place(origin: [-4.168 mm, 23.635 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_b = place(origin: [-18.385 mm, 15.427 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_c = place(origin: [-24.0 mm, 0.0 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_d = place(origin: [-18.385 mm, -15.427 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_e = place(origin: [-4.168 mm, -23.635 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  // why: the lands between the splines fit the collar closely, H7 on 39 mm, so they carry the chain's side pull and the splines only turn the ring.
+  // Nine splines take the drive from the crank arm's collar.
+  sketch key_plan on xy(reach) { sockets = circle(d: 39.05 mm) + spin(rect(4.6 mm, 7.1 mm, center: [19.6 mm, 0], corner: 0.8 mm), count: 9) }
+  key_socket = cut(key_plan, depth: 8.3 mm)
+  // Five M4 screws only clamp the ring against the arm. They go through into the right crank arm, with their heads sunk in the back.
+  bolts = hole(web.bottom, at: [[-4.602 mm, 26.097 mm], [-20.3 mm, 17.034 mm], [-26.5 mm, 0.0 mm], [-20.3 mm, -17.034 mm], [-4.602 mm, -26.097 mm]], d: 4.3 mm, counterbore_d: 7.2 mm, counterbore_depth: 4.3 mm)
+  frame bolt_a = place(origin: [-4.602 mm, 26.097 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [-20.3 mm, 17.034 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_c = place(origin: [-26.5 mm, 0.0 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_d = place(origin: [-20.3 mm, -17.034 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_e = place(origin: [-4.602 mm, -26.097 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

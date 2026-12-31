@@ -13,7 +13,7 @@ assembly "Wheel" {
   param spokes: count = 24 "Spokes"
   param max_bar: ratio = 5 "Most tyre pressure, bar"
   param rotor_y: length = 39.5 mm "Rotor from the middle"
-  use hub = part("hub.part", rear: rear, boost: boost, spokes: spokes, rotor_y: rotor_y)
+  use hub = part("hub.part", rear: rear, boost: boost, spokes: spokes, rotor_y: rotor_y, width: width, bore: bore, bsd: bsd)
   use hub_axle = part("hub_axle.part", width: width, bore: bore)
   use rim = part("rim.part", bsd: bsd, wide: rim_wide, deep: rim_deep, spokes: spokes, max_bar: max_bar)
   use tyre = part("tyre.part", bsd: bsd, wide: tyre_wide, knobs: knobs, grams: tyre_grams)

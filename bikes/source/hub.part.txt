@@ -2,8 +2,13 @@ partdown 3
 part "Hub shell" {
   material "7075-T6"
   color "#ff6a13"
-  made by machine then coat
-  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  // why: complete bought and tested wheels, since a home-made hub needs bearings and a ratchet that only testing can prove.
+  // rough: the drawing shows the wheel's outside. Its sealed bearings and freehub ratchet are inside and not drawn.
+  bought
+  param width: length = 100 mm in 100..148 mm "Hub width"
+  param bore: length = 12 mm in 12..15 mm "Through axle"
+  param bsd: length = 622 mm "Bead seat diameter"
+  designation "Complete wheel tested to ISO 4210-7: {bsd:mm} mm rim, {spokes} spokes, {width:mm} mm hub for a {bore:mm} mm axle, sealed bearings, centre lock rotor mount"
   param rear: count = 0 in 0..1 "0 front, 1 rear"
   param boost: length = 0 in 0..6 mm "Extra width"
   param rotor_y: length = 39.5 mm "Rotor from the middle"

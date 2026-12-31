@@ -1,5 +1,5 @@
 partdown 3
-part "Crank arm" {
+part "Right crank arm" {
   material "7075-T6"
   color "#c3c7cc"
   made by forge then machine then coat
@@ -11,14 +11,19 @@ part "Crank arm" {
   // A tapered beam, deep at the spindle where the bending is greatest.
   sketch arm_plan on xy(inner) {
     beam = slot(from: [0, 0], to: [crank_l, 0], width: 60 mm, end_width: 38 mm)
-    boss = circle(d: 60 mm)
+    boss = circle(d: 66 mm)
     outline = round(beam + boss, 12 mm)
   }
+  // why: the arm is solid, so its strength rests on no glue or cover.
   arm = extrude(arm_plan, t)
   outer_edge = fillet(edges(arm.top, arm.sides), 4 mm)
-  // A closed cavity keeps the arm stiff in twist. A bonded cover plate shuts it from behind.
-  sketch pocket_plan on xy(outer - 3.4 mm) { pocket = slot(from: [50 mm, 0], to: [crank_l - 32 mm, 0], width: 24 mm, end_width: 13 mm) }
-  cavity = cut(pocket_plan, depth: t - 6.8 mm)
+  // A splined collar reaches into the chainring and turns it.
+  sketch collar_plan on xy(inner) { collar = circle(d: 39 mm) + spin(rect(4.4 mm, 7 mm, center: [19.5 mm, 0], corner: 0.7 mm), count: 9) }
+  drive_collar = extrude(collar_plan, 8 mm, down: true)
+  sketch collar_bore_plan on xy(inner) { bore = circle(d: 30.5 mm) }
+  collar_bore = cut(collar_bore_plan, depth: 9 mm)
+  // Five M4 threads clamp the chainring against the arm. The splined collar turns it, so the screws only hold it on.
+  ring_threads = hole(arm.bottom, at: [[-4.602 mm, 26.097 mm], [-20.3 mm, 17.034 mm], [-26.5 mm, 0.0 mm], [-20.3 mm, -17.034 mm], [-4.602 mm, -26.097 mm]], thread: "M4", depth: 11 mm)
   // A raised boss makes the splines 17.5 mm long, so the crank can't rock on the spindle.
   sketch boss_plan on xy(outer) { raised = circle(d: 52 mm) }
   raised_boss = extrude(boss_plan, 5 mm)
@@ -27,8 +32,6 @@ part "Crank arm" {
   // Twenty teeth fill the spindle's grooves. The 3 mm end wall is held between the bolt and the spindle's end.
   sketch seat_plan on xy(inner) { seat = circle(d: 30.04 mm) - spin(rect(3 mm, 2.32 mm, center: [15.7 mm, 0]), count: 20) }
   spindle_seat = cut(seat_plan, depth: t + 2 mm, from: -2 mm - t)
-  // Five M4 threads take the chainring. They sit on the far side from the arm, where the metal carries least.
-  ring_threads = hole(arm.bottom, at: [[-4.168 mm, 23.635 mm], [-18.385 mm, 15.427 mm], [-24.0 mm, 0.0 mm], [-18.385 mm, -15.427 mm], [-4.168 mm, -23.635 mm]], thread: "M4", depth: 11 mm)
   pedal_thread = hole(arm.top, at: [crank_l, 0], thread: "9/16-20")
   frame axis_in = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame bolt_seat = place(origin: [0, 0, outer + 5 mm], z: [0, 0, 1], x: [1, 0, 0])

@@ -103,6 +103,11 @@ part "Mountain frame" {
   let chain_path = [[bb_x - 8 mm, -13 mm, bb_z], [bb_x - 42 mm, -30 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, -44 mm, cz], [cx * 0.62, -54.5 mm, bb_z + (wheel_r - bb_z) * 0.42 - [5 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size]], [28 mm, -77.5 mm, wheel_r - 13 mm]]
   chain_stay = tube(along: spline(chain_path), d: 19 mm)
 
+  // why: the left chainstay is thicker, because the rear brake pushes down on it.
+  // It keeps 3 mm or more from the left crank and from the tyre.
+  let left_chain = [[bb_x - 8 mm, 13 mm, bb_z], [bb_x - 42 mm, 33.5 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, 46.5 mm, cz], [cx * 0.62, 51.5 mm, bb_z + (wheel_r - bb_z) * 0.42 - [5 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size]], [118 mm, [67 mm, 67.6 mm, 67 mm, 66 mm, 67.6 mm, 67 mm, 67 mm, 67 mm][size], wheel_r - 13 mm + (bb_z + (wheel_r - bb_z) * 0.42 - [5 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size] - wheel_r + 13 mm) * (90 mm / (cx * 0.62 - 28 mm))], [28 mm, 77.5 mm, wheel_r - 13 mm]]
+  left_chain_stay = tube(along: spline(left_chain), d: [28 mm, 28 mm, 28 mm, 28 mm, 28 mm, 28 mm, 28 mm, 29 mm][size])
+
   // A machined yoke ties the chainstays together behind the shell.
   sketch yoke_plan on xz { outline = rect(56 mm, 27 mm, center: [bb_x - 20 mm, bb_z + 1 mm], corner: 8 mm) }
   yoke = extrude(yoke_plan, 72 mm, both: true)
@@ -110,6 +115,7 @@ part "Mountain frame" {
   post_weld = fillet(edges(bb_shell.sides, seat_tube.sides, concave) + edges(down_tube.sides, seat_tube.sides, concave), 6 mm + [0, 0, 0, 0, 1 mm, 1 mm, 1 mm, 3 mm][size])
   // Weld beads where the chainstays leave the yoke.
   yoke_weld = fillet(edges(yoke.sides, chain_stay.sides, concave), 8 mm)
+  left_yoke_weld = fillet(edges(yoke.sides, left_chain_stay.sides, concave), 8 mm)
 
   // Seatstays bend out round the tyre and flex a little. In the three smallest frames they run in line with the axle.
   let s_l = seat_l - [93 mm, 93 mm, 87 mm, 93 mm, 93 mm, 93 mm, 93 mm, 93 mm][size]
@@ -131,7 +137,7 @@ part "Mountain frame" {
     outline = eye + chain_arm + seat_arm + gusset
   }
   dropout = extrude(drop_plan, 7 mm)
-  left_side = mirror(chain_stay + yoke_weld + dropout, across: xz)
+  left_side = mirror(dropout, across: xz)
 
   // A solid wishbone joins the seatstays where they leave the seat tube.
   let g_t = 0.08
@@ -165,7 +171,7 @@ part "Mountain frame" {
   chain_bore = cut(along: spline(chain_path), d: 12.6 mm - 1.6 * extra)
   seat_bore_stay = cut(along: spline(seat_path), d: 17.0 mm - 1.6 * extra)
   left_seat_bore = cut(along: spline(left_path), d: 17.0 mm - 1.6 * extra)
-  left_bores = mirror(chain_bore, across: xz)
+  left_chain_bore = cut(along: spline(left_chain), d: 13.5 mm - 1.6 * extra)
 
   // Room for the chain on the smallest cog, inside the drive-side dropout.
   sketch chain_room_plan on xz(64.5 mm) { room = circle(d: 54 mm, center: [0, wheel_r]) }
@@ -179,16 +185,27 @@ part "Mountain frame" {
   // Trim any tube that hangs below the head tube, clear of the fork crown.
   sketch trim_plan on head_low { block = rect(64 mm, 120 mm) }
   crown_trim = cut(trim_plan, depth: 40 mm)
+  // why: a machined plate ties the brake mount to both stays. Without it the chainstay bends alone under braking and fails.
+  let p_ux = [24 mm, 24 mm, 24 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm][size] + (sx + (12 mm - sx) * 0.55 - [24 mm, 24 mm, 24 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm][size]) * 0.5
+  let p_uz = wheel_r + [20 mm, 20 mm, 20 mm, 23 mm, 23 mm, 23 mm, 23 mm, 23 mm][size] + (sz + (wheel_r + 20 mm - sz) * 0.55 - wheel_r - [20 mm, 20 mm, 20 mm, 23 mm, 23 mm, 23 mm, 23 mm, 23 mm][size]) * 0.5
+  let p_lx = 28 mm + (cx * 0.62 - 28 mm) * 0.5
+  let p_lz = wheel_r - 13 mm + (bb_z + (wheel_r - bb_z) * 0.42 - [5 mm, 3 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size] - wheel_r + 13 mm) * 0.5
+  sketch plate_plan on xz(-74 mm) { plate = polygon([[[24 mm, 24 mm, 24 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm][size], wheel_r + [20 mm, 20 mm, 20 mm, 23 mm, 23 mm, 23 mm, 23 mm, 23 mm][size]], [p_ux, p_uz], [p_ux * 0.5 + p_lx * 0.5 - 10 mm, wheel_r + 14 mm], [p_lx, p_lz], [10 mm, wheel_r - 18 mm]], corner: [0, 4 mm, 22 mm, 4 mm, 0]) }
+  brake_plate = extrude(plate_plan, 5 mm, from: -6 mm)
+  // A wider eye round the left end of the axle, which the rotor pushes up.
+  sketch left_eye_plan on xz(-74 mm) { eye = circle(d: [66 mm, 70 mm, 62 mm, 52 mm, 52 mm, 52 mm, 50 mm, 46 mm][size], center: [2 mm, wheel_r + [2 mm, 2 mm, 2 mm, 2 mm, 2 mm, 2 mm, 1 mm, -1 mm][size]]) }
+  left_eye = extrude(left_eye_plan, [9.5 mm, 9.5 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm][size], down: true)
   // The left dropout, the end of its chainstay and the flat brake mount are one machined piece.
   // The hole pattern is the usual flat mount for a 160 mm rotor: bolts 45 and 79 mm along the mount, its face 21 mm above the axle.
   let mount_a = 20 deg
-  let mount_t = 20 mm
+  // why: the block is deep enough that its bolt heads sit below the chainstay. Shallower, they cut the stay and it failed under braking.
+  let mount_t = 37 mm
   let mount_y = 67.45 mm
   let on_mount = formula(s, n, is: [s * cos(mount_a) + n * sin(mount_a), wheel_r - s * sin(mount_a) + n * cos(mount_a)])
-  sketch mount_plan on xz(-60.85 mm) { pad = polygon([on_mount(35 mm, 21 mm), on_mount(89 mm, 21 mm), on_mount(91 mm, 21 mm - mount_t), on_mount(33 mm, 21 mm - mount_t)], corner: 2 mm) }
-  brake_mount = extrude(mount_plan, 13.9 mm, down: true)
+  sketch mount_plan on xz(-58.6 mm) { pad = polygon([on_mount([31 mm, 31 mm, 35 mm, 35 mm, 35 mm, 35 mm, 35 mm, 35 mm][size], 21 mm), on_mount(88 mm, 21 mm), on_mount(108 mm, 24 mm), on_mount(145 mm, 27 mm), on_mount(140 mm, 18 mm), on_mount(96 mm, 21 mm - mount_t), on_mount(33 mm, 21 mm - mount_t)], corner: 2 mm) }
+  brake_mount = extrude(mount_plan, 20 mm, down: true)
   // Clears the stay above the mount's face, so the caliper sits flat in the smallest frames.
-  sketch caliper_room_plan on xz(-42 mm) { room = polygon([on_mount(36 mm, 21 mm), on_mount(91 mm, 21 mm), on_mount(135 mm, 34 mm), on_mount(36 mm, 34 mm)], corner: [0, 12 mm, 0, 0]) }
+  sketch caliper_room_plan on xz(-42 mm) { room = polygon([on_mount([29 mm, 29 mm, 33 mm, 33 mm, 33 mm, 33 mm, 33 mm, 33 mm][size], 21 mm), on_mount(91 mm, 21 mm), on_mount(133 mm, 46 mm), on_mount(118 mm, 46 mm), on_mount(108 mm, 34 mm), on_mount(33 mm, 34 mm)], corner: [5 mm, 12 mm, 0, 0, 0, 0]) }
   caliper_room = cut(caliper_room_plan, depth: 33 mm)
   frame mount_face = place(origin: [21 mm * sin(mount_a), 0, wheel_r + 21 mm * cos(mount_a)], z: [sin(mount_a), 0, cos(mount_a)], x: [cos(mount_a), 0, -sin(mount_a)])
   sketch mount_hole_plan on mount_face { holes = circle(d: 5.3 mm, center: [45 mm, mount_y]) + circle(d: 5.3 mm, center: [79 mm, mount_y]) }
@@ -217,13 +234,18 @@ part "Mountain frame" {
   frame post_mouth = place(origin: [bb_x - cs * seat_l, 0, bb_z + ss * seat_l], z: [-cs, 0, ss], x: [ss, 0, cs])
   sketch post_plan on post_mouth { bore = circle(d: 30.9 mm) }
   post_bore = cut(post_plan, depth: seat_l - 24 mm)
-  sketch bb_bore_plan on xz { bore = circle(d: 46 mm, center: [bb_x, bb_z]) }
+  sketch bb_bore_plan on xz { bore = circle(d: 45.8 mm, center: [bb_x, bb_z]) }
   bb_bore = cut(bb_bore_plan)
+  // why: the drive side's thread is left-hand, so pedalling never unscrews that cup. The other side's is right-hand.
+  frame bb_end_drive = place(origin: [bb_x, -36.5 mm, bb_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame bb_end_left = place(origin: [bb_x, 36.5 mm, bb_z], z: [0, 1, 0], x: [1, 0, 0])
+  bb_thread_drive = hole(bb_end_drive, at: [0, 0], thread: "M47x1 LH", depth: 15 mm)
+  bb_thread_left = hole(bb_end_left, at: [0, 0], thread: "M47x1", depth: 15 mm)
   // The axle slides through the left dropout and screws into the right one, 10 mm deep.
   // The outside is machined flat after welding, so the hanger seats squarely.
   // Its rim slopes at 45 degrees, so no sharp step is left where the stays meet it.
   frame hanger_side = place(origin: [0, 0, wheel_r], z: [1, 0, 0], x: [0, 1, 0])
-  sketch hanger_face_plan on hanger_side { half = polygon([[-81 mm, 0], [-81 mm, 18.8 mm], [-101 mm, 38.8 mm], [-101 mm, 0]]) }
+  sketch hanger_face_plan on hanger_side { half = polygon([[-81 mm, 0], [-81 mm, 18.8 mm], [-81.6 mm, 21 mm], [-83.2 mm, 23.6 mm], [-101 mm, 41.4 mm], [-101 mm, 0]]) }
   hanger_face = cut(hanger_face_plan, axis: x)
   sketch thread_boss_plan on xz(81 mm) { boss = circle(d: 20 mm, center: [0, wheel_r]) }
   thread_boss = extrude(thread_boss_plan, 3 mm)

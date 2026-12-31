@@ -2,8 +2,8 @@ partdown 3
 part "Freehub body" {
   material "7075-T6"
   color "#5f6368"
-  made by machine then coat
-  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  bought
+  designation "Part of the complete bought wheel: freehub body with its ratchet and bearings, {big:mm} mm outside, M{lock:mm}x1 lockring thread"
   param inner: length = 26 mm "Inboard end from the wheel's middle"
   param outer: length = 63 mm "Outboard end"
   param big: length = 34 mm in 24..35 mm "Outside diameter"

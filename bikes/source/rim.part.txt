@@ -2,7 +2,8 @@ partdown 3
 part "Rim" {
   material "6061-T6"
   color "#6a6e74"
-  made by bend then weld then machine as "Extruded, rolled and welded"
+  bought
+  designation "Part of the complete bought wheel: hookless tubeless rim, {bsd:mm} mm, {deep:mm} mm deep, for {max_bar} bar at most"
   param bsd: length = 622 mm in 559..622 mm "Bead seat diameter"
   param wide: length = 28 mm in 22..38 mm "Outside width"
   param deep: length = 32 mm in 18..45 mm "Depth"

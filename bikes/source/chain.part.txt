@@ -40,10 +40,11 @@ part "Chain" {
   let p_ring_low = [ring_x + ra * cos(a4), ring_z + ra * sin(a4)]
   // rough: the links are drawn as two running bands, without the single plates and rollers.
   let run = formula(wide, is: stroke(p_ring_top, line(p_cog_top), arc(p_cog_low, center: [0, 0], way: ccw), line(p_g_in), arc(p_g_out, center: [g_x, g_z], way: cw), line(p_t_in), arc(p_t_out, center: [t_x, t_z], way: ccw), line(p_ring_low), arc(p_ring_top, center: [ring_x, ring_z], way: ccw), width: wide))
-  sketch right_plan on xz(1.25 mm) { band = run(8 mm) }
-  right_plates = extrude(right_plan, 1.35 mm)
-  sketch left_plan on xz(-1.25 mm) { band = run(8 mm) }
-  left_plates = extrude(left_plan, 1.35 mm, down: true)
+  // The gap between the bands is that of the outer links, which take the chainring's wide teeth.
+  sketch right_plan on xz(1.75 mm) { band = run(8 mm) }
+  right_plates = extrude(right_plan, 0.85 mm)
+  sketch left_plan on xz(-1.75 mm) { band = run(8 mm) }
+  left_plates = extrude(left_plan, 0.85 mm, down: true)
   // Pins join the plates along the two straight runs.
   sketch pin_plan on xz { pins = repeat(circle(d: 4 mm), at: row(from: [p_ring_top[0] + (p_cog_top[0] - p_ring_top[0]) * 0.12, p_ring_top[1] + (p_cog_top[1] - p_ring_top[1]) * 0.12], to: [p_ring_top[0] + (p_cog_top[0] - p_ring_top[0]) * 0.88, p_ring_top[1] + (p_cog_top[1] - p_ring_top[1]) * 0.88], count: 26)) + repeat(circle(d: 4 mm), at: row(from: [p_t_out[0] + (p_ring_low[0] - p_t_out[0]) * 0.12, p_t_out[1] + (p_ring_low[1] - p_t_out[1]) * 0.12], to: [p_t_out[0] + (p_ring_low[0] - p_t_out[0]) * 0.88, p_t_out[1] + (p_ring_low[1] - p_t_out[1]) * 0.88], count: 26)) }
   pins = extrude(pin_plan, 4 mm, both: true)

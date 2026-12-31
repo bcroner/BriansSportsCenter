@@ -1,0 +1,24 @@
+partdown 3
+part "Brake rotor" {
+  material "304 stainless"
+  color "#a4a8ad"
+  // why: the rotor is bought from the brake's maker, since the arms of a home-made one were too weak.
+  // rough: only its diameter, thickness and hub splines matter here. The maker's vents and arms will differ.
+  bought
+  param d: length = 160 mm in 140..203 mm "Rotor diameter"
+  designation "Centre lock disc rotor, {d:mm} mm, 1.8 mm thick, the brake maker's own for its caliper and pads, tested with the brake to ISO 4210-4"
+  mass 130 g * (d / 160 mm)
+  sketch plan on xz {
+    band = circle(d: d) - circle(d: d - 29 mm)
+    arms = spin(slot(from: [20 mm, 0], to: [d / 2 - 12 mm, 9 mm], width: 12 mm, end_width: 9 mm), count: 6)
+    core = circle(d: 48 mm)
+    vents = spin(slot(from: [d / 2 - 11 mm, -2.5 mm], to: [d / 2 - 4 mm, 2.5 mm], width: 3 mm), count: 36)
+    grooves = spin(rect(3.2 mm, 2.7 mm, center: [17.2 mm, 0]), count: 20)
+    outline = band + arms + core - circle(d: 34.2 mm) - grooves - vents
+  }
+  disc = extrude(plan, 1.8 mm, both: true)
+  // Splines fit the hub, and a lockring holds the rotor against the hub's shoulder.
+  sketch lock_plan on xz { ring_shape = circle(d: 44 mm) - circle(d: 34.2 mm) - spin(rect(3.2 mm, 2.7 mm, center: [17.2 mm, 0]), count: 20) }
+  lock_ring = extrude(lock_plan, 6 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

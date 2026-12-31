@@ -1,0 +1,94 @@
+{
+ "title": "Road chainring splines",
+ "format": "5.163",
+ "target": 1.3,
+ "body": "road.arm_right",
+ "inputs": [
+  "main.road_size",
+  "road.crank_trim"
+ ],
+ "partMaterial": "7075-T6",
+ "madeFor": {
+  "loads": "source=d1o07myq2166136261@3;axis=z;parts=067zc,12,0 0hpwb,3,0 16zj5,3,0 1iw72,1,0 1jptn,3,0 1uwez,1,0 2r37i,6,0 361l2,1,0 3dxql,2,0 3f666,4,0 3gi4r,1,0 423jg,2,0 4aw2i,6,0 5gku2,1,0 60sha,152,0 7gss1,1,0 8t3c3,6,0 9a93x,3,0 9lcl2,1,0 b1xhy,3,0 b5uka,6,0 bpbau,1,0 d6t3q,3,0 dsd06,3,0 e9ca9,3,0 fdsb2,1,0 fqqeb,4,0 fwmus,1,1 gzcab,3,0 h9nxd,6,0 i4hi7,3,1 iy060,3,0 k59wv,4,0 kusvu,3,0 kyv5u,6,0 l25lj,1,0 lqlmr,3,0 m7z8h,3,0 mfyzd,6,1 ml5xm,3,1 n8vkc,2,0 nz1w9,3,0 oeee9,6,0 qftl8,3,0 qpg64,2,0 sg6q7,3,1 skaq5,66,5 uojy0,3,0 ve4w3,9,0 vz3gq,6,0 wbqkj,1,0 wiyr7,6,0 x1gv9,3,0 xid74,2,0 xp1eo,3,0 ylte7,1,0 yn7b3,6,0 yw14c,6,0 zcuzh,1,0 zywng,6,0;fwmus:contact=-33,186.5,-33,186.5 -33,33,-33,33 51,79.5,51,79.5;i4hi7:contact=-33,186.5,-33,91.1 -33,33,-33,33 51,79.5,51,58.9;mfyzd:contact=-33,186.5,-17,17 -33,33,-17,17 51,79.5,62.5,79.5;ml5xm:contact=-33,186.5,135.8,186.5 -33,33,-17.7,17.7 51,79.5,62.5,79.5;sg6q7:contact=-33,186.5,-15,15 -33,33,-15,15 51,79.5,51,76.5;skaq5:contact=-33,186.5,-29.9,-23.7,-23.7,-8,-8,-23.1,-16.9,-16.9,-1.2,-1.2 -33,33,-29.5,-20.4,-3.4,13.6,22.7,-22.7,-13.6,3.4,20.4,29.5 51,79.5,51,51,51,51,51,69,69,69,69,69;fwmus:material=6061-T6;sg6q7:material=Ti-6Al-4V;mfyzd:material=7075-T6;main.road_size @ main.road_size:1:3 @ main.road_size=3;road.crank_trim @ road.crank_trim:mm1:0 @ road.crank_trim=0;fwmus:layout=517000,0,102.6,243.5,-1.2,219.5,66,28.5;wbqkj:layout=77000,0,555.8,151.6,0,219.5,66,28.5;yn7b3:layout=24000,873.3,147.7,37.4,-911.9,219.5,66,28.5;4aw2i:layout=14400,872.8,147.7,37.4,-900,219.5,66,28.5;kyv5u:layout=2400000,872.8,147.9,37.4,-900,219.5,66,28.5;vz3gq:layout=3030000,872.8,147.7,37.4,-900,219.5,66,28.5;60sha:layout=4310000,892.5,150.4,37.2,-948.7,219.5,66,28.5;16zj5:layout=3960,599.5,-351.9,219.2,-855.8,219.5,66,28.5;1uwez:layout=16300,0,-356.6,206.4,45.3,219.5,66,28.5;7gss1:layout=20700,0,-356.6,206.4,23.6,219.5,66,28.5;b5uka:layout=160000,874.1,147.8,37.4,-947.2,219.5,66,28.5;yw14c:layout=17300,824.1,156.9,60.7,-950.5,219.5,66,28.5;e9ca9:layout=6460,599.5,-355.6,209.7,-816,219.5,66,28.5;nz1w9:layout=13500,598.2,-375.8,165.2,-817.9,219.5,66,28.5;xp1eo:layout=14700,597.4,-399.5,107.7,-849.8,219.5,66,28.5;wiyr7:layout=20300,610,-401.2,107,-849.8,219.5,66,28.5;9a93x:layout=382000,598,-166.2,70.3,-849.8,219.5,66,28.5;sg6q7:layout=14400,603.1,19.6,11,-900,219.5,66,28.5;oeee9:layout=17300,610.6,19.6,11,-900,219.5,66,28.5;i4hi7:layout=81500,599.6,19.6,11,-844.9,219.5,66,28.5;b1xhy:layout=39100,607,-59.1,11,-972.9,219.5,66,28.5;ml5xm:layout=22300,593.9,187.9,11,-786.5,219.5,66,28.5;iy060:layout=22300,615.9,-148.7,11,-1013.5,219.5,66,28.5;zywng:layout=16800,872.8,147.7,37.4,-902,219.5,66,28.5;qftl8:layout=8420,609,598,416.3,-900,219.5,66,28.5;uojy0:layout=4100,608.9,598,433.8,-900,219.5,66,28.5;8t3c3:layout=25800,613.2,654.4,471,-900,219.5,66,28.5;skaq5:layout=18300,817.1,209.5,290.6,-889.7,219.5,66,28.5;d6t3q:layout=3890,608.5,598,486.3,-900,219.5,66,28.5;dsd06:layout=58000,602.4,56.6,505.2,-900,219.5,66,28.5;lqlmr:layout=7520,603.6,75.2,675.8,-900,219.5,66,28.5;h9nxd:layout=9070,609.2,72.1,667.1,-900,219.5,66,28.5;gzcab:layout=585,603.6,70.5,662.9,-935,219.5,66,28.5;x1gv9:layout=109000,603.6,95.5,690.5,-900,219.5,66,28.5;0hpwb:layout=6570,601.5,46.4,424.9,-900,219.5,66,28.5;3dxql:layout=139000,450.2,668.2,380.6,-450,219.5,66,28.5;3f666:layout=81500,450.2,669,378.2,-450,219.5,66,28.5;k59wv:layout=39500,450.2,751.9,382.6,-450,219.5,66,28.5;ve4w3:layout=13000,843,-18.8,98,-912.5,219.5,66,28.5;m7z8h:layout=957,599.5,-369,195.7,-810.5,219.5,66,28.5;mfyzd:layout=6930,624.7,19.6,11,-900,219.5,66,28.5;067zc:layout=24000,752.7,308.6,180.5,-900,219.5,66,28.5;1jptn:layout=6350,612.1,597.3,285.2,-900,219.5,66,28.5;2r37i:layout=2720,684.3,623.1,411.9,-900,219.5,66,28.5;kusvu:layout=1780,608.8,598,448.3,-900,219.5,66,28.5;qpg64:layout=2160,450.6,569.5,-71.2,-501.7,219.5,66,28.5;fqqeb:layout=441,450.9,566.4,-76.7,-501.7,219.5,66,28.5;#=u855aq",
+  "touches": "0=1;0:fwmus=1;0:sg6q7=1;0:mfyzd=0.86;1=1;1:fwmus=1;1:i4hi7=1",
+  "strength": "formed=forge;settings=1o5yncp;layers=",
+  "answer": "source=d1o07myq2166136261@3;axis=z;solid=2729223833;strength=2969316076;up=[0.342,0.94,0];asked=1110513116;seconds=26"
+ },
+ "partBox": [
+  [-33,-32.95,51],
+  [186.5,32.95,79.5]
+ ],
+ "partUp": [0.342,0.94,0],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "100,000 hard pedal strokes",
+   "strength": 0.45
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Spindle's splines",
+   "faces": [
+    "spindle_seat flat [0,1,0] from [14.2,1.16,59] to [14.98,1.16,76.5] 0t7z-xghk-100-fykq-xxry-@39ax",
+    "spindle_seat flat [0,-1,0] from [14.2,-1.16,59] to [14.98,-1.16,76.5] 0t7z-e7qj-100-r0ub-udkp-@rkrz",
+    "spindle_seat flat [-0.31,0.95,0] from [13.15,5.49,59] to [13.88,5.73,76.5] 0t7z-s09d-105-ltbn-ouy2-@slbo",
+    "spindle_seat flat [0.31,-0.95,0] from [13.86,3.28,59] to [14.6,3.52,76.5] 0t7z-xghk-105-gpmz-oges-@u3du",
+    "spindle_seat flat [-0.59,0.81,0] from [10.81,9.29,59] to [11.43,9.74,76.5] 0t7z-s09d-124-389n-44z1-@s70n",
+    "spindle_seat flat [0.59,-0.81,0] from [12.17,7.41,59] to [12.8,7.86,76.5] 0t7z-xghk-124-kopt-6qdn-@tp2t",
+    "spindle_seat flat [-0.81,0.59,0] from [7.41,12.17,59] to [7.86,12.8,76.5] 0t7z-eww0-124-vzdj-77uv-@tdxq",
+    "spindle_seat flat [0.81,-0.59,0] from [9.29,10.81,59] to [9.74,11.43,76.5] 0t7z-s09d-124-aavf-1v35-@wh80",
+    "spindle_seat flat [-0.95,0.31,0] from [3.28,13.86,59] to [3.52,14.6,76.5] 0t7z-eww0-105-pyov-75jk-@szmp",
+    "spindle_seat flat [0.95,-0.31,0] from [5.49,13.15,59] to [5.73,13.88,76.5] 0t7z-s09d-105-jyjf-0u2a-@w2wz",
+    "spindle_seat flat [-1,0,0] from [-1.16,14.2,59] to [-1.16,14.98,76.5] 0t7z-b6gb-100-kfcr-2r3h-@u6js",
+    "spindle_seat flat [1,0,0] from [1.16,14.2,59] to [1.16,14.98,76.5] 0t7z-eww0-100-8h9u-jyxy-@voly",
+    "spindle_seat flat [-0.95,-0.31,0] from [-5.73,13.15,59] to [-5.49,13.88,76.5] 0t7z-b6gb-105-s056-h055-@ts8r",
+    "spindle_seat flat [0.95,0.31,0] from [-3.52,13.86,59] to [-3.28,14.6,76.5] 0t7z-eww0-105-u9mc-a651-@vaax",
+    "spindle_seat flat [-0.81,-0.59,0] from [-9.74,10.81,59] to [-9.29,11.43,76.5] 0t7z-b6gb-124-7mb4-tano-@uz5u",
+    "spindle_seat flat [0.81,0.59,0] from [-7.86,12.17,59] to [-7.41,12.8,76.5] 0t7z-eww0-124-2ota-ycxy-@rpjo",
+    "spindle_seat flat [-0.59,-0.81,0] from [-12.8,7.41,59] to [-12.17,7.86,76.5] 0t7z-nq4e-124-q7gu-ahru-@ukut",
+    "spindle_seat flat [0.59,0.81,0] from [-11.43,9.29,59] to [-10.81,9.74,76.5] 0t7z-b6gb-124-xy02-qm7c-@rb8n",
+    "spindle_seat flat [-0.31,-0.95,0] from [-14.6,3.28,59] to [-13.86,3.52,76.5] 0t7z-nq4e-105-4axi-q2qp-@4ppj",
+    "spindle_seat flat [0.31,0.95,0] from [-13.88,5.49,59] to [-13.15,5.73,76.5] 0t7z-b6gb-105-1c34-jpx5-@esdp",
+    "spindle_seat flat [0,-1,0] from [-14.98,-1.16,59] to [-14.2,-1.16,76.5] 0t7z-kx01-100-r0ub-70se-@540k",
+    "spindle_seat flat [0,1,0] from [-14.98,1.16,59] to [-14.2,1.16,76.5] 0t7z-nq4e-100-fykq-2fyj-@f6oq",
+    "spindle_seat flat [0.31,-0.95,0] from [-13.88,-5.73,59] to [-13.15,-5.49,76.5] 0t7z-kx01-105-gpmz-cye0-@3x3h",
+    "spindle_seat flat [-0.31,0.95,0] from [-14.6,-3.52,59] to [-13.86,-3.28,76.5] 0t7z-nq4e-105-ltbn-eypm-@fkzr",
+    "spindle_seat flat [0.59,-0.81,0] from [-11.43,-9.74,59] to [-10.81,-9.29,76.5] 0t7z-kx01-124-kopt-jf97-@4bei",
+    "spindle_seat flat [-0.59,0.81,0] from [-12.8,-7.86,59] to [-12.17,-7.41,76.5] 0t7z-nq4e-124-389n-tz9n-@fzas",
+    "spindle_seat flat [0.81,-0.59,0] from [-7.86,-12.8,59] to [-7.41,-12.17,76.5] 0t7z-rmna-124-aavf-ehyv-@6axn",
+    "spindle_seat flat [-0.81,0.59,0] from [-9.74,-11.43,59] to [-9.29,-10.81,76.5] 0t7z-kx01-124-vzdj-h143-@gdlt",
+    "spindle_seat flat [0.95,-0.31,0] from [-3.52,-14.6,59] to [-3.28,-13.86,76.5] 0t7z-rmna-105-jyjf-8fl0-@6p8o",
+    "spindle_seat flat [-0.95,0.31,0] from [-5.73,-13.88,59] to [-5.49,-13.15,76.5] 0t7z-kx01-105-pyov-08z8-@grwu",
+    "spindle_seat flat [1,0,0] from [1.16,-14.98,59] to [1.16,-14.2,76.5] 0t7z-rmna-100-8h9u-rzn9-@5ibl",
+    "spindle_seat flat [-1,0,0] from [-1.16,-14.98,59] to [-1.16,-14.2,76.5] 0t7z-kx01-100-kfcr-71zc-@h67v",
+    "spindle_seat flat [0.95,0.31,0] from [5.49,-13.88,59] to [5.73,-13.15,76.5] 0t7z-e7qj-105-u9mc-r6s5-@5wmm",
+    "spindle_seat flat [-0.95,-0.31,0] from [3.28,-14.6,59] to [3.52,-13.86,76.5] 0t7z-rmna-105-s056-wqp7-@hkiw",
+    "spindle_seat flat [0.81,0.59,0] from [9.29,-11.43,59] to [9.74,-10.81,76.5] 0t7z-e7qj-124-2ota-cu9s-@7w5r",
+    "spindle_seat flat [-0.81,-0.59,0] from [7.41,-12.8,59] to [7.86,-12.17,76.5] 0t7z-rmna-124-7mb4-yz2o-@hytx",
+    "spindle_seat flat [0.59,0.81,0] from [12.17,-7.86,59] to [12.8,-7.41,76.5] 0t7z-xghk-124-xy02-7638-@8ags",
+    "spindle_seat flat [-0.59,-0.81,0] from [10.81,-9.74,59] to [11.43,-9.29,76.5] 0t7z-e7qj-124-q7gu-s7g4-@id4y",
+    "spindle_seat flat [0.31,0.95,0] from [13.86,-3.52,59] to [14.6,-3.28,76.5] 0t7z-xghk-105-1c34-p3bp-@lbws",
+    "spindle_seat flat [-0.31,-0.95,0] from [13.15,-5.73,59] to [13.88,-5.49,76.5] 0t7z-e7qj-105-4axi-1s9l-@s9ue"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Chainring held by the chain",
+   "faces": [
+    "drive_collar flat [0,1,0] from [19.18,3.5,51] to [21,3.5,59] 0t7z-s0yb-100-5i56-@ed61",
+    "drive_collar flat [-0.64,0.77,0] from [12.45,15.01,51] to [13.84,16.18,59] 0t7z-s0yb-131-h6u6-@hx7o",
+    "drive_collar flat [-0.98,0.17,0] from [-0.12,19.5,51] to [0.2,21.29,59] 0t7z-ahhc-102-x41f-@hiwn",
+    "drive_collar flat [-0.87,-0.5,0] from [-13.53,14.86,51] to [-12.62,16.44,59] 0t7z-ahhc-115-dbn0-@iptq",
+    "drive_collar flat [-0.34,-0.94,0] from [-20.93,3.27,51] to [-19.22,3.89,59] 0t7z-o4ff-106-dcyx-@ibip",
+    "drive_collar flat [0.34,-0.94,0] from [-18.54,-10.47,51] to [-16.83,-9.85,59] 0t7z-o4ff-106-zotb-@jifs",
+    "drive_collar flat [0.87,-0.5,0] from [-7.47,-19.94,51] to [-6.56,-18.36,59] 0t7z-m3x4-115-fn24-@j44r",
+    "drive_collar flat [0.98,0.17,0] from [6.78,-20.07,51] to [7.09,-18.28,59] 0t7z-m3x4-102-pfy4-@kb1u",
+    "drive_collar flat [0.64,0.77,0] from [16.95,-10.82,51] to [18.34,-9.65,59] 0t7z-s0yb-131-yznt-@jwqt"
+   ],
+   "torque": [0,0,"301500 N·mm"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+item,bikes,limit,why_or_how
+"Heaviest rider, dressed and with a bag",All,85 kg,"Worked out from the test loads: 1200 N repeated on a pedal is 1.4 times this weight, 1200 N on the saddle is 1.4 times, and 1500 N in a sprint is 1.8 times"
+"Heaviest total: bike, rider and load","Road, gravel",100 kg,The 600 N repeated rear brake load is 0.6 times this weight
+"Heaviest total: bike, rider and load",Mountain,105 kg,As above
+"Luggage racks, child seats, trailers, motors",All,Not allowed,None was tested
+"Jumps, drops and stunts",All,Not allowed,"No impact was tested, on any bike"
+Status of these limits,All,Provisional,"They rest on computer estimates only. A test lab must prove them on built bikes before anyone rides. If a bought part has a lower limit, that one counts"
+Highest tyre pressure,"Road, 28 mm",5.0 bar (73 psi),"Hookless rims. Use the lowest of this figure, the tyre's and the rim's"
+Highest tyre pressure,"Gravel, 42 to 47 mm",3.5 bar (51 psi),As above
+Highest tyre pressure,"Mountain, 60 mm",2.2 bar (32 psi),As above
+Tyre type,All,Hookless-rated tubeless tyres only,"Look for TSS, hookless or TC-compatible on the tyre, and check it on the wheel maker's list. An ordinary clincher can blow off"
+Tyre width,All,As in the size chart,"Not narrower than the rim maker allows, and not wider than the fork or frame room"
+Seating the tyre,All,Never above the highest pressure,Check that the line on the tyre sits even all round on both sides
+Inner tubes,All,"Only inside a hookless-rated tyre, to get home",At the same pressure limits
+Before each ride,All,Check,"Axles, brakes, headset play, stem, crank bolts, tyre pressure, cracks at the welds and the left chainstay"

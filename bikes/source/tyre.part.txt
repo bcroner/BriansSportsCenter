@@ -7,7 +7,7 @@ part "Tyre" {
   param wide: length = 28 mm in 25..64 mm "Tyre width"
   param knobs: count = 0 in 0..2 "Tread: 0 slick, 1 gravel, 2 mountain"
   param grams: mass = 270 g "Weight"
-  designation "Tubeless tyre {wide:mm}-{bsd:mm}"
+  designation "Tubeless tyre {wide:mm}-{bsd:mm}, marked by its maker for hookless rims"
   mass grams
   let r = bsd / 2
   let c = r + wide / 2

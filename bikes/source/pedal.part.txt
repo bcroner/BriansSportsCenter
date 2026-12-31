@@ -1,10 +1,10 @@
 partdown 3
-part "Pedal" {
+part "Right pedal" {
   material "6061-T6"
   color "#6a6e74"
   bought
   param flat: count = 0 in 0..1 "0 clip-in, 1 flat"
-  designation "Pedal, 9/16 in thread"
+  designation "Right pedal tested to ISO 4210-8, 9/16-20 right-hand thread"
   let long = [62 mm, 100 mm][flat]
   let wide = [54 mm, 98 mm][flat]
   sketch axle_plan on xy(-12 mm) { rod = circle(d: 13 mm) }
