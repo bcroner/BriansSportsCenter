@@ -1,0 +1,14 @@
+partdown 3
+part "Hood fan" {
+  material "PC/ABS, UL 94 V-0" (density: 1190 kg/m3, modulus: 2.4 GPa, yield: 55 MPa)
+  color "#4a5458"
+  bought
+  mass 110 g
+  designation "Fan 80 x 80 x 25 mm, 24 V, 70 m3/h, ball bearings, UL 94 V-0"
+  sketch plan on xz(-922 mm) { frame_ = rect(80 mm, 80 mm, center: [0, 262 mm], corner: 5 mm) - circle(d: 74 mm, center: [0, 262 mm]) - repeat(circle(d: 4.4 mm), at: [[35.75 mm, 297.75 mm], [-35.75 mm, 297.75 mm], [35.75 mm, 226.25 mm], [-35.75 mm, 226.25 mm]])
+    hub = circle(d: 34 mm, center: [0, 262 mm])
+    arms = move(spin(rect(40 mm, 5 mm, center: [22 mm, 0]), count: 4), by: [0, 262 mm]) & circle(d: 76 mm, center: [0, 262 mm]) }
+  body = extrude(plan, 25 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

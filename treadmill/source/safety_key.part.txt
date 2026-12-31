@@ -3,7 +3,7 @@ part "Safety key" {
   material "PA6" (density: 1140 kg/m3)
   color "#d3202a"
   bought
-  designation "Magnetic safety key with 1 m cord and clothing clip. Pulls off at 5 to 15 N. The belt has no power without it"
+  designation "Magnetic safety key with 1 m cord and clothing clip. Pulls off at 5 to 15 N. Two magnetic contacts of opposite type, each on its own monitored channel. No power to belt or lift without it"
   sketch plan on xy { key = rect(44 mm, 30 mm, center: [120 mm, 44 mm], corner: 10 mm) }
   key = extrude(plan, 9 mm)
   soft = fillet(edges(key.top, key.sides), 3 mm)

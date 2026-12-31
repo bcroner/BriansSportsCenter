@@ -1,0 +1,15 @@
+partdown 3
+part "Wheel axle" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#b9bdc1"
+  bought
+  designation "Shoulder bolt 10 x 45 mm with lock nut"
+  sketch plan on yz(362 mm) { pin = circle(d: 10 mm, center: [1046 mm, 40 mm]) }
+  pin = extrude(plan, 49 mm)
+  sketch head_plan on yz(406 mm) { head = circle(d: 16 mm, center: [1046 mm, 40 mm]) }
+  head = extrude(head_plan, 5 mm)
+  sketch nut_plan on yz(361 mm) { nut = move(ngon(6, across: 13 mm), by: [1046 mm, 40 mm]) }
+  nut = extrude(nut_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,18 +1,32 @@
 partdown 3
 part "Rear roller guard" {
-  material "S235 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 235 MPa)
+  material "S355 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 355 MPa)
   color "#ece6d9"
   made by laser then bend then weld then coat
-  or made by injection_mold, material "PA6 GF30" (density: 1360 kg/m3)
-  // why: the lip follows the roller with a 3.3 mm gap, too small for a child's finger.
-  sketch lip_plan on yz(-288 mm) { lip = stroke([[-737 mm, 181.5 mm], [-770 mm, 172 mm], [-788.5 mm, 148 mm], [-788.5 mm, 25 mm]], width: 3 mm) }
-  lip = extrude(lip_plan, 576 mm)
-  sketch wall_plan on xz(787 mm) { wall = rect(67 mm, 176 mm, center: [321.5 mm, 113 mm]) + rect(67 mm, 176 mm, center: [-321.5 mm, 113 mm]) + rect(50 mm, 60 mm, center: [265 mm, 171 mm]) + rect(50 mm, 60 mm, center: [-265 mm, 171 mm]) }
-  walls = extrude(wall_plan, 3 mm)
-  // Cheeks shut the openings beside the lip, below the foot rails.
-  sketch cheek_plan on yz(243 mm) { cheek = polygon([[-789 mm, 201 mm], [-789 mm, 147 mm], [-770 mm, 171 mm], [-738 mm, 180.5 mm], [-738 mm, 201 mm]]) }
+  // why: it rides on the roller's own shaft, so this 3.3 mm gap to the belt stays the same wherever the belt is adjusted.
+  // The origin is the roller's axis.
+  sketch lip_plan on yz(-286.5 mm) { lip = stroke([[-37 mm, 20.5 mm], [-70 mm, 11 mm], [-90 mm, -13 mm], [-90 mm, -136 mm]], width: 3 mm) }
+  lip = extrude(lip_plan, 573 mm)
+  // Ears close the opening beside the lip, below the foot rails.
+  sketch ear_plan on xz(88.5 mm) { ears = rect(43 mm, 60 mm, center: [265 mm, 10 mm]) + rect(43 mm, 60 mm, center: [-265 mm, 10 mm]) }
+  ears = extrude(ear_plan, 3 mm)
+  sketch cheek_plan on yz(243 mm) { cheek = polygon([[-90 mm, 40 mm], [-90 mm, -14 mm], [-70 mm, 10 mm], [-38 mm, 19.5 mm], [-38 mm, 40 mm]]) }
   cheek = extrude(cheek_plan, 3 mm)
   cheek_left = mirror(cheek, across: yz)
+  // Tabs slide on the guide screws. They rest on the carriers, so the lip can never move toward the belt.
+  sketch web_plan on yz(282 mm) { web = polygon([[-90 mm, -10 mm], [-58 mm, -10 mm], [-58 mm, -63 mm], [-90 mm, -63 mm]]) }
+  web = extrude(web_plan, 4 mm)
+  sketch tab_plan on xz(58 mm) { tab = rect(20 mm, 53 mm, center: [274 mm, -36.5 mm]) - circle(d: 6.6 mm, center: [272 mm, -23 mm]) - circle(d: 6.6 mm, center: [272 mm, -51 mm]) }
+  tab = extrude(tab_plan, 4 mm)
+  webs_left = mirror(web + tab, across: yz)
+  // Key holes: the guide screws are reached from behind.
+  sketch key_plan on xz(95 mm) { keys = repeat(circle(d: 7 mm), at: [[272 mm, -23 mm], [272 mm, -51 mm], [-272 mm, -23 mm], [-272 mm, -51 mm]]) }
+  keys = cut(key_plan, depth: 8 mm)
+  // A pad on each side holds a switch pressed.
+  sketch pad_plan on xz(85 mm) { pads = rect(20 mm, 20 mm, center: [251 mm, -84 mm]) + rect(20 mm, 20 mm, center: [-251 mm, -84 mm]) }
+  pads = extrude(pad_plan, 4 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

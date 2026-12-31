@@ -3,20 +3,29 @@ Fixed base,,1,make,S235 steel,
 Moving deck frame,,1,make,S355 steel,
 Foot rail and skirt,,2,make,6061-T6,
 Front skirt,,1,make,5754-H22,
-Motor hood,,1,make,ABS,
-Rear roller guard,,1,make,S235 steel,
+Motor hood,,1,make,"PC/ABS, UL 94 V-0",
 Deck board,,1,make,Phenolic-faced birch plywood,
 Walking belt,,1,buy,PVC on polyester,"Treadmill belt, 500 mm wide, 2.5 mm thick, 3028 mm around, antistatic, seam bevelled"
-Drive belt,,1,buy,EPDM rubber,"Poly-V belt PJ 384, 8 ribs"
-Drive motor,,1,buy,1018 steel,"Certified treadmill motor, 1.5 kW continuous, thermal cut-out, brake to stop within 2 s"
-Drive and mains unit,,1,buy,ABS,"Certified, earthed, fused treadmill drive in a closed case: residual-current device, two force-guided contactors in the motor circuit, no restart after power loss"
+Drive belt,,1,buy,"Polychloroprene, glass cords","Toothed belt 5M 380, 76 teeth, 25 mm wide, GT3 or equal. Maker must confirm 1.2 kW at 1560 rpm with a service factor of 1.5"
+Drive motor,,1,buy,1018 steel,"Certified treadmill motor, 1.5 kW continuous at 1560 rpm, 83% efficient or better, thermal cut-out, brake to stop within 2 s, foot-mounted"
+Drive and mains unit,,1,buy,"PC/ABS, UL 94 V-0","Certified 120 V 60 Hz treadmill drive in a closed, earthed V-0 case. Power factor 0.98 or better, input held to 14 A, belt power 1.2 kW at most, two 20 A fuses, leakage under 3.5 mA, two force-guided contactors in the motor circuit, no restart after power loss"
+Speed safety sensor,,1,buy,360 brass,"M12 inductive safety speed sensor, two channels, 24 V, 2 mm range"
+Safety relay,,1,buy,"PC/ABS, UL 94 V-0","Certified safety relay and speed monitor in a V-0 case. Two channels each for stop, key, guard and speed sensor. Opens both contactors and the lift supply above 13 km/h, on a jump of more than 2 km/h in 1 s, or on a lost signal"
+Hood fan,,1,buy,"PC/ABS, UL 94 V-0","Fan 80 x 80 x 25 mm, 24 V, 70 m3/h, ball bearings, UL 94 V-0"
 Deck cushion strip,,2,buy,Rubber 60 Shore A,"Rubber strip 26 x 8 mm, 60 Shore A, 1270 mm long"
 Drive roller,,1,make,C45 steel +N,
-Rear roller,,1,make,C45 steel +N,
 Rear shaft,,1,make,C45 steel +N,
-Belt pulley,,1,buy,6061-T6,"Poly-V pulley, 8 PJ ribs, 74 mm, bore 20 mm with taper bush, balanced"
-Belt pulley,"across: 32 mm, bore: 14 mm",1,buy,6061-T6,"Poly-V pulley, 8 PJ ribs, 32 mm, bore 14 mm with taper bush, balanced"
+Rear roller,,1,make,C45 steel +N,
+Guard carrier,,2,make,S235 steel,
+Dog-point screw,,2,buy,42CrMo4 +QT,"Set screw M6 x 14 with dog point, thread lock"
+Rear guard switch,,2,buy,PA6,"Safety limit switch, IP54. Held pressed by the fitted guard, opens within 2 mm of travel. One channel each side, compared by the safety relay"
+Rear end cover,,2,make,S235 steel,
+Rear roller guard,,1,make,S355 steel,
+Belt pulley,,1,buy,1018 steel,"Toothed pulley 5M (5 mm GT3 or HTD), 44 teeth, 25 mm belt, bore 20 mm, keyed and clamped, balanced"
+Belt pulley,"teeth: 24, bore: 14 mm",1,buy,1018 steel,"Toothed pulley 5M (5 mm GT3 or HTD), 24 teeth, 25 mm belt, bore 14 mm, keyed and clamped, balanced"
 Sealed ball bearing,"bore: 20 mm, od: 42 mm, wide: 12 mm",4,buy,52100 steel,"Deep groove ball bearing, 20 x 42 x 12 mm, two seals"
+Speed ring,,1,make,C45 steel +N,
+Pivot bush,,4,buy,Sintered bronze,Bronze bush 20 x 23 x 20 mm
 Handrail,,2,make,S355 steel,
 Rail grip,,2,buy,EVA foam,"Foam grip sleeve, 42 mm inside, 5 mm thick, 700 mm long"
 Rear pivot pin,,2,make,42CrMo4 +QT,
@@ -24,16 +33,46 @@ Pivot spacer,,2,make,POM,
 Lift actuator,,2,buy,6061-T6,"Linear actuator, 165 mm stroke, 260 mm between pins, 6 kN, self-locking trapezoidal screw, second safety nut, position sensor, 7 mm/s, matched pair"
 Actuator rod,,2,buy,304 stainless,
 Lift pin,,4,buy,42CrMo4 +QT,"Clevis pin 12 x 40 mm, hardened, with split pin"
+Tipping wheel,,2,buy,PA6,"Nylon wheel 66 x 28 mm, 10 mm bore, 150 kg"
+Wheel axle,,2,buy,42CrMo4 +QT,Shoulder bolt 10 x 45 mm with lock nut
+Cable clamp,,2,buy,304 stainless,"Rubber-lined double cable clamp for 10 and 8 mm cable, M5"
 Front bar and console bracket,,1,make,S355 steel,
-Console,,1,make,ABS,
-Mains inlet,,1,buy,ABS,IEC 60320 C14 inlet with double-pole switch and two fuses
-Screen,,1,buy,ABS,10 inch touch display with Bluetooth Fitness Machine board. Must refuse every speed or start command by radio
-Stop button,,1,buy,PA6,"Latching emergency stop, 60 mm head, two force-opened contacts, wired straight into both contactors"
-Safety key,,1,buy,PA6,Magnetic safety key with 1 m cord and clothing clip. Pulls off at 5 to 15 N. The belt has no power without it
+Console,,1,make,"PC/ABS, UL 94 V-0",
+Mains inlet,,1,buy,"PC/ABS, UL 94 V-0","IEC 60320 C20 inlet, 20 A 120 V, UL listed, with two-pole 20 A breaker switch and cord latch"
+Screen,,1,buy,"PC/ABS, UL 94 V-0",10 inch touch display with Bluetooth Fitness Machine board. Must refuse every speed or start command by radio
+Stop button,,1,buy,PA6,"Latching emergency stop, 60 mm head, two force-opened contacts, each on its own monitored channel of the safety relay. Cuts the motor and the lift"
+Safety key,,1,buy,PA6,"Magnetic safety key with 1 m cord and clothing clip. Pulls off at 5 to 15 N. Two magnetic contacts of opposite type, each on its own monitored channel. No power to belt or lift without it"
 Speed and incline buttons,,1,buy,Silicone,"Sealed keypad: speed up and down, incline up and down, start, child code"
 Rubber foot,,10,buy,Rubber,"Bonded rubber foot, 50 mm across, 8 mm high"
 Screw,"d: 6 mm, long: 14 mm, flat: 1, key: 4 mm",10,buy,4140 steel,"6 mm x 14 mm class 8.8 screw, metric coarse"
 Screw,"d: 6 mm, long: 32 mm, key: 5 mm",4,buy,4140 steel,"6 mm x 32 mm class 8.8 screw, metric coarse"
-Screw,"d: 10 mm, long: 12 mm, key: 8 mm",8,buy,4140 steel,"10 mm x 12 mm class 8.8 screw, metric coarse"
+Screw,"d: 10 mm, long: 17 mm, key: 8 mm",8,buy,4140 steel,"10 mm x 17 mm class 8.8 screw, metric coarse"
 Screw,"d: 10 mm, long: 92 mm, key: 8 mm",2,buy,4140 steel,"10 mm x 92 mm class 8.8 screw, metric coarse"
-Rear guard switch,,2,buy,PA6,Force-opened limit switch. Cuts motor power if the rear guard is pushed 2 mm or taken off
+Screw,"d: 6 mm, long: 14 mm, key: 5 mm",4,buy,4140 steel,"6 mm x 14 mm class 8.8 screw, metric coarse"
+Screw,"d: 6 mm, long: 16 mm, flat: 1, key: 4 mm",4,buy,4140 steel,"6 mm x 16 mm class 8.8 screw, metric coarse"
+Screw,"d: 6 mm, long: 40 mm, key: 5 mm",4,buy,4140 steel,"6 mm x 40 mm class 8.8 screw, metric coarse"
+Guard spring,,4,buy,304 stainless,"Compression spring, 1 mm wire, 10 mm outside, 25 mm free, 2 N/mm"
+Screw,"d: 5 mm, long: 20 mm, key: 4 mm",4,buy,4140 steel,"5 mm x 20 mm class 8.8 screw, metric coarse"
+Screw,"d: 8 mm, long: 16 mm, key: 6 mm",4,buy,4140 steel,"8 mm x 16 mm class 8.8 screw, metric coarse"
+Screw,"d: 5 mm, long: 12 mm, key: 4 mm",6,buy,4140 steel,"5 mm x 12 mm class 8.8 screw, metric coarse"
+Screw,"d: 5 mm, long: 10 mm, flat: 1, key: 3 mm",4,buy,4140 steel,"5 mm x 10 mm class 8.8 screw, metric coarse"
+Screw,"d: 5 mm, long: 14 mm, key: 4 mm",4,buy,4140 steel,"5 mm x 14 mm class 8.8 screw, metric coarse"
+Screw,"d: 8 mm, long: 10 mm, key: 6 mm",2,buy,4140 steel,"8 mm x 10 mm class 8.8 screw, metric coarse"
+Screw,"d: 5 mm, long: 16 mm, key: 4 mm",8,buy,4140 steel,"5 mm x 16 mm class 8.8 screw, metric coarse"
+Screw,"d: 5 mm, long: 10 mm, key: 4 mm",2,buy,4140 steel,"5 mm x 10 mm class 8.8 screw, metric coarse"
+Control firmware for the display,,1,"buy, not drawn",,"Not written yet. It must report speed and incline by Bluetooth, refuse radio speed and start commands, and take incline from 0 to 10% only."
+"Power cord, NEMA 5-20P to C19, 12 AWG, 2.5 m, UL listed",,1,"buy, not drawn",,
+"Mains cable, 3 x 12 AWG high-flex, 10 mm, 1.5 m",,1,"buy, not drawn",,
+"Earth strap, 12 AWG fine-strand green, 400 mm, with M8 lugs",,1,"buy, not drawn",,
+M8 nuts and toothed washers for the earth studs,,2,"buy, not drawn",,
+"Toothed washers M6 and M8, for the bonding screws and cross-bolts",,6,"buy, not drawn",,
+"Safety cable, 10 x 20 AWG, double-insulated, 8 mm, 4 m",,1,"buy, not drawn",,
+"Grommets for 22, 16 and 14 mm holes, and edge strip for the cable slot",,1,"buy, not drawn",,
+"24 V supply, 400 W, UL listed, inside the drive case, with 3 A and two 10 A fuses",,1,"buy, not drawn",,
+"Hood thermostat, opens the relay at 80 °C",,1,"buy, not drawn",,
+"Screws M4 x 40 with nuts and 4 mm rubber washers, for the fan",,4,"buy, not drawn",,
+"Screws M4 x 35, for the guard switches",,4,"buy, not drawn",,
+Medium thread lock,,1,"buy, not drawn",,
+Silicone belt lubricant,,1,"buy, not drawn",,
+"Floor screws, 8 x 60 mm, or anchors to suit the floor",,2,"buy, not drawn",,
+"Labels: 150 kg limit, 2 m clear behind, keep children away, use the key, own 20 A outlet",,1,"buy, not drawn",,

@@ -5,11 +5,11 @@ part "Rear pivot pin" {
   made by turn then heat_treat
   sketch plan on yz(290 mm) { pin = circle(d: 20 mm, center: [-745 mm, 132 mm]) }
   pin = extrude(plan, 120 mm)
-  sketch head_plan on yz(410 mm) { head = circle(d: 32 mm, center: [-745 mm, 132 mm]) }
+  // why: this flange is bolted to the sill, so the pin can neither turn nor work out.
+  sketch head_plan on yz(410 mm) { head = slot(from: [-769 mm, 132 mm], to: [-721 mm, 132 mm], width: 26 mm) }
   head = extrude(head_plan, 6 mm)
-  soft = fillet(edges(head.end, head.sides), 2 mm)
-  sketch key_plan on head.end { key = move(ngon(6, across: 10 mm), by: [-745 mm, 132 mm]) }
-  key = cut(key_plan, depth: 4 mm)
+  soft = fillet(edges(head.end, head.sides), 1.5 mm)
+  screws = hole(head.end, at: [[-769 mm, 132 mm], [-721 mm, 132 mm]], d: 6.4 mm, countersink_d: 12.2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

@@ -1,16 +1,16 @@
 partdown 3
 part "Mains inlet" {
-  material "ABS"
+  material "PC/ABS, UL 94 V-0" (density: 1190 kg/m3, modulus: 2.4 GPa, yield: 55 MPa)
   color "#33383b"
   bought
-  designation "IEC 60320 C14 inlet with double-pole switch and two fuses"
-  sketch plan on xz(-1010 mm) { body = rect(49 mm, 29 mm, center: [-280 mm, 110 mm]) }
+  designation "IEC 60320 C20 inlet, 20 A 120 V, UL listed, with two-pole 20 A breaker switch and cord latch"
+  sketch plan on xz(-1010 mm) { body = rect(59 mm, 33 mm, center: [-280 mm, 110 mm]) }
   body = extrude(plan, 34 mm)
-  sketch flange_plan on xz(-1012.5 mm) { flange = rect(62 mm, 40 mm, center: [-280 mm, 110 mm], corner: 5 mm) }
+  sketch flange_plan on xz(-1012.5 mm) { flange = rect(72 mm, 44 mm, center: [-280 mm, 110 mm], corner: 5 mm) }
   flange = extrude(flange_plan, 2.5 mm)
-  sketch mouth_plan on flange.back { mouth = rect(27 mm, 19 mm, center: [290 mm, 110 mm], corner: 3 mm) }
+  sketch mouth_plan on flange.back { mouth = rect(32 mm, 23 mm, center: [291 mm, 110 mm], corner: 3 mm) }
   mouth = cut(mouth_plan, depth: 18 mm)
-  sketch switch_plan on flange.back { switch = rect(11 mm, 19 mm, center: [267 mm, 110 mm], corner: 2 mm) }
+  sketch switch_plan on flange.back { switch = rect(13 mm, 22 mm, center: [262 mm, 110 mm], corner: 2 mm) }
   switch = extrude(switch_plan, 2 mm)
   color switch.back "#e4572e"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

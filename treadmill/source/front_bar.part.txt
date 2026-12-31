@@ -3,15 +3,31 @@ part "Front bar and console bracket" {
   material "S355 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 355 MPa)
   color "#ece6d9"
   made by weld then coat
-  bar = tube(along: [[-385 mm, 690.87 mm, 1114.48 mm], [385 mm, 690.87 mm, 1114.48 mm]], d: 38 mm, wall: 3.2 mm)
+  sketch bar_plan on yz(-385 mm) { bar = circle(d: 38 mm, center: [690.87 mm, 1114.48 mm]) }
+  bar = extrude(bar_plan, 770 mm)
   // Spigots go down inside the posts.
   spigot = tube(along: [[385 mm, 689.58 mm, 1122.38 mm], [385 mm, 710.16 mm, 996.04 mm]], d: 34 mm)
-  spigot_left = mirror(spigot, across: yz)
-  collar = tube(along: [[385 mm, 697.14 mm, 1075.99 mm], [385 mm, 687.98 mm, 1132.25 mm]], d: 44 mm)
-  collar_left = mirror(collar, across: yz)
-  sketch tab_plan on yz(193 mm) { tab = polygon([[661 mm, 1152.67 mm], [700 mm, 1139.67 mm], [701 mm, 1111 mm], [683 mm, 1111 mm]]) }
-  tab = extrude(tab_plan, 14 mm)
-  tab_left = mirror(tab, across: yz)
+  collar = tube(along: [[385 mm, 697.14 mm, 1075.99 mm], [385 mm, 687.65 mm, 1134.22 mm]], d: 44 mm)
+  spigot_left = mirror(spigot + collar, across: yz)
+  // Shelves under the console, each on a web.
+  sketch web_plan on yz(193 mm) { web = polygon([[664 mm, 1148.5 mm], [698 mm, 1137.2 mm], [701 mm, 1111 mm], [683 mm, 1111 mm]]) }
+  web = extrude(web_plan, 14 mm)
+  sketch shelf_plan on yz(170 mm) { shelf = polygon([[657.5 mm, 1153.84 mm], [700.2 mm, 1139.6 mm], [698.62 mm, 1134.86 mm], [655.92 mm, 1149.1 mm]]) }
+  shelf = extrude(shelf_plan, 60 mm)
+  webs_left = mirror(web + shelf, across: yz)
+  // why: the bar and spigots are hollow, with one open way for the console's cable.
+  bar_way = cut(along: [[-385 mm, 690.87 mm, 1114.48 mm], [385 mm, 690.87 mm, 1114.48 mm]], d: 30 mm)
+  post_way = cut(along: [[385 mm, 690.87 mm, 1114.48 mm], [385 mm, 711.77 mm, 986.17 mm]], d: 22 mm)
+  post_way_left = mirror(post_way, across: yz)
+  mouths = chamfer(edges(post_way, spigot.end), 1.5 mm)
+  frame top = place(origin: [-120 mm, 687.82 mm, 1133.23 mm], z: [0, -0.16075, 0.98699], x: [1, 0, 0])
+  cable_in = hole(top, at: [0, 0], d: 16 mm, depth: 14 mm)
+  frame bolt_r = place(origin: [402 mm, 703.73 mm, 1035.52 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_l = place(origin: [-402 mm, 703.73 mm, 1035.52 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  bolt_threads_r = hole(bolt_r, at: [0, 0], thread: "M8", depth: 8 mm)
+  bolt_threads_l = hole(bolt_l, at: [0, 0], thread: "M8", depth: 8 mm)
+  frame under = place(origin: [0, 676.42 mm, 1142.26 mm], z: [0, -0.31623, -0.94868], x: [1, 0, 0])
+  shelf_screws = hole(under, at: [[181 mm, 15 mm], [219 mm, 15 mm], [-181 mm, 15 mm], [-219 mm, 15 mm], [181 mm, -8 mm], [219 mm, -8 mm], [-181 mm, -8 mm], [-219 mm, -8 mm]], d: 5.5 mm, depth: 6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

@@ -1,6 +1,6 @@
 partdown 3
 part "Screen" {
-  material "ABS"
+  material "PC/ABS, UL 94 V-0" (density: 1190 kg/m3, modulus: 2.4 GPa, yield: 55 MPa)
   color "#23292c"
   bought
   mass 650 g

@@ -13,6 +13,11 @@ part "Foot rail and skirt" {
   // Raised grip lines.
   sketch grip_plan on top.top { lines = repeat(rect(3 mm, 1380 mm), at: [[270 mm, -40 mm], [285 mm, -40 mm], [330 mm, -40 mm], [343 mm, -40 mm]]) }
   grip = extrude(grip_plan, 0.8 mm)
+  // Blocks for the hood's rear screws.
+  sketch block_plan on top.top { block = rect(14 mm, 20 mm, center: [343 mm, 790 mm]) }
+  hood_block = extrude(block_plan, 32 mm)
+  frame block_face = place(origin: [350 mm, 790 mm, 228 mm], z: [1, 0, 0], x: [0, 1, 0])
+  block_thread = hole(block_face, at: [0, 0], thread: "M5", depth: 12 mm)
   screws = hole(top.top.near([300 mm, -400 mm, 207 mm]), at: [[312 mm, -650 mm], [312 mm, -330 mm], [312 mm, 0], [312 mm, 330 mm], [312 mm, 650 mm]], d: 6.4 mm, countersink_d: 12.2 mm)
   frame screw_seats = axis(screws, at: top.top.near([300 mm, -400 mm, 207 mm]))
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

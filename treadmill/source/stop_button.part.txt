@@ -3,7 +3,7 @@ part "Stop button" {
   material "PA6" (density: 1140 kg/m3)
   color "#d3202a"
   bought
-  designation "Latching emergency stop, 60 mm head, two force-opened contacts, wired straight into both contactors"
+  designation "Latching emergency stop, 60 mm head, two force-opened contacts, each on its own monitored channel of the safety relay. Cuts the motor and the lift"
   sketch ring_plan on xy { ring = circle(d: 74 mm, center: [0, 44 mm]) }
   ring = extrude(ring_plan, 4 mm)
   color ring.top "#f5c400"

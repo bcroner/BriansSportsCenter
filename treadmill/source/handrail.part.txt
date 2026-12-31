@@ -10,7 +10,16 @@ part "Handrail" {
   bolts_front = hole(front_bolts, at: [[0, 0], [0, 125 mm]], thread: "M10", depth: 9 mm)
   frame rear_bolts = place(origin: [406 mm, -640 mm, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
   bolts_rear = hole(rear_bolts, at: [[0, 0], [0, 125 mm]], thread: "M10", depth: 9 mm)
-  // A soft grip along the rail.
+  // Screw for the earth bond, between the two bolts.
+  bond_front = hole(front_bolts, at: [0, 62 mm], thread: "M6", depth: 9 mm)
+  bond_rear = hole(rear_bolts, at: [0, 62 mm], thread: "M6", depth: 9 mm)
+  // The cable from the console leaves the post here, inside the sill.
+  frame cable_exit = place(origin: [385 mm, 851.2 mm, 75 mm], z: [0, 1, 0], x: [1, 0, 0])
+  cable_exit_hole = hole(cable_exit, at: [0, 0], d: 14 mm, depth: 20 mm)
+  exit_edge = chamfer(edges(cable_exit_hole, post.sides), 0.8 mm)
+  // The cross-bolt through here stops the front bar lifting out.
+  frame bar_bolt = place(origin: [406.2 mm, 703.73 mm, 1035.52 mm], z: [1, 0, 0], x: [0, 1, 0])
+  bar_hole = hole(bar_bolt, at: [0, 0], d: 8.6 mm, depth: 9 mm)
   frame top_end = place(origin: [385 mm, 697.3 mm, 1075 mm], z: [0, -0.16075, 0.98699], x: [1, 0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])

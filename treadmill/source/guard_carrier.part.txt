@@ -1,0 +1,19 @@
+partdown 3
+part "Guard carrier" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 235 MPa)
+  color "#66757a"
+  made by machine then coat
+  or made by machine, material "6061-T6"
+  // One sits on each end of the rear shaft, pinned to it by a dog-point screw. The origin is the shaft's axis.
+  sketch plan on yz(266 mm) { plate = polygon([[22 mm, 12 mm], [-46 mm, 12 mm], [-58 mm, 8 mm], [-58 mm, -65 mm], [-78 mm, -65 mm], [-78 mm, -101 mm], [-50 mm, -101 mm], [22 mm, -20 mm]], corner: [6 mm, 0, 0, 0, 0, 0, 10 mm, 10 mm]) - circle(d: 20.05 mm) }
+  plate = extrude(plan, 12 mm)
+  frame dog = place(origin: [272 mm, 22 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  dog_thread = hole(dog, at: [0, 0], thread: "M6", depth: 14 mm)
+  frame back = place(origin: [272 mm, -58 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  guides = hole(back, at: [[0, -23 mm], [0, -51 mm]], thread: "M6", depth: 18 mm)
+  switch_screws = hole(plate.start, at: [[67 mm, -78 mm], [67 mm, -92 mm]], thread: "M4", depth: 9 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -4,13 +4,16 @@ part "Drive motor" {
   color "#7f8a8f"
   bought
   mass 8.5 kg
-  designation "Certified treadmill motor, 1.5 kW continuous, thermal cut-out, brake to stop within 2 s"
-  sketch body_plan on yz(-20 mm) { body = circle(d: 110 mm, center: [805 mm, 161 mm]) + rect(90 mm, 60 mm, center: [805 mm, 134 mm]) }
+  designation "Certified treadmill motor, 1.5 kW continuous at 1560 rpm, 83% efficient or better, thermal cut-out, brake to stop within 2 s, foot-mounted"
+  sketch body_plan on yz(-20 mm) { body = circle(d: 110 mm, center: [803.8 mm, 161 mm]) }
   body = extrude(body_plan, 205 mm)
   soft = fillet(edges(body.start + body.end, body.sides), 3 mm)
-  sketch shaft_plan on yz(180 mm) { shaft = circle(d: 14 mm, center: [805 mm, 161 mm]) }
+  // The foot stands on the motor plate. Its slots let the belt be tightened.
+  sketch foot_plan on xy(102 mm) { foot = rect(130 mm, 138 mm, center: [80 mm, 803.8 mm], corner: 4 mm) - repeat(slot(from: [0, -4 mm], to: [0, 4 mm], width: 9 mm), at: [[30 mm, 743 mm], [130 mm, 743 mm], [30 mm, 864.6 mm], [130 mm, 864.6 mm]]) }
+  foot = extrude(foot_plan, 7 mm)
+  sketch shaft_plan on yz(180 mm) { shaft = circle(d: 14 mm, center: [803.8 mm, 161 mm]) }
   shaft = extrude(shaft_plan, 110 mm)
-  sketch fins_plan on body.left { rings = circle(d: 84 mm, center: [-805 mm, 161 mm]) - circle(d: 76 mm, center: [-805 mm, 161 mm]) + circle(d: 60 mm, center: [-805 mm, 161 mm]) - circle(d: 52 mm, center: [-805 mm, 161 mm]) }
+  sketch fins_plan on body.left { rings = circle(d: 84 mm, center: [-803.8 mm, 161 mm]) - circle(d: 76 mm, center: [-803.8 mm, 161 mm]) + circle(d: 60 mm, center: [-803.8 mm, 161 mm]) - circle(d: 52 mm, center: [-803.8 mm, 161 mm]) }
   fins = cut(fins_plan, depth: 2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])

@@ -1,0 +1,15 @@
+partdown 3
+part "Dog-point screw" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#9ea3a7"
+  bought
+  designation "Set screw M6 x 14 with dog point, thread lock"
+  sketch plan on xz(-22 mm) { body = circle(d: 5.9 mm, center: [272 mm, 0]) }
+  body = extrude(plan, 11.5 mm)
+  sketch tip_plan on xz(-10.6 mm) { tip = circle(d: 4 mm, center: [272 mm, 0]) }
+  tip = extrude(tip_plan, 2.8 mm)
+  sketch key_plan on body.start { key = move(ngon(6, across: 3 mm), by: [-272 mm, 0]) }
+  key = cut(key_plan, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Guard spring" {
+  material "304 stainless"
+  color "#d5d9dc"
+  bought
+  designation "Compression spring, 1 mm wire, 10 mm outside, 25 mm free, 2 N/mm"
+  coil = tube(along: helix(d: 9 mm, pitch: 4.5 mm, turns: 4.2), d: 1 mm)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

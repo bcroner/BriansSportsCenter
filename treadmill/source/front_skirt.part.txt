@@ -6,6 +6,11 @@ part "Front skirt" {
   // why: an arc about the rear pivots, so its gap to the front sill never changes.
   sketch plan on yz(-355 mm) { band = path([955.91181 mm, 14 mm], arc([958.34964 mm, 207 mm], center: [-745 mm, 132 mm], way: ccw), line([955.34964 mm, 207 mm]), arc([952.91181 mm, 14 mm], radius: 1702 mm, way: cw)) }
   band = extrude(plan, 710 mm)
+  // The cables pass under this notch. It stays below the sill's top edge at full incline.
+  sketch notch_plan on xz(-940 mm) { notch = rect(48 mm, 20 mm, center: [-311 mm, 14 mm]) }
+  notch = cut(notch_plan, depth: 30 mm)
+  frame face = place(origin: [0, 959.681 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  screws = hole(face, at: [[312 mm, -78 mm], [312 mm, -120 mm], [-312 mm, -78 mm], [-312 mm, -120 mm]], d: 5.4 mm, countersink_d: 10 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

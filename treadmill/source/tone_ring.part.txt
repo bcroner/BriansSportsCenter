@@ -1,0 +1,14 @@
+partdown 3
+part "Speed ring" {
+  material "C45 steel +N" (density: 7850 kg/m3, modulus: 205 GPa, yield: 340 MPa)
+  color "#c9ccce"
+  made by machine
+  // The separate safety sensor counts these teeth.
+  sketch plan on yz(-280 mm) { ring = circle(d: 60 mm) - spin(rect(8 mm, 5 mm, center: [29 mm, 0]), count: 12) - circle(d: 20 mm) }
+  ring = extrude(plan, 6 mm)
+  sketch hub_plan on yz(-286 mm) { hub = circle(d: 34 mm) - circle(d: 20 mm) }
+  hub = extrude(hub_plan, 7 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

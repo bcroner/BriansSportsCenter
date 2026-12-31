@@ -1,0 +1,48 @@
+{
+ "title": "Kick on the rear guard",
+ "format": "5.163",
+ "target": 1.5,
+ "maxDeflection": "3 mm",
+ "body": "rear_guard",
+ "inputs": [
+  "rear_guard.xsize"
+ ],
+ "partMaterial": "S355 steel",
+ "madeFor": {
+  "loads": "source=d128vtoi2166136261;axis=z;parts=05s8d,1,0 067zc,4,0 10ck4,2,0 2cxaa,2,2 2exv5,1,0 2u60a,4,0 3wrfa,1,0 40t0x,1,0 428bg,1,0 49k5b,4,4 5gjkq,1,0 6cmw2,1,0 al1va,2,0 aukwf,1,1 cie9w,10,0 czyni,70,4 ddj9l,1,0 f8r95,2,0 gh43u,1,0 gv02i,2,2 gy7lw,2,2 i0zo4,1,0 ivygt,1,1 jjmic,1,0 kfu2l,2,2 kgsxf,1,0 m5nyt,1,1 mpdrh,1,1 mqyj3,2,0 njw7t,2,0 qcbbe,2,0 r03eh,1,0 rfz6d,1,0 rqrq4,4,0 rycub,1,0 sdxnv,2,0 skgpn,1,0 syq3g,1,0 us0gj,2,0 uzi12,1,0 vgf6h,2,0 wbizb,2,0 wiyr7,2,0 xid74,2,0 zoqr1,1,0;2cxaa:contact=-286.5,286.5,-286.5,246,-246,286.5 -91.5,-36.6,-86,-86,-36.6,-36.6 -136,40,-136,-136,40,40;49k5b:contact=-286.5,286.5,-277,-277,267,267,-267,-267,277,277 -91.5,-36.6,-81.9,-81.9,-81.9,-81.9,-62,-62,-62,-62 -136,40,-56,-56,-28,-28,-46,-46,-18,-18;aukwf:contact=-286.5,286.5,-262,262 -91.5,-36.6,-36.6,-36.6 -136,40,-35,35;czyni:contact=-286.5,286.5,-276.5,-276.5,267.5,267.5,-267.5,-267.5,276.5,276.5 -91.5,-36.6,-88,-88,-88,-88,-42,-42,-42,-42 -136,40,-55.5,-55.5,-27.5,-27.5,-46.5,-46.5,-18.5,-18.5;gv02i:contact=-286.5,286.5,-266,238,-238,266 -91.5,-36.6,-85,-85,-58,-58 -136,40,-99,-99,-71,-71;gy7lw:contact=-286.5,286.5,-278,266,-266,278 -91.5,-36.6,-78,-78,-36.6,-36.6 -136,40,-101,-101,12,12;ivygt:contact=-286.5,286.5,-286.5,286.5 -91.5,-36.6,-75,-36.6 -136,40,-99,40;kfu2l:contact=-286.5,286.5,-286.5,286.5,-286.5,286.5 -91.5,-36.6,-90,-90,-75,-75 -136,40,-136,-136,40,40;m5nyt:contact=-286.5,286.5,-250,250 -91.5,-36.6,-37,-36.6 -136,40,-37.5,37.5;mpdrh:contact=-286.5,286.5,-286.5,286.5 -91.5,-36.6,-91.5,-36.6 -136,40,-136,34;mpdrh:material=S235 steel;ivygt:material=S355 steel;2cxaa:material=6061-T6;gy7lw:material=S235 steel;czyni:material=4140 steel;rear_guard.xsize @ rear_guard.xsize:mm1:573 @ rear_guard.xsize=573;mpdrh:layout=1570000,0,0,819,-59.5,573,54.9,176;#=1nhxuj5",
+  "touches": "0=1;0:mpdrh=1;0:ivygt=1;0:2cxaa=1;0:gy7lw=0.76;0:czyni=0.34;1=1;1:mpdrh=1;1:ivygt=1;1:2cxaa=1;1:gy7lw=0.76;1:czyni=0.33;2=1;2:mpdrh=1",
+  "strength": "formed=bend and weld;settings=1o5yncp;layers=;figures=1440318287;yield=355",
+  "answer": "source=d128vtoi2166136261;axis=z;solid=2485697220;strength=357838450;up=[0,0,1];asked=1353306790;seconds=12",
+  "edges": "djnzp6=x 0~0 -286.5~286.5 middle min0:-243.5 min1:243.5,y -91.5~-91.5 -91.5~-91.5 near min:-91.5 min:-91.5,z -41~-41 -136~40 near min2:-12.46 min:-136|ears flat [1,0,0] from [-243.5,-91.5,-12.46] to [-243.5,-90,40] 0t7z-lpm3-98-@llp0|ears flat [-1,0,0] from [243.5,-91.5,-12.46] to [243.5,-90,40] 0t7z-lpm3-98-@9e00|lip flat [0,-0.77,0.64] from [-243.5,-91.5,-12.46] to [243.5,-70.86,12.31] 0t7z-rmna-130-yde3-7d3q-@ee9g"
+ },
+ "partBox": [
+  [-286.5,-91.5,-136],
+  [286.5,-36.59,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right carrier",
+   "faces": [
+    "web flat [0,1,0] from [264,-58,-63] to [286,-58,-10] 0t7z-lpm3-94-@ztx1"
+   ]
+  },
+  {
+   "name": "Left carrier",
+   "faces": [
+    "webs_left flat [0,1,0] from [-286,-58,-63] to [-264,-58,-10] 0t7z-lpm3-94-@xlo6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shoe",
+   "faces": [
+    "lip flat [0,-1,0] from [-286.5,-91.5,-136] to [286.5,-91.5,40] 0t7z-lpm3-75-@1dyt"
+   ],
+   "spot": [0,"-91.5 mm","-41 mm"],
+   "force": [0,"500 N",0]
+  }
+ ]
+}
