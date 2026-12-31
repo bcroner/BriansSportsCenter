@@ -1,6 +1,12 @@
 # Smart bike trainer
 
-> **Do not build or use this yet.** The base has been lengthened so hard pedalling should no longer lift the rear feet, and a new safety check is running. Every heat and speed figure is a hand estimate, the fan's air flow has never been measured, and several margins are thin (see below). Until firmware exists every ride is an unpowered ride, so the heat run comes before any riding. Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
+> **Do not build or use this version.** It is being replaced by a cleaner second version. Its fifth safety check found:
+>
+> - the front runners lie where a rider's feet come down at a dismount
+> - nothing self-acting limits the fluid brake's heat if its fine cooling fins clog with dust
+> - there is no freewheel at the cassette, so the chain can go slack and drop when the rider stops pedalling at speed
+>
+> Every heat and speed figure is a hand estimate. Nothing here has been built. A qualified engineer must review the design, and a sample must pass proof, overspeed, burst and heat tests, before anyone rides it.
 
 The bike's rear wheel comes off and the frame clamps to the trainer. Two toothed belt stages drive a flywheel with an electromagnetic brake. A sealed fluid brake adds drag that needs no power, and a centrifugal shoe brake is the last stop against overspeed.
 
