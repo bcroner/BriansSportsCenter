@@ -1,6 +1,15 @@
 # Smart treadmill
 
-> **Do not build or use this yet.** Its safety check is still running. Nothing here has been built. A qualified engineer must review the design, and an electrician must do the mains work, before anyone makes or uses it.
+> **Do not build or use this version.** Its safety check found faults that are being redesigned:
+>
+> - the rear roller guard is not attached, and its cut-off switches cannot work
+> - the walking belt cannot be tightened or centred
+> - the mains connection is too small for the motor, which is a fire risk
+> - no wiring plan or earth bonding is given, and the stop button's cables could be crushed
+> - nothing independent stops a runaway belt
+> - the parts list allows ordinary plastic over the motor and mains
+>
+> Nothing here has been built. A qualified engineer must review the design, and an electrician must do the mains work, before anyone makes or uses it.
 
 - **For:** walking and jogging up to 12 km/h, users up to 150 kg, 0 to 10% powered incline
 - **Size:** 1400 x 500 mm belt; 820 x 1819 mm overall, about 1360 mm high
