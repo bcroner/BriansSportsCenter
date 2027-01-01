@@ -1,6 +1,11 @@
 # Smart bike trainer, second version
 
-> **Do not build or use this version.** The faults its seventh safety check found (a loose belt edge guard, an open slot beside the idler, open tube ends) have been redesigned, and an eighth check is running on the changes.
+> **Do not build or use this version.** Its eighth safety check found faults that are being redesigned:
+>
+> - the plate beside the axle, where a hand goes to undo the bike, and the magnet holders could get hot enough to burn; the design's airflow figure was about four times too high
+> - the coil and sensor wires have no drawn route and could lift into the spinning ring
+> - the joint that carries the bike is centred by a 1 mm rim and five screws (the sheet counted six) and could slip and work loose
+> - the coil fuses are sized with no margin, so half the resistance could drop out suddenly
 >
 > Every heat, speed and drag figure is a hand estimate that could be half or double. Until firmware exists every ride is an unpowered ride, so the heat runs come before any riding. Nothing here has been built. A qualified engineer must review the design, and a sample must pass its proof, stability, burst, guard and heat tests, in the order Build it gives, before anyone rides it.
 
