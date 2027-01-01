@@ -1,6 +1,8 @@
 # Smart bike trainer, second version
 
-> **Do not build or use this yet.** The finger-access fault and the smaller points from its safety check have been redesigned, and a new check is running. Every heat, speed and drag figure is a hand estimate that could be half or double. Until firmware exists every ride is an unpowered ride, so the heat runs come before any riding. Nothing here has been built. A qualified engineer must review the design, and a sample must pass its proof, stability, burst, guard and heat tests, in the order Build it gives, before anyone rides it.
+> **Do not build or use this version.** Its latest safety check found that the plastic strip guarding the belt's edge is not held by anything and gives way to a light finger push, with the moving belt and sprocket behind it. It is being redesigned, along with an uncovered slot beside the idler and open tube ends.
+>
+> Every heat, speed and drag figure is a hand estimate that could be half or double. Until firmware exists every ride is an unpowered ride, so the heat runs come before any riding. Nothing here has been built. A qualified engineer must review the design, and a sample must pass its proof, stability, burst, guard and heat tests, in the order Build it gives, before anyone rides it.
 
 The bike's rear wheel comes off and the frame clamps to the trainer. One toothed belt turns a 280 mm flywheel. Eight coils make the controlled resistance, and four permanent magnets give drag that needs no power and rises with speed.
 
