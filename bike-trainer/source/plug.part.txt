@@ -9,5 +9,8 @@ part "Tube end plug" {
   param way: count = 1 in 0..1 "1 points to the brake side"
   sketch plan on yz(at_x - [6 mm, 0 mm][way]) { outline = rect(60 mm, 30 mm, center: [yc, 27 mm], corner: 8 mm) }
   plug = extrude(plan, 6 mm)
+  // why: the ribbed stem is a push fit in the tube, which is what holds the plug.
+  sketch stem_plan on yz(at_x - [0 mm, 15 mm][way]) { stem = rect(52.1 mm, 22.1 mm, center: [yc, 27 mm], corner: 1 mm) - rect(46 mm, 16 mm, center: [yc, 27 mm], corner: 1 mm) }
+  stem = extrude(stem_plan, 15 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

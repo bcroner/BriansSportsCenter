@@ -6,7 +6,8 @@ part "Wheel sleeve" {
   // Turns on the fixed axle. Holds the ratchet's threaded ring at one end and the large sprocket on its flange.
   // rough: the M34 x 1 thread for the bought ratchet ring is drawn as a plain bore; cut it to DT Swiss's drawing.
   // why: the nose reaches into the brake-side plate and runs in a second bearing there, so the axle's push on the needle bearing is shared by two plate bearings as plain side loads.
-  sketch half on xy { half = polygon([[-22 mm, 20 mm], [-13.5 mm, 20 mm], [-13.5 mm, 17 mm], [-5 mm, 17 mm], [-5 mm, 13.5 mm], [-1 mm, 13.5 mm], [-1 mm, 19 mm], [35.3 mm, 19 mm], [35.3 mm, 27.5 mm], [22 mm, 27.5 mm], [22 mm, 30.5 mm], [12 mm, 30.5 mm], [12 mm, 35 mm], [7 mm, 35 mm], [7 mm, 55 mm], [-2.5 mm, 55 mm], [-2.5 mm, 31 mm], [-8 mm, 31 mm], [-8 mm, 27.5 mm], [-22 mm, 27.5 mm]]) }
+  // why: a 2.15 mm groove, 52 mm across, for the DIN 471 ring; the sleeve is 2.5 mm longer to leave a 3.35 mm shoulder outside it. The ring only locates the sleeve: it carries no working load.
+  sketch half on xy { half = polygon([[-24.5 mm, 20 mm], [-13.5 mm, 20 mm], [-13.5 mm, 17 mm], [-5 mm, 17 mm], [-5 mm, 13.5 mm], [-1 mm, 13.5 mm], [-1 mm, 19 mm], [35.3 mm, 19 mm], [35.3 mm, 27.5 mm], [22 mm, 27.5 mm], [22 mm, 30.5 mm], [12 mm, 30.5 mm], [12 mm, 35 mm], [7 mm, 35 mm], [7 mm, 55 mm], [-2.5 mm, 55 mm], [-2.5 mm, 31 mm], [-8 mm, 31 mm], [-8 mm, 27.5 mm], [-19 mm, 27.5 mm], [-19 mm, 26 mm], [-21.15 mm, 26 mm], [-21.15 mm, 27.5 mm], [-24.5 mm, 27.5 mm]]) }
   sleeve = revolve(half, axis: x)
   // why: six class 12.9 screws in reamed holes, so the joint does not rely on friction.
   sprocket_taps = hole(sleeve.right.near([7 mm, 45 mm, 0]), at: ring(center: [0, 0], d: 90 mm, count: 6), thread: "M8")

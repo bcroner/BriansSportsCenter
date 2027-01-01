@@ -4,9 +4,10 @@ part "Guard skirt" {
   color "#c3c7ca"
   made by laser then form as "1 mm sheet, slots laser cut, rolled to a ring and spot welded"
   // why: closes the gap between the plate and the guard band; its 4 mm slots let the cooling air out and keep fingers out.
-  sketch half on xy { half = polygon([[36 mm, 154 mm], [68 mm, 154 mm], [68 mm, 155 mm], [36 mm, 155 mm]]) }
+  // why: its outside lies against the six guard posts, which centre it; the plate and the band trap it endways (audit of loose parts).
+  sketch half on xy { half = polygon([[36 mm, 158.9 mm], [68 mm, 158.9 mm], [68 mm, 159.9 mm], [36 mm, 159.9 mm]]) }
   ring = revolve(half, axis: x)
-  sketch slot_plan on xy { slots = repeat(rect(4 mm, 18 mm), at: grid(center: [52 mm, 0], count: [3, 18], step: [9 mm, 54.1 mm])) }
-  slots = cut(slot_plan, depth: 1.5 mm, wrap: ring.sides.near([52 mm, 155 mm, 0]))
+  sketch slot_plan on xy { slots = repeat(rect(4 mm, 18 mm), at: grid(center: [52 mm, 0], count: [3, 18], step: [9 mm, 55.816 mm])) }
+  slots = cut(slot_plan, depth: 1.5 mm, wrap: ring.sides.near([52 mm, 159.9 mm, 0]))
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

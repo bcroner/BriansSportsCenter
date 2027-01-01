@@ -1,0 +1,10 @@
+partdown 3
+part "Idler spacer" {
+  material "304 stainless"
+  color "#c3c7ca"
+  made by turn
+  // why: fills the 3 mm between the idler and the brake-side plate, so the idler cannot slide along its bolt (audit of loose parts).
+  sketch half on xy { half = polygon([[23.1 mm, 6.1 mm], [25.9 mm, 6.1 mm], [25.9 mm, 9 mm], [23.1 mm, 9 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

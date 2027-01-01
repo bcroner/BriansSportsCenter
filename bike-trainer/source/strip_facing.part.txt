@@ -1,0 +1,24 @@
+partdown 3
+part "Touch sheet, ahead of the axle" {
+  material "Silicone rubber" (density: 1200 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "Silicone rubber sheet 0.4 mm, 200 degC grade, with a high-temperature acrylic adhesive backing, cut to the four drawn shapes"
+  // why: the strip of plate ahead of the axle has no room for cork: the bikes' brake caliper and chainstay come within 3.5 mm. A 0.4 mm rubber skin still leaves them 3 mm. It does not cool the surface; it only slows the heat into a hand that brushes it.
+  let cal = formula(is: polygon([[0.00 mm, 0.00 mm], [-205.69 mm, 245.13 mm], [-245.13 mm, 205.69 mm], [-277.13 mm, 160.00 mm], [-300.70 mm, 109.45 mm], [-315.14 mm, 55.57 mm], [-320.00 mm, 0.00 mm], [-315.14 mm, -55.57 mm], [-300.70 mm, -109.45 mm]]))
+  let stay = formula(is: polygon([[0.00 mm, 0.00 mm], [-316.89 mm, 44.54 mm], [-319.81 mm, -11.17 mm], [-313.01 mm, -66.53 mm], [-296.70 mm, -119.87 mm], [-282.54 mm, -150.23 mm]]))
+  let bare = formula(is: polygon([[0, 0], [-171.94 mm, 269.89 mm], [-205.69 mm, 245.13 mm], [-245.13 mm, 205.69 mm], [-277.13 mm, 160.00 mm], [-300.70 mm, 109.45 mm], [-315.14 mm, 55.57 mm], [-320.00 mm, 0.00 mm], [-315.14 mm, -55.57 mm], [-300.70 mm, -109.45 mm], [-277.13 mm, -160.00 mm], [-253.87 mm, -194.80 mm]]))
+  let pock = formula(is: ((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)) & polygon([[0, 0], [-200 mm, 200 mm], [-200 mm, -200 mm]])))
+  // On the caliper relief, 4 mm below the plate's face.
+  sketch a_plan on yz(32 mm) { sheet = move(offset(((circle(r: 110 mm) - circle(r: 42 mm)) & cal()) - offset(pock(), 0.6 mm), -0.4 mm), by: [0, 345 mm]) }
+  sheet_a = extrude(a_plan, 0.4 mm)
+  // On the plate's face round the reliefs.
+  sketch b_plan on yz(36 mm) { sheet = move(offset(((circle(r: 151.5 mm) - circle(r: 57 mm)) & bare()) - ((circle(r: 110 mm) - circle(r: 41.5 mm)) & cal()) - ((circle(r: 153 mm) - circle(r: 117 mm)) & stay()) - pock(), -0.4 mm), by: [0, 345 mm]) }
+  sheet_b = extrude(b_plan, 0.4 mm)
+  // On the two chainstay reliefs.
+  sketch c_plan on yz(33 mm) { sheet = move(offset((circle(r: 130 mm) - circle(r: 117 mm)) & stay(), -0.4 mm), by: [0, 345 mm]) }
+  sheet_c = extrude(c_plan, 0.4 mm)
+  sketch d_plan on yz(29.5 mm) { sheet = move(offset((circle(r: 151.5 mm) - circle(r: 130 mm)) & stay(), -0.4 mm), by: [0, 345 mm]) }
+  sheet_d = extrude(d_plan, 0.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

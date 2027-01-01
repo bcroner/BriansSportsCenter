@@ -3,9 +3,14 @@ part "Guard bumper" {
   material "PA66 GF30" (density: 1360 kg/m3)
   color "#1b1b1b"
   bought
-  designation "Push-in bumper, 14 mm across, 15 mm high, glass-filled nylon (150 degC), for a 9 mm hole"
+  designation "Push-in bumper, 14 mm across, 15 mm high, glass-filled nylon (150 degC), for a 9 mm hole in a 3 mm panel"
   // why: carries a push on the touch guard straight onto the cover's fins.
   sketch plan on xy { outline = circle(d: 14 mm) }
   bumper = extrude(plan, 15 mm)
+  // The snap stem and head that hold it in the touch guard's 9 mm hole.
+  sketch stem_plan on xy(-3 mm) { stem = circle(d: 8.9 mm) }
+  stem = extrude(stem_plan, 3 mm)
+  sketch head_plan on xy(-4.5 mm) { head = circle(d: 11 mm) }
+  head = extrude(head_plan, 1.5 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -6,7 +6,7 @@ part "Plate facing, behind the flywheel" {
   designation "Cork sheet 5 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the drawn shape, sealed with varnish"
   // why: the back of the brake-side plate behind the flywheel is as hot as the guard and can be reached from the cassette side.
   let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm))
-  sketch plan on yz(21 mm) { sheet = circle(r: 160 mm, center: [200.294 mm, 251.601 mm]) - offset(body(), 3 mm) - circle(r: 21 mm, center: [238.752 mm, 169.127 mm]) - circle(r: 21 mm, center: [285.806 mm, 220.478 mm]) - circle(r: 21 mm, center: [282.768 mm, 290.060 mm]) - circle(r: 21 mm, center: [238.752 mm, 334.075 mm]) - circle(r: 11 mm, center: [270.294 mm, 251.601 mm]) - rect(500 mm, 130 mm, center: [200 mm, 50 mm]) }
+  sketch plan on yz(21 mm) { sheet = circle(r: 160 mm, center: [200.294 mm, 251.601 mm]) - offset(body(), 3 mm) - circle(r: 21 mm, center: [238.752 mm, 169.127 mm]) - circle(r: 21 mm, center: [285.806 mm, 220.478 mm]) - circle(r: 21 mm, center: [282.768 mm, 290.060 mm]) - circle(r: 21 mm, center: [238.752 mm, 334.075 mm]) - circle(r: 11 mm, center: [270.294 mm, 251.601 mm]) - rect(500 mm, 130 mm, center: [200 mm, 50 mm]) - circle(r: 9.5 mm, center: [155.668 mm, 409.719 mm]) - circle(r: 9.5 mm, center: [206.906 mm, 348.281 mm]) }
   sheet = extrude(plan, 5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

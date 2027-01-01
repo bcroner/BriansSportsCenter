@@ -4,27 +4,33 @@ part "Side plate, cassette side" {
   color "#1f4e5a"
   made by waterjet then machine then thread then coat as "Waterjet, bored, tapped, hard anodized"
   // why: 12 mm, so the wide bearing (11 mm) sits wholly inside it behind a lip.
-  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + polygon([[44 mm, 455 mm], [96 mm, 455 mm], [90 mm, 545 mm], [50 mm, 545 mm]]) + circle(r: 22 mm, center: [70 mm, 545 mm]))
+  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + polygon([[44 mm, 455 mm], [96 mm, 455 mm], [90 mm, 545 mm], [50 mm, 545 mm]]) + circle(r: 22 mm, center: [70 mm, 545 mm]) + circle(r: 14 mm, center: [155.668 mm, 409.719 mm]) + circle(r: 14 mm, center: [206.906 mm, 348.281 mm]))
   sketch plan on yz(-20 mm) {
     // why: no window: the sprocket web turns behind this plate (safety check 6).
     outline = body()
   }
   plate = extrude(plan, 12 mm)
-  sketch bore_plan on yz { bores = circle(d: 82 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 30 mm, center: [70.000 mm, 545.000 mm]) + circle(d: 60 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) + slot(from: [74.2 mm, 179.1 mm], to: [74.2 mm, 195.1 mm], width: 12.4 mm) }
+  sketch bore_plan on yz { bores = circle(d: 82 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 30 mm, center: [70.000 mm, 545.000 mm]) + circle(d: 60 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 7.5 mm, center: [115.405 mm, 130.367 mm]) + slot(from: [74.2 mm, 179.1 mm], to: [74.2 mm, 195.1 mm], width: 12.4 mm) }
   bores = cut(bore_plan)
   // why: the bearing goes in from between the plates against a 1 mm lip, and a ring screwed on inside keeps it there.
   sketch seat_plan on yz(-8 mm) { seat = circle(d: 90 mm, center: [0.000 mm, 345.000 mm]) }
   bearing_seat = cut(seat_plan, depth: 11 mm)
   bolt_holes = hole(plate.left, at: [[-20 mm, -105.000 mm, 62.000 mm], [-20 mm, -105.000 mm, 100.000 mm], [-20 mm, 5.000 mm, 62.000 mm], [-20 mm, 5.000 mm, 100.000 mm], [-20 mm, 35.000 mm, 62.000 mm], [-20 mm, 35.000 mm, 100.000 mm]], d: 8.4 mm)
   frame nut_seats = axis(bolt_holes, at: plate.left)
-  spacer_holes = hole(plate.left, at: [[-20 mm, -112.000 mm, 232.000 mm], [-20 mm, 60.000 mm, 140.000 mm], [-20 mm, 0.000 mm, 505.000 mm]], d: 8.4 mm)
+  spacer_holes = hole(plate.left, at: [[-20 mm, -112.000 mm, 232.000 mm], [-20 mm, 60.000 mm, 140.000 mm], [-20 mm, 0.000 mm, 505.000 mm], [-20 mm, 155.668 mm, 409.719 mm], [-20 mm, 206.906 mm, 348.281 mm]], d: 8.4 mm)
   frame spacer_seats = axis(spacer_holes, at: plate.left)
   carrier_taps = hole(plate.left, at: [[-20 mm, 225.043 mm, 276.350 mm], [-20 mm, 175.545 mm, 276.350 mm], [-20 mm, 175.545 mm, 226.853 mm], [-20 mm, 225.043 mm, 226.853 mm]], thread: "M6")
   box_taps = hole(plate.left, at: [[-20 mm, 112.000 mm, 92.000 mm], [-20 mm, 159.000 mm, 92.000 mm], [-20 mm, 112.000 mm, 183.000 mm], [-20 mm, 159.000 mm, 183.000 mm]], thread: "M4")
   retainer_taps = hole(plate.right, at: [[-8 mm, 0.000 mm, 394.500 mm], [-8 mm, -42.868 mm, 320.250 mm], [-8 mm, 42.868 mm, 320.250 mm]], thread: "M4")
-  jack_taps = hole(plate.left, at: [[-20 mm, 66.200 mm, 161.100 mm], [-20 mm, 82.200 mm, 161.100 mm]], thread: "M4")
+  jack_taps = hole(plate.left, at: [[-20 mm, 59.200 mm, 161.100 mm], [-20 mm, 89.200 mm, 161.100 mm]], thread: "M4")
   // why: pockets from between the plates where the windows were, leaving a 3 mm skin outside.
   sketch light_plan on yz(-8 mm) { pockets = move((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)), by: [0, 345 mm]) }
   light_pockets = cut(light_plan, depth: 9 mm)
+  sketch wire_plan on yz(-8 mm) { seat = circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) }
+  wire_seat = cut(wire_plan, depth: 9 mm)
+  // why: the other groove for the belt's edge guard.
+  let gb = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm))
+  sketch groove_plan on yz(-8 mm) { groove = (offset(gb(), -1.9 mm) - offset(gb(), -3.6 mm)) & rect(900 mm, 600 mm, center: [0, 407.5 mm]) }
+  guard_groove = cut(groove_plan, depth: 1.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -5,7 +5,7 @@ part "Nut bar" {
   made by saw then drill then thread then coat
   // Slides into the spine's open rear end; two M8 threads take the skid's screws.
   param yc = 350 mm "Where it sits along the spine"
-  sketch plan on xy(52 mm) { bar = rect(21 mm, 60 mm, center: [9 mm, yc]) }
+  sketch plan on xy(52 mm) { bar = rect(21 mm, 50 mm, center: [9 mm, yc]) }
   bar = extrude(plan, 6 mm)
   taps = hole(bar.bottom, at: [[9 mm, yc - 15 mm, 52 mm], [9 mm, yc + 15 mm, 52 mm]], thread: "M8")
   frame screw_seats = axis(taps, at: bar.bottom)

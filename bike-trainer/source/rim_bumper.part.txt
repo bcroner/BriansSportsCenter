@@ -1,0 +1,16 @@
+partdown 3
+part "Rim bumper" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#1b1b1b"
+  bought
+  param tall: length = 33.5 mm "Height"
+  designation "Push-in spacer bumper, 14 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 9 mm square hole in a 2 mm panel"
+  // why: carries a push on the touch guard's rim straight onto the steel band, so the rim cannot be swung onto the hot band or its lugs. It stops 0.5 mm short of the band, so it passes almost no heat.
+  sketch plan on xy { outline = circle(d: 14 mm) }
+  bumper = extrude(plan, tall)
+  sketch stem_plan on xy(-2 mm) { stem = circle(d: 8.9 mm) }
+  stem = extrude(stem_plan, 2 mm)
+  sketch head_plan on xy(-3.5 mm) { head = circle(d: 11 mm) }
+  head = extrude(head_plan, 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

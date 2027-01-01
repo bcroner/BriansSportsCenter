@@ -4,15 +4,15 @@
  "target": 2,
  "body": "carry_bar",
  "inputs": [
-  "39.9 kg * gravity * 2 / 3 * 2",
+  "41.3 kg * gravity * 2 / 3 * 2",
   "grip_l.xmin"
  ],
  "partMaterial": "6061-T6",
  "madeFor": {
-  "loads": "source=d1owzf7w2166136261;axis=z;parts=067zc,4,0 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1oi2p,6,0 1yam6,1,0 225c2,1,1 3eopd,1,0 4e1o2,1,0 7upt2,1,0 7zc61,1,0 80wc9,1,0 9fep7,1,0 9n1a6,35,0 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,46,1 e3jlq,1,0 eipm4,1,0 eoixh,1,0 gzcab,11,0 h1tgr,6,0 h2ka9,8,0 hin90,1,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,0 keeg5,1,0 kp6z4,1,0 lns2y,1,1 lwesj,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 ncekq,1,0 noook,3,0 nxde6,1,0 o8i8n,1,0 p5cyg,1,0 pia79,1,1 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 sitvm,1,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,0 w55aa,1,0 w67ba,1,0 xabsh,1,0 xcg13,1,0 xid74,2,2 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,0;225c2:contact=-125,212,-20,36 59,81.1,59,81.1 533.9,556.1,533.9,556.1;czyni:contact=-125,212,5.3,12.8 59,81.1,66.3,73.8 533.9,556.1,533.9,556.1;lns2y:contact=-125,212,26,36 59,81.1,59,81.1 533.9,556.1,533.9,556.1;pia79:contact=-125,212,-20,-8 59,81.1,59,81.1 533.9,556.1,533.9,556.1;xid74:contact=-125,212,-125,105,-20,210 59,81.1,59,59,81.1,81.1 533.9,556.1,533.9,533.9,556.1,556.1;pia79:material=6061-T6;225c2:material=PA66 GF30;lns2y:material=6061-T6;39.9 kg * gravity * 2 / 3 * 2 @  @ ((39900*9806.65*2/3*2)/1000000)=521.7138;grip_l.xmin @ grip_l.xmin:mm1:105 @ grip_l.xmin=105;xid74:layout=6720,115,42.5,70,545,337,22.1,22.2;#=n12ql5",
+  "loads": "source=d1okkvzu2166136261;axis=z;parts=067zc,4,0 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1oi2p,6,0 1yam6,1,0 225c2,1,1 2f8ca,6,0 3eopd,1,0 4e1o2,1,0 4n9lj,1,0 7k0me,13,0 7upt2,1,0 7zc61,1,0 80wc9,1,0 9fep7,1,0 9n1a6,37,0 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,48,1 dc1ym,1,0 e3jlq,1,0 eipm4,1,0 eoixh,1,0 ftvpf,1,0 gzcab,11,0 h1tgr,6,0 h2ka9,8,0 hin90,1,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,0 keeg5,1,0 kp6z4,1,0 lns2y,1,1 lwesj,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 ncekq,1,0 noook,3,0 nxde6,1,0 o8i8n,1,0 p5cyg,1,0 pia79,1,1 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 sitvm,1,0 siwhw,1,0 t37eo,2,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,5,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,0 w55aa,1,0 w67ba,1,0 xabsh,1,0 xcg13,1,0 xid74,2,2 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,0;225c2:contact=-125,212,-20,36 59,81.1,59,81.1 533.9,556.1,533.9,556.1;czyni:contact=-125,212,5.3,12.8 59,81.1,66.3,73.8 533.9,556.1,533.9,556.1;lns2y:contact=-125,212,26,36 59,81.1,59,81.1 533.9,556.1,533.9,556.1;pia79:contact=-125,212,-20,-8 59,81.1,59,81.1 533.9,556.1,533.9,556.1;xid74:contact=-125,212,-125,105,-20,210 59,81.1,59,59,81.1,81.1 533.9,556.1,533.9,533.9,556.1,556.1;pia79:material=6061-T6;225c2:material=PA66 GF30;lns2y:material=6061-T6;41.3 kg * gravity * 2 / 3 * 2 @  @ ((41300*9806.65*2/3*2)/1000000)=540.0195;grip_l.xmin @ grip_l.xmin:mm1:105 @ grip_l.xmin=105;xid74:layout=6720,115,42.5,70,545,337,22.1,22.2;#=5t4p92",
   "touches": "0=1;0:pia79=1;0:225c2=1;1=1;1:lns2y=1;1:225c2=1;2=1;2:xid74=1",
   "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d1l72su42166136261;axis=z;solid=1607957475;strength=3673184331;up=[0,0,1];asked=201332939;seconds=3",
+  "answer": "source=d1okkvzu2166136261;axis=z;solid=1607957475;strength=3673184331;up=[0,0,1];asked=1760991426;seconds=2",
   "edges": "1006i7o=x -20~-8 -125~212 near min0:6.36 min:-125|pin_hole hole [0,0,-1] from [6.36,67.36,552.66] to [11.64,72.64,556.1] 0t7z-bt4j-182-wb7f-@nflo;z4f54r=x 26~36 -125~212 near max0:11.64 max:212|pin_hole hole [0,0,-1] from [6.36,67.36,552.66] to [11.64,72.64,556.1] 0t7z-bt4j-182-wb7f-@nflo;1j8tj2s=x 157.5~157.5 -125~212 near max:212 max0:11.64,y 70~70 58.9~81.1 median max1:78.1 min:58.9,z 556.1~556.1 533.9~556.1 near max:556.1 max:556.1|pin_hole hole [0,0,-1] from [6.36,67.36,552.66] to [11.64,72.64,556.1] 0t7z-bt4j-182-wb7f-@nflo|tube hole [1,0,0] from [-125,61.9,536.9] to [212,78.1,553.1] 0t7z-lpm3-313-@243m"
  },
  "partBox": [
@@ -48,7 +48,7 @@
     "tube convex [1,0,0] from [-125,58.9,533.9] to [212,81.1,556.1] 0t7z-lpm3-313-@1spb"
    ],
    "spot": ["157.5 mm","70 mm","556.1 mm"],
-   "force": [0,0,"521 N"]
+   "force": [0,0,"540 N"]
   }
  ]
 }

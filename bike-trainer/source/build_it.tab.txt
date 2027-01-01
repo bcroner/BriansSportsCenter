@@ -12,6 +12,9 @@
   "Sonic belt tension meter",
   "Cassette lockring tool",
   "4.5 mm probe rod",
+  "12 mm jointed test finger on a 30 N push gauge",
+  "50 mm flat disc on a 250 N push gauge",
+  "Blind rivet nut setting tool, M8",
   "Non-magnetic (brass or plastic) wedge for handling the magnet pods"
  ],
  "buy": [
@@ -64,12 +67,16 @@
    "note": "About 1.3 m, for the touch guard's rim"
   },
   {
-   "name": "Steel rivet nuts, M8, for a 4 mm wall (levelling pads)",
-   "count": 6
-  },
-  {
    "name": "Keys 6 x 6 x 20 mm for the two taper bushes",
    "count": 2
+  },
+  {
+   "name": "Snap bushes for a 7.5 mm hole in a 3 mm wall, 105 degC nylon (wire tube ends)",
+   "count": 2
+  },
+  {
+   "name": "Screw-on saddle clips for a 3 mm capillary, stainless, with M3 x 6 thread-forming screws",
+   "note": "Six, along the top of the spine; drill 2.5 mm"
   },
   {
    "name": "Silver brazing alloy and flux for the copper ring (shop supply)"
@@ -81,7 +88,7 @@
    "name": "Medium thread lock"
   },
   {
-   "name": "Labels: hot surface, two (the band, and the bare strip of plate ahead of the axle); rider 115 kg, rider and bike 160 kg; 40 kg, two people, lift by the bar only; do not run with the guard off; red sector for the dial from 70 degC",
+   "name": "Labels: hot surface, two (the band, and the strip of plate ahead of the axle); rider 115 kg, rider and bike 160 kg; 41 kg, two people, lift by the bar only; do not run with the guard off; red sector for the dial from 70 degC",
    "count": 1
   },
   {
@@ -95,7 +102,9 @@
     "plate_brake_side.part",
     "plate_cassette_side.part"
    ],
-   "inputs": ["method = Waterjet, bored, tapped, hard anodized"],
+   "inputs": [
+    "method = Waterjet, bored, tapped, hard anodized"
+   ],
    "mark": false,
    "steps": [
     {
@@ -106,7 +115,7 @@
     },
     {
      "title": "Bore, pocket and tap both plates",
-     "note": "Bore both to one datum so the axle and flywheel lines agree within 0.03 mm. Flywheel bores 60 H7; carry-bar holes 30 H9.\nCassette side: wide bearing seat 90 N7, 11 mm deep from the inside face, leaving a 1 mm lip. Four light pockets 9 mm deep from the inside face: a 3 mm skin must remain.\nBrake side: bearing bore 80 N7 right through; the top pocket 7 mm deep from the inside face and the front pocket 7 mm deep from the OUTSIDE face, each leaving a 3 mm skin; on the outside face also the 4 mm relief for the brake caliper and the 3 and 6.5 mm reliefs for the chainstay, as drawn; idler pocket 6.5 mm deep in the inside face; countersink the yoke and spacer holes.\nTap the marked holes: four M27 x 1.5, one M10 x 1, five M6 and three M4 round the bearing bore. Fit steel thread inserts in the six M8 guard holes and the five M6 flange holes.",
+     "note": "Bore both to one datum so the axle and flywheel lines agree within 0.03 mm. Flywheel bores 60 H7; carry-bar holes 30 H9.\nCassette side: wide bearing seat 90 N7, 11 mm deep from the inside face, leaving a 1 mm lip. Four light pockets 9 mm deep from the inside face: a 3 mm skin must remain.\nBrake side: bearing bore 80 N7 right through; the top pocket 7 mm deep from the inside face and the front pocket 7 mm deep from the OUTSIDE face, each leaving a 3 mm skin; on the outside face also the 4 mm relief for the brake caliper and the 3 and 6.5 mm reliefs for the chainstay, as drawn; idler pocket 6.5 mm deep in the inside face; countersink the yoke and spacer holes.\nBoth plates: the groove for the belt's edge guard in the inside face, 1.7 mm wide and 1.5 mm deep, its outer wall 1.9 mm inside the belt case's outline, from the spine's top at the front right round to the spine's top at the back, as drawn; it must take a 1.5 mm strip by hand. Wire hole 7.5 mm through, counterbored 10.2 mm from the inside face, 7 mm deep (brake side) and 9 mm deep (cassette side). Five spacer holes in each plate.\nTap the marked holes: four M27 x 1.5, one M10 x 1, five M6 and three M4 round the bearing bore. Fit steel thread inserts in the six M8 guard holes and the five M6 flange holes.",
      "outsourced": true,
      "do": [
       {
@@ -130,7 +139,9 @@
    "parts": [
     "axle.part"
    ],
-   "inputs": ["method = Turned, one induction-hardened zone at 5"],
+   "inputs": [
+    "method = Turned, one induction-hardened zone at 5"
+   ],
    "mark": false,
    "steps": [
     {
@@ -161,7 +172,9 @@
    "parts": [
     "cassette_carrier.part"
    ],
-   "inputs": ["method = machine"],
+   "inputs": [
+    "method = machine"
+   ],
    "mark": false,
    "steps": [
     {
@@ -187,7 +200,9 @@
    "parts": [
     "sleeve.part"
    ],
-   "inputs": ["method = Turn"],
+   "inputs": [
+    "method = Turn"
+   ],
    "mark": false,
    "steps": [
     {
@@ -219,7 +234,9 @@
    "parts": [
     "sprocket112.part"
    ],
-   "inputs": ["method = machine"],
+   "inputs": [
+    "method = machine"
+   ],
    "mark": false,
    "steps": [
     {
@@ -239,7 +256,9 @@
    "parts": [
     "flywheel.part"
    ],
-   "inputs": ["method = Cut from 25 mm plate, turned all over, b"],
+   "inputs": [
+    "method = Cut from 25 mm plate, turned all over, b"
+   ],
    "mark": false,
    "steps": [
     {
@@ -268,7 +287,9 @@
    "parts": [
     "yoke.part"
    ],
-   "inputs": ["method = laser"],
+   "inputs": [
+    "method = laser"
+   ],
    "mark": false,
    "steps": [
     {
@@ -289,7 +310,9 @@
    "parts": [
     "core.part"
    ],
-   "inputs": ["method = Turn"],
+   "inputs": [
+    "method = Turn"
+   ],
    "mark": false,
    "steps": [
     {
@@ -310,12 +333,14 @@
    "parts": [
     "jack_block.part"
    ],
-   "inputs": ["method = machine"],
+   "inputs": [
+    "method = machine"
+   ],
    "mark": false,
    "steps": [
     {
      "title": "Mill and tap the jack block",
-     "note": "6061-T6. M6 right through for the jack screw.",
+     "note": "6061-T6. M6 right through for the jack screw.\n40 x 14 x 24 mm. A channel 20.6 mm wide and 3.3 mm deep across the back face takes the tail of the idler's slot cover.",
      "outsourced": true,
      "do": [
       {
@@ -333,7 +358,9 @@
    "parts": [
     "nut_bar.part"
    ],
-   "inputs": ["method = Saw"],
+   "inputs": [
+    "method = Saw"
+   ],
    "mark": false,
    "steps": [
     {
@@ -354,7 +381,9 @@
    "parts": [
     "leg_bar.part"
    ],
-   "inputs": ["method = machine"],
+   "inputs": [
+    "method = machine"
+   ],
    "mark": false,
    "steps": [
     {
@@ -375,7 +404,9 @@
     "inlet_baffle.part",
     "spine_shim.part"
    ],
-   "inputs": ["method = laser"],
+   "inputs": [
+    "method = laser"
+   ],
    "mark": false,
    "steps": [
     {
@@ -401,7 +432,20 @@
     "bar_spacer.part",
     "retainer_b.part"
    ],
-   "inputs": ["fly_shaft.method = machine","fly_spacer.method = Turn","end_washer.method = Turn","axle_spacer.method = Turn","spacer.method = Turn","guard_post.method = Turn","carrier_left.method = Turn","carrier_right.method = Turn","idler_pin.method = Turn","bulb_well.method = Turned from bar 10 mm tube with a close","bar_spacer.method = Turned from glass-filled nylon bar 150","retainer_b.method = Turn"],
+   "inputs": [
+    "fly_shaft.method = machine",
+    "fly_spacer.method = Turn",
+    "end_washer.method = Turn",
+    "axle_spacer.method = Turn",
+    "spacer.method = Turn",
+    "guard_post.method = Turn",
+    "carrier_left.method = Turn",
+    "carrier_right.method = Turn",
+    "idler_pin.method = Turn",
+    "bulb_well.method = Turned from bar 10 mm tube with a close",
+    "bar_spacer.method = Turned from glass-filled nylon bar 150",
+    "retainer_b.method = Turn"
+   ],
    "mark": false,
    "steps": [
     {
@@ -416,7 +460,9 @@
    "parts": [
     "axle_flange.part"
    ],
-   "inputs": ["method = machine"],
+   "inputs": [
+    "method = machine"
+   ],
    "mark": false,
    "steps": [
     {
@@ -437,7 +483,9 @@
    "parts": [
     "carry_bar.part"
    ],
-   "inputs": ["method = 22 2 x 3 mm tube, sawn, cross-drilled, a"],
+   "inputs": [
+    "method = 22 2 x 3 mm tube, sawn, cross-drilled, a"
+   ],
    "mark": false,
    "steps": [
     {
@@ -457,7 +505,9 @@
    "parts": [
     "guard_band.part"
    ],
-   "inputs": ["method = 14 mm plate rolled to a ring, butt welde"],
+   "inputs": [
+    "method = 14 mm plate rolled to a ring, butt welde"
+   ],
    "mark": false,
    "steps": [
     {
@@ -498,12 +548,15 @@
     "skirt.part",
     "touch_guard.part"
    ],
-   "inputs": ["skirt.method = 1 mm sheet, slots laser cut, rolled to a","touch_guard.method = 1 5 mm sheet, 9 mm holes, face and rim s"],
+   "inputs": [
+    "skirt.method = 1 mm sheet, slots laser cut, rolled to a",
+    "touch_guard.method = Perforated sheet, 9 mm holes face 3 mm,"
+   ],
    "mark": false,
    "steps": [
     {
      "title": "Cut and roll the skirt and the touch guard",
-     "note": "Skirt: 1 mm 304, slots 4 mm wide, rolled to 310 mm outside and spot welded.\nTouch guard: 1.5 mm 5052 perforated with 9 mm holes; roll the rim, rivet it to the face, powder coat. Deburr every edge a hand can reach.",
+     "note": "Skirt: 1 mm 304, slots 4 mm wide, rolled to 319.8 mm outside and spot welded: it must slip inside the six guard posts without play.\nTouch guard: 5052-H32 perforated with 9 mm holes. Face 3 mm, with seven plain 9 mm round holes in solid patches at the drawn bumper places. Rim 2 mm, rolled with 12 mm bends at the ends of the flat, six rows of slots (none in the 23 mm next to the free edge), and thirteen 9 mm square punched holes for the rim bumpers: eleven on the lands between slots and two in the flat. Rivet the rim to the face, powder coat. Deburr every edge a hand can reach.",
      "outsourced": true,
      "do": [
       {
@@ -522,7 +575,9 @@
    "parts": [
     "guard_cover.part"
    ],
-   "inputs": ["method = machine"],
+   "inputs": [
+    "method = machine"
+   ],
    "mark": false,
    "steps": [
     {
@@ -548,7 +603,12 @@
     "main_leg.part",
     "rear_skid.part"
    ],
-   "inputs": ["spine.method = 30 x 60 x 4 mm box section, sawn, drille","front_foot.method = 60 x 30 x 4 mm box section, sawn, drille","main_leg.method = 60 x 30 x 4 mm box section, sawn, drille","rear_skid.method = 60 x 30 x 4 mm box section, sawn, drille"],
+   "inputs": [
+    "spine.method = 30 x 60 x 4 mm box section, sawn, drille",
+    "front_foot.method = 60 x 30 x 4 mm box section, sawn, drille",
+    "main_leg.method = 60 x 30 x 4 mm box section, sawn, drille",
+    "rear_skid.method = 60 x 30 x 4 mm box section, sawn, drille"
+   ],
    "mark": false,
    "steps": [
     {
@@ -567,7 +627,11 @@
     "skid_spacer.part",
     "magnet_pod.part"
    ],
-   "inputs": ["l_block.method = machine","skid_spacer.method = Saw","magnet_pod.method = machine"],
+   "inputs": [
+    "l_block.method = machine",
+    "skid_spacer.method = Saw",
+    "magnet_pod.method = machine"
+   ],
    "mark": false,
    "steps": [
     {
@@ -584,12 +648,14 @@
    "parts": [
     "edge_guard.part"
    ],
-   "inputs": ["method = 1 5 mm sheet strip, bent to the plates"],
+   "inputs": [
+    "method = 1 5 mm strip 36 8 mm wide, bent to the d"
+   ],
    "mark": false,
    "steps": [
     {
      "title": "Cut and bend the belt edge guard",
-     "note": "1.5 mm polycarbonate strip 34 mm wide; bend warm around a former to the plates' outline.",
+     "note": "301 stainless, quarter hard (EN 1.4310), 1.5 mm: one strip 36.8 mm wide (+0, -0.2) and about 1.14 m long, edges deburred.\nBend it cold round formers to the drawn outline, open at the bottom where the spine passes. It must drop into a plate's groove by hand all the way round with no spring left in it; tight inside bends are about 7 mm.",
      "outsourced": true,
      "do": {
       "tool": "none"
@@ -601,14 +667,46 @@
    "parts": [
     "control_box.part"
    ],
-   "inputs": ["method = Injection mold"],
+   "inputs": [
+    "method = Injection mold"
+   ],
    "mark": false,
    "steps": [
     {
-     "title": "Mould or print the control box",
-     "note": "Flame-retardant PC/ABS (UL 94 V-0).",
+     "title": "Mould the control box",
+     "note": "Flame-retardant PC/ABS (UL 94 V-0) only. No printed or other material is allowed for this box.",
      "outsourced": true,
      "do": "injection_molder"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "idler_cover.part"
+   ],
+   "inputs": ["method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Laser cut the idler slot cover",
+     "note": "304 stainless, 3 mm: 20 x 54 mm with a 10.5 mm hole 30 mm from the tail end. Deburr.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "idler_spacer.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the idler spacer",
+     "note": "304 stainless ring, 12.2 mm bore, 18 mm outside, 2.8 mm long.",
+     "outsourced": true,
+     "do": "cnc_lathe"
     }
    ]
   }
@@ -670,11 +768,23 @@
   },
   {
    "title": "Dress the brake-side plate",
-   "note": "Screw the yoke on from the inside face with four M5 countersunk screws, 5 N\u00b7m.\nScrew the four magnet pods in from the inside face, each with one 0.5 mm slotted shim under its shoulder, until the shoulder is tight: 40 N\u00b7m on the 30 mm hexagon. The shoulder is the stop: a pod cannot go further in. Keep steel tools and fingers clear: each pod pulls hard.\nScrew the thermometer pocket in from the same side until its flange seats. Fit the two thermostats and the speed sensor from the other side: the sensor's shoulder seats on the plate.\nScrew the bearing retainer to the inside face, three M4 countersunk, then press the 55 x 80 x 13 bearing into the bore from the outside until it meets the retainer.",
+   "note": "First the one plate spacer that will lie under the yoke (the lower of the two on the top rear edge): M8 x 20 countersunk from the outside face, thread lock, 20 N\u00b7m. It cannot be reached once the yoke is on.\nScrew the yoke on from the inside face with four M5 countersunk screws, 5 N\u00b7m.\nScrew the four magnet pods in from the inside face, each with one 0.5 mm slotted shim under its shoulder, until the shoulder is tight: 40 N\u00b7m on the 30 mm hexagon. The shoulder is the stop: a pod cannot go further in. Keep steel tools and fingers clear: each pod pulls hard.\nScrew the thermometer pocket in from the same side until its flange seats. Fit the two thermostats and the speed sensor from the other side: the sensor's shoulder seats on the plate.\nScrew the bearing retainer to the inside face, three M4 countersunk, then press the 55 x 80 x 13 bearing into the bore from the outside until it meets the retainer.\nStick the 5 mm cork to the inside face behind where the flywheel will be, round the four pod hexagons and the two spacers; seal its cut edges with varnish. It cannot go on after the plates are closed.",
    "moves": [
     {
      "on": "plate_l",
      "up": "+x"
+    },
+    {
+     "add": "spacers[4]",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "spacer_screws_l[4]",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
     },
     {
      "add": "yoke",
@@ -733,6 +843,11 @@
      "on": "plate_l",
      "from": "+x",
      "by": "press"
+    },
+    {
+     "add": "back_facing",
+     "on": "plate_l",
+     "from": "-x"
     }
    ]
   },
@@ -812,7 +927,7 @@
   },
   {
    "title": "Build the flywheel shaft",
-   "note": "Key and taper bush for the small sprocket: tighten the bush's two screws to its maker's torque.\nPress a 6204 bearing on each journal.",
+   "note": "Key and taper bush for the small sprocket: tighten the bush's two screws to its maker's torque.\nPress a 6304 bearing (20 x 52 x 15, heat-stabilised S0, C3, 150 degC grease) on each journal. No other bearing size fits the carriers.",
    "moves": [
     {
      "on": "fly_shaft",
@@ -844,7 +959,7 @@
   },
   {
    "title": "Stand the spine between the plates",
-   "note": "Lay the brake-side plate outside face down on blocks.\nStand the spine on edge with a shim each side, the three spacers, the wire tube and the carry bar's nylon bush, its lands in the plate's top hole.\nLoop the belt over both sprockets and lower the cassette-side plate on, feeding the sleeve's nose into the bearing in the brake-side plate and the shaft's bearings through both plates.\nPut the idler and its bolt in as the plates close: the bolt's plain end sits in the pocket.",
+   "note": "Lay the brake-side plate outside face down on blocks.\nStand the spine on edge with a shim each side, the four remaining spacers, the wire tube (its end in the plate's counterbore) and the carry bar's nylon bush, its lands in the plate's top hole.\nDrop the belt's edge guard into the plate's groove: it must sit 1.4 mm deep all round.\nLoop the belt over both sprockets and lower the cassette-side plate on, feeding the sleeve's nose into the bearing in the brake-side plate and the shaft's bearings through both plates.\nPut the idler's spacer ring on the plate over the pocket, then the idler and its bolt as the plates close: the bolt's plain end sits in the pocket.\nAs the cassette-side plate comes down, guide the guard strip into its groove and the wire tube into its counterbore. Check with feelers that the plates stand 34.0 mm apart at every spacer and that the strip cannot be seen out of either groove anywhere: if a plate will not close, the strip is not in its groove. Do not force it with the bolts.",
    "moves": [
     {
      "add": "shim_l",
@@ -862,7 +977,12 @@
      "from": "-x"
     },
     {
-     "add": "spacers",
+     "add": [
+      "spacers[0]",
+      "spacers[1]",
+      "spacers[2]",
+      "spacers[3]"
+     ],
      "on": "plate_l",
      "from": "-x"
     },
@@ -882,7 +1002,17 @@
      "from": "-x"
     },
     {
+     "add": "edge_guard",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
      "add": "belt",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "idler_spacer",
      "on": "plate_l",
      "from": "-x"
     },
@@ -897,11 +1027,6 @@
      "from": "-x"
     },
     {
-     "add": "edge_guard",
-     "on": "plate_l",
-     "from": "-x"
-    },
-    {
      "add": "plate_r",
      "on": "plate_l",
      "from": "-x"
@@ -910,7 +1035,7 @@
   },
   {
    "title": "Bolt the plates, spine and leg blocks",
-   "note": "Two M8 x 65 at the front, and four M8 x 85 through both leg blocks, with self-locking nuts: 20 N\u00b7m.\nSix M8 x 20 into the spacers, the brake-side ones countersunk: 20 N\u00b7m.",
+   "note": "Two M8 x 65 at the front, and four M8 x 85 through both leg blocks, with self-locking nuts: 20 N\u00b7m.\nNine M8 x 20 into the five spacers (the tenth went in before the yoke), the brake-side ones countersunk: 20 N\u00b7m. The two spacers on the top rear edge keep the plates from spreading where the belt runs onto the large sprocket.",
    "moves": [
     {
      "add": "block_l",
@@ -944,7 +1069,12 @@
      "with": "wrench"
     },
     {
-     "add": "spacer_screws_l",
+     "add": [
+      "spacer_screws_l[0]",
+      "spacer_screws_l[1]",
+      "spacer_screws_l[2]",
+      "spacer_screws_l[3]"
+     ],
      "on": "plate_l",
      "from": "+x",
      "by": "screw",
@@ -996,7 +1126,7 @@
   },
   {
    "title": "Stick on the cork facings",
-   "note": "Degrease the plate. Stick the two 4 mm cork pieces to the outside of the brake-side plate above and below the axle, the 3 mm piece into the front pocket, the cork on the axle flange, and the 5 mm cork to the back of the same plate behind where the flywheel will be, round the four pod hexagons. Seal the cut edges with varnish.\nThe cork is what a hand meets on the hot plate: do not leave it off. The strip ahead of the axle stays bare, because a bike's brake caliper and chainstay lie there: stick the hot-surface label on it.",
+   "note": "Degrease the plate. Stick the two 4 mm cork pieces to the outside of the brake-side plate above and below the axle, the 3 mm piece into the front pocket and the cork on the axle flange. Seal the cut edges with varnish. (The 5 mm cork behind the flywheel went on when the plate was dressed.)\nThe cork is what a hand meets on the hot plate: do not leave it off. The strip ahead of the axle has no room for cork, because a bike's brake caliper and chainstay lie within 3.5 mm of it: stick the four pieces of 0.4 mm silicone sheet there instead (on the caliper relief, on the plate's face round it, and on the two chainstay reliefs), and the hot-surface label on top. The sheet does not make that strip cool: it only slows the heat into a hand that brushes it.",
    "moves": [
     {
      "add": "window_facing",
@@ -1019,9 +1149,9 @@
      "from": "+x"
     },
     {
-     "add": "back_facing",
+     "add": "strip_facing",
      "on": "plate_l",
-     "from": "-x"
+     "from": "+x"
     }
    ]
   },
@@ -1057,8 +1187,13 @@
   },
   {
    "title": "Tension the belt",
-   "note": "Screw the jack block to the cassette-side plate. Run the idler's nut on finger tight.\nTurn the jack screw until a sonic tension meter reads 1700 N a span (accept 1600 to 1800 N), then tighten the idler's nut to 40 N\u00b7m and measure again.\nThat figure is 0.4 of the 4285 N peak pull, the belt maker's usual rule as remembered: ask the maker to confirm it for this belt and a 22-tooth sprocket before building. Too slack and a tooth can jump under a standing sprint.\nNothing has to come off to do this again later.",
+   "note": "Hang the slot cover on the idler bolt, tail down, flat against the plate. Screw the jack block to the cassette-side plate over the cover's tail, which must slide freely in the block's channel. Run the idler's nut on finger tight.\nTurn the jack screw until a sonic tension meter reads 1700 N a span (accept 1600 to 1800 N), then tighten the idler's nut to 40 N\u00b7m and measure again.\nThat figure is 0.4 of the 4285 N peak pull, the belt maker's usual rule as remembered: ask the maker to confirm it for this belt and a 22-tooth sprocket before building. Too slack and a tooth can jump under a standing sprint.\nThe cover moves with the bolt and closes the slot at every position: after tightening, no part of the slot may show above or below it.\nNothing has to come off to do this again later.",
    "moves": [
+    {
+     "add": "idler_cover",
+     "on": "plate_r",
+     "from": "-x"
+    },
     {
      "add": "jack_r",
      "on": "plate_r",
@@ -1089,7 +1224,7 @@
   },
   {
    "title": "Bolt on the main leg",
-   "note": "Slide the crush block into the leg from one end on a length of studding until its two holes line up with the leg's.\nLower the trainer onto the leg: each leg block sits astride it.\nOne M8 x 90 class 10.9 through each block, the leg and the crush block, with a self-locking nut: 20 N\u00b7m. The leg's top wall has no holes.\nLevelling pads in the rivet nuts at each end, and an end plug each side.",
+   "note": "Slide the crush block into the leg from one end on a length of studding until its two holes line up with the leg's.\nLower the trainer onto the leg: each leg block sits astride it.\nOne M8 x 90 class 10.9 through each block, the leg and the crush block, with a self-locking nut: 20 N\u00b7m. The leg's top wall has no holes.\nSet an M8 rivet nut in the 11 mm hole under each end of the leg, then screw in the levelling pads; push an end plug into each end until its cap meets the tube.",
    "moves": [
     {
      "add": "leg_bar",
@@ -1117,6 +1252,15 @@
     },
     {
      "add": [
+      "rivet_nuts[2]",
+      "rivet_nuts[3]"
+     ],
+     "on": "main_leg",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": [
       "pads[2]",
       "pads[3]"
      ],
@@ -1128,18 +1272,20 @@
     {
      "add": "plug_c",
      "on": "main_leg",
-     "from": "+x"
+     "from": "+x",
+     "by": "press"
     },
     {
      "add": "plug_d",
      "on": "main_leg",
-     "from": "-x"
+     "from": "-x",
+     "by": "press"
     }
    ]
   },
   {
    "title": "Hang the front foot and the rear skid",
-   "note": "Front: rubber seat between foot and spine, one M10 x 25 up through both, self-locking nut inside the spine's open end. Tighten until the rubber just grips, no more: the foot must rock by hand.\nRear: spacer, then two M8 x 22 up into the nut bar slid into the spine's rear end: 20 N\u00b7m.\nPads and plugs. Level all six pads so none rocks.",
+   "note": "Front: rubber seat between foot and spine, one M10 x 25 up through both, self-locking nut inside the spine's open end. Tighten until the rubber just grips, no more: the foot must rock by hand.\nRear: spacer, then two M8 x 22 up into the nut bar slid into the spine's rear end: 20 N\u00b7m.\nRivet nuts, pads and plugs as on the main leg. Then push a plug into each end of the spine: the front one after the nut is tight, the rear one after the nut bar is in (its stem is short). Level all six pads so none rocks.",
    "moves": [
     {
      "add": "rubber_seat",
@@ -1189,6 +1335,24 @@
     },
     {
      "add": [
+      "rivet_nuts[0]",
+      "rivet_nuts[1]"
+     ],
+     "on": "front_foot",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "rivet_nuts[4]",
+      "rivet_nuts[5]"
+     ],
+     "on": "rear_skid",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": [
       "pads[0]",
       "pads[1]"
      ],
@@ -1210,22 +1374,38 @@
     {
      "add": "plug_a",
      "on": "front_foot",
-     "from": "+x"
+     "from": "+x",
+     "by": "press"
     },
     {
      "add": "plug_b",
      "on": "front_foot",
-     "from": "-x"
+     "from": "-x",
+     "by": "press"
     },
     {
      "add": "plug_e",
      "on": "rear_skid",
-     "from": "+x"
+     "from": "+x",
+     "by": "press"
     },
     {
      "add": "plug_f",
      "on": "rear_skid",
-     "from": "-x"
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "plug_g",
+     "on": "spine",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "plug_h",
+     "on": "spine",
+     "from": "+y",
+     "by": "press"
     }
    ]
   },
@@ -1264,15 +1444,15 @@
   },
   {
    "title": "Close the guard",
-   "note": "Skirt, six posts, then the band: six M8 x 50 class 10.9 into the plate's thread inserts, 25 N\u00b7m, paint-marked.\nScrew the baffle to the inside of the cover first: four M4 x 8, thread lock, 2.5 N\u00b7m. Never fit the cover without it.\nCover with its fins outside; six standoffs, seven bumpers pushed into the touch guard, then the touch guard: six M6 x 45 class 8.8, 9 N\u00b7m. Press the silicone edge trim onto the touch guard's rim where it faces the plate.\nProbe every opening on the whole machine with the 4.5 mm rod, as the last step says.",
+   "note": "Six posts, then the skirt inside them (the posts centre it: it must not rattle), then the band: six M8 x 50 class 10.9 into the plate's thread inserts, 25 N\u00b7m, paint-marked.\nScrew the baffle to the inside of the cover first: four M4 x 8, thread lock, 2.5 N\u00b7m. Never fit the cover without it.\nCover with its fins outside; six standoffs, seven bumpers snapped into the touch guard's seven plain holes until each head shows outside, then the touch guard: six M6 x 45 class 8.8, 9 N\u00b7m. Before it goes on, snap the thirteen rim bumpers into its rim from the inside (the two short ones in the flat): each must stand 0.5 mm off the band when the guard is on, and none may be left out. Press the silicone edge trim onto the touch guard's rim where it faces the plate.\nProbe every opening on the whole machine with the 4.5 mm rod, and push on every guard with the 30 N finger and the 250 N disc, as the last step says.",
    "moves": [
     {
-     "add": "skirt",
+     "add": "posts",
      "on": "plate_l",
      "from": "+x"
     },
     {
-     "add": "posts",
+     "add": "skirt",
      "on": "plate_l",
      "from": "+x"
     },
@@ -1312,8 +1492,18 @@
     },
     {
      "add": "bumpers",
-     "on": "cover",
-     "from": "+x"
+     "on": "touch_guard",
+     "from": "-x"
+    },
+    {
+     "add": "rim_bumpers",
+     "on": "touch_guard",
+     "from": "-x"
+    },
+    {
+     "add": "flat_bumpers",
+     "on": "touch_guard",
+     "from": "-x"
     },
     {
      "add": "touch_guard",
@@ -1331,7 +1521,7 @@
   },
   {
    "title": "Wire it and fit the thermometer",
-   "note": "Coil and thermostat leads through the wire tube into the control box: 16 AWG to the coils, 22 AWG for the rest, a 2 A fast fuse in each coil string.\nThe two thermostats go in series in the driver's enable line.\nPush the thermometer bulb into its pocket until it meets the closed end, and tighten the gland; clip the capillary along the top of the spine; stick the dial on the front foot, face up.\nLabels: hot surface on the band; rider 115 kg, rider and bike 160 kg; 40 kg, two people, lift by the bar only; park a long thru-axle lever pointing forward.",
+   "note": "Push a snap bush into each plate's 7.5 mm wire hole. Coil and thermostat leads through the wire tube into the control box: 16 AWG to the coils, 22 AWG for the rest, a 2 A fast fuse in each coil string.\nThe two thermostats go in series in the brake driver's enable line, and nowhere else: they do not carry the coil current. When either opens, the driver fades the coils and the supply relay opens 5 s later.\nPush the thermometer bulb into its pocket until it meets the closed end, and tighten the gland; fix the capillary along the top of the spine with six screw-on saddle clips (2.5 mm holes, M3 thread-forming screws); stick the dial on the front foot, face up.\nLabels: hot surface on the band; rider 115 kg, rider and bike 160 kg; 41 kg, two people, lift by the bar only; park a long thru-axle lever pointing forward.",
    "moves": [
     {
      "add": "box",
@@ -1354,7 +1544,7 @@
   },
   {
    "title": "Fit the carry bar",
-   "note": "Push the bar through the nylon bush in the plates' top holes. One M5 x 50 down through bush and bar, self-locking nut, 4 N\u00b7m. Glue a grip on each end: the short bare length is on the brake side.\nTwo people carry the trainer by the bar, one each side. Never lift it by the guard, the front foot or the cassette.",
+   "note": "Push the bar through the nylon bush in the plates' top holes. One M5 x 50 down through bush and bar, self-locking nut, 4 N\u00b7m. Slide a lock-on grip on each end and tighten its collar's pinch bolt to 3 N\u00b7m: glue alone is not allowed, because two people lift the whole trainer by these grips. Pull on each grip with 300 N: it must not move. The short bare length is on the brake side.\nTwo people carry the trainer by the bar, one each side. Never lift it by the guard, the front foot or the cassette.",
    "moves": [
     {
      "add": "carry_bar",
@@ -1457,7 +1647,7 @@
   },
   {
    "title": "Test it before anyone rides",
-   "note": "These tests can throw parts. Run every spinning test behind a barrier, with no one in the plane of the flywheel.\nNone of the figures below has been measured yet; they are hand estimates that could be half or double. A qualified engineer should check the design before it is built or used.\nORDER. Do not change it. Nothing is ever turned with the skirt, band, cover, baffle or touch guard off, or with any opening wider than 4 mm.\nROD RULE, for the whole machine and not only the flywheel guard. With everything fitted, push a 4.5 mm rod straight into every opening: it must never touch a part that turns. Check both side plates (no windows), the belt edge guard all round, both flywheel bearing carriers (the cassette-side one is closed), the cover's inlets (the rod must stop on the baffle), the skirt's slots, and the gap between touch guard and plate. The only turning parts left open are the cassette, its carrier and lockring, which the chain needs. Repeat after any repair.\n1. Standing still. Clamp the frame to a test bed and pin the flywheel. TOOTH JUMP: set the belt to the lowest tension allowed, 1600 N a span, and paint a line across belt and small sprocket. Put 940 N\u00b7m on the cassette: the belt must not ride up or jump a tooth. If it does, stop: the tension rule is wrong for this belt and the maker must be asked.\nThen, at 1700 N, put 940 N\u00b7m on the cassette for one minute, both on the HG, XDR and XD carriers you will use: the ratchet, its threaded ring, the six sprocket screws, the belt, both taper bushes and their keys must not slip, crack or take a set. (The ratchet cup, the M34 thread and the keyed bushes are unproven here until this passes.)\n2. Standing still, on the floor, with a bike and 115 kg of weights placed 0.65 m ahead of the axle: apply 705 N\u00b7m at the cassette. The main leg's pads must stay down. Then 2158 N down at the axle with 400 N sideways at axle height and 250 N\u00b7m: no pad may lift. Then 1000 N by foot on the band and 1000 N on the cover: nothing may touch the flywheel.\nCarry bar: hang the trainer by one grip with 40 kg added for one minute: no set in the bar, its bush or the plates.\n3. Burst test, in a spin pit, flywheel alone with both rings: 6400 rpm for two minutes (1.2 times the highest speed estimated for a sprinter with one magnet lost). Check it for growth, cracks and a moved copper ring.\n4. Guard test, in a spin pit or behind a barrier rated for it, on a second band, posts and plate: release a flywheel from its shaft at 5320 rpm. The band, its lugs and six screws must keep it in. Until tests 3 and 4 have passed, nothing is run above 30 km/h (1240 rpm).\n5. Before turning anything, measure three gaps with feelers or a depth gauge: each magnet pod to the ring 1.5 mm or more with no shim; the thermometer pocket's end 6 mm from the flywheel web; the speed sensor 3 mm from it. Then run in at up to 30 km/h with a motor on the cassette: pole gap 0.8 mm all round, nothing rubbing, belt tracking, ratchet freewheeling when the motor stops. Measure vibration. Check the belt tension again after ten minutes.\n6. Drag, unplugged, motor driven: set the drag with shims under the four pods' shoulders until the magnets take 261 W at 40 km/h (accept 248 to 274 W), then tighten each pod to 40 N\u00b7m and paint-mark it. This is done from the cassette side with the flywheel in place. Record 20 to 120 km/h: the power must keep rising as the square of speed, within 10 %. With one pod removed it must still take at least 185 W at 40 km/h.\n7. Heat, unplugged, 22 degC room, slots open: 250 W for an hour. Limits set beforehand: rim 110 degC, flywheel-side bearing 100, belt sprocket 70, band, cover and touch guard 60; cork facings, the plate's edges, the axle nut and end cap, and the touch guard's rim where it meets the plate 60; carry bar grips 45. The dial must stay below its red sector.\n8. Heat, unplugged, every slot and inlet taped: 250 W until steady or two hours. Limits: rim and rings 180 degC, magnets 120, bearing 150, sprocket 85, touch guard 60, cork facings 60, bare carry bar 60 and its grips 45. Also record the axle nut, end cap and plate edges: they are not covered and are expected above 60 degC here. The band and cover are expected near 90 degC here: that is why the touch guard and the hot label are there. The dial must be in its red sector before any limit is reached. Stop if a limit is reached: that is a failed test, not a reason to move the limit.\n9. Powered: at 6.6 km/h the brake must hold at least 88 N\u00b7m at the cassette cold and 44 N\u00b7m with the rim at 100 degC. 1800 W at 40 km/h for ten seconds. Hold the guard's air at 90 degC: the coils must fade out over about 3 s and their relay open 5 s later. Stop the controller's watchdog pulse: the coils must go off. Short each fused branch in turn: its fuse must open.\n10. Only then a rider, from low power up, with the dial in view.",
+   "note": "These tests can throw parts. Run every spinning test behind a barrier, with no one in the plane of the flywheel.\nNone of the figures below has been measured yet; they are hand estimates that could be half or double. A qualified engineer should check the design before it is built or used.\nORDER. Do not change it. Nothing is ever turned with the skirt, band, cover, baffle or touch guard off, or with any opening wider than 4 mm.\nROD RULE, for the whole machine and not only the flywheel guard. With everything fitted, push a 4.5 mm rod straight into every opening: it must never touch a part that turns. Check both side plates (no windows), the belt edge guard all round (no gap at either groove), the idler slot on the cassette side at both ends of its cover, both flywheel bearing carriers (the cassette-side one is closed), the cover's inlets (the rod must stop on the baffle), the skirt's slots, and the gap between touch guard and plate. The only turning parts left open are the cassette, its carrier and lockring, which the chain needs. Repeat after any repair.\nPUSH RULE, with nothing turning, on every guard: the thin pockets of both side plates, the belt edge guard all round and above all on its top rear edge, the idler slot cover, both bearing carriers, the finned cover, the skirt (through the touch guard's rim slots, finger only), and the touch guard's face and rim. Push the 12 mm test finger with 30 N, then the 50 mm disc (a palm or a foot) with 250 N, square to the guard at its weakest places, midway between its supports. Under either push a guard must not touch a part that turns, must not come out of its groove or off its fixings, must open no gap wider than 4 mm, and must spring back. The touch guard's face may move at most 3 mm and its rim at most 10 mm under the 250 N disc (the cover's fins and the band's lugs are 15 mm behind), every one of its twenty bumpers must be in place, and nothing may stay dented. Repeat after any repair.\n1. Standing still. Clamp the frame to a test bed and pin the flywheel. TOOTH JUMP: set the belt to the lowest tension allowed, 1600 N a span, and paint a line across belt and small sprocket. Put 940 N\u00b7m on the cassette: the belt must not ride up or jump a tooth. If it does, stop: the tension rule is wrong for this belt and the maker must be asked.\nThen, at 1700 N, put 940 N\u00b7m on the cassette for one minute, both on the HG, XDR and XD carriers you will use: the ratchet, its threaded ring, the six sprocket screws, the belt, both taper bushes and their keys must not slip, crack or take a set. (The ratchet cup, the M34 thread and the keyed bushes are unproven here until this passes.)\n2. Standing still, on the floor, with a bike and 115 kg of weights placed 0.65 m ahead of the axle: apply 705 N\u00b7m at the cassette. The main leg's pads must stay down. Then 2158 N down at the axle with 400 N sideways at axle height and 250 N\u00b7m: no pad may lift. Then 1000 N by foot on the band and 1000 N on the cover: nothing may touch the flywheel.\nCarry bar: hang the trainer by one grip with 41 kg added for one minute: no set in the bar, its bush or the plates.\n3. Burst test, in a spin pit, flywheel alone with both rings: 6400 rpm for two minutes (1.2 times the highest speed estimated for a sprinter with one magnet lost). Check it for growth, cracks and a moved copper ring.\n4. Guard test, in a spin pit or behind a barrier rated for it, on a second band, posts and plate: release a flywheel from its shaft at 5320 rpm. The band, its lugs and six screws must keep it in. Until tests 3 and 4 have passed, nothing is run above 30 km/h (1240 rpm).\n5. Before turning anything, measure three gaps with feelers or a depth gauge: each magnet pod to the ring 1.5 mm or more with no shim; the thermometer pocket's end 6 mm from the flywheel web; the speed sensor 3 mm from it. Then run in at up to 30 km/h with a motor on the cassette: pole gap 0.8 mm all round, nothing rubbing, belt tracking, ratchet freewheeling when the motor stops. Measure vibration. Check the belt tension again after ten minutes.\n6. Drag, unplugged, motor driven: set the drag with shims under the four pods' shoulders until the magnets take 261 W at 40 km/h (accept 248 to 274 W), then tighten each pod to 40 N\u00b7m and paint-mark it. This is done from the cassette side with the flywheel in place. Record 20 to 120 km/h: the power must keep rising as the square of speed, within 10 %. With one pod removed it must still take at least 185 W at 40 km/h.\n7. Heat, unplugged, 22 degC room, slots open: 250 W for an hour. Limits set beforehand: rim 110 degC, flywheel-side bearing 100, belt sprocket 70, band, cover and touch guard 60; cork facings, the plate's edges, the axle nut and end cap, and the touch guard's rim where it meets the plate 60; carry bar grips 45. The dial must stay below its red sector.\n8. Heat, unplugged, every slot and inlet taped: 250 W until steady or two hours. Limits: rim and rings 180 degC, magnets 120, bearing 150, sprocket 85, touch guard 60, cork facings 60, bare carry bar 60 and its grips 45. Also record the axle nut, end cap and plate edges: they are not covered and are expected above 60 degC here. The band and cover are expected near 90 degC here: that is why the touch guard and the hot label are there. The dial must be in its red sector before any limit is reached. Stop if a limit is reached: that is a failed test, not a reason to move the limit.\n9. Powered: at 6.6 km/h the brake must hold at least 88 N\u00b7m at the cassette cold and 44 N\u00b7m with the rim at 100 degC. 1800 W at 40 km/h for ten seconds. Hold the guard's air at 90 degC: the coils must fade out over about 3 s and their relay open 5 s later. Stop the controller's watchdog pulse: the coils must go off. Short each fused branch in turn: its fuse must open.\n10. Only then a rider, from low power up, with the dial in view.",
    "show": [
     "flywheel",
     "band",
@@ -1474,7 +1664,6 @@
  ],
  "flexible": [
   "belt",
-  "edge_guard",
   "thermometer"
  ]
 }

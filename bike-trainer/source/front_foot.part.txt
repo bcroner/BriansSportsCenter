@@ -10,7 +10,7 @@ part "Front cross foot" {
   sketch top_plan on xy(42 mm) { holes = circle(d: 10.5 mm, center: [9 mm, -680 mm]) }
   top_holes = cut(top_plan, depth: 4.5 mm)
   // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
-  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 24 mm, center: [9 mm, -680 mm]) + circle(d: 8.2 mm, center: [-126 mm, -680 mm]) + circle(d: 8.2 mm, center: [144 mm, -680 mm]) }
+  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 24 mm, center: [9 mm, -680 mm]) + circle(d: 11 mm, center: [-126 mm, -680 mm]) + circle(d: 11 mm, center: [144 mm, -680 mm]) }
   bottom_holes = cut(bottom_plan, depth: 4.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

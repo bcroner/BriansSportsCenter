@@ -1,0 +1,15 @@
+partdown 3
+part "Spine end plug" {
+  material "PE" (density: 950 kg/m3)
+  color "#1b1b1b"
+  bought
+  designation "Round-nosed plug for 30 x 60 x 4 mm box section"
+  param rear: count = 0 in 0..1 "1 is the rear end"
+  // why: the spine's ends stand 5 mm proud of the front foot and the rear skid at ankle height (safety check 7).
+  sketch plan on xz([715 mm, -391 mm][rear]) { outline = rect(30 mm, 60 mm, center: [9 mm, 78 mm], corner: 8 mm) }
+  plug = extrude(plan, 6 mm)
+  // why: the ribbed stem is a push fit in the tube; the rear one is short, because the nut bar lies just inside.
+  sketch stem_plan on xz([700 mm, -385 mm][rear]) { stem = rect(22.1 mm, 52.1 mm, center: [9 mm, 78 mm], corner: 1 mm) - rect(16 mm, 46 mm, center: [9 mm, 78 mm], corner: 1 mm) }
+  stem = extrude(stem_plan, [15 mm, 9.8 mm][rear])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -5,12 +5,12 @@ part "Side plate, brake side" {
   made by waterjet then machine then thread then coat as "Waterjet, bored, tapped, hard anodized"
   // why: the outline covers the whole belt and the back of the flywheel guard, so the plate is also their guard.
   sketch plan on yz(26 mm) {
-    body = slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + polygon([[44 mm, 455 mm], [96 mm, 455 mm], [90 mm, 545 mm], [50 mm, 545 mm]]) + circle(r: 22 mm, center: [70 mm, 545 mm]) + circle(r: 162 mm, center: [200.294 mm, 251.601 mm]) + circle(r: 13 mm, center: [367.655 mm, 266.244 mm]) + circle(r: 13 mm, center: [271.294 mm, 403.861 mm]) + circle(r: 13 mm, center: [103.933 mm, 389.219 mm]) + circle(r: 13 mm, center: [32.933 mm, 236.959 mm]) + circle(r: 13 mm, center: [129.294 mm, 99.342 mm]) + circle(r: 13 mm, center: [296.655 mm, 113.984 mm])
+    body = slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + polygon([[44 mm, 455 mm], [96 mm, 455 mm], [90 mm, 545 mm], [50 mm, 545 mm]]) + circle(r: 22 mm, center: [70 mm, 545 mm]) + circle(r: 14 mm, center: [155.668 mm, 409.719 mm]) + circle(r: 14 mm, center: [206.906 mm, 348.281 mm]) + circle(r: 162 mm, center: [200.294 mm, 251.601 mm]) + circle(r: 13 mm, center: [367.655 mm, 266.244 mm]) + circle(r: 13 mm, center: [271.294 mm, 403.861 mm]) + circle(r: 13 mm, center: [103.933 mm, 389.219 mm]) + circle(r: 13 mm, center: [32.933 mm, 236.959 mm]) + circle(r: 13 mm, center: [129.294 mm, 99.342 mm]) + circle(r: 13 mm, center: [296.655 mm, 113.984 mm])
     // why: no window anywhere: a turning sprocket and its screws are behind this plate (safety check 6).
     outline = body
   }
   plate = extrude(plan, 10 mm)
-  sketch bore_plan on yz { bores = circle(d: 80 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 30 mm, center: [70.000 mm, 545.000 mm]) + circle(d: 60 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) }
+  sketch bore_plan on yz { bores = circle(d: 80 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 30 mm, center: [70.000 mm, 545.000 mm]) + circle(d: 60 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 7.5 mm, center: [115.405 mm, 130.367 mm]) }
   bores = cut(bore_plan)
   // why: a blind pocket, not a slot, so the idler bolt's end is held without anything sticking out under the magnet ring.
   sketch pocket_plan on plate.left { pocket = slot(from: [-74.2 mm, 179.1 mm], to: [-74.2 mm, 195.1 mm], width: 12.4 mm) }
@@ -18,7 +18,7 @@ part "Side plate, brake side" {
   bolt_holes = hole(plate.right, at: [[36 mm, -105.000 mm, 62.000 mm], [36 mm, -105.000 mm, 100.000 mm], [36 mm, 5.000 mm, 62.000 mm], [36 mm, 5.000 mm, 100.000 mm], [36 mm, 35.000 mm, 62.000 mm], [36 mm, 35.000 mm, 100.000 mm]], d: 8.4 mm)
   frame bolt_seats = axis(bolt_holes, at: plate.right)
   // why: countersunk, so the one under the magnet ring lies flush.
-  spacer_holes = hole(plate.right, at: [[36 mm, -112.000 mm, 232.000 mm], [36 mm, 60.000 mm, 140.000 mm], [36 mm, 0.000 mm, 505.000 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
+  spacer_holes = hole(plate.right, at: [[36 mm, -112.000 mm, 232.000 mm], [36 mm, 60.000 mm, 140.000 mm], [36 mm, 0.000 mm, 505.000 mm], [36 mm, 155.668 mm, 409.719 mm], [36 mm, 206.906 mm, 348.281 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
   frame spacer_seats = axis(spacer_holes, at: plate.right)
   carrier_taps = hole(plate.right, at: [[36 mm, 225.043 mm, 276.350 mm], [36 mm, 175.545 mm, 276.350 mm], [36 mm, 175.545 mm, 226.853 mm], [36 mm, 225.043 mm, 226.853 mm]], thread: "M6")
   // why: countersunk from between the plates, so no screw head stands in the sprocket's way.
@@ -53,5 +53,12 @@ part "Side plate, brake side" {
   stay_room_a = cut(stay_a_plan, depth: 3 mm)
   sketch stay_b_plan on yz(36 mm) { room = move(((circle(r: 153 mm) - circle(r: 130 mm)) & polygon([[0.00 mm, 0.00 mm], [-316.89 mm, 44.54 mm], [-319.81 mm, -11.17 mm], [-313.01 mm, -66.53 mm], [-296.70 mm, -119.87 mm], [-282.54 mm, -150.23 mm]])), by: [0, 345 mm]) }
   stay_room_b = cut(stay_b_plan, depth: 6.5 mm)
+  // why: the wire tube stops against a step in each plate, so bolting the plates traps it.
+  sketch wire_plan on yz(33 mm) { seat = circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) }
+  wire_seat = cut(wire_plan, depth: 7 mm)
+  // why: a groove for the belt's edge guard, 1.5 mm deep, so the strip is trapped when the plates are bolted and a push on it lands on the groove's wall (safety check 7).
+  let gb = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm))
+  sketch groove_plan on yz(27.5 mm) { groove = (offset(gb(), -1.9 mm) - offset(gb(), -3.6 mm)) & rect(900 mm, 600 mm, center: [0, 407.5 mm]) }
+  guard_groove = cut(groove_plan, depth: 1.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

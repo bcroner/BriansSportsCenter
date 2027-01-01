@@ -4,7 +4,7 @@ part "Thermostat" {
   color "#e4572e"
   bought
   designation "Bimetal snap thermostat, normally closed, opens at 90 degC, resets itself at about 70 degC, M4 stud, rated 10 A 250 V"
-  // why: two in series in the coil supply, in the guard's air: hardware that fades the coils with no help from firmware.
+  // why: two in series in the brake driver's enable line (not in the coil current), in the guard's air: when either opens, the driver fades the coils and the supply relay opens 5 s later, with no help from firmware.
   sketch plan on xy { outline = circle(d: 16 mm) }
   body = extrude(plan, 8 mm)
   sketch stud_plan on xy(-6 mm) { stud = circle(d: 4 mm) }

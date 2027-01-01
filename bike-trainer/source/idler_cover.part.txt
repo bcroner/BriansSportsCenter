@@ -1,0 +1,10 @@
+partdown 3
+part "Idler slot cover" {
+  material "304 stainless"
+  color "#c3c7ca"
+  made by laser as "3 mm sheet, laser cut"
+  // why: closes the slot above and below the idler bolt at every position of the bolt (safety check 7). It moves with the bolt; its tail runs in the jack block's channel, which keeps it upright.
+  sketch plan on yz(-23 mm) { plate = rect(20 mm, 54 mm, center: [74.2 mm, 184.1 mm], corner: 3 mm) - circle(d: 10.5 mm, center: [74.2 mm, 187.1 mm]) }
+  plate = extrude(plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

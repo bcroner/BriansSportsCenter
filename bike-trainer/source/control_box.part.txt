@@ -3,7 +3,6 @@ part "Control box" {
   material "PC/ABS V-0" (density: 1180 kg/m3)
   color "#efeae0"
   made by injection_mold
-  or made by print(process: "SLS"), material "PA12"
   // Holds the bought control board and the fuse. The power supply stays outside, by the wall socket.
   sketch plan on yz(-56 mm) { outline = rect(61 mm, 105 mm, center: [135.5 mm, 137.5 mm], corner: 9 mm) }
   box = extrude(plan, 38 mm)

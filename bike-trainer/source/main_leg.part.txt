@@ -10,7 +10,7 @@ part "Main cross leg" {
   sketch cross_plan on xz { holes = circle(d: 8.4 mm, center: [68 mm, 27 mm]) + circle(d: 8.4 mm, center: [-52 mm, 27 mm]) }
   cross_holes = cut(cross_plan)
   // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
-  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 8.2 mm, center: [-326 mm, 20 mm]) + circle(d: 8.2 mm, center: [-326 mm, 20 mm]) + circle(d: 8.2 mm, center: [344 mm, 20 mm]) }
+  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 11 mm, center: [-326 mm, 20 mm]) + circle(d: 11 mm, center: [-326 mm, 20 mm]) + circle(d: 11 mm, center: [344 mm, 20 mm]) }
   bottom_holes = cut(bottom_plan, depth: 4.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

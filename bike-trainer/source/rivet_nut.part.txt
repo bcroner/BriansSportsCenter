@@ -1,0 +1,12 @@
+partdown 3
+part "Rivet nut" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#9ea3a7"
+  bought
+  designation "Blind rivet nut M8, steel, zinc plated, countersunk head, for an 11 mm hole and a 4 mm wall"
+  // why: drawn, so the pad's stud has something to screw into; it is set in the tube's bottom wall.
+  sketch plan on xy { outline = circle(d: 11.05 mm) }
+  body = extrude(plan, 14 mm)
+  tap = hole(body.bottom, at: [0, 0], thread: "M8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

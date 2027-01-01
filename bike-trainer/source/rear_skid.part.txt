@@ -9,7 +9,7 @@ part "Rear skid" {
   sketch top_plan on xy(42 mm) { holes = circle(d: 8.4 mm, center: [9 mm, 335 mm]) + circle(d: 8.4 mm, center: [9 mm, 365 mm]) }
   top_holes = cut(top_plan, depth: 4.5 mm)
   // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
-  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 15 mm, center: [9 mm, 335 mm]) + circle(d: 15 mm, center: [9 mm, 365 mm]) + circle(d: 8.2 mm, center: [-96 mm, 350 mm]) + circle(d: 8.2 mm, center: [114 mm, 350 mm]) }
+  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 15 mm, center: [9 mm, 335 mm]) + circle(d: 15 mm, center: [9 mm, 365 mm]) + circle(d: 11 mm, center: [-96 mm, 350 mm]) + circle(d: 11 mm, center: [114 mm, 350 mm]) }
   bottom_holes = cut(bottom_plan, depth: 4.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
