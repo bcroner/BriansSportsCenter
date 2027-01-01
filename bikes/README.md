@@ -1,6 +1,12 @@
 # Aluminum road, gravel and mountain bikes
 
-> **Do not build or ride these yet.** The faults from the third safety check have been redesigned, and a fourth check is running. Nothing here has been built. A bicycle engineer must review the design, and complete bikes must pass ISO 4210 lab tests, before anyone rides one. Do not weld or heat-treat a frame until that review is done.
+> **Do not build or ride this version.** A fourth safety check found faults that are being redesigned:
+>
+> - the seat post's minimum-insertion mark is only 20 mm from the post's end, so a raised saddle could lever out or split the seat tube
+> - the rear tyre clears the frame by less than the usual 6 mm on all three bikes, and the mountain tyre's knobs touch the frame, so mud or a stone could lock the rear wheel
+> - the brake rotor clears the frame by under 2.5 mm
+>
+> Nothing here has been built. A bicycle engineer must review the design, and complete bikes must pass ISO 4210 lab tests, before anyone rides one. Do not weld or heat-treat a frame until that review is done.
 
 - Eight sizes of each bike, for riders from 147 to 200 cm. The same frames serve men and women, with cranks and bars chosen by body size (`size_chart.csv`).
 - **Our own parts:** frames, stem, seat post, cranks, chainrings and cassettes
