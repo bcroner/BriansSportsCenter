@@ -1,0 +1,26 @@
+partdown 3
+part "Handrail" {
+  material "S355 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 355 MPa)
+  color "#ece6d9"
+  made by bend then weld then coat as "Bent, welded and powder coated"
+  // Post and rail are one welded piece, set 180 mm deep into the sill.
+  rail = tube(along: [[385 mm, -640 mm, 14 mm], [385 mm, -640 mm, 900 mm], [385 mm, 716 mm, 960 mm]], d: 42.4 mm, wall: 3.2 mm, bend: 130 mm)
+  post = tube(along: [[385 mm, 830 mm, 14 mm], [385 mm, 830 mm, 260 mm], [385 mm, 697.3 mm, 1075 mm]], d: 42.4 mm, wall: 4 mm, bend: 200 mm)
+  frame front_bolts = place(origin: [406 mm, 830 mm, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
+  bolts_front = hole(front_bolts, at: [[0, 0], [0, 125 mm]], thread: "M10", depth: 9 mm)
+  frame rear_bolts = place(origin: [406 mm, -640 mm, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
+  bolts_rear = hole(rear_bolts, at: [[0, 0], [0, 125 mm]], thread: "M10", depth: 9 mm)
+  // Screw for the earth bond, between the two bolts.
+  bond_front = hole(front_bolts, at: [0, 62 mm], thread: "M6", depth: 9 mm)
+  bond_rear = hole(rear_bolts, at: [0, 62 mm], thread: "M6", depth: 9 mm)
+  // The cable from the console leaves the post here, inside the sill.
+  frame cable_exit = place(origin: [385 mm, 851.2 mm, 75 mm], z: [0, 1, 0], x: [1, 0, 0])
+  cable_exit_hole = hole(cable_exit, at: [0, 0], d: 14 mm, depth: 20 mm)
+  exit_edge = chamfer(edges(cable_exit_hole, post.sides), 0.8 mm)
+  // The cross-bolt through here stops the front bar lifting out.
+  frame bar_bolt = place(origin: [406.2 mm, 703.73 mm, 1035.52 mm], z: [1, 0, 0], x: [0, 1, 0])
+  bar_hole = hole(bar_bolt, at: [0, 0], d: 8.6 mm, depth: 9 mm)
+  frame top_end = place(origin: [385 mm, 697.3 mm, 1075 mm], z: [0, -0.16075, 0.98699], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

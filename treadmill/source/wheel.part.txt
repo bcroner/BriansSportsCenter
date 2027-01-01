@@ -1,0 +1,12 @@
+partdown 3
+part "Tipping wheel" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Nylon wheel 66 x 28 mm, 10 mm bore, 150 kg"
+  sketch plan on yz(372 mm) { wheel = circle(d: 66 mm, center: [1046 mm, 40 mm]) - circle(d: 10.2 mm, center: [1046 mm, 40 mm]) }
+  wheel = extrude(plan, 28 mm)
+  soft = fillet(edges(wheel.start + wheel.end, wheel.sides.near([386 mm, 1079 mm, 40 mm])), 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

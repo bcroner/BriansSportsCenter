@@ -1,0 +1,11 @@
+partdown 2
+part "Pin circlip" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "DIN 471 circlip for 6 mm"
+
+  sketch plan on xy { ring = circle(d: 11) - circle(d: 6.05) - rect(5, 3, center: [5, 0]) }
+  clip = extrude(plan, 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

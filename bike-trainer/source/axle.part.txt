@@ -1,0 +1,15 @@
+partdown 3
+part "Fixed hollow axle" {
+  // why: the ruling section is now 31 mm (the 60 mm flange of version 1 is gone), so the standard's figure for 16 to 40 mm bar applies: 900 MPa in place of 800 MPa.
+  material "34CrNiMo6 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 900 MPa)
+  color "#8a8f94"
+  made by turn then heat_treat then grind as "Turned, needle journals induction hardened to 58 HRC and ground"
+  // The bike's own thru-axle or skewer passes through the middle.
+  // why: 20 mm on the cassette side, because 17 mm (the journal of a bought freehub body) failed its strength test at 1.5 against 2.
+  sketch half on xy { half = polygon([[-67 mm, 6.15 mm], [57 mm, 6.15 mm], [57 mm, 8.5 mm], [44 mm, 8.5 mm], [44 mm, 12 mm], [26 mm, 12 mm], [26 mm, 15.5 mm], [23.5 mm, 15.5 mm], [23.5 mm, 12.5 mm], [-1.5 mm, 12.5 mm], [-10.5 mm, 10 mm], [-67 mm, 10 mm]]) }
+  axle = revolve(half, axis: x)
+  relief = fillet(edges(near: [23.5 mm, 0, 12.5 mm]), 0.5 mm)
+  // why: a cone with rounded ends instead of a step, because a step here failed its strength test in version 1.
+  taper_ends = fillet(edges(near: [-1.5 mm, 0, 12.5 mm]) + edges(near: [-10.5 mm, 0, 10 mm]), 10 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

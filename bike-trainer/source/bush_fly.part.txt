@@ -1,0 +1,11 @@
+partdown 3
+part "Taper bush 1610" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3f4447"
+  bought
+  designation "Taper bush 1610, 20 mm bore with keyway, two grub screws"
+  // why: a standard keyed taper bush holds the flywheel.
+  sketch half on xy { half = polygon([[72 mm, 10 mm], [95 mm, 10 mm], [95 mm, 28.5 mm], [72 mm, 28.5 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

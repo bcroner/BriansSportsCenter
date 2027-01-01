@@ -1,0 +1,13 @@
+partdown 3
+part "Wheel sleeve" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then thread then heat_treat then grind
+  // Turns on the fixed axle. Holds the ratchet's threaded ring at one end and the large sprocket on its flange.
+  // rough: the M34 x 1 thread for the bought ratchet ring is drawn as a plain bore; cut it to DT Swiss's drawing.
+  sketch half on xy { half = polygon([[-22 mm, 20 mm], [-13.5 mm, 20 mm], [-13.5 mm, 17 mm], [-5 mm, 17 mm], [-5 mm, 13.5 mm], [-1 mm, 13.5 mm], [-1 mm, 19 mm], [20.5 mm, 19 mm], [20.5 mm, 25 mm], [12 mm, 25 mm], [12 mm, 35 mm], [7 mm, 35 mm], [7 mm, 55 mm], [-2.5 mm, 55 mm], [-2.5 mm, 31 mm], [-8 mm, 31 mm], [-8 mm, 27.5 mm], [-22 mm, 27.5 mm]]) }
+  sleeve = revolve(half, axis: x)
+  // why: six class 12.9 screws in reamed holes, so the joint does not rely on friction.
+  sprocket_taps = hole(sleeve.right.near([7 mm, 45 mm, 0]), at: ring(center: [0, 0], d: 90 mm, count: 6), thread: "M8")
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

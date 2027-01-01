@@ -1,0 +1,15 @@
+partdown 3
+part "Crank spindle" {
+  material "Ti-6Al-4V"
+  color "#8a8f96"
+  made by turn then machine then thread
+  param half: length = 70 mm "Half length"
+  // Each end has 20 splines that turn the crank, and an M24x1.5 thread inside for the bolt that holds it on.
+  sketch section on xy(-half) { tube_round = circle(d: 30 mm) - circle(d: 22.5 mm) }
+  tube_body = extrude(section, 2 * half)
+  sketch groove_plan on xy(half - 17.5 mm) { grooves = spin(rect(3 mm, 2.4 mm, center: [15.6 mm, 0]), count: 20) }
+  right_grooves = cut(groove_plan, depth: 25 mm, from: -25 mm)
+  left_grooves = mirror(right_grooves, across: xy)
+  frame far_side = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame axis_in = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

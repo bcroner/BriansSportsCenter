@@ -1,0 +1,14 @@
+partdown 3
+part "Socket head bolt" {
+  material "Alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1100 MPa)
+  color "#c9ccd0"
+  bought
+  param d: length = 5 mm in 4..10 mm "Thread"
+  param long: length = 22 mm in 10..70 mm "Length under the head"
+  designation "ISO 4762 M{d:mm} x {long:mm}, class 12.9"
+  sketch shank_plan on xy(-long) { rod = circle(d: d) }
+  shank = extrude(shank_plan, long)
+  sketch head_plan on xy { outline = circle(d: d * 1.7) - ngon(6, across: d * 0.8) }
+  head = extrude(head_plan, d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

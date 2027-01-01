@@ -1,0 +1,9 @@
+partdown 3
+part "Plate spacer" {
+  material "6061-T6"
+  color "#b9bdc1"
+  made by turn then thread
+  sketch half on xy { half = polygon([[-17 mm, 3.4 mm], [17 mm, 3.4 mm], [17 mm, 8 mm], [-17 mm, 8 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

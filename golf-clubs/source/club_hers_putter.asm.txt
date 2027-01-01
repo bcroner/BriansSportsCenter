@@ -1,0 +1,14 @@
+partdown 2
+assembly "Hers, putter" {
+  use head = part("putter_head.part", loft: 3 deg, lie: 70 deg, long: 114, high: 24, pod_w: 18, deep: 23.39)
+  use plate = part("sole_plate_hers.part", long: 91.8, deep: 14.19)
+  use shaft = part("shaft.part", long: 788.6, tip_d: 9.4, butt_d: 15, tip_wall: 2.2, butt_wall: 1.4)
+  use ferrule = part("ferrule_hers.part", base_d: 13, bore: 9.6, long: 16)
+  use grip = part("grip_hers.part", size_d: 27.2, shaft_d: 15, slope: 0.00785)
+  use cap = part("grip_cap_hers.part", d: 20.2)
+  joint plate_fit = fixed(head.plate_place, plate.seat, same_way: true)
+  joint shaft_fit = fixed(head.shaft_seat, shaft.tip, same_way: true)
+  joint ferrule_fit = fixed(head.neck_top, ferrule.foot, same_way: true)
+  joint grip_fit = fixed(shaft.butt, grip.seat, same_way: true)
+  joint cap_fit = fixed(grip.top, cap.foot, same_way: true)
+}

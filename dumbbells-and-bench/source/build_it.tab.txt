@@ -1,0 +1,1745 @@
+{
+ "title": "Build it",
+ "about": "Cut, weld and assemble the whole set",
+ "show": "build",
+ "format": "2.127",
+ "buy": [
+  {
+   "name": "60 x 60 x 4 mm square tube, S355, 2 m",
+   "note": "Steel dealers will cut a long length down to 2 m.",
+   "size": [
+    "2000 mm",
+    "60 mm",
+    "60 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    "bench.spine",
+    "bench.front_post",
+    "bench.seat_beam"
+   ],
+   "step": {
+    "title": "Cut the 60 mm square tube",
+    "note": "Clamp the tube on both sides of the cut.\nWear eye, ear and hand protection.\nFile off every burr.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "60 x 40 x 3 mm tube, S355, 1.5 m",
+   "size": [
+    "1500 mm",
+    "60 mm",
+    "40 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    "bench.front_foot",
+    "bench.rear_foot"
+   ],
+   "step": {
+    "title": "Cut the two feet",
+    "note": "Keep the ends square, since the plastic caps push in here.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "50 x 50 x 5 mm square tube, S355, 1.5 m",
+   "size": [
+    "1500 mm",
+    "50 mm",
+    "50 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    {
+     "name": "Back frame beam",
+     "size": [
+      "{back_frame.reach + 32 mm}",
+      "50 mm"
+     ],
+     "count": 1
+    },
+    {
+     "name": "Back frame lever",
+     "size": [
+      "255 mm",
+      "50 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "title": "Cut the back frame tubes",
+    "note": "The lever is cut a little long. It gets its angled end when you fit it to the beam.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "50 x 50 x 4 mm square tube, S355, offcut",
+   "size": [
+    "300 mm",
+    "50 mm",
+    "50 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    "bench.roller_socket"
+   ],
+   "step": {
+    "title": "Cut the roller socket",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "40 x 40 x 3.5 mm square tube, S355, offcut",
+   "note": "It has to slide inside the 50 x 50 x 4 tube, so try the two together.",
+   "size": [
+    "300 mm",
+    "40 mm",
+    "40 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#80858b",
+   "pieces": [
+    "roller_arm.part"
+   ],
+   "step": {
+    "title": "Cut the roller arm",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "25 mm ground steel bar, C45, 1 m",
+   "size": [
+    "1000 mm",
+    "25 mm",
+    "25 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#c9ccd0",
+   "pieces": [
+    "bench.roller_axle",
+    "bench.hinge_axle"
+   ],
+   "step": {
+    "title": "Cut the 25 mm axles",
+    "note": "Chamfer the ends with a file so they start easily.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "12 mm ground steel bar, C45, 500 mm",
+   "size": [
+    "500 mm",
+    "12 mm",
+    "12 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#c9ccd0",
+   "pieces": [
+    "bench.wheel_axle_l",
+    "bench.wheel_axle_r",
+    "bench.stop_bolt"
+   ],
+   "step": {
+    "title": "Cut the 12 mm bars",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "Seat cross bars for the back frame",
+   "note": "Order 3 more of the Seat cross bar with the laser parts. The back pad bolts to them.",
+   "count": 3
+  },
+  {
+   "name": "Back frame gussets, 4 mm S355",
+   "note": "Trace the side of the back frame drawing, or have the shop cut them from its STEP file.",
+   "count": 2
+  },
+  {
+   "name": "Hinge sleeve, 36 mm steel, 59 mm long",
+   "note": "Bored 24.5 mm. It is reamed to 25.2 mm after welding.",
+   "count": 1
+  },
+  {
+   "name": "Pin sleeve, 32 mm steel, 59 mm long",
+   "note": "Bored 19.5 mm. It is reamed to 20.3 mm after welding.",
+   "count": 1
+  },
+  {
+   "name": "Welding wire for S355 steel"
+  },
+  {
+   "name": "Metal primer and black paint, or powder coating"
+  },
+  {
+   "name": "Medium threadlocker"
+  },
+  {
+   "name": "42CrMo4 quenched hexagon bar, 14 mm across flats, 1 m",
+   "size": [
+    "1000 mm",
+    "16.2 mm",
+    "14 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#c9ccd0",
+   "pieces": [
+    "shaft.part"
+   ],
+   "step": {
+    "title": "Cut the two selector shafts",
+    "with": "band"
+   }
+  },
+  {
+   "name": "32 x 1.6 mm round steel tube, S355, 500 mm",
+   "size": [
+    "500 mm",
+    "32 mm",
+    "32 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#a4a8ad",
+   "pieces": [
+    "handle.part"
+   ],
+   "step": {
+    "title": "Cut the two grips",
+    "note": "Both ends square.",
+    "with": "circular"
+   }
+  },
+  {
+   "name": "Retaining compound for close-fitting parts"
+  },
+  {
+   "name": "General purpose grease"
+  },
+  {
+   "name": "Contact adhesive for foam and rubber"
+  },
+  {
+   "name": "Staples, 10 mm",
+   "note": "Only if the pad covers have a loose edge to fold under."
+  }
+ ],
+ "tools": [
+  "Metal-cutting chop saw or band saw",
+  "MIG welder, or a welding shop",
+  "Drill with 8, 10.5 and 12.5 mm bits",
+  "25.2 mm and 20.3 mm reamers, or a machine shop",
+  "Welding clamps and a large square",
+  "Hex keys, 2.5 to 6 mm",
+  "Rubber mallet",
+  "Tape measure and marker",
+  "Scale that reads to at least 40 kg",
+  "Eye, ear, hand and welding protection"
+ ],
+ "before": [
+  {
+   "title": "Have an engineer check the design",
+   "note": "This bench is drawn for 300 kg in total, lifter included.\nNothing here has been built or load tested yet.\nGet the design and weld sizes checked before you buy steel."
+  },
+  {
+   "title": "Order the laser and machine shop parts",
+   "note": "Send the files under Parts. Say that the pin holes in both angle plates must be cut or reamed as a matching pair.\nHave the locking pin hardened after threading."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "plate.part"
+   ],
+   "steps": [
+    {
+     "title": "Round over every plate edge",
+     "note": "Grind or tumble both sides of every edge to about a 1 mm radius, slots included.\nRun a cloth round it. If it snags, grind again.\nThe 2.5 mm plates matter most. Do this before painting."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "back_frame.part"
+   ],
+   "steps": [
+    {
+     "title": "Fit the lever and sleeves to the beam",
+     "note": "Mitre the lever's top end 35° off square, so it leans toward the seat.\nDrill through both walls for the sleeves.\nThe pin hole centre is {back_frame.pin_r as length} from the hinge centre."
+    },
+    {
+     "title": "Weld the back frame",
+     "note": "Tack it with both gussets and all three cross bars, check it is square, then weld all round.\nThis joint holds the lifter up, so use a qualified welder.",
+     "by": "join",
+     "with": "weld",
+     "add": [
+      "x > 25 mm",
+      "x < -25 mm",
+      "z > 24.9 mm"
+     ]
+    },
+    {
+     "title": "Ream both sleeves",
+     "note": "Do this after welding, since heat pulls the bores in.\nThe hinge axle and the locking pin should slide by hand with no rattle.",
+     "by": "drill",
+     "with": "machine"
+    },
+    {
+     "title": "Prime and paint the frame",
+     "note": "Keep paint out of the sleeves.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "roller_arm.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill the roller arm",
+     "note": "The 25.3 mm hole takes the axle, the 10.4 mm hole takes the drop pin.",
+     "by": "drill",
+     "with": "machine"
+    },
+    {
+     "title": "Paint the roller arm",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "roller_socket.part"
+   ],
+   "steps": [
+    {
+     "title": "Drill the socket for the drop pin",
+     "note": "Go through the top and bottom walls in one pass.",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pad_board.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the pad boards from 18 mm birch plywood",
+     "note": "Round the corners and sand the edges.",
+     "by": "cut",
+     "with": "router"
+    },
+    {
+     "title": "Drill the bolt holes for the tee nuts",
+     "note": "Mark the holes from the cross bars, then drill.\nOpen each hole on the foam side to suit your tee nuts.",
+     "by": "drill",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lock_pin.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the locking pin",
+     "note": "Usually a machine shop job. ",
+     "by": "turn"
+    },
+    {
+     "title": "Thread the neck for the knob"
+    },
+    {
+     "title": "Harden and grind the pin",
+     "note": "A heat treater does this. The finished pin should slide through every hole in both angle plates."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lock_knob.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn and thread the pull knob",
+     "note": "Usually a machine shop job. ",
+     "by": "turn"
+    },
+    {
+     "title": "Paint the grip orange",
+     "note": "Leave the 20 mm shoulder bare.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pin_guide.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the spring stop",
+     "note": "Usually a machine shop job. ",
+     "by": "turn"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "handle.part"
+   ],
+   "steps": [
+    {
+     "title": "Have the grip knurled",
+     "note": "Leave the last 5 mm at each end smooth for the weld."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guide_bar.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the guide bars",
+     "note": "Usually a machine shop job. Both ends square.",
+     "by": "turn"
+    },
+    {
+     "title": "Drill the guide bars through 5 mm",
+     "note": "Drill halfway from each end.",
+     "by": "drill",
+     "with": "machine"
+    },
+    {
+     "title": "Tap both ends M6",
+     "note": "At least 18 mm deep.",
+     "by": "thread"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shaft.part"
+   ],
+   "steps": [
+    {
+     "title": "Have the shaft bored through 8.5 mm",
+     "note": "This is a deep hole, so ask a shop that does gun drilling.\nBore from both ends if they can't reach through."
+    },
+    {
+     "title": "Plane off one corner at a slant",
+     "note": "This flat is the key. It runs the whole length, tilted {12 deg as angle} as drawn.\nEvery ring, wheel and dial then goes on one way only."
+    },
+    {
+     "title": "Tap both ends M10, 20 mm deep"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "index_wheel.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the index wheels",
+     "note": "Usually a machine shop job.",
+     "by": "turn"
+    },
+    {
+     "title": "Mill the notches and keyed bore",
+     "note": "R and L wheels differ, so make one pair for each dumbbell and engrave them as drawn.\nHave the notches and the keyed bore wire cut. The notch sides are nearly straight, and the crests between them must be sharp, with no flat over 0.3 mm.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+x",
+      "-x"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "selector.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the selector rings",
+     "note": "Usually a machine shop job. Each plate size has its own ring, in an R and an L version.",
+     "by": "turn"
+    },
+    {
+     "title": "Mill the gaps, windows and keyed bore",
+     "note": "The keyed bore is usually wire cut or broached.\nEngrave the size and R or L on the outer face, as drawn.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+x",
+      "-x"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "dial.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the dials from acetal",
+     "note": "Usually a machine shop job. R and L dials differ.",
+     "by": "turn"
+    },
+    {
+     "title": "Mill the grips, gate slots and keyed bore, then engrave",
+     "note": "The 32 slots at the back let the gate pin through, so their edges must line up with the figures.\nFill the figures with white paint and wipe the face clean.",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+x",
+      "-x"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wheel_axle.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn two ring grooves in each wheel axle",
+     "by": "turn"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spacer.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the spacer tube",
+     "note": "Both ends square. It sets the gap between the angle plates.",
+     "by": "turn"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lug.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the lift lugs",
+     "note": "Four of each length. They fit the 7.1 mm holes in the plates.",
+     "by": "turn"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fan_plate_near.part"
+   ],
+   "steps": [
+    {
+     "title": "Bevel the pin holes on one side",
+     "note": "Countersink all seven to 24 mm wide on the outer face, the one with the engraved angles.\nThe bevels guide the locking pin in. The cut file leaves them out."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fan_plate_far.part"
+   ],
+   "steps": [
+    {
+     "title": "Bevel the pin holes on one side",
+     "note": "Countersink all seven to 24 mm wide on the inner face.\nThe bevels guide the locking pin in. The cut file leaves them out."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lift_gate.part"
+   ],
+   "steps": [
+    {
+     "title": "Ream the gate pin hole",
+     "note": "The 4 mm dowel must press in tight and stand square.",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guard_post.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the guard posts",
+     "note": "Usually a machine shop job. Each end of a dumbbell takes two with an M6 stud and two tapped at both ends.",
+     "by": "turn"
+    },
+    {
+     "title": "Thread the studs and tap the ends",
+     "note": "M6 studs, and M4 holes 11 mm deep.",
+     "by": "thread"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guard_hoop.part"
+   ],
+   "steps": [
+    {
+     "title": "Mill the guard hoops from acetal",
+     "note": "Round the outer edges, since these rest on your legs.",
+     "by": "mill",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lever_cover.part"
+   ],
+   "steps": [
+    {
+     "title": "Roll the lever cover to its curve",
+     "note": "It must follow the edge of the angle plates and clear the end of the lever by 4 mm.",
+     "by": "bend"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side_guard.part"
+   ],
+   "steps": [
+    {
+     "title": "Bend the side guards",
+     "note": "A square bend. Make one left and one right by turning the second end for end."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Weld the ribs, posts and lift gates to the cradle",
+   "note": "Stand a plate in both ribs to keep their slots in line.\nThe two posts lift the dial lock. The two gates hold the gate pins.\nEach pin sticks out both ways: 5 mm inward for the handle to rest on, 6 mm outward to reach behind the dial.\nCheck that both pins are level. Paint it once it has cooled.",
+   "moves": [
+    {
+     "add": [
+      "left.rib_rf",
+      "left.rib_rb",
+      "left.rib_lf",
+      "left.rib_lb"
+     ],
+     "on": "left.cradle",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "left.post_r",
+      "left.post_l"
+     ],
+     "on": "left.cradle",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "left.gate_r",
+      "left.gate_l"
+     ],
+     "on": "left.cradle",
+     "from": "+z"
+    },
+    {
+     "add": "left.gate_pin_r",
+     "on": "left.gate_r",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "left.gate_pin_l",
+     "on": "left.gate_l",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Stick four feet under the cradle",
+   "note": "Clean off any oil first.",
+   "moves": [
+    {
+     "add": [
+      "left.rubber0",
+      "left.rubber1",
+      "left.rubber2",
+      "left.rubber3"
+     ],
+     "on": "left.cradle",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Weld a lift lug into every plate",
+   "note": "Round over every edge of the plate first.\nPush the lug through until it stands {lug.stand as length} proud of the outer face.\nFill the hole at the back with weld and grind it flat.\nWeigh each plate: 1, 2, 4, 8 or 16 kg within 1 %. If it's heavy, open its two round trim holes a little. Then paint it.",
+   "moves": [
+    {
+     "add": [
+      "left.lug32_r"
+     ],
+     "on": "left.plate32_r",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.lug16_r"
+     ],
+     "on": "left.plate16_r",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.lug8_r"
+     ],
+     "on": "left.plate8_r",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.lug4_r"
+     ],
+     "on": "left.plate4_r",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.lug2_r"
+     ],
+     "on": "left.plate2_r",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.lug32_l"
+     ],
+     "on": "left.plate32_l",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.lug16_l"
+     ],
+     "on": "left.plate16_l",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.lug8_l"
+     ],
+     "on": "left.plate8_l",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.lug4_l"
+     ],
+     "on": "left.plate4_l",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.lug2_l"
+     ],
+     "on": "left.plate2_l",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Stand the plates in the right end",
+   "note": "Thickest plate nearest the middle, lugs facing outward.\nThe 32 kg plates weigh 16 kg each, so keep fingers clear of the slots.",
+   "moves": [
+    {
+     "add": [
+      "left.plate32_r",
+      "left.plate16_r",
+      "left.plate8_r",
+      "left.plate4_r",
+      "left.plate2_r"
+     ],
+     "on": "left.cradle",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Stand the plates in the left end",
+   "note": "Thickest plate nearest the middle, lugs facing outward.\nThe 32 kg plates weigh 16 kg each, so keep fingers clear of the slots.",
+   "moves": [
+    {
+     "add": [
+      "left.plate32_l",
+      "left.plate16_l",
+      "left.plate8_l",
+      "left.plate4_l",
+      "left.plate2_l"
+     ],
+     "on": "left.cradle",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Weld the side plates to the grip",
+   "note": "Slide a straight 24 mm bar through both big holes to keep them in line.\nBoth plates the same way up, then weld all round the grip.",
+   "moves": [
+    {
+     "add": "left.side_r",
+     "on": "left.handle",
+     "from": "+x"
+    },
+    {
+     "add": "left.side_l",
+     "on": "left.handle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Press the inner bushes into the handle",
+   "note": "Push them in flush by hand or with a soft mallet.",
+   "moves": [
+    {
+     "add": "left.bush_in_r",
+     "on": "left.side_r",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "left.bush_in_l",
+     "on": "left.side_l",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Hang the lock yokes on screws and springs",
+   "note": "The straight-sided tooth is at the top and points down.\nPut a small spring in each slot, below the screw, so it pushes the yoke down.\nUse threadlocker. Lift each yoke 5 mm and check that it snaps back by itself.",
+   "moves": [
+    {
+     "add": "left.yoke_r",
+     "on": "left.side_r",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.spring_rt",
+      "left.spring_ru"
+     ],
+     "on": "left.yoke_r",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.pivot_rt",
+      "left.pivot_ru"
+     ],
+     "on": "left.yoke_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left.yoke_l",
+     "on": "left.side_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.spring_lt",
+      "left.spring_lu"
+     ],
+     "on": "left.yoke_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.pivot_lt",
+      "left.pivot_lu"
+     ],
+     "on": "left.yoke_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Slide the shaft through the handle",
+   "note": "Leave equal lengths at both ends.\nLook at the right end. The planed flat faces the far side.",
+   "moves": [
+    {
+     "add": "left.shaft",
+     "on": "left.handle",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the index wheels",
+   "note": "R goes on the right and L on the left, letters facing out.\nThe key lets each wheel on one way only. Don't force it.\nLift the yoke, slide the wheel on, then let the tooth drop into a notch.\nWith the tooth down, twist the wheel hard. It must not climb out.",
+   "moves": [
+    {
+     "add": "left.wheel_r",
+     "on": "left.shaft",
+     "from": "+x"
+    },
+    {
+     "add": "left.wheel_l",
+     "on": "left.shaft",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the guide bars",
+   "note": "Two at each end, from inside the handle. Use threadlocker.",
+   "moves": [
+    {
+     "add": [
+      "left.bar_ra",
+      "left.bar_rb"
+     ],
+     "on": "left.handle",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.screw_ra_in",
+      "left.screw_rb_in"
+     ],
+     "on": "left.handle",
+     "from": "+z",
+     "by": "screw",
+     "slide": [
+      -25,
+      0,
+      0
+     ],
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "left.bar_la",
+      "left.bar_lb"
+     ],
+     "on": "left.handle",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.screw_la_in",
+      "left.screw_lb_in"
+     ],
+     "on": "left.handle",
+     "from": "+z",
+     "by": "screw",
+     "slide": [
+      25,
+      0,
+      0
+     ],
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Slide on the right selector rings",
+   "note": "Order from the handle outward: 32R, 16R, 8R, 4R, 2R, with the marks facing out.\nThe key lets each ring on one way only. If one won't go on, it's the wrong ring or the wrong way round.",
+   "moves": [
+    {
+     "add": "left.ring32_r",
+     "on": "left.shaft",
+     "from": "+x"
+    },
+    {
+     "add": "left.ring16_r",
+     "on": "left.shaft",
+     "from": "+x"
+    },
+    {
+     "add": "left.ring8_r",
+     "on": "left.shaft",
+     "from": "+x"
+    },
+    {
+     "add": "left.ring4_r",
+     "on": "left.shaft",
+     "from": "+x"
+    },
+    {
+     "add": "left.ring2_r",
+     "on": "left.shaft",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Slide on the left selector rings",
+   "note": "Order from the handle outward: 32L, 16L, 8L, 4L, 2L, with the marks facing out.\nThe key lets each ring on one way only. If one won't go on, it's the wrong ring or the wrong way round.",
+   "moves": [
+    {
+     "add": "left.ring32_l",
+     "on": "left.shaft",
+     "from": "-x"
+    },
+    {
+     "add": "left.ring16_l",
+     "on": "left.shaft",
+     "from": "-x"
+    },
+    {
+     "add": "left.ring8_l",
+     "on": "left.shaft",
+     "from": "-x"
+    },
+    {
+     "add": "left.ring4_l",
+     "on": "left.shaft",
+     "from": "-x"
+    },
+    {
+     "add": "left.ring2_l",
+     "on": "left.shaft",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the end plates with their bushes",
+   "note": "Press the bush in first, and screw the two tapped guard posts to the lower corners from behind.\nThe two guard posts with studs screw through the end plate into the guide bars.\nUse threadlocker on all of them. The studs keep every plate on the handle.",
+   "moves": [
+    {
+     "add": "left.bush_out_r",
+     "on": "left.cap_r",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "left.guard_rc",
+      "left.guard_rd"
+     ],
+     "on": "left.cap_r",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.post_screw_rc",
+      "left.post_screw_rd"
+     ],
+     "on": "left.cap_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left.cap_r",
+     "on": "left.bar_ra",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.guard_ra",
+      "left.guard_rb"
+     ],
+     "on": "left.cap_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "left.bush_out_l",
+     "on": "left.cap_l",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "left.guard_lc",
+      "left.guard_ld"
+     ],
+     "on": "left.cap_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.post_screw_lc",
+      "left.post_screw_ld"
+     ],
+     "on": "left.cap_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left.cap_l",
+     "on": "left.bar_la",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.guard_la",
+      "left.guard_lb"
+     ],
+     "on": "left.cap_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Fit both dials at 2 kg",
+   "note": "The key puts the figure 2 at the orange triangle on both ends when the shaft is at 2 kg.\nUse threadlocker on the two M10 dial screws.",
+   "moves": [
+    {
+     "add": "left.dial_r",
+     "on": "left.shaft",
+     "from": "+x"
+    },
+    {
+     "add": "left.dial_screw_r",
+     "on": "left.dial_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left.dial_l",
+     "on": "left.shaft",
+     "from": "-x"
+    },
+    {
+     "add": "left.dial_screw_l",
+     "on": "left.dial_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the guard hoops",
+   "note": "Four countersunk screws each, with threadlocker.\nThe hoop must stand proud of the dial, so the dumbbell stands on the hoop and not on the dial.",
+   "moves": [
+    {
+     "add": "left.hoop_r",
+     "on": "left.guard_ra",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "left.hoop_screw_ra",
+      "left.hoop_screw_rb",
+      "left.hoop_screw_rc",
+      "left.hoop_screw_rd"
+     ],
+     "on": "left.hoop_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left.hoop_l",
+     "on": "left.guard_la",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "left.hoop_screw_la",
+      "left.hoop_screw_lb",
+      "left.hoop_screw_lc",
+      "left.hoop_screw_ld"
+     ],
+     "on": "left.hoop_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Lower the handle into the cradle",
+   "note": "Keep the dial at 2 kg, so the rings pass the plates' lugs and the gate pins pass through the dials.\nThe end plates should rest on the gate pins.\nThe dial should now turn with a click at every figure, and lock as soon as the handle is raised.",
+   "moves": [
+    {
+     "add": "left.handle",
+     "on": "left.cradle",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Check all 31 settings over a mat",
+   "note": "At each setting, lift 5 cm, weigh it, and try to pull and shake each plate off.\nIn the air, try hard to twist the dials with both hands. They must not turn.\nIn the cradle, hold the dial between two figures and lift. The gate pins must stop the handle within about 1 mm.\nIf anything is wrong, don't use it.",
+   "show": [
+    "left.handle",
+    "left.dial_r",
+    "left.dial_l"
+   ]
+  },
+  {
+   "title": "Build the second dumbbell the same way",
+   "note": "Repeat every step and all 31 checks.",
+   "moves": [
+    {
+     "add": "right",
+     "on": "left.cradle",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Lay out the base",
+   "note": "Work on a flat floor, all three tubes resting on it.\nCheck that both feet are square to the long tube, then tack them.",
+   "moves": [
+    {
+     "add": "bench.spine",
+     "on": "left.cradle",
+     "from": "+y"
+    },
+    {
+     "add": "bench.front_foot",
+     "on": "bench.spine",
+     "from": "+z"
+    },
+    {
+     "add": "bench.rear_foot",
+     "on": "bench.spine",
+     "from": "+y"
+    }
+   ],
+   "mark": {
+    "parts": [
+     "bench.front_foot",
+     "bench.rear_foot"
+    ],
+    "on": "bench.spine",
+    "from": "+z"
+   }
+  },
+  {
+   "title": "Clamp on the angle plates and lever cover",
+   "note": "The plate with the engraved angles goes on the right, seen from the seat end, figures outward.\nPush the hinge axle and the locking pin through both plates while you tack them, so the holes stay in line.\nThe rolled cover closes the slot between them. Weld it along both edges.",
+   "moves": [
+    {
+     "add": "bench.angle_plate_far",
+     "on": "bench.spine",
+     "from": "-x"
+    },
+    {
+     "add": "bench.lever_cover",
+     "on": "bench.angle_plate_far",
+     "from": "+x"
+    },
+    {
+     "add": "bench.angle_plate_near",
+     "on": "bench.spine",
+     "from": "+x"
+    }
+   ],
+   "mark": {
+    "parts": [
+     "bench.angle_plate_near"
+    ],
+    "on": "bench.spine",
+    "from": "+x"
+   }
+  },
+  {
+   "title": "Add the seat post and beam",
+   "note": "The beam sits level between the angle plates.",
+   "moves": [
+    {
+     "add": "bench.front_post",
+     "on": "bench.spine",
+     "from": "+z"
+    },
+    {
+     "add": "bench.seat_beam",
+     "on": "bench.front_post",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bench.seat_bar_a",
+      "bench.seat_bar_b"
+     ],
+     "on": "bench.seat_beam",
+     "from": "+z"
+    }
+   ],
+   "mark": {
+    "parts": [
+     "bench.front_post"
+    ],
+    "on": "bench.spine",
+    "from": "+x"
+   }
+  },
+  {
+   "title": "Add the roller socket and wheel brackets",
+   "note": "The drop pin hole faces up.\nUse the wheels as spacers between each pair of brackets, and take them out before welding.",
+   "moves": [
+    {
+     "add": "bench.roller_socket",
+     "on": "bench.front_post",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bench.wheel_plate_a",
+      "bench.wheel_plate_b",
+      "bench.wheel_plate_c",
+      "bench.wheel_plate_d"
+     ],
+     "on": "bench.rear_foot",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Weld the base all round",
+   "note": "Run a full bead round every joint, as deep as the thinner wall.\nSwap sides as you go to limit warping.\nUse a qualified welder, and have the welds inspected.",
+   "show": [
+    "bench.spine",
+    "bench.angle_plate_far",
+    "bench.angle_plate_near",
+    "bench.seat_beam",
+    "bench.front_post",
+    "bench.rear_foot",
+    "bench.front_foot"
+   ]
+  },
+  {
+   "title": "Try the pin, then paint the base",
+   "note": "Slide the locking pin through all seven pairs of holes and ream any that bind.\nPaint the frame, but keep the holes bare.",
+   "show": [
+    "bench.angle_plate_far",
+    "bench.angle_plate_near"
+   ]
+  },
+  {
+   "title": "Add the caps and rubber feet",
+   "note": "Tap the caps in. Glue the feet under the ends.",
+   "moves": [
+    {
+     "add": [
+      "bench.cap_fl",
+      "bench.cap_rl"
+     ],
+     "on": "bench.front_foot",
+     "from": "-x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": [
+      "bench.cap_fr",
+      "bench.cap_rr"
+     ],
+     "on": "bench.rear_foot",
+     "from": "+x",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "bench.cap_seat",
+     "on": "bench.seat_beam",
+     "from": "-y",
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": [
+      "bench.foot_fl",
+      "bench.foot_fr"
+     ],
+     "on": "bench.front_foot",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": [
+      "bench.foot_rl",
+      "bench.foot_rr"
+     ],
+     "on": "bench.rear_foot",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the transport wheels",
+   "note": "Hold the wheel between its brackets and push the axle through.\nSnap a retaining ring into the groove at each end.",
+   "moves": [
+    {
+     "add": "bench.wheel_l",
+     "on": "bench.wheel_plate_a",
+     "from": "+y"
+    },
+    {
+     "add": "bench.wheel_axle_l",
+     "on": "bench.wheel_l",
+     "from": "-x"
+    },
+    {
+     "add": "bench.wheel_r",
+     "on": "bench.wheel_plate_d",
+     "from": "+y"
+    },
+    {
+     "add": "bench.wheel_axle_r",
+     "on": "bench.wheel_r",
+     "from": "+x"
+    },
+    {
+     "add": "bench.clip_la",
+     "on": "bench.wheel_axle_l",
+     "from": "+x",
+     "by": "snap"
+    },
+    {
+     "add": "bench.clip_lb",
+     "on": "bench.wheel_axle_l",
+     "from": "-x",
+     "by": "snap"
+    },
+    {
+     "add": "bench.clip_ra",
+     "on": "bench.wheel_axle_r",
+     "from": "+x",
+     "by": "snap"
+    },
+    {
+     "add": "bench.clip_rb",
+     "on": "bench.wheel_axle_r",
+     "from": "-x",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Glue the foam pads to the boards",
+   "note": "Hammer the tee nuts into the foam side first.\nSpread adhesive on both faces, wait until tacky, then press together.",
+   "moves": [
+    {
+     "add": "bench.seat_cushion",
+     "on": "bench.seat_board",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "bench.back_cushion",
+     "on": "bench.back_board",
+     "from": [
+      0,
+      -0.707,
+      0.707
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the stop bar",
+   "note": "It is meant to stop the back from dropping past its lowest setting.\nThread both ends of the bar M12 for 12 mm.\nThe spacer tube goes between the plates, with a lock nut outside each.",
+   "moves": [
+    {
+     "add": "bench.stop_sleeve",
+     "on": "bench.angle_plate_far",
+     "from": "+z",
+     "slide": [
+      0,
+      45,
+      0
+     ]
+    },
+    {
+     "add": "bench.stop_bolt",
+     "on": "bench.stop_sleeve",
+     "from": "+x"
+    },
+    {
+     "add": "bench.stop_nut_l",
+     "on": "bench.stop_bolt",
+     "from": "-x"
+    },
+    {
+     "add": "bench.stop_nut_r",
+     "on": "bench.stop_bolt",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Lower the back frame onto the hinge",
+   "note": "Get help, since the frame weighs about 10 kg.\nGrease the axle, then push it through both plates and the sleeve.\nTighten both collars, with threadlocker on their screws.",
+   "moves": [
+    {
+     "add": "bench.beam_cap",
+     "on": "bench.back_frame",
+     "from": [
+      0,
+      0.707,
+      0.707
+     ],
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "bench.lever_cap",
+     "on": "bench.back_frame",
+     "from": [
+      0,
+      0.1736,
+      -0.9848
+     ],
+     "by": "press",
+     "with": "mallet"
+    },
+    {
+     "add": "bench.back_frame",
+     "on": "bench.angle_plate_far",
+     "from": "+z"
+    },
+    {
+     "add": "bench.hinge_axle",
+     "on": "bench.back_frame",
+     "from": "+x"
+    },
+    {
+     "add": "bench.hinge_collar_l",
+     "on": "bench.hinge_axle",
+     "from": "-x"
+    },
+    {
+     "add": "bench.hinge_collar_r",
+     "on": "bench.hinge_axle",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the spring-loaded locking pin",
+   "note": "Hold the back at one of the marked angles.\nGrease the pin and push it in from the numbered side, then the spring. It is 43 mm long when free, so it needs a firm push.\nBond the spring stop inside the sleeve with retaining compound. Screw the knob on with threadlocker.\nReleased, the knob's flange should sit about 1 mm off the plate. Red showing means the pin isn't home.",
+   "moves": [
+    {
+     "add": "bench.lock_pin",
+     "on": "bench.back_frame",
+     "from": "+x"
+    },
+    {
+     "add": "bench.pin_spring",
+     "on": "bench.lock_pin",
+     "from": "+x"
+    },
+    {
+     "add": "bench.pin_guide",
+     "on": "bench.back_frame",
+     "from": "+x"
+    },
+    {
+     "add": "bench.lock_knob",
+     "on": "bench.lock_pin",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Fit the side guards and bolt the pads down",
+   "note": "Screw both side guards under the back board first. They hang beside the beam to keep fingers out.\nThen four bolts in the seat and six in the back, all from underneath.",
+   "moves": [
+    {
+     "add": "bench.seat_board",
+     "on": "bench.seat_bar_a",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bench.seat_bolt0",
+      "bench.seat_bolt1",
+      "bench.seat_bolt2",
+      "bench.seat_bolt3"
+     ],
+     "on": "bench.seat_board",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "bench.side_guard_l",
+      "bench.side_guard_r"
+     ],
+     "on": "bench.back_board",
+     "from": [
+      0,
+      0.707,
+      -0.707
+     ]
+    },
+    {
+     "add": [
+      "bench.side_guard_l_screw0",
+      "bench.side_guard_l_screw1",
+      "bench.side_guard_l_screw2",
+      "bench.side_guard_r_screw0",
+      "bench.side_guard_r_screw1",
+      "bench.side_guard_r_screw2"
+     ],
+     "on": "bench.side_guard_l",
+     "from": [
+      0,
+      0.707,
+      -0.707
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "bench.back_board",
+     "on": "bench.back_frame",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bench.back_bolt0",
+      "bench.back_bolt1",
+      "bench.back_bolt2",
+      "bench.back_bolt3",
+      "bench.back_bolt4",
+      "bench.back_bolt5"
+     ],
+     "on": "bench.back_board",
+     "from": [
+      0,
+      0.707,
+      -0.707
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the ankle rollers",
+   "note": "Slide the arm into its socket and drop the pin through.\nPush the axle through the arm, add a roller on each side, then tighten the end collars.",
+   "moves": [
+    {
+     "add": "bench.roller_arm_tube",
+     "on": "bench.roller_socket",
+     "from": "+z",
+     "slide": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "add": "bench.roller_pin",
+     "on": "bench.roller_socket",
+     "from": "+z"
+    },
+    {
+     "add": "bench.roller_cap",
+     "on": "bench.roller_arm_tube",
+     "from": "+z",
+     "slide": [
+      0,
+      -25,
+      0
+     ]
+    },
+    {
+     "add": "bench.roller_axle",
+     "on": "bench.roller_arm_tube",
+     "from": "+x"
+    },
+    {
+     "add": "bench.roller_l",
+     "on": "bench.roller_axle",
+     "from": "-x"
+    },
+    {
+     "add": "bench.roller_r",
+     "on": "bench.roller_axle",
+     "from": "+x"
+    },
+    {
+     "add": "bench.roller_collar_l",
+     "on": "bench.roller_axle",
+     "from": "-x"
+    },
+    {
+     "add": "bench.roller_collar_r",
+     "on": "bench.roller_axle",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Check the lock at all seven angles",
+   "note": "Set 20° and 10° down, flat, then 30, 45, 60 and 90° up.\nAt each one, let the back rest its weight on the pin and release the knob slowly. The spring alone must take it fully home, with no red showing.\nPush hard on the pad. It must not move.\nHold the back whenever you pull the knob, because it drops freely.",
+   "show": [
+    "bench.lock_knob",
+    "bench.angle_plate_near"
+   ]
+  },
+  {
+   "title": "Load it with sandbags before a person",
+   "note": "Build up slowly to 300 kg at each angle, with nobody near it.\nThen look for bent tube, cracked welds and a tight pin.\nThis is only a first check. Get an engineer's approval before anyone lifts on it.",
+   "show": [
+    "bench.seat_cushion",
+    "bench.back_cushion"
+   ]
+  }
+ ],
+ "flexible": [
+  "left.ring32_r",
+  "left.ring32_l",
+  "left.ring16_r",
+  "left.ring16_l",
+  "left.ring8_r",
+  "left.ring8_l",
+  "left.ring4_r",
+  "left.ring4_l",
+  "left.ring2_r",
+  "left.ring2_l"
+ ]
+}

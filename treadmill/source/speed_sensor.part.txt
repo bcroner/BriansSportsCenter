@@ -1,0 +1,15 @@
+partdown 3
+part "Speed safety sensor" {
+  material "360 brass"
+  color "#c8a24a"
+  bought
+  designation "M12 inductive safety speed sensor, two channels, 24 V, 2 mm range"
+  sketch plan on xy(78 mm) { body = circle(d: 12 mm, center: [-277 mm, 700 mm]) }
+  body = extrude(plan, 50.8 mm)
+  sketch nut_plan on xy(111 mm) { nut = move(ngon(6, across: 17 mm), by: [-277 mm, 700 mm]) - circle(d: 11.8 mm, center: [-277 mm, 700 mm]) }
+  nut = extrude(nut_plan, 4 mm)
+  sketch nut_b_plan on xy(102 mm) { nut = move(ngon(6, across: 17 mm), by: [-277 mm, 700 mm]) - circle(d: 11.8 mm, center: [-277 mm, 700 mm]) }
+  nut_b = extrude(nut_b_plan, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

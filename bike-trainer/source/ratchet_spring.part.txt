@@ -1,0 +1,12 @@
+partdown 3
+part "Ratchet spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#c9b26b"
+  bought
+  designation "DT Swiss conical ratchet spring, from the same kit"
+  mass 2 g
+  // rough: drawn as a plain ring.
+  sketch half on xy { half = polygon([[0, 12.2 mm], [3 mm, 12.2 mm], [3 mm, 15.5 mm], [0, 15.5 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

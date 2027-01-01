@@ -1,0 +1,46 @@
+partdown 3
+part "Suspension fork, lower half" {
+  material "Magnesium"
+  color "#5f6368"
+  // Part of the same bought fork as the upper half. A shaft up each leg, bolted at the foot, keeps the halves together.
+  bought
+  param fork_l: length = 520 mm in 470..540 mm "Crown to axle, along the steerer"
+  param rake: length = 44 mm in 37..52 mm "Offset"
+  param wheel_r: length = 368 mm in 340..380 mm "Wheel radius"
+  designation "Lower half of the same suspension fork, {fork_l:mm} mm axle to crown"
+  mass 850 g
+  let gap = fork_l - wheel_r
+  let ox = rake - 28 mm
+  sketch leg_plan on xy(-(gap + 22 mm)) { outer = circle(d: 43 mm, center: [0, -68 mm]) }
+  leg = extrude(leg_plan, wheel_r - 22 mm - 22 mm, down: true)
+  sketch foot_plan on xz(55 mm) {
+    eye = circle(d: 36 mm, center: [ox, -fork_l])
+    neck = slot(from: [ox, -fork_l], to: [0, 50 mm - fork_l], width: 30 mm, end_width: 40 mm)
+    outline = eye + neck
+  }
+  foot = extrude(foot_plan, 18 mm)
+  // The arch ties both legs, ahead of the tyre and clear of the crown.
+  other_leg = mirror(leg + foot, across: xz)
+  sketch arch_section on xy(-(gap + 62 mm)) { outline = rect(20 mm, 22 mm, center: [25 mm, -61 mm], corner: 6 mm) }
+  arch = sweep(arch_section, along: [[25 mm, -61 mm, -(gap + 62 mm)], [25 mm, -61 mm, -(gap + 18 mm)], [25 mm, -34 mm, -(gap - 20 mm)], [25 mm, 34 mm, -(gap - 20 mm)], [25 mm, 61 mm, -(gap + 18 mm)], [25 mm, 61 mm, -(gap + 62 mm)]], bend: 16 mm)
+  // Post mount for a 180 mm rotor: two M6 threads 74.2 mm apart, 64 mm behind the axle.
+  sketch mount_plan on xz(-48.5 mm) { posts = polygon([[ox - 64 mm, -fork_l + 5 mm], [ox - 64 mm, -fork_l + 20 mm], [ox - 47 mm, -fork_l + 20 mm], [ox - 30 mm, -fork_l + 40 mm], [ox - 30 mm, -fork_l + 5 mm]], corner: 2 mm) + polygon([[ox - 64 mm, -fork_l + 79 mm], [ox - 64 mm, -fork_l + 94 mm], [ox - 30 mm, -fork_l + 104 mm], [ox - 30 mm, -fork_l + 64 mm], [ox - 47 mm, -fork_l + 80 mm]], corner: 2 mm) }
+  brake_mount = extrude(mount_plan, 11.1 mm, down: true)
+  frame mount_face = place(origin: [ox - 64 mm, 0, -fork_l], z: [-1, 0, 0], x: [0, 0, 1])
+  mount_threads = hole(mount_face, at: [[12.4 mm, 54.05 mm], [86.6 mm, 54.05 mm]], thread: "M6", depth: 15 mm)
+  // Room for the rotor and its rivets beside the left leg.
+  sketch rotor_plan on xz(-44.5 mm) { disc = circle(d: 186 mm, center: [ox, -fork_l]) }
+  rotor_room = cut(rotor_plan, depth: 8 mm, both: true)
+  sketch slide_plan on xy(-10 mm) { bores = circle(d: 34.4 mm, center: [0, -68 mm]) + circle(d: 34.4 mm, center: [0, 68 mm]) }
+  slide_bores = cut(slide_plan, depth: fork_l - 60 mm)
+  frame axle_hole = place(origin: [ox, 0, -fork_l], z: [0, 1, 0], x: [1, 0, 0])
+  sketch axle_plan on xz(54 mm) { bore = circle(d: 15.1 mm, center: [ox, -fork_l]) }
+  axle_bore = cut(axle_plan, depth: 200 mm)
+  frame axle_end = place(origin: [ox, -73 mm, -fork_l], z: [0, -1, 0], x: [1, 0, 0])
+  axle_thread = hole(axle_end, at: [0, 0], thread: "M15x1.5", depth: 18 mm)
+  sketch shaft_plan on xy(-(fork_l - 48 mm)) { shafts = circle(d: 10 mm, center: [0, -68 mm]) + circle(d: 10 mm, center: [0, 68 mm]) }
+  shafts = extrude(shaft_plan, 190 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [ox, 0, -fork_l], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_mount = place(origin: [ox, 44.5 mm, -fork_l], z: [-1, 0, 0], x: [0, 0, 1])
+}

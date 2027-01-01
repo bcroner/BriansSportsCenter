@@ -1,0 +1,11 @@
+partdown 3
+part "Ratchet thread ring" {
+  material "Hardened steel" (density: 7850 kg/m3)
+  color "#6d7378"
+  bought
+  designation "DT Swiss threaded ring, M34 x 1, for the star ratchet; fit and remove with DT Swiss's ring tool"
+  // rough: the spline inside and the thread outside are not drawn.
+  sketch half on xy { half = polygon([[-13.5 mm, 16.1 mm], [-5.5 mm, 16.1 mm], [-5.5 mm, 17 mm], [-13.5 mm, 17 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

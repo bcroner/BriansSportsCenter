@@ -1,0 +1,19 @@
+partdown 2
+part "Bearing cup" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by turn then drill
+
+  param body: length = 47 in 40..60 "Body"
+  param seat_d: length = 42 in 35..55 "Bearing seat"
+  param pcd: length = 57 in 50..70 "Screw circle"
+  // z = 0 is the inside face of the side plate, z points outward
+  sketch half on xz {
+    shape = polygon([[seat_d / 2, -7], [body / 2 + 10, -7], [body / 2 + 10, 0], [body / 2, 0], [body / 2, 4], [seat_d / 2 - 4, 4], [seat_d / 2 - 4, 3], [seat_d / 2, 3]])
+  }
+  cup = revolve(half, axis: y)
+  sketch holes_plan on xy(-7) { holes = turn(repeat(circle(d: 4.2), at: ring(center: [0, 0], d: pcd, count: 4, start: 45 deg)), 0 deg) }
+  holes = cut(holes_plan)
+  frame seat_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = place(origin: [0, 0, -7], z: [0, 0, -1])
+}

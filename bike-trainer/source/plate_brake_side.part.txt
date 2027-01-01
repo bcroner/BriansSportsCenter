@@ -1,0 +1,39 @@
+partdown 3
+part "Side plate, brake side" {
+  material "6061-T6"
+  color "#1f4e5a"
+  made by waterjet then machine then thread then coat as "Waterjet, bored, tapped, hard anodized"
+  or made by laser then machine
+  // why: the outline covers the whole belt and the back of the flywheel guard, so the plate is also their guard.
+  sketch plan on yz(26 mm) {
+    body = slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + circle(r: 162 mm, center: [200.294 mm, 251.601 mm]) + circle(r: 13 mm, center: [367.655 mm, 266.244 mm]) + circle(r: 13 mm, center: [271.294 mm, 403.861 mm]) + circle(r: 13 mm, center: [103.933 mm, 389.219 mm]) + circle(r: 13 mm, center: [32.933 mm, 236.959 mm]) + circle(r: 13 mm, center: [129.294 mm, 99.342 mm]) + circle(r: 13 mm, center: [296.655 mm, 113.984 mm])
+    // why: windows only where the smooth sprocket web is behind them, and none under the magnet ring.
+    outline = body - move((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg) - polygon([[0, 0], [200 mm, 200 mm], [200 mm, -200 mm], [-200 mm, -200 mm]])), by: [0, 345 mm])
+  }
+  plate = extrude(plan, 10 mm)
+  sketch bore_plan on yz { bores = circle(d: 24.1 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 56 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) + circle(d: 10.2 mm, center: [270.294 mm, 251.601 mm]) }
+  bores = cut(bore_plan)
+  // why: a blind pocket, not a slot, so the idler bolt's end is held without anything sticking out under the magnet ring.
+  sketch pocket_plan on plate.left { pocket = slot(from: [-74.2 mm, 179.1 mm], to: [-74.2 mm, 195.1 mm], width: 12.4 mm) }
+  idler_pocket = cut(pocket_plan, depth: 6.5 mm)
+  bolt_holes = hole(plate.right, at: [[36 mm, -105.000 mm, 62.000 mm], [36 mm, -105.000 mm, 100.000 mm], [36 mm, 5.000 mm, 62.000 mm], [36 mm, 5.000 mm, 100.000 mm], [36 mm, 35.000 mm, 62.000 mm], [36 mm, 35.000 mm, 100.000 mm]], d: 8.4 mm)
+  frame bolt_seats = axis(bolt_holes, at: plate.right)
+  // why: countersunk, so the one under the magnet ring lies flush.
+  spacer_holes = hole(plate.right, at: [[36 mm, -112.000 mm, 232.000 mm], [36 mm, 60.000 mm, 140.000 mm], [36 mm, 0.000 mm, 505.000 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
+  frame spacer_seats = axis(spacer_holes, at: plate.right)
+  carrier_taps = hole(plate.right, at: [[36 mm, 225.043 mm, 276.350 mm], [36 mm, 175.545 mm, 276.350 mm], [36 mm, 175.545 mm, 226.853 mm], [36 mm, 225.043 mm, 226.853 mm]], thread: "M6")
+  // why: countersunk from between the plates, so no screw head stands in the sprocket's way.
+  yoke_holes = hole(plate.left, at: [[26 mm, 158.568 mm, 136.959 mm], [26 mm, 314.937 mm, 209.875 mm], [26 mm, 242.020 mm, 366.244 mm], [26 mm, 85.652 mm, 293.328 mm]], d: 5.5 mm, countersink_d: 10.4 mm)
+  frame yoke_seats = axis(yoke_holes, at: plate.left)
+  // why: the magnet pods screw through the plate, so turning them sets their gap and a locknut holds it.
+  pod_taps = hole(plate.right, at: [[36 mm, 117.820 mm, 213.143 mm], [36 mm, 238.752 mm, 169.127 mm], [36 mm, 282.768 mm, 290.060 mm], [36 mm, 161.836 mm, 334.075 mm]], thread: "M27x1.5")
+  frame pod_seats = axis(pod_taps, at: plate.right)
+  frame pod_backs = axis(pod_taps, at: plate.left)
+  // Fit steel thread inserts in the M8 holes for the guard.
+  post_taps = hole(plate.right, at: [[36 mm, 367.655 mm, 266.244 mm], [36 mm, 271.294 mm, 403.861 mm], [36 mm, 103.933 mm, 389.219 mm], [36 mm, 32.933 mm, 236.959 mm], [36 mm, 129.294 mm, 99.342 mm], [36 mm, 296.655 mm, 113.984 mm]], thread: "M8")
+  thermo_taps = hole(plate.right, at: [[36 mm, 229.877 mm, 315.043 mm], [36 mm, 170.711 mm, 188.160 mm]], thread: "M4")
+  frame thermo_seats = axis(thermo_taps, at: plate.right)
+  speed_tap = hole(plate.right, at: [36 mm, 256.485 mm, 225.399 mm], thread: "M6")
+  frame speed_seat = axis(speed_tap, at: plate.right)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

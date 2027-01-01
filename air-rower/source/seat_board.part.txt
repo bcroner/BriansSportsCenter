@@ -1,0 +1,15 @@
+partdown 2
+part "Seat board" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#b89a6e"
+  made by cnc_router then drill
+
+  sketch plan on xy(413) {
+    base = rect(225, 290, corner: 40)
+    tail_relief = slot(from: [150, 0], to: [78, 0], width: 56)
+    holes = repeat(circle(d: 5), at: [[-60, 40], [60, 40], [-60, -40], [60, -40]])
+    outline = round(base - tail_relief, 12) - holes
+  }
+  board = extrude(plan, 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

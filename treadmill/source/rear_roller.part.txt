@@ -1,0 +1,14 @@
+partdown 3
+part "Rear roller" {
+  material "C45 steel +N" (density: 7850 kg/m3, modulus: 205 GPa, yield: 340 MPa)
+  color "#c9ccce"
+  made by turn then weld as "Turned with a slight crown"
+  sketch tube_plan on yz(-262 mm) { tube = circle(d: 70 mm) - circle(d: 62 mm) }
+  tube = extrude(tube_plan, 524 mm)
+  sketch disc_plan on yz(240 mm) { disc = circle(d: 64 mm) - circle(d: 42 mm) }
+  disc = extrude(disc_plan, 14 mm)
+  disc_left = mirror(disc, across: yz)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

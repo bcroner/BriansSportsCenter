@@ -1,0 +1,180 @@
+bike,part,size,test,load,share_of_yield_kept,target_safety_factor,estimated_safety_factor,result,note
+Road,Frame,2XS,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.65,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,XS,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.79,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,S,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.75,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,M,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.58,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,ML,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.48,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,L,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.36,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,XL,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.38,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,2XL,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.44,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,2XS,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.84,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,XS,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.4,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,S,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.47,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,M,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.39,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,ML,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.43,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,L,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,XL,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.4,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,2XL,Pothole: front wheel pushed back,1200 N,"0.33 (welds, 100,000 times)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,2XS,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.35,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,XS,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.41,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,S,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.36,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,M,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,ML,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.3,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,L,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.35,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,XL,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.53,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,2XL,Pothole: front wheel pushed back,1800 N,"0.39 (welds, 50,000 jolts)",1.3,1.53,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,2XS,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.54,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,XS,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.62,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,S,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.65,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,M,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.63,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,ML,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.62,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,L,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.63,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,XL,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.59,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,2XL,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.54,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,2XS,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.51,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,XS,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.7,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,S,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.68,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,M,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.62,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,ML,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.82,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,L,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.81,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,XL,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.82,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,2XL,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.82,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,2XS,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.49,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,XS,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.43,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,S,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.55,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,M,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.47,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,ML,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.55,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,L,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.68,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,XL,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.83,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,2XL,Hard pedalling,1200 N on a pedal plus chain pull,"0.33 (welds, 100,000 times)",1.3,1.79,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,2XS,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.5,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,XS,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.48,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,S,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.49,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,M,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.48,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,ML,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.49,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,L,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.47,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,XL,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.45,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,2XL,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.43,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,2XS,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.39,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,XS,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.43,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,S,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.38,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,M,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.43,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,ML,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.37,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,L,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.38,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,XL,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.38,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,2XL,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,2XS,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.47,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,XS,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.44,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,S,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,M,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.35,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,ML,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.38,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,L,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.37,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,XL,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.35,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,2XL,"Hard rear braking, repeated",600 N at the tyre,"0.33 (welds, 100,000 times)",1.3,1.35,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,2XS,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.46,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,M,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame and rear brake mount,2XL,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,2XS,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.27,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,M,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.32,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame and rear brake mount,2XL,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.17,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,2XS,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,M,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.17,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame and rear brake mount,2XL,"Hardest rear stop, once",1000 N at the tyre,0.9 (one skid),1.3,2.18,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,2XS,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.52,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,XS,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.44,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,S,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.82,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,M,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.67,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,ML,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.69,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,L,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.58,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,XL,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.56,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Frame,2XL,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.47,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,2XS,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.76,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,XS,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.51,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,S,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.66,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,M,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.4,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,ML,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.47,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,L,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.52,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Frame,XL,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.71,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Gravel,Frame,2XL,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.71,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,2XS,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.46,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,XS,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.37,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,S,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.53,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,M,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.45,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,ML,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.41,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,L,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.36,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,XL,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Frame,2XL,"Twist in a sprint, pulling on the bar",1500 N on a level pedal plus chain and hands,"0.48 (welds, 20,000 strokes)",1.3,1.33,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Right crank arm,2XS,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Right crank arm,M,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Right crank arm,2XL,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Right crank arm,2XS,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Right crank arm,M,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Right crank arm,2XL,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.41,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Crank arm collar that turns the chainring,2XS,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.77,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Crank arm collar that turns the chainring,M,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.65,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Crank arm collar that turns the chainring,2XL,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.53,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Mountain,Crank arm collar that turns the chainring,2XS,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.76,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Crank arm collar that turns the chainring,M,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.57,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Mountain,Crank arm collar that turns the chainring,2XL,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.53,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Road,Chainring and its splines,2XS,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.79,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Chainring and its splines,M,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.65,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Chainring and its splines,2XL,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.56,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Chainring and its splines,2XS,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.53,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Chainring and its splines,M,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Chainring and its splines,2XL,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.34,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Chainring and its splines,2XS,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.46,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Mountain,Chainring and its splines,M,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.33,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Mountain,Chainring and its splines,2XL,Hard pedalling,1800 N on a level pedal,"0.45 (100,000 strokes)",1.3,1.3,"ROUGH ESTIMATE, not a pass","The mesh is too coarse for the finest detail, so the real stress may be higher"
+Road,Crank spindle at its splines,2XS,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.73,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Crank spindle at its splines,M,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.7,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Crank spindle at its splines,2XL,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.67,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Crank spindle at its splines,2XS,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.72,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Crank spindle at its splines,M,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.67,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Crank spindle at its splines,2XL,Hard pedalling,1800 N on a pedal,"0.45 (100,000 strokes)",1.3,1.66,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,2XS,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.31,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,XS,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.46,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,S,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.46,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,M,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.56,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,ML,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.36,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,L,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.3,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,XL,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.36,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Seat post at the insertion mark,2XL,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,2XS,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.45,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,XS,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.45,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,S,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,M,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.55,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,ML,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.45,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,L,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.5,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,XL,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.46,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Seat post at the insertion mark,2XL,"Hard landing, saddle up to 40 mm above the chart","1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.42,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+All,Saddle rail cheek,all,Clamp bolt plus a hard landing,"8750 N bolt pull, 840 N lift on the rail","0.45 (100,000 landings)",1.3,4.63,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+All,Saddle cradle,all,Hard landing,"1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,7.82,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Gear hanger,M,Chain and a hard shift,"150 N forward, 100 N sideways",0.35 (constant shaking),1.3,1.71,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Gear hanger,2XL,Chain and a hard shift,"150 N forward, 100 N sideways",0.35 (constant shaking),1.3,1.71,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Gear hanger,M,Chain and a hard shift,"150 N forward, 100 N sideways",0.35 (constant shaking),1.3,1.31,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Gear hanger,2XL,Chain and a hard shift,"150 N forward, 100 N sideways",0.35 (constant shaking),1.3,1.31,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Stem,2XS,Both hands pushed forward and down,2600 N,0.9 (one hit),1.3,17.3,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Stem,M,Both hands pushed forward and down,2600 N,0.9 (one hit),1.3,13.2,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Stem,2XL,Both hands pushed forward and down,2600 N,0.9 (one hit),1.3,10.4,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Stem,2XS,Both hands pushed forward and down,2600 N,0.9 (one hit),1.3,15.9,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Stem,M,Both hands pushed forward and down,2600 N,0.9 (one hit),1.3,16.8,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Stem,2XL,Both hands pushed forward and down,2600 N,0.9 (one hit),1.3,17.3,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Stem,2XS,Twist from pulling on the bar,270 N each hand,"0.45 (100,000 pulls)",1.3,11.1,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Stem,M,Twist from pulling on the bar,270 N each hand,"0.45 (100,000 pulls)",1.3,10.0,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Road,Stem,2XL,Twist from pulling on the bar,270 N each hand,"0.45 (100,000 pulls)",1.3,8.99,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Stem,2XS,Twist from pulling on the bar,270 N each hand,"0.45 (100,000 pulls)",1.3,5.22,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Stem,M,Twist from pulling on the bar,270 N each hand,"0.45 (100,000 pulls)",1.3,5.0,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Mountain,Stem,2XL,Twist from pulling on the bar,270 N each hand,"0.45 (100,000 pulls)",1.3,4.82,Estimated pass,Computer estimate for one part under one steady load. Not a lab test
+Gravel,Seat post at the insertion mark,2XS length (250 mm out),Hard landing,"1200 N, 70 mm behind the post","0.45 (100,000 landings)",1.3,1.49,Estimated pass,Run on the road post drawn at the gravel length and 4 mm wall
+,"All three forks (bought, each needs its own ISO 4210-6 certificate for disc brakes)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Wheels, hubs, freehubs and rims (bought, need ISO 4210-7)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Handlebars (bought, need ISO 4210-5)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Brakes, levers, rotors and pads (bought as one tested set, need ISO 4210-4)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Pedals (bought, need ISO 4210-8)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Saddle and its rails (bought, need ISO 4210-9)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,Cassettes,,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,Derailleur and chain,,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Left crank arm (same section as the right one, without its collar)",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Frame drops, crashes and other sudden impacts",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,Vibration and salt,,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it
+,"Every bolted, pressed, splined and threaded joint, beyond hand sums",,NOT TESTED,,,,,NOT TESTED,Needs its own test or certificate before anyone rides it

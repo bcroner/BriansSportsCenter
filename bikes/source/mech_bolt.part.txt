@@ -1,0 +1,12 @@
+partdown 3
+part "Derailleur mounting bolt" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#c9ccd0"
+  bought
+  designation "Derailleur mounting bolt M10x1, 14 mm under the head, 5 mm hex"
+  sketch shank_plan on xy(-14 mm) { rod = circle(d: 10 mm) }
+  shank = extrude(shank_plan, 14 mm)
+  sketch head_plan on xy { outline = circle(d: 16.8 mm) - ngon(6, across: 5 mm) }
+  head = extrude(head_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

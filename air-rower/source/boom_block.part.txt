@@ -1,0 +1,14 @@
+partdown 2
+part "Boom block" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by saw then machine
+
+  param at_x: length = -608 "Place along the boom"
+  sketch plan on yz(at_x - 18) { block = rect(26.9, 78, center: [38.5, 322.5], corner: 3) }
+  block = extrude(plan, 36)
+  sketch bolts on xz { holes = repeat(circle(d: 10.2), at: [[at_x, 302], [at_x, 343]]) }
+  holes = cut(bolts)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

@@ -1,0 +1,12 @@
+dial error -2 deg: narrowest rim under a 7 mm lug 6.0 mm over 150 cases; least gap beside an unselected lug -0.29 mm over 160
+dial error -1 deg: narrowest rim under a 7 mm lug 7.0 mm over 150 cases; least gap beside an unselected lug 0.48 mm over 160
+dial error 0 deg: narrowest rim under a 7 mm lug 7.5 mm over 150 cases; least gap beside an unselected lug 1.24 mm over 160
+dial error 1 deg: narrowest rim under a 7 mm lug 7.0 mm over 150 cases; least gap beside an unselected lug 0.48 mm over 160
+dial error 2 deg: narrowest rim under a 7 mm lug 6.0 mm over 150 cases; least gap beside an unselected lug -0.29 mm over 160
+
+Lock and lift gate (measured on the model unless marked calculated)
+In the cradle the tooth sits 0.5 mm clear in the V part of a notch; the crests between notches are about 0.1 mm wide, so it has nothing flat to rest on.
+Out of the cradle the tooth is 2.6 mm deep in a notch with sides about 5 deg off radial, 0.08 mm clear.
+Dial held midway between 32 and 34 kg: the gate pins touch the dials after 0.8 mm of lift. The rings first touch the plate lugs after about 1.5 mm.
+Dial forced round with 15 N m on one tooth: see the tests "Dial forced round" and "Notch forced round".
+Not simulated: drops, wear, dirt, or the springs.

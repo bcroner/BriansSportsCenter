@@ -1,0 +1,11 @@
+partdown 3
+part "Crown race" {
+  material "4140 steel"
+  color "#8a8f96"
+  bought
+  designation "Crown race for a 40 x 52 x 7 bearing"
+  // It seats on the fork's crown and lifts the bearing and the frame 1.2 mm clear of it.
+  sketch section on xz { half = polygon([[19.92 mm, 0], [23 mm, 0], [23 mm, 1.2 mm], [19.92 mm, 1.2 mm]]) }
+  race = revolve(section, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

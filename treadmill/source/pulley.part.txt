@@ -1,0 +1,15 @@
+partdown 3
+part "Belt pulley" {
+  material "1018 steel"
+  color "#c9ccce"
+  bought
+  param teeth: count = 44 in 18..60
+  param bore: length = 20 mm
+  designation "Toothed pulley 5M (5 mm GT3 or HTD), {teeth} teeth, 25 mm belt, bore {bore:mm} mm, keyed and clamped, balanced"
+  let across = teeth * 5 mm / pi - 1.14 mm
+  sketch plan on yz(-13 mm) { wheel = circle(d: across) - spin(circle(d: 3 mm, center: [across / 2 - 0.4 mm, 0]), count: teeth) - circle(d: bore) }
+  wheel = extrude(plan, 26 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

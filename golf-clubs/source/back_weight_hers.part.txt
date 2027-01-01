@@ -1,0 +1,18 @@
+partdown 2
+part "Back weight, hers" {
+  material "7075-T6"
+  color "#0f8c95"
+  made by machine then coat
+  param d: length = 16 in 8..24 "Diameter"
+  param thick: length = 5.4 in 1..8 "Thickness"
+  sketch plan on xy { outline = circle(d: d) }
+  disc = extrude(plan, thick)
+  // M6 threaded stud, 6 mm long, that screws right home. Drawn plain.
+  sketch stud_plan on disc.bottom { outline = circle(d: 5.9) }
+  stud = extrude(stud_plan, 6)
+  stud_tip = chamfer(edges(stud.end), 0.5)
+  sketch key_plan on disc.top { outline = ngon(6, across: 5) }
+  key = cut(key_plan, depth: thick * 0.55)
+  rim = chamfer(edges(disc.top, disc.sides), 0.5)
+  frame seat = place(origin: [0, 0, 6 - 6 + thick], z: [0, 0, 1])
+}

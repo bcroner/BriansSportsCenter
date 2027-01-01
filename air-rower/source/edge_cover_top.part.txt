@@ -1,0 +1,33 @@
+partdown 2
+part "Top edge cover" {
+  material "6061-T6"
+  color "#74787d"
+  made by laser then bend then coat
+
+  // Closes the gap between the plates so fingers stay off the belt and drum
+  sketch plan on xz(-51.7) {
+    disc = circle(r: 245, center: [-965, 320])
+    mast = polygon([[-1140, 490], [-1196, 590], [-1192, 700], [-1073, 700], [-1071, 628], [-1050, 616], [-930, 616], [-905, 620], [-876, 620], [-868, 592], [-790, 530], [-690, 500], [-628, 414], [-590, 390], [-470, 390], [-470, 250], [-600, 250], [-665, 160], [-740, 130], [-900, 100]])
+    foot_tab = polygon([[-1085, 150], [-1062, 10], [-922, 10], [-895, 150]])
+    rest = slot(from: [-900, 606], to: [-900, 660], width: 29)
+    whole = round(disc + mast + foot_tab - rest, 3)
+    band = offset(whole, -3) - offset(whole, -4.5)
+    keep_here = rect(66, 30, center: [-1121, 700])
+    outline = band & keep_here
+  }
+  cover = extrude(plan, 103.4)
+  // Ears that screw to the side plates
+  sketch ear_plan on xz(-51.7) {
+    disc = circle(r: 245, center: [-965, 320])
+    mast = polygon([[-1140, 490], [-1196, 590], [-1192, 700], [-1073, 700], [-1071, 628], [-1050, 616], [-930, 616], [-905, 620], [-876, 620], [-868, 592], [-790, 530], [-690, 500], [-628, 414], [-590, 390], [-470, 390], [-470, 250], [-600, 250], [-665, 160], [-740, 130], [-900, 100]])
+    foot_tab = polygon([[-1085, 150], [-1062, 10], [-922, 10], [-895, 150]])
+    rest = slot(from: [-900, 606], to: [-900, 660], width: 29)
+    whole = round(disc + mast + foot_tab - rest, 3)
+    ears = move(turn(rect(16, 16, center: [0, 0]), 90 deg), by: [-1115, 689.5])
+    outline = (ears & offset(whole, -3)) - repeat(circle(d: 4.4), at: [[-1115, 689.5]])
+  }
+  ears_a = extrude(ear_plan, 1.5)
+  ears_b = mirror(ears_a, across: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

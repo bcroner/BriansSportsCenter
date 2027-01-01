@@ -1,0 +1,68 @@
+partdown 2
+part "Dial" {
+  material "Acetal" (density: 0.00141 g/mm3)
+  color "#ff6a13"
+  made by turn then mill then engrave
+  or made by injection_mold
+  param hand: count = -1 in -1..1 "Direction the figures run"
+  param dial_r: length = 42 "Radius"
+  param thick: length = 14 "Thickness"
+
+  // The journal turns in the end plate's bush
+  sketch hub_plan on yz(-7.9) { outline = circle(d: 20) - (ngon(6, across: 14.1) & turn(rect(40, 40, center: [6.5 - 20, 0]), 90 deg + hand * 78 deg)) }
+  hub = extrude(hub_plan, 14)
+  // Scallops give the fingers a hold
+  sketch knob_plan on yz {
+    disc = circle(r: dial_r)
+    grips = spin(circle(d: 10, center: [dial_r + 3.8, 0]), count: 16, step: 22.5 deg)
+    outline = round(disc - grips, 1) - (ngon(6, across: 14.1) & turn(rect(40, 40, center: [6.5 - 20, 0]), 90 deg + hand * 78 deg))
+  }
+  knob = extrude(knob_plan, thick)
+  // Hollow behind, where the cradle's gate pin sits while the dial turns
+  sketch hollow_plan on knob.start { ring_shape = circle(r: 37.8) - circle(r: 16) }
+  hollow = cut(hollow_plan, depth: thick - 4)
+  // why: the gate pin only passes through these slots, so the bar is meant to lift only with the dial at a full setting
+  sketch gate_plan on knob.start {
+    slots = spin(polygon([[-3.1, -37.5], [3.1, -37.5], [2.5, -39], [2.5, -dial_r - 1], [-2.5, -dial_r - 1], [-2.5, -39]]), count: 32)
+  }
+  gates = cut(gate_plan, depth: 6.5)
+  // The screw's washer clamps the solid middle, with its head below the guard hoop
+  sketch seat_plan on knob.end { seat = circle(d: 25) }
+  washer_seat = cut(seat_plan, depth: 5)
+  sketch figures on knob.end {
+    n0 = turn(text("2", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 0.0 deg)
+    n1 = turn(text("4", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 11.25 deg)
+    n2 = turn(text("6", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 22.5 deg)
+    n3 = turn(text("8", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 33.75 deg)
+    n4 = turn(text("10", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 45.0 deg)
+    n5 = turn(text("12", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 56.25 deg)
+    n6 = turn(text("14", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 67.5 deg)
+    n7 = turn(text("16", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 78.75 deg)
+    n8 = turn(text("18", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 90.0 deg)
+    n9 = turn(text("20", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 101.25 deg)
+    n10 = turn(text("22", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 112.5 deg)
+    n11 = turn(text("24", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 123.75 deg)
+    n12 = turn(text("26", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 135.0 deg)
+    n13 = turn(text("28", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 146.25 deg)
+    n14 = turn(text("30", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 157.5 deg)
+    n15 = turn(text("32", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 168.75 deg)
+    n16 = turn(text("34", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 180.0 deg)
+    n17 = turn(text("36", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 191.25 deg)
+    n18 = turn(text("38", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 202.5 deg)
+    n19 = turn(text("40", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 213.75 deg)
+    n20 = turn(text("42", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 225.0 deg)
+    n21 = turn(text("44", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 236.25 deg)
+    n22 = turn(text("46", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 247.5 deg)
+    n23 = turn(text("48", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 258.75 deg)
+    n24 = turn(text("50", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 270.0 deg)
+    n25 = turn(text("52", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 281.25 deg)
+    n26 = turn(text("54", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 292.5 deg)
+    n27 = turn(text("56", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 303.75 deg)
+    n28 = turn(text("58", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 315.0 deg)
+    n29 = turn(text("60", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 326.25 deg)
+    n30 = turn(text("62", height: 3.4, font: bold, at: [0, 34.8], align: center), hand * 337.5 deg)
+  }
+  figures_cut = cut(figures, depth: 0.5)
+  color figures_cut.floor "#ffffff"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

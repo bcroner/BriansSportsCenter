@@ -1,0 +1,67 @@
+partdown 3
+part "Road fork" {
+  material "6061-T6"
+  color "#6a6e74"
+  // why: the fork is bought, because a home-made one was too weak under its disc brake. The drawing only matches its sizes.
+  bought
+  designation "Road disc fork tested to ISO 4210-6 for disc brakes, {fork_l:mm} mm axle to crown, {rake:mm} mm offset, 28.6 to 40 mm tapered steerer at least {steer_l:mm} mm long, 12x100 axle with M12x1.5 thread, 160 mm flat mount, room for 30 mm tyres"
+  param fork_l: length = 368 mm in 330..420 mm "Crown to axle, along the steerer"
+  param rake: length = 48 mm in 40..56 mm "Offset"
+  param steer_l: length = 215 mm in 120..330 mm "Steerer length"
+  // The steerer tapers from the lower bearing to the stem.
+  sketch steer_section on xz { half = polygon([[0, -12 mm], [19.9 mm, -12 mm], [19.9 mm, 9.5 mm], [14.3 mm, 60 mm], [14.3 mm, steer_l], [0, steer_l]]) }
+  steerer = revolve(steer_section, axis: y)
+  sketch crown_plan on xy { outline = rect(52 mm, 87.0 mm, corner: 19 mm) }
+  crown = extrude(crown_plan, 24 mm, down: true)
+  // Each blade narrows toward the axle.
+  sketch blade_a on xy(-6 mm) { outline = rect(48 mm, 23 mm, center: [0, -31.0 mm], corner: 9.5 mm) }
+  sketch blade_b on xy(-90 mm) { outline = rect(42 mm, 21 mm, center: [3 mm, -35.0 mm], corner: 8.5 mm) }
+  sketch blade_c on xy(-(fork_l * 0.62)) { outline = rect(34 mm, 18 mm, center: [rake * 0.45, -42.0 mm], corner: 7.5 mm) }
+  sketch blade_d on xy(-(fork_l - 14 mm)) { outline = rect(25 mm, 14 mm, center: [rake - 3 mm, -57.5 mm], corner: 6 mm) }
+  blade = loft([blade_a, blade_b, blade_c, blade_d])
+  sketch drop_plan on xz(50 mm) {
+    eye = circle(d: 30 mm, center: [rake, -fork_l])
+    neck = slot(from: [rake, -fork_l], to: [rake - 4 mm, 22 mm - fork_l], width: 22 mm, end_width: 18 mm)
+    outline = eye + neck
+  }
+  dropout = extrude(drop_plan, 11 mm)
+  crown_blend = fillet(edges(crown.bottom, blade.sides, concave), 8 mm)
+  // Hollow blades. The walls stay thicker near the crown.
+  sketch bore_a on xy(-20 mm) { outline = rect(35 mm, 14 mm, center: [0.7 mm, -31.6 mm], corner: 6 mm) }
+  sketch bore_b on xy(-90 mm) { outline = rect(35 mm, 14.5 mm, center: [3 mm, -35.0 mm], corner: 6 mm) }
+  sketch bore_c on xy(-(fork_l * 0.62)) { outline = rect(28 mm, 12.4 mm, center: [rake * 0.45, -42.0 mm], corner: 5 mm) }
+  sketch bore_d on xy(-(fork_l - 104 mm)) { outline = rect(25.4 mm, 11.2 mm, center: [rake * 0.6, -43.7 mm], corner: 4.7 mm) }
+  blade_bore = cut(loft: [bore_a, bore_b, bore_c, bore_d])
+  other_blade = mirror(blade + dropout + crown_blend, across: xz)
+  other_bore = mirror(blade_bore, across: xz)
+  // The brake mount stands behind the left blade: the usual flat mount for forks, two M5 threads 70 mm apart.
+  let tilt = atan2(0.55 * rake, 0.38 * fork_l)
+  let on_mount = formula(s, n, is: [rake - s * sin(tilt) - n * cos(tilt), -fork_l + s * cos(tilt) - n * sin(tilt)])
+  sketch mount_plan on xz(-45.1 mm) { pad = polygon([on_mount(22 mm, 16.7 mm), on_mount(112 mm, 16.7 mm), on_mount(116 mm, 1 mm), on_mount(22.4 mm, 1 mm)], corner: 3 mm) }
+  brake_mount = extrude(mount_plan, 13.6 mm, down: true)
+  // The room for the rotor fades out up the blade, so it leaves no sharp step.
+  frame rotor_side = place(origin: [rake, 0, -fork_l], z: [1, 0, 0], x: [0, 1, 0])
+  sketch rotor_plan on rotor_side { half = polygon([[33 mm, 0], [33 mm, 104 mm], [36.75 mm, 104 mm], [41.4 mm, 83 mm], [42.25 mm, 77 mm], [42.25 mm, 0]]) }
+  rotor_slot = cut(rotor_plan, axis: x)
+  frame mount_face = place(origin: [rake - 16.7 mm * cos(tilt), 0, -fork_l - 16.7 mm * sin(tilt)], z: [-cos(tilt), 0, -sin(tilt)], x: [-sin(tilt), 0, cos(tilt)])
+  mount_threads = hole(mount_face, at: [[32 mm, 51.7 mm], [102 mm, 51.7 mm]], thread: "M5", depth: 13 mm)
+  // Slope the shoulders, so the down tube clears when the bars turn.
+  sketch shoulder_plan on yz {
+    side = polygon([[20 mm, 1 mm], [60 mm, 1 mm], [60 mm, -13 mm], [44 mm, -10 mm], [20 mm, -1 mm]])
+    outline = side + mirror(side, across: y)
+  }
+  shoulders = cut(shoulder_plan)
+  // Lighten the steerer and arch the crown over the tyre.
+  sketch steer_bore on xz { half = polygon([[0, -24 mm], [14 mm, -24 mm], [14 mm, 8 mm], [11.9 mm, 62 mm], [11.9 mm, steer_l], [0, steer_l]]) }
+  steer_hollow = cut(steer_bore, axis: y)
+  frame axle_hole = place(origin: [rake, 0, -fork_l], z: [0, 1, 0], x: [1, 0, 0])
+  // The axle slides through the left dropout and screws into the right one, 11 mm deep.
+  sketch axle_plan on xz(49 mm) { bore = circle(d: 12.1 mm, center: [rake, -fork_l]) }
+  axle_bore = cut(axle_plan, depth: 200 mm)
+  frame axle_end = place(origin: [rake, -61 mm, -fork_l], z: [0, -1, 0], x: [1, 0, 0])
+  axle_thread = hole(axle_end, at: [0, 0], thread: "M12x1.5", depth: 11 mm)
+  frame crown_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem_seat = place(origin: [0, 0, steer_l], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [rake, 0, -fork_l], z: [0, 0, 1], x: [1, 0, 0])
+  frame flat_mount = place(origin: [rake, 39.5 mm, -fork_l], z: [-cos(tilt), 0, -sin(tilt)], x: [-sin(tilt), 0, cos(tilt)])
+}

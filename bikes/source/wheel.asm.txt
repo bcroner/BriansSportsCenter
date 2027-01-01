@@ -1,0 +1,33 @@
+partdown 3
+assembly "Wheel" {
+  param rear: count = 0 in 0..1 "0 front, 1 rear"
+  param bsd: length = 622 mm "Bead seat diameter"
+  param rim_wide: length = 28 mm "Rim width"
+  param rim_deep: length = 34 mm "Rim depth"
+  param tyre_wide: length = 28 mm "Tyre width"
+  param knobs: count = 0 in 0..2 "Tread"
+  param tyre_grams: mass = 270 g "Tyre weight"
+  param width: length = 100 mm "Hub width"
+  param bore: length = 12 mm "Through axle"
+  param boost: length = 0 "Extra flange width"
+  param spokes: count = 24 "Spokes"
+  param max_bar: ratio = 5 "Most tyre pressure, bar"
+  param rotor_y: length = 39.5 mm "Rotor from the middle"
+  use hub = part("hub.part", rear: rear, boost: boost, spokes: spokes, rotor_y: rotor_y, width: width, bore: bore, bsd: bsd)
+  use hub_axle = part("hub_axle.part", width: width, bore: bore)
+  use rim = part("rim.part", bsd: bsd, wide: rim_wide, deep: rim_deep, spokes: spokes, max_bar: max_bar)
+  use tyre = part("tyre.part", bsd: bsd, wide: tyre_wide, knobs: knobs, grams: tyre_grams)
+  let rr = bsd / 2 - rim_deep + 3.7 mm
+  let step = 360 deg / spokes
+  use spokes_a = part("spoke.part", copies: spokes / 4, hub_r: hub.rf, hub_y: hub.right, rim_r: rr, lead: step * 4, side: 1, phase: 0 deg)
+  use spokes_b = part("spoke.part", copies: spokes / 4, hub_r: hub.rf, hub_y: hub.right, rim_r: rr, lead: step * -4, side: -1, phase: step * 2)
+  use spokes_c = part("spoke.part", copies: spokes / 4, hub_r: hub.rf, hub_y: hub.left, rim_r: rr, lead: step * 4, side: 1, phase: step)
+  use spokes_d = part("spoke.part", copies: spokes / 4, hub_r: hub.rf, hub_y: hub.left, rim_r: rr, lead: step * -4, side: -1, phase: step * 3)
+  joint axle_fit = fixed(hub.centre, hub_axle.centre, same_way: true)
+  joint rim_fit = fixed(hub.centre, rim.centre, same_way: true)
+  joint tyre_fit = fixed(hub.centre, tyre.centre, same_way: true)
+  joint lace_a = fixed(hub.around, spokes_a.centre, same_way: true)
+  joint lace_b = fixed(hub.around, spokes_b.centre, same_way: true)
+  joint lace_c = fixed(hub.around, spokes_c.centre, same_way: true)
+  joint lace_d = fixed(hub.around, spokes_d.centre, same_way: true)
+}

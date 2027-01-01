@@ -1,0 +1,272 @@
+partdown 3
+part "Road frame" {
+  material "6061-T6"
+  color "#c3c7cc"
+  made by saw then bend then machine then weld then heat_treat as "Welded, then solution treated and aged to T6"
+  or made by saw then bend then machine then weld then heat_treat, material "7075-T6", warning "7075 cracks when welded. Use 7005 or 6069 if you want more strength than 6061"
+
+  param size: count = 3 in 0..7 "Size: 0 is 147-155 cm, 7 is 193-200 cm"
+
+  // Geometry by size, smallest first. The two smallest use 650b (27.5 in) wheels to keep the toe off the front tyre.
+  let wheel_r = [320 mm, 320 mm, 340 mm, 340 mm, 340 mm, 340 mm, 340 mm, 340 mm][size]
+  let stack = [490 mm, 508 mm, 528 mm, 548 mm, 568 mm, 590 mm, 614 mm, 640 mm][size]
+  let reach = [355 mm, 363 mm, 372 mm, 381 mm, 389 mm, 397 mm, 405 mm, 414 mm][size]
+  let seat_angle = [75, 74.5, 74.2, 73.8, 73.5, 73.2, 73, 72.7][size] * 1 deg
+  let head_angle = [71, 71.5, 71, 72, 72.8, 73.2, 73.5, 73.5][size] * 1 deg
+  let stay_l = [405 mm, 405 mm, 412 mm, 412 mm, 412 mm, 414 mm, 418 mm, 422 mm][size]
+  let bb_drop = [55 mm, 55 mm, 74 mm, 72 mm, 72 mm, 70 mm, 70 mm, 68 mm][size]
+  let fork_l = [350 mm, 350 mm, 368 mm, 368 mm, 368 mm, 368 mm, 368 mm, 368 mm][size]
+  let fork_rake = [46 mm, 46 mm, 50 mm, 48 mm, 45 mm, 45 mm, 45 mm, 45 mm][size]
+  let seat_l = [350 mm, 380 mm, 415 mm, 447 mm, 477 mm, 507 mm, 537 mm, 570 mm][size]
+
+  // Extra wall in the smallest and largest frames, whose joints carry more.
+  let extra = [1.4 mm, 0.9 mm, 0.4 mm, 0 mm, 0.3 mm, 0.6 mm, 0.9 mm, 1.5 mm][size]
+
+  // Where the points land, from the rear axle's spot on the ground.
+  let ca = cos(head_angle)
+  let sa = sin(head_angle)
+  let cs = cos(seat_angle)
+  let ss = sin(seat_angle)
+  let bb_x = sqrt(stay_l * stay_l - bb_drop * bb_drop)
+  let bb_z = wheel_r - bb_drop
+  let head_x = bb_x + reach
+  let head_z = bb_z + stack
+  let head_l = (stack - bb_drop + fork_rake * ca) / sa - fork_l
+  let low_x = head_x + ca * head_l
+  let low_z = head_z - sa * head_l
+  let front_x = low_x + ca * fork_l + fork_rake * sa
+
+  // The head tube takes a tapered steerer. Its frame points up along the steering axis.
+  frame head_low = place(origin: [low_x, 0, low_z], z: [-ca, 0, sa], x: [sa, 0, ca])
+  sketch head_plan on head_low { tube_round = circle(d: 54 mm + [0, 0, 0, 0, 0, 0, 0.8 mm, 1.8 mm][size]) }
+  head_tube = extrude(head_plan, head_l)
+  // A thicker lower end spreads the fork's push into the down tube.
+  sketch ring_plan on head_low { band = circle(d: 61 mm + 1.6 * extra) }
+  lower_ring = extrude(ring_plan, 70 mm)
+
+  // The bottom bracket shell carries the crank bearings, threaded T47.
+  sketch bb_plan on xz { shell_round = circle(d: 57 mm + 1.6 * extra, center: [bb_x, bb_z]) }
+  bb_shell = extrude(bb_plan, 68 mm, both: true)
+
+  // The down tube is the backbone: deep at the head, wide at the cranks.
+  let up = [57 mm, 57 mm, 57 mm, 57 mm, 57 mm, 58 mm, 60 mm, 63 mm][size]
+  let d_x = low_x - ca * up
+  let d_z = low_z + sa * up
+  let d_l = sqrt((d_x - bb_x) * (d_x - bb_x) + (d_z - bb_z) * (d_z - bb_z))
+  let du = (bb_x - d_x) / d_l
+  let dv = (bb_z - d_z) / d_l
+  frame down_a = place(origin: [d_x, 0, d_z], z: [du, 0, dv], x: [0, 1, 0])
+  frame down_b = place(origin: [bb_x, 0, bb_z], z: [du, 0, dv], x: [0, 1, 0])
+  sketch down_a_plan on down_a { outline = rect(46 mm, 64 mm, corner: 15 mm) }
+  sketch down_b_plan on down_b { outline = rect(64 mm, 54 mm, corner: 15 mm) }
+  down_tube = loft([down_a_plan, down_b_plan])
+
+  // The seat tube holds the post.
+  frame seat_low = place(origin: [bb_x, 0, bb_z], z: [-cs, 0, ss], x: [ss, 0, cs])
+  sketch seat_plan on seat_low { tube_round = circle(d: 31.8 mm) }
+  seat_tube = extrude(seat_plan, seat_l)
+  // A sleeve thickens the seat tube where the top tube and seatstays land.
+  sketch sleeve_plan on seat_low { band = circle(d: 36.8 mm) }
+  stay_sleeve = extrude(sleeve_plan, 137 mm, from: seat_l - 153 mm)
+
+  // The top tube drops toward the seat for standover room.
+  let t_x = head_x + ca * 27 mm
+  let t_z = head_z - sa * 27 mm
+  let low_by = [5 mm, 2 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size]
+  let j_x = bb_x - cs * (seat_l - 31 mm - low_by)
+  let j_z = bb_z + ss * (seat_l - 31 mm - low_by)
+  let m_x = (t_x + j_x) / 2 - 15 mm
+  let m_z = (t_z + j_z) / 2 - [16 mm, 4 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size]
+  let t_a = atan2(t_z - m_z, t_x - m_x)
+  let t_b = atan2(m_z - j_z, m_x - j_x)
+  let t_c = (t_a + t_b) / 2
+  frame top_a = place(origin: [t_x, 0, t_z], z: [-cos(t_a), 0, -sin(t_a)], x: [0, 1, 0])
+  frame top_m = place(origin: [m_x, 0, m_z], z: [-cos(t_c), 0, -sin(t_c)], x: [0, 1, 0])
+  frame top_b = place(origin: [j_x, 0, j_z], z: [-cos(t_b), 0, -sin(t_b)], x: [0, 1, 0])
+  sketch top_a_plan on top_a { outline = rect(40 mm, 34 mm, corner: 11 mm) }
+  sketch top_m_plan on top_m { outline = rect(38 mm, 33 mm, corner: 11 mm) }
+  sketch top_b_plan on top_b { outline = rect(34 mm, 34 mm, corner: 11 mm) }
+  top_front = loft([top_a_plan, top_m_plan])
+  top_rear = loft([top_m_plan, top_b_plan])
+
+  // Weld beads at the two joints that carry the front wheel's load.
+  head_weld = fillet(edges(head_tube.sides, down_tube.sides + top_front.sides, concave) + edges(lower_ring.sides, down_tube.sides, concave), 6 mm)
+
+  seat_weld = fillet(edges(stay_sleeve.sides, top_rear.sides, concave), 5 mm)
+
+  // Chainstays pass the tyre, the chainring and the trainer's cassette.
+  let cx = bb_x - 88 mm
+  let cz = bb_z + (wheel_r - bb_z) * 0.15
+  let chain_path = [[bb_x - 8 mm, -13 mm, bb_z], [bb_x - 42 mm, -23 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, -31 mm, cz], [cx * 0.62, -45 mm, bb_z + (wheel_r - bb_z) * 0.42], [28 mm, -74.5 mm, wheel_r - 13 mm]]
+  chain_stay = tube(along: spline(chain_path), d: 22 mm)
+
+  // why: the left chainstay is thicker, because the rear brake pushes down on it.
+  // It keeps 3 mm or more from the left crank and from the tyre.
+  let left_chain = [[bb_x - 8 mm, 13 mm, bb_z], [bb_x - 42 mm, 24.5 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, 32 mm, cz], [cx * 0.62, 43.5 mm, bb_z + (wheel_r - bb_z) * 0.42], [108 mm, 60 mm, wheel_r - 13 mm + (bb_z + (wheel_r - bb_z) * 0.42 - wheel_r + 13 mm) * (80 mm / (cx * 0.62 - 28 mm))], [28 mm, 74.5 mm, wheel_r - 13 mm]]
+  left_chain_stay = tube(along: spline(left_chain), d: 27 mm)
+
+  // A machined yoke ties the chainstays together behind the shell.
+  sketch yoke_plan on xz { outline = rect(56 mm, 27 mm, center: [bb_x - 20 mm, bb_z + 1 mm], corner: 8 mm) }
+  yoke = extrude(yoke_plan, 64 mm, both: true)
+  // A weld bead where the seat tube stands on the shell.
+  post_weld = fillet(edges(bb_shell.sides, seat_tube.sides, concave), 6 mm)
+  // Weld beads where the chainstays leave the yoke.
+  yoke_weld = fillet(edges(yoke.sides, chain_stay.sides, concave), 8 mm)
+  left_yoke_weld = fillet(edges(yoke.sides, left_chain_stay.sides, concave), 8 mm)
+
+  // Seatstays bend out round the tyre and flex a little.
+  let s_l = seat_l - 79 mm
+  let sx = bb_x - cs * s_l
+  let sz = bb_z + ss * s_l
+  let seat_path = [[sx - 2 mm, -11 mm, sz], [sx + (12 mm - sx) * 0.2, -31 mm, sz + (wheel_r + 20 mm - sz) * 0.2], [sx + (12 mm - sx) * 0.55, -54 mm, sz + (wheel_r + 20 mm - sz) * 0.55], [8 mm, -76.5 mm, wheel_r + [18 mm, 18 mm, 18 mm, 18 mm, 18 mm, 19 mm, 20 mm, 21 mm][size]]]
+  // The left stay is thicker and bows out, so it covers the end of the brake plate.
+  let left_seat = [[sx - 2 mm, 11 mm, sz], [sx + (12 mm - sx) * 0.2, 33 mm, sz + (wheel_r + 20 mm - sz) * 0.2], [sx + (12 mm - sx) * 0.55, 61.5 mm, sz + (wheel_r + 20 mm - sz) * 0.55], [8 mm, 76.5 mm, wheel_r + [18 mm, 18 mm, 18 mm, 18 mm, 18 mm, 19 mm, 20 mm, 21 mm][size]]]
+  seat_stay = tube(along: spline(seat_path), d: 17 mm)
+  left_seat_stay = tube(along: spline(left_seat), d: 19 mm)
+
+  // The rear dropout takes a 12 mm through axle and a standard replaceable hanger.
+  sketch drop_plan on xz(71 mm) {
+    eye = circle(d: 40 mm, center: [0, wheel_r])
+    chain_arm = slot(from: [0, wheel_r], to: [66 mm, wheel_r - 25 mm], width: 34 mm, end_width: 12 mm)
+    seat_arm = slot(from: [0, wheel_r], to: [10 mm, wheel_r + 36 mm], width: 30 mm, end_width: 16 mm)
+    // Fills the notch between the two stays, where the pedalling load turns.
+    gusset = circle(d: 32 mm, center: [18 mm, wheel_r + 11 mm])
+    outline = eye + chain_arm + seat_arm + gusset
+  }
+  dropout = extrude(drop_plan, 7 mm)
+  left_side = mirror(dropout, across: xz)
+
+  // A solid wishbone joins the seatstays where they leave the seat tube.
+  let g_t = 0.1
+  sketch bridge_plan on xz { outline = slot(from: [sx - 6 mm, sz - 2 mm], to: [sx + (12 mm - sx) * g_t, sz + (wheel_r + 20 mm - sz) * g_t], width: 16 mm) }
+  stay_bridge = extrude(bridge_plan, 50 mm, both: true)
+
+  // The rotor needs a slot beside the left chainstay.
+  sketch rotor_plan on xz(-52.25 mm) { disc = circle(d: 169 mm, center: [0, wheel_r]) }
+  rotor_slot = cut(rotor_plan, depth: 5.5 mm, both: true)
+
+  // Hollow the tubes, leaving the walls that carry the load.
+  // The bore starts well behind the head tube, so that it can't break into the bearing bore.
+  let bore_from = 48 mm
+  frame down_c = place(origin: [d_x + du * bore_from, 0, d_z + dv * bore_from], z: [du, 0, dv], x: [0, 1, 0])
+  frame down_d = place(origin: [bb_x - du * 34 mm, 0, bb_z - dv * 34 mm], z: [du, 0, dv], x: [0, 1, 0])
+  // Butted walls: thick at the head and the cranks, thin between.
+  let dq = 4 mm + extra
+  frame down_e = place(origin: [d_x + du * 150 mm, 0, d_z + dv * 150 mm], z: [du, 0, dv], x: [0, 1, 0])
+  frame down_f = place(origin: [bb_x - du * 120 mm, 0, bb_z - dv * 120 mm], z: [du, 0, dv], x: [0, 1, 0])
+  let grow = formula(s, t, is: rect(46 mm + 18 mm * s - 2 * t, 64 mm + -10 mm * s - 2 * t, corner: 15 mm - t))
+  sketch down_c_plan on down_c { outline = grow(bore_from / d_l, dq) }
+  sketch down_e_plan on down_e { outline = grow(150 mm / d_l, 1.6 mm + 0.5 * extra) }
+  sketch down_f_plan on down_f { outline = grow(1 - 120 mm / d_l, 1.6 mm + 0.5 * extra) }
+  sketch down_d_plan on down_d { outline = grow(1 - 34 mm / d_l, 2.6 mm + extra) }
+  down_bore_front = cut(loft: [down_c_plan, down_e_plan])
+  down_bore = cut(loft: [down_e_plan, down_f_plan])
+  down_bore_rear = cut(loft: [down_f_plan, down_d_plan])
+  frame top_c = place(origin: [t_x - cos(t_a) * 38 mm, 0, t_z - sin(t_a) * 38 mm], z: [-cos(t_a), 0, -sin(t_a)], x: [0, 1, 0])
+  frame top_d = place(origin: [j_x + cos(t_b) * 22 mm, 0, j_z + sin(t_b) * 22 mm], z: [-cos(t_b), 0, -sin(t_b)], x: [0, 1, 0])
+  sketch top_c_plan on top_c { outline = rect(34.4 mm - 2 * extra, 28.4 mm - 2 * extra, corner: 8 mm) }
+  sketch top_n_plan on top_m { outline = rect(34.4 mm - 0.8 * extra, 29.4 mm - 0.8 * extra, corner: 9 mm) }
+  sketch top_d_plan on top_d { outline = rect(31.2 mm - 1.2 * extra, 31.2 mm - 1.2 * extra, corner: 9.4 mm) }
+  top_bore_front = cut(loft: [top_c_plan, top_n_plan])
+  top_bore_rear = cut(loft: [top_n_plan, top_d_plan])
+  chain_bore = cut(along: spline(chain_path), d: 15.6 mm - 1.6 * extra)
+  seat_bore_stay = cut(along: spline(seat_path), d: 12.0 mm - 1.6 * extra)
+  left_chain_bore = cut(along: spline(left_chain), d: 15.5 mm - 1.6 * extra)
+  left_seat_bore = cut(along: spline(left_seat), d: 14.0 mm - 1.6 * extra)
+
+  // Room for the chain on the smallest cog, inside the drive-side dropout.
+  sketch chain_room_plan on xz(61.5 mm) { room = circle(d: 56 mm, center: [0, wheel_r]) }
+  chain_room = cut(chain_room_plan, depth: 14 mm, both: true)
+
+  // Put the dropout, the shell and the tubes back where a bore ran into them.
+  dropout_web = extrude(drop_plan, 7 mm)
+  left_web = mirror(dropout_web, across: xz)
+  seat_wall = extrude(seat_plan, seat_l)
+
+  // why: a machined plate ties the brake mount to both stays. Without it the chainstay bends alone under braking and fails.
+  let p_ux = 8 mm + (sx + (12 mm - sx) * 0.55 - 8 mm) * 0.5
+  let p_uz = wheel_r + [18 mm, 18 mm, 18 mm, 18 mm, 18 mm, 19 mm, 20 mm, 21 mm][size] + (sz + (wheel_r + 20 mm - sz) * 0.55 - wheel_r - [18 mm, 18 mm, 18 mm, 18 mm, 18 mm, 19 mm, 20 mm, 21 mm][size]) * 0.5
+  let p_lx = 28 mm + (cx * 0.62 - 28 mm) * 0.5
+  let p_lz = wheel_r - 13 mm + (bb_z + (wheel_r - bb_z) * 0.42 - wheel_r + 13 mm) * 0.5
+  sketch plate_plan on xz(-71 mm) { plate = polygon([[-6 mm, wheel_r + 12 mm], [p_ux, p_uz], [p_ux * 0.5 + p_lx * 0.5 - 10 mm, wheel_r + 14 mm], [p_lx, p_lz], [10 mm, wheel_r - 18 mm]], corner: [0, 4 mm, 22 mm, 4 mm, 0]) }
+  brake_plate = extrude(plate_plan, 5 mm, from: -6 mm)
+  // A wider eye round the left end of the axle, which the rotor pushes up.
+  sketch left_eye_plan on xz(-71 mm) { eye = circle(d: 52 mm, center: [2 mm, wheel_r + 2 mm]) }
+  left_eye = extrude(left_eye_plan, [9.5 mm, 9.5 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm, 8 mm][size], down: true)
+  // The left dropout, the end of its chainstay and the flat brake mount are one machined piece.
+  // The hole pattern is the usual flat mount for a 160 mm rotor: bolts 45 and 79 mm along the mount, its face 21 mm above the axle.
+  let mount_a = 18 deg
+  // why: the block is deep enough that its bolt heads sit below the chainstay. Shallower, they cut the stay and it failed under braking.
+  let mount_t = 42 mm
+  let mount_y = 64.45 mm
+  let on_mount = formula(s, n, is: [s * cos(mount_a) + n * sin(mount_a), wheel_r - s * sin(mount_a) + n * cos(mount_a)])
+  sketch mount_plan on xz(-55.6 mm) { pad = polygon([on_mount(35 mm, 21 mm), on_mount(88 mm, 21 mm), on_mount(104 mm, 19 mm), on_mount(148 mm, 15 mm), on_mount(145 mm, 7 mm), on_mount(100 mm, 21 mm - mount_t), on_mount(33 mm, 21 mm - mount_t)], corner: 2 mm) }
+  brake_mount = extrude(mount_plan, 20 mm, down: true)
+  // Clears the stay above the mount's face, so the caliper sits flat in the smallest frames.
+  sketch caliper_room_plan on xz(-42 mm) { room = polygon([on_mount(36 mm, 21 mm), on_mount(93 mm, 21 mm), on_mount(121 mm, 34 mm), on_mount(36 mm, 34 mm)], corner: [0, 12 mm, 0, 0]) }
+  caliper_room = cut(caliper_room_plan, depth: 30 mm)
+  frame mount_face = place(origin: [21 mm * sin(mount_a), 0, wheel_r + 21 mm * cos(mount_a)], z: [sin(mount_a), 0, cos(mount_a)], x: [cos(mount_a), 0, -sin(mount_a)])
+  sketch mount_hole_plan on mount_face { holes = circle(d: 5.3 mm, center: [45 mm, mount_y]) + circle(d: 5.3 mm, center: [79 mm, mount_y]) }
+  mount_holes = cut(mount_hole_plan, depth: 70 mm)
+  frame mount_back = place(origin: [(21 mm - mount_t) * sin(mount_a), 0, wheel_r + (21 mm - mount_t) * cos(mount_a)], z: [sin(mount_a), 0, cos(mount_a)], x: [cos(mount_a), 0, -sin(mount_a)])
+  sketch mount_head_plan on mount_back { heads = circle(d: 10.4 mm, center: [45 mm, mount_y]) + circle(d: 10.4 mm, center: [79 mm, mount_y]) }
+  mount_heads = cut(mount_head_plan, depth: 40 mm)
+
+  // Bores for the bearings, the post and the steerer.
+  sketch head_bore_plan on head_low { bore = circle(d: 45 mm) }
+  head_bore = cut(head_bore_plan)
+  // Bearing seats: 52 mm at the bottom and 42 mm at the top, each with a shoulder behind it.
+  frame head_top = place(origin: [head_x, 0, head_z], z: [-ca, 0, sa], x: [sa, 0, ca])
+  sketch top_shelf_plan on head_top { shelf = circle(d: 46 mm) }
+  top_shelf = extrude(top_shelf_plan, 13 mm, down: true)
+  sketch shelf_bore_plan on head_top { bore = circle(d: 35 mm) }
+  shelf_bore = cut(shelf_bore_plan, depth: 20 mm)
+  sketch upper_seat_plan on head_top { seat = circle(d: 42 mm) }
+  upper_seat = cut(upper_seat_plan, depth: 7.5 mm)
+  frame low_seat = place(origin: [low_x - ca * 8.2 mm, 0, low_z + sa * 8.2 mm], z: [-ca, 0, sa], x: [sa, 0, ca])
+  sketch lower_seat_plan on low_seat { seat = circle(d: 52 mm) }
+  lower_seat = cut(lower_seat_plan, depth: 20 mm)
+  frame low_face = place(origin: [low_x - ca * 1 mm, 0, low_z + sa * 1 mm], z: [-ca, 0, sa], x: [sa, 0, ca])
+  sketch low_trim_plan on low_face { all = rect(64 mm, 120 mm) }
+  low_trim = cut(low_trim_plan, depth: 1.5 mm)
+  frame post_mouth = place(origin: [bb_x - cs * seat_l, 0, bb_z + ss * seat_l], z: [-cs, 0, ss], x: [ss, 0, cs])
+  sketch post_plan on post_mouth { bore = circle(d: 27.2 mm) }
+  post_bore = cut(post_plan, depth: seat_l - 24 mm)
+  sketch bb_bore_plan on xz { bore = circle(d: 45.8 mm, center: [bb_x, bb_z]) }
+  bb_bore = cut(bb_bore_plan)
+  // why: the drive side's thread is left-hand, so pedalling never unscrews that cup. The other side's is right-hand.
+  frame bb_end_drive = place(origin: [bb_x, -34 mm, bb_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame bb_end_left = place(origin: [bb_x, 34 mm, bb_z], z: [0, 1, 0], x: [1, 0, 0])
+  bb_thread_drive = hole(bb_end_drive, at: [0, 0], thread: "M47x1 LH", depth: 15 mm)
+  bb_thread_left = hole(bb_end_left, at: [0, 0], thread: "M47x1", depth: 15 mm)
+  // The axle slides through the left dropout and screws into the right one, 10 mm deep.
+  // The outside is machined flat after welding, so the hanger seats squarely.
+  // Its rim slopes at 45 degrees, so no sharp step is left where the stays meet it.
+  frame hanger_side = place(origin: [0, 0, wheel_r], z: [1, 0, 0], x: [0, 1, 0])
+  sketch hanger_face_plan on hanger_side { half = polygon([[-78 mm, 0], [-78 mm, 18.8 mm], [-98 mm, 38.8 mm], [-98 mm, 0]]) }
+  hanger_face = cut(hanger_face_plan, axis: x)
+  sketch thread_boss_plan on xz(78 mm) { boss = circle(d: 20 mm, center: [0, wheel_r]) }
+  thread_boss = extrude(thread_boss_plan, 3 mm)
+  sketch axle_plan on xz(70 mm) { bore = circle(d: 12.1 mm, center: [0, wheel_r]) }
+  axle_bore = cut(axle_plan, depth: 300 mm)
+  frame axle_end = place(origin: [0, -81 mm, wheel_r], z: [0, -1, 0], x: [1, 0, 0])
+  axle_thread = hole(axle_end, at: [0, 0], thread: "M12x1.5", depth: 10 mm)
+  hanger_threads = hole(axle_end, at: [[-14.05 mm, 6.55 mm], [-10 mm, -11.7 mm]], thread: "M4", depth: 10.5 mm)
+
+  // The seat clamp closes this slot on the post.
+  sketch slot_plan on post_mouth { slit = rect(16 mm, 2 mm, center: [-15.5 mm, 0]) }
+  post_slot = cut(slot_plan, depth: 24 mm)
+
+  // Joints for the other parts.
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_axle = place(origin: [0, 0, wheel_r], z: [0, 1, 0], x: [1, 0, 0])
+  frame crank_axis = place(origin: [bb_x, 0, bb_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame crank_axis_left = place(origin: [bb_x, 0, bb_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame steer = place(origin: [low_x, 0, low_z], z: [-ca, 0, sa], x: [sa, 0, ca])
+  frame steer_top = place(origin: [head_x, 0, head_z], z: [-ca, 0, sa], x: [sa, 0, ca])
+  frame post_seat = place(origin: [bb_x - cs * seat_l, 0, bb_z + ss * seat_l], z: [-cs, 0, ss], x: [ss, 0, cs])
+  frame hanger_seat = place(origin: [0, -78 mm, wheel_r], z: [0, -1, 0], x: [1, 0, 0])
+  frame brake_seat = place(origin: [0, 0, wheel_r], z: [0, 0, 1], x: [1, 0, 0])
+  frame flat_mount = place(origin: [0, 52.25 mm, wheel_r], z: [sin(mount_a), 0, cos(mount_a)], x: [cos(mount_a), 0, -sin(mount_a)])
+  frame mount_bolts = place(origin: [(21 mm - mount_t) * sin(mount_a), mount_y, wheel_r + (21 mm - mount_t) * cos(mount_a)], z: [-sin(mount_a), 0, -cos(mount_a)], x: [cos(mount_a), 0, -sin(mount_a)])
+}

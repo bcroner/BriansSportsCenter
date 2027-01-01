@@ -1,0 +1,15 @@
+partdown 3
+assembly "Aluminum road, gravel and mountain bikes" {
+  param road_size: count = 3 in 0..7 "Road size: 0 is 147-155 cm, 7 is 193-200 cm"
+  param gravel_size: count = 3 in 0..7 "Gravel size"
+  param mountain_size: count = 3 in 0..7 "Mountain size"
+  use road = assembly("road.asm", size: road_size)
+  use gravel = assembly("gravel.asm", size: gravel_size)
+  use mountain = assembly("mountain.asm", size: mountain_size)
+  frame road_place = place(origin: [0, -900 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame gravel_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mountain_place = place(origin: [0, 900 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint road_stand = fixed(road_place, road.frame_part.ground, same_way: true)
+  joint gravel_stand = fixed(gravel_place, gravel.frame_part.ground, same_way: true)
+  joint mountain_stand = fixed(mountain_place, mountain.frame_part.ground, same_way: true)
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Actuator rod" {
+  material "304 stainless"
+  color "#d5d9dc"
+  bought
+  designation ""
+  // The origin is the upper pin.
+  sketch eye_plan on yz(-8 mm) { eye = path([-11 mm, 0], arc([11 mm, 0], through: [0, 11 mm]), line([11 mm, -22 mm]), line([-11 mm, -22 mm])) - circle(d: 12.1 mm) }
+  eye = extrude(eye_plan, 16 mm)
+  sketch rod_plan on xy(-225 mm) { rod = circle(d: 25.6 mm) }
+  rod = extrude(rod_plan, 205 mm)
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

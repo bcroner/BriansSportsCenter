@@ -1,0 +1,14 @@
+partdown 2
+part "Keeper rail" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by saw then drill
+
+  // Stock 15 x 15 x 3 angle, screwed to the rail's side. The seat keepers hook under its edge
+  sketch section on yz(-401) { angle = rect(3, 15, center: [31.55, 344.5]) + rect(15, 3, center: [37.55, 350.5]) }
+  angle = extrude(section, 1553)
+  sketch screws on xz { holes = repeat(circle(d: 5.3), at: [[-375, 343.5], [-250, 343.5], [-125, 343.5], [0, 343.5], [125, 343.5], [250, 343.5], [375, 343.5], [500, 343.5], [625, 343.5], [750, 343.5], [875, 343.5], [1000, 343.5], [1125, 343.5]]) }
+  screw_holes = cut(screws)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

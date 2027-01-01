@@ -1,0 +1,17 @@
+partdown 2
+part "Heel cup" {
+  material "PA12"
+  color "#8a8f96"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+
+  // Slides to five foot lengths and pins through the plate
+  sketch wall_plan on xy { wall = (circle(r: 46) - circle(r: 41)) & rect(60, 100, center: [-30, 0]) }
+  wall = extrude(wall_plan, 42)
+  sketch base_plan on xy { base = circle(r: 46) & rect(90, 100, center: [-20, 0]) }
+  base = extrude(base_plan, 4)
+  sketch pin_plan on xy(-9) { pin = circle(d: 5.7, center: [5, 0]) }
+  pin = extrude(pin_plan, 10)
+  soft_top = fillet(edges(wall.top), 1.5)
+  frame seat = place(origin: [5, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Drive and mains unit" {
+  material "PC/ABS, UL 94 V-0" (density: 1190 kg/m3, modulus: 2.4 GPa, yield: 55 MPa)
+  color "#f0b429"
+  bought
+  mass 2.4 kg
+  designation "Certified 120 V 60 Hz treadmill drive in a closed, earthed V-0 case. Power factor 0.98 or better, input held to 14 A, belt power 1.2 kW at most, two 20 A fuses, leakage under 3.5 mA, two force-guided contactors in the motor circuit, no restart after power loss"
+  sketch plan on xy(102 mm) { case = rect(165 mm, 110 mm, center: [-105 mm, 805 mm], corner: 6 mm) }
+  case = extrude(plan, 100 mm)
+  rim = fillet(edges(case.top, case.sides), 4 mm)
+  sketch ear_plan on xy(102 mm) { ears = slot(from: [-150 mm, 741 mm], to: [-145 mm, 868 mm], width: 14 mm) + slot(from: [-60 mm, 741 mm], to: [-60 mm, 868 mm], width: 14 mm) }
+  ears = extrude(ear_plan, 4 mm)
+  sketch hole_plan on xy(102 mm) { holes = repeat(circle(d: 5.4 mm), at: [[-150 mm, 741 mm], [-60 mm, 741 mm], [-145 mm, 868 mm], [-60 mm, 868 mm]]) }
+  holes = cut(hole_plan)
+  sketch rib_plan on case.top { ribs = repeat(rect(140 mm, 4 mm), at: [[-105 mm, 765 mm], [-105 mm, 780 mm], [-105 mm, 795 mm], [-105 mm, 810 mm], [-105 mm, 825 mm], [-105 mm, 840 mm]]) }
+  ribs = extrude(rib_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

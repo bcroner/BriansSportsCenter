@@ -1,0 +1,18 @@
+partdown 3
+part "Freehub body" {
+  material "7075-T6"
+  color "#5f6368"
+  bought
+  designation "Part of the complete bought wheel: freehub body with its ratchet and bearings, {big:mm} mm outside, M{lock:mm}x1 lockring thread"
+  param inner: length = 26 mm "Inboard end from the wheel's middle"
+  param outer: length = 63 mm "Outboard end"
+  param big: length = 34 mm in 24..35 mm "Outside diameter"
+  param lock: length = 28 mm in 22..28 mm "Lockring thread, 1 mm pitch"
+  // The outboard 8 mm are bored for the lockring that holds the cassette on.
+  sketch section on yz { half = polygon([[-inner, 11.4 mm], [-inner, big / 2], [-outer, big / 2], [-outer, lock / 2 - 0.5 mm], [8 mm - outer, lock / 2 - 0.5 mm], [8 mm - outer, 11.4 mm]]) }
+  body = revolve(section, axis: x)
+  sketch spline_plan on xz { splines = spin(rect(3 mm, 2.6 mm, center: [0, big / 2]), count: 9) }
+  splines = cut(spline_plan)
+  frame lock_seat = place(origin: [0, -(outer + 0.4 mm), 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

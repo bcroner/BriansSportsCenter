@@ -1,0 +1,100 @@
+partdown 3
+part "Moving deck frame" {
+  material "S355 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 355 MPa)
+  color "#66757a"
+  made by weld then coat as "Welded and powder coated"
+  // Two hollow sides carry the deck, the rollers and the motor.
+  sketch side_plan on xz(-925 mm) { right = rect(40 mm, 100 mm, center: [312 mm, 152 mm]) - rect(34 mm, 94 mm, center: [312 mm, 152 mm])
+    left = rect(40 mm, 100 mm, center: [-312 mm, 152 mm]) - rect(34 mm, 94 mm, center: [-312 mm, 152 mm]) }
+  sides = extrude(side_plan, 1700 mm)
+  // End plates take the belt's tension bolts.
+  sketch end_plan on xz(767 mm) { plates = rect(36 mm, 96 mm, center: [312 mm, 152 mm]) + rect(36 mm, 96 mm, center: [-312 mm, 152 mm]) }
+  ends = extrude(end_plan, 8 mm)
+  // Cross tubes run under the returning belt.
+  sketch cross_plan on yz(-332 mm) { a = rect(40 mm, 40 mm, center: [-560 mm, 82 mm]) - rect(34 mm, 34 mm, center: [-560 mm, 82 mm])
+    b = rect(40 mm, 40 mm, center: [0, 82 mm]) - rect(34 mm, 34 mm, center: [0, 82 mm])
+    c = rect(40 mm, 40 mm, center: [560 mm, 82 mm]) - rect(34 mm, 34 mm, center: [560 mm, 82 mm]) }
+  crosses = extrude(cross_plan, 664 mm)
+  // Ledges carry the deck board on its rubber cushions.
+  sketch ledge_plan on xz(-640 mm) { right = polygon([[262 mm, 155 mm], [292 mm, 137 mm], [292 mm, 163 mm], [262 mm, 163 mm]])
+    left = polygon([[-262 mm, 155 mm], [-262 mm, 163 mm], [-292 mm, 163 mm], [-292 mm, 137 mm]]) }
+  ledges = extrude(ledge_plan, 1280 mm)
+  // The lift bridge: the two actuators push up on it.
+  sketch post_plan on xy(200 mm) { right = rect(40 mm, 40 mm, center: [312 mm, 900 mm]) - rect(32 mm, 32 mm, center: [312 mm, 900 mm])
+    left = rect(40 mm, 40 mm, center: [-312 mm, 900 mm]) - rect(32 mm, 32 mm, center: [-312 mm, 900 mm]) }
+  posts = extrude(post_plan, 155 mm)
+  sketch bridge_plan on yz(-312 mm) { tube = rect(40 mm, 40 mm, center: [900 mm, 335 mm]) - rect(32 mm, 32 mm, center: [900 mm, 335 mm]) }
+  bridge = extrude(bridge_plan, 624 mm)
+  sketch corner_plan on yz(292 mm) { caps = rect(40 mm, 40 mm, center: [900 mm, 335 mm]) }
+  corner_right = extrude(corner_plan, 40 mm)
+  corner_left = mirror(corner_right, across: yz)
+  sketch lug_plan on yz(221 mm) { lug = path([882 mm, 318 mm], line([882 mm, 300 mm]), arc([918 mm, 300 mm], through: [900 mm, 282 mm]), line([918 mm, 318 mm])) + rect(52 mm, 47 mm, center: [900 mm, 336.5 mm]) - rect(30 mm, 30 mm, center: [900 mm, 335 mm]) - circle(d: 12.2 mm, center: [900 mm, 300 mm]) }
+  lug_a = extrude(lug_plan, 6 mm)
+  lugs_right = repeat(lug_a, count: 2, by: [22 mm, 0, 0])
+  lugs_left = mirror(lug_a + lugs_right, across: yz)
+  // The motor plate, cut out around both actuators.
+  sketch motor_plate_plan on xy(98 mm) { plate = rect(664 mm, 193 mm, center: [0, 828.5 mm]) - rect(112 mm, 90 mm, center: [217 mm, 900 mm]) - rect(112 mm, 90 mm, center: [-217 mm, 900 mm])
+    strips = rect(60 mm, 220 mm, center: [312 mm, 842 mm]) + rect(60 mm, 220 mm, center: [-312 mm, 842 mm]) - rect(112 mm, 90 mm, center: [217 mm, 900 mm]) - rect(112 mm, 90 mm, center: [-217 mm, 900 mm])
+    outline = plate + strips }
+  motor_plate = extrude(motor_plate_plan, 4 mm)
+  // Weld nuts under the plate take the motor, drive and safety relay screws.
+  sketch nut_plan on xy(98 mm) { motor_nuts = repeat(circle(d: 16 mm), at: [[30 mm, 743 mm], [130 mm, 743 mm], [30 mm, 864.6 mm], [130 mm, 864.6 mm]])
+    unit_nuts = repeat(circle(d: 12 mm), at: [[-150 mm, 741 mm], [-60 mm, 741 mm], [-145 mm, 868 mm], [-60 mm, 868 mm], [224 mm, 742 mm], [224 mm, 846 mm]]) }
+  weld_nuts = extrude(nut_plan, 7 mm, down: true)
+  motor_plate_top = hole(motor_plate.top.near([80 mm, 800 mm, 102 mm]), at: [[30 mm, 743 mm], [130 mm, 743 mm], [30 mm, 864.6 mm], [130 mm, 864.6 mm]], thread: "M8", depth: 12 mm)
+  unit_screws = hole(motor_plate.top.near([80 mm, 800 mm, 102 mm]), at: [[-150 mm, 741 mm], [-60 mm, 741 mm], [-145 mm, 868 mm], [-60 mm, 868 mm], [224 mm, 742 mm], [224 mm, 846 mm]], thread: "M5", depth: 12 mm)
+  // Two grommet holes: mains in the larger, low-voltage in the smaller.
+  sketch cable_plan on motor_plate.top.near([80 mm, 800 mm, 102 mm]) { holes = circle(d: 22 mm, center: [-238 mm, 800 mm]) + circle(d: 16 mm, center: [-238 mm, 772 mm]) }
+  cable_holes = cut(cable_plan, depth: 4 mm)
+  sketch saddle_plan on xy(98 mm) { pad = rect(14 mm, 14 mm, center: [-337 mm, 790 mm]) }
+  clamp_saddle = extrude(saddle_plan, 10 mm, down: true)
+  frame clamp_seat = place(origin: [-338 mm, 790 mm, 88 mm], z: [0, 0, -1], x: [1, 0, 0])
+  clamp_thread = hole(clamp_seat, at: [0, 0], thread: "M5", depth: 9 mm)
+  // why: a welded earth stud. The strap from the base ends here.
+  sketch earth_plan on xy(102 mm) { stud = circle(d: 8 mm, center: [-215 mm, 835 mm]) }
+  earth_stud = extrude(earth_plan, 20 mm)
+  // Welded ears hold the front skirt.
+  sketch ear_plan on xz(-951 mm) { right = rect(55 mm, 62 mm, center: [312.5 mm, 99 mm])
+    left = rect(55 mm, 62 mm, center: [-312.5 mm, 99 mm]) }
+  ears = extrude(ear_plan, 4 mm, down: true)
+  frame ear_face = place(origin: [0, 955 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  ear_threads = hole(ear_face, at: [[312 mm, -78 mm], [312 mm, -120 mm], [-312 mm, -78 mm], [-312 mm, -120 mm]], thread: "M5", depth: 4 mm)
+  // Arms hold the hood's front screws.
+  sketch arm_plan on xy(222 mm) { right = rect(20 mm, 20 mm, center: [340 mm, 900 mm])
+    left = rect(20 mm, 20 mm, center: [-340 mm, 900 mm]) }
+  hood_arms = extrude(arm_plan, 16 mm)
+  frame arm_r = place(origin: [350 mm, 900 mm, 228 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame arm_l = place(origin: [-350 mm, 900 mm, 228 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  arm_thread_r = hole(arm_r, at: [0, 0], thread: "M5", depth: 12 mm)
+  arm_thread_l = hole(arm_l, at: [0, 0], thread: "M5", depth: 12 mm)
+  // The independent speed sensor screws into this bracket.
+  sketch sensor_plan on xy(106 mm) { bracket = rect(34 mm, 26 mm, center: [-277 mm, 700 mm]) - circle(d: 12.2 mm, center: [-277 mm, 700 mm]) }
+  sensor_bracket = extrude(sensor_plan, 5 mm)
+  // Solid bosses at the front roller's bearings and at the rear pivots.
+  sketch boss_plan on yz(292 mm) { front = circle(d: 56 mm, center: [700 mm, 161 mm])
+    rear = circle(d: 36 mm, center: [-745 mm, 132 mm]) }
+  bosses = extrude(boss_plan, 40 mm)
+  bosses_left = mirror(bosses, across: yz)
+  sketch seat_plan on yz(-340 mm) { seat = circle(d: 42 mm, center: [700 mm, 161 mm]) }
+  bearing_seats = cut(seat_plan)
+  sketch pivot_plan on yz { hole = circle(d: 23 mm, center: [-745 mm, 132 mm]) }
+  pivot_holes = cut(pivot_plan)
+  // The rear roller's shaft slides in slots so the belt can be tightened and centred.
+  sketch slot_plan on yz { slot = slot(from: [-708.5 mm, 161 mm], to: [-691.5 mm, 161 mm], width: 20.2 mm) }
+  shaft_slots = cut(slot_plan)
+  // why: plain holes. Only the shaft is threaded, so turning a bolt really moves the roller.
+  tension_right = hole(ends.front.near([312 mm, -775 mm, 180 mm]), at: [312 mm, 161 mm], d: 10.5 mm, depth: 10 mm)
+  tension_left = hole(ends.front.near([-312 mm, -775 mm, 180 mm]), at: [-312 mm, 161 mm], d: 10.5 mm, depth: 10 mm)
+  cover_right = hole(ends.front.near([312 mm, -775 mm, 180 mm]), at: [[312 mm, 186 mm], [312 mm, 118 mm]], thread: "M5", depth: 8 mm)
+  cover_left = hole(ends.front.near([-312 mm, -775 mm, 180 mm]), at: [[-312 mm, 186 mm], [-312 mm, 118 mm]], thread: "M5", depth: 8 mm)
+  rail_screws = hole(sides.top.near([312 mm, 0, 202 mm]), at: [[312 mm, -650 mm], [312 mm, -330 mm], [312 mm, 0], [312 mm, 330 mm], [312 mm, 650 mm]], thread: "M6", depth: 6 mm)
+  rail_screws_left = hole(sides.top.near([-312 mm, 0, 202 mm]), at: [[-312 mm, -650 mm], [-312 mm, -330 mm], [-312 mm, 0], [-312 mm, 330 mm], [-312 mm, 650 mm]], thread: "M6", depth: 6 mm)
+  deck_screws = hole(ledges.top.near([277 mm, 0, 163 mm]), at: [[277 mm, -600 mm], [277 mm, 600 mm]], thread: "M6")
+  deck_screws_left = hole(ledges.top.near([-277 mm, 0, 163 mm]), at: [[-277 mm, -600 mm], [-277 mm, 600 mm]], thread: "M6")
+  frame pivot = place(origin: [0, -745 mm, 132 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame top_pin_r = place(origin: [235 mm, 900 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame top_pin_l = place(origin: [-235 mm, 900 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail_screw_seats = place(origin: [312 mm, 0, 205 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

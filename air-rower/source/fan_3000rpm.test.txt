@@ -1,0 +1,183 @@
+{
+ "title": "Fan, 3000 rpm",
+ "format": "2.127",
+ "target": 2,
+ "body": "fan",
+ "dependsOn": [
+  "fan_ring"
+ ],
+ "partMaterial": "6061-T6",
+ "partMade": {
+  "formedBy": "bend and weld",
+  "mark": 3637985209,
+  "others": "d170qnnh2166136261:067zc,1dkev,2a6ul,2szu9,38u0n,3cuuw,3q58k,40t0x,4mxvl,4v8hu,593qj,5jsub,5ox3s,5rywu,6hbnv,6xrz2,7xkuy,87kg4,912ae,9q4rz,9vetj,ac20g,b0ic3,bav6x,bb6ti,bizfm,c5fky,cgei9,egyfs,fibex,fj8ls,fjx5j,fnzsq,fuf7y,fy5xm,g6st8,gdpxy,gfocl,gh43u,glq3m,gzcab,hjj5v,hy13q,jjmic,jufwr,kp5ij,lbe1l,lgyzf,lnq9n,mfo5i,mw5bp,naxbi,ns0cr,ofjm7,opphb,p1bpw,p6dbk,pjsof,q7msf,qcbbe,siwhw,skaq5,snays,so56d,stak5,t09nk,t3b50,tap68,tvo91,urof8 ztx8e e51qh 1.11 1110000 65.5 0.1 0 0,uukd9,w82r4,wgycb,wi3sj,wtrsu,wzofk,x1dza,x2ms3,x8flc,xid74,xlzx3",
+  "touchedWhenRun": [0.42,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  "ranOn": "d170qnnh2166136261z 42652922 2847414675 [0,-1,0] 3550791302 4"
+ },
+ "partBox": [
+  [-215,-215,58],
+  [215,215,112]
+ ],
+ "partUp": [0,-1,0],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "welded aluminium",
+   "strength": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Shaft",
+   "faces": [
+    "hub hole [0,0,1] from [-8.5,-8.5,58] to [8.12,8.5,82] 0t7z-lpm3-284-@b55a"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rim sixteenth 1",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [200.53,21.05,62] to [206.63,27.15,64] 0t7z-2pp7-103-b5zh-dj0h-@sa5n",
+    "rivet_holes hole [0,0,-1] from [194.25,52.6,62] to [200.35,58.7,64] 0t7z-fehs-103-mm22-glns-@dcda"
+   ],
+   "newtons": [1190.3,236.8,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 2",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [175.81,97.12,62] to [181.91,103.22,64] 0t7z-t43b-103-fkei-b5zh-@2fmc",
+    "rivet_holes hole [0,0,-1] from [157.94,123.86,62] to [164.04,129.96,64] 0t7z-enof-103-glns-4g92-@5aat"
+   ],
+   "newtons": [1009.1,674.2,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 3",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [123.86,157.94,62] to [129.96,164.04,64] 0t7z-aaj3-103-m1zo-fkei-@rm61",
+    "rivet_holes hole [0,0,-1] from [97.12,175.81,62] to [103.22,181.91,64] 0t7z-ujtj-103-4g92-ymk1-@ryfo"
+   ],
+   "newtons": [674.2,1009.1,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 4",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [52.6,194.25,62] to [58.7,200.35,64] 0t7z-ziaa-103-im98-m1zo-@a9ze",
+    "rivet_holes hole [0,0,-1] from [21.05,200.53,62] to [27.15,206.63,64] 0t7z-q98v-103-ymk1-pe6h-@im2j"
+   ],
+   "newtons": [236.8,1190.3,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 5",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-27.15,200.53,62] to [-21.05,206.63,64] 0t7z-9xwh-103-ti8a-im98-@k89j",
+    "rivet_holes hole [0,0,-1] from [-58.7,194.25,62] to [-52.6,200.35,64] 0t7z-v5f4-103-pe6h-fqo7-@z1pm"
+   ],
+   "newtons": [-236.8,1190.3,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 6",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-103.22,175.81,62] to [-97.12,181.91,64] 0t7z-e9k0-103-wjg1-ti8a-@43qo",
+    "rivet_holes hole [0,0,-1] from [-129.96,157.94,62] to [-123.86,164.04,64] 0t7z-hvsx-103-fqo7-f1i5-@vgch"
+   ],
+   "newtons": [-674.2,1009.1,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 7",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-164.04,123.86,62] to [-157.94,129.96,64] 0t7z-6ce1-103-0b4b-wjg1-@i2fp",
+    "rivet_holes hole [0,0,-1] from [-181.91,97.12,62] to [-175.81,103.22,64] 0t7z-xbb5-103-f1i5-39zy-@juc0"
+   ],
+   "newtons": [-1009.1,674.2,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 8",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-200.35,52.6,62] to [-194.25,58.7,64] 0t7z-aloq-103-rz1b-0b4b-@735i",
+    "rivet_holes hole [0,0,-1] from [-206.63,21.05,62] to [-200.53,27.15,64] 0t7z-9wky-103-39zy-bzgi-@4ex3"
+   ],
+   "newtons": [-1190.3,236.8,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 9",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-206.63,-27.15,62] to [-200.53,-21.05,64] 0t7z-z97o-103-o4d7-rz1b-@wqhv",
+    "rivet_holes hole [0,0,-1] from [-200.35,-58.7,62] to [-194.25,-52.6,64] 0t7z-x6tg-103-bzgi-hj3q-@r35i"
+   ],
+   "newtons": [-1190.3,-236.8,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 10",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-181.91,-103.22,62] to [-175.81,-97.12,64] 0t7z-qob0-103-6o16-o4d7-@qeng",
+    "rivet_holes hole [0,0,-1] from [-164.04,-129.96,62] to [-157.94,-123.86,64] 0t7z-fcjr-103-hj3q-xbk8-@0ef1"
+   ],
+   "newtons": [-1009.1,-674.2,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 11",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-129.96,-164.04,62] to [-123.86,-157.94,64] 0t7z-wvt3-103-wsw4-6o16-@9wbg",
+    "rivet_holes hole [0,0,-1] from [-103.22,-181.91,62] to [-97.12,-175.81,64] 0t7z-1nyc-103-xbk8-hvjj-@kolp"
+   ],
+   "newtons": [-674.2,-1009.1,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 12",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [-58.7,-200.35,62] to [-52.6,-194.25,64] 0t7z-bw8o-103-20kg-wsw4-@o4cz",
+    "rivet_holes hole [0,0,-1] from [-27.15,-206.63,62] to [-21.05,-200.53,64] 0t7z-nvyc-103-hvjj-at43-@ejgm"
+   ],
+   "newtons": [-236.8,-1190.3,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 13",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [21.05,-206.63,62] to [27.15,-200.53,64] 0t7z-9clm-103-m7r2-20kg-@zlhu",
+    "rivet_holes hole [0,0,-1] from [52.6,-200.35,62] to [58.7,-194.25,64] 0t7z-yqly-103-at43-mlqt-@72o3"
+   ],
+   "newtons": [236.8,-1190.3,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 14",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [97.12,-181.91,62] to [103.22,-175.81,64] 0t7z-2w6p-103-h6g1-m7r2-@wr7l",
+    "rivet_holes hole [0,0,-1] from [123.86,-164.04,62] to [129.96,-157.94,64] 0t7z-8mep-103-mlqt-rqmv-@lbto"
+   ],
+   "newtons": [674.2,-1009.1,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 15",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [157.94,-129.96,62] to [164.04,-123.86,64] 0t7z-wpc9-103-de7b-h6g1-@nwmw",
+    "rivet_holes hole [0,0,-1] from [175.81,-103.22,62] to [181.91,-97.12,64] 0t7z-2u6m-103-rqmv-7rfy-@dbbd"
+   ],
+   "newtons": [1009.1,-674.2,0],
+   "supports": false
+  },
+  {
+   "name": "Rim sixteenth 16",
+   "faces": [
+    "rivet_holes hole [0,0,-1] from [194.25,-58.7,62] to [200.35,-52.6,64] 0t7z-ijfq-103-dj0h-de7b-@yc5b",
+    "rivet_holes hole [0,0,-1] from [200.53,-27.15,62] to [206.63,-21.05,64] 0t7z-i8tp-103-7rfy-mm22-@7s0i"
+   ],
+   "newtons": [1190.3,-236.8,0],
+   "supports": false
+  }
+ ]
+}

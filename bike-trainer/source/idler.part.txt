@@ -1,0 +1,11 @@
+partdown 3
+part "Belt idler" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5f666b"
+  bought
+  designation "Flat back-side idler for a 21 mm belt, 40 mm across, 28 mm wide, two sealed 6001 bearings, 12 mm bore"
+  mass 180 g
+  sketch half on xy { half = polygon([[-5 mm, 6 mm], [23 mm, 6 mm], [23 mm, 20 mm], [-5 mm, 20 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

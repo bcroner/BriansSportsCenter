@@ -1,0 +1,12 @@
+partdown 2
+part "Clinch stud" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "Self-clinching stud M6 x 20, flush head"
+
+  // Pressed in from inside the rail, so its head sits flush
+  sketch half on xz { shape = polygon([[0, 0], [2.5, 0], [2.5, 20], [0, 20]]) }
+  stud = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

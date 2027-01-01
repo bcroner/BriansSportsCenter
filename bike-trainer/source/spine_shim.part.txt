@@ -1,0 +1,11 @@
+partdown 3
+part "Spine shim" {
+  material "6061-T6"
+  color "#b9bdc1"
+  made by laser
+  // Fills the 2 mm between the spine and each plate.
+  param side: count = 0 in 0..1 "0 is the cassette side"
+  sketch plan on yz([-8 mm, 24 mm][side]) { strip = rect(190 mm, 60 mm, center: [-35 mm, 78 mm]) - (circle(d: 8.4 mm, center: [-105 mm, 62 mm]) + circle(d: 8.4 mm, center: [-105 mm, 100 mm]) + circle(d: 8.4 mm, center: [5 mm, 62 mm]) + circle(d: 8.4 mm, center: [5 mm, 100 mm]) + circle(d: 8.4 mm, center: [35 mm, 62 mm]) + circle(d: 8.4 mm, center: [35 mm, 100 mm])) }
+  shim = extrude(plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

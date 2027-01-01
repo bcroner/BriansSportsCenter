@@ -1,0 +1,12 @@
+partdown 3
+part "Flywheel shaft" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then mill then grind
+  
+  // Two 6 mm keyways (not drawn) for the bushes; an M8 thread in the flywheel end for the end washer.
+  // why: the shoulder toward the cassette side takes the magnets' pull on the flywheel into the bearing there.
+  sketch half on xy { half = polygon([[-23 mm, 0], [95 mm, 0], [95 mm, 10 mm], [28 mm, 10 mm], [28 mm, 12.5 mm], [-8 mm, 12.5 mm], [-8 mm, 10 mm], [-23 mm, 10 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

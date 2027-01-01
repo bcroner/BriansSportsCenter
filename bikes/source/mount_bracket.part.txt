@@ -1,0 +1,17 @@
+partdown 3
+part "Front flat mount bracket" {
+  material "6061-T6"
+  color "#5f6368"
+  bought
+  designation "Flat mount front bracket, 160 mm rotor, 70 mm fork holes"
+  // Two M5 screws hold it to the fork, and two countersunk ones hold the caliper from beneath.
+  sketch plan on xy(16.7 mm) { outline = slot(from: [32 mm, 12.2 mm], to: [102 mm, 12.2 mm], width: 13 mm) }
+  plate = extrude(plan, 4.3 mm)
+  fork_holes = hole(plate.top, at: [[32 mm, 12.2 mm], [102 mm, 12.2 mm]], d: 5.3 mm)
+  caliper_holes = hole(plate.bottom, at: [[45 mm, 12.2 mm, 0], [79 mm, 12.2 mm, 0]], d: 5.3 mm, countersink_d: 9.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame fork_screw_a = place(origin: [32 mm, 12.2 mm, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame fork_screw_b = place(origin: [102 mm, 12.2 mm, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame caliper_screw_a = place(origin: [45 mm, 12.2 mm, 16.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame caliper_screw_b = place(origin: [79 mm, 12.2 mm, 16.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

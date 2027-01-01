@@ -1,0 +1,37 @@
+partdown 2
+part "Side plate" {
+  material "6061-T6"
+  color "#5a5d61"
+  made by laser then drill then coat
+  or made by waterjet, material "6061-T6"
+
+  param thick: length = 4 in 4..6 "Thickness"
+  // One flat plate carries the fan, drum, feet, rail and handle rest
+  sketch plan on xz(-56) {
+    disc = circle(r: 245, center: [-965, 320])
+    mast = polygon([[-1140, 490], [-1196, 590], [-1192, 700], [-1073, 700], [-1071, 628], [-1050, 616], [-930, 616], [-905, 620], [-876, 620], [-868, 592], [-790, 530], [-690, 500], [-628, 414], [-590, 390], [-470, 390], [-470, 250], [-600, 250], [-665, 160], [-740, 130], [-900, 100]])
+    foot_tab = polygon([[-1085, 150], [-1062, 10], [-922, 10], [-895, 150]])
+    rest = slot(from: [-900, 606], to: [-900, 660], width: 29)
+    whole = round(disc + mast + foot_tab - rest, 3)
+    fan_bore = circle(d: 47.05, center: [-965, 320])
+    drum_bore = circle(d: 52.05, center: [-755.5, 243.8])
+    roller_bolt = circle(d: 12.2, center: [-1120, 640])
+    arm_bolt = circle(d: 10.2, center: [-1160, 598])
+    sensor = circle(d: 12.2, center: [-880, 405])
+    ears = repeat(circle(d: 4.4), at: [[-1169.83, 224.49], [-887.7, 107.63], [-1183, 640], [-560, 260.5], [-1115, 689.5], [-1000, 606], [-540, 379.5]])
+    mouth = circle(d: 4.4, center: [-1083.5, 642])
+    cleats = repeat(circle(d: 6.4), at: [[-955, 30], [-955, 54]])
+    boom_bolts = repeat(circle(d: 10.2), at: [[-608, 302], [-608, 343], [-490, 302], [-490, 343]])
+    bar_holes = repeat(circle(d: 25.2), at: [[-644.63, 372.93], [-743.63, 471.93]])
+    foot_hole = rect(40.4, 40.4, center: [-1000, 42])
+    stays = repeat(circle(d: 8.2), at: [[-853.25, 513.56], [-1003.81, 540.1], [-1188.5, 320.0], [-1041.44, 109.98], [-853.25, 126.44]])
+    rim_taps = repeat(circle(d: 4.2), at: [[-769.88, 456.63], [-923.64, 554.58], [-1118.11, 502.47], [-1188.83, 238.53], [-1118.11, 137.53], [-944.24, 82.71], [-782.53, 166.89], [-726.95, 311.69]])
+    
+    outline = whole - fan_bore - drum_bore - roller_bolt - arm_bolt - sensor - ears - mouth - cleats - boom_bolts - bar_holes - foot_hole - stays - rim_taps
+  }
+  plate = extrude(plan, thick)
+  // Flush screws into the bearing cups
+  cup_screws = hole(plate.start, at: [[944.85, 340.15], [985.15, 340.15], [985.15, 299.85], [944.85, 299.85], [733.58, 265.72], [777.42, 265.72], [777.42, 221.88], [733.58, 221.88], [755.5, 289.8], [795.34, 220.8], [715.66, 220.8]], d: 5.3, countersink_d: 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

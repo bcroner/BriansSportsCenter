@@ -1,0 +1,11 @@
+partdown 2
+part "Guide roller" {
+  material "Acetal" (density: 0.00141 g/mm3)
+  color "#8a8f96"
+  made by turn
+
+  sketch half on xz { shape = polygon([[14, -15], [30, -15], [30, -13.5], [25, -13], [25, 13], [30, 13.5], [30, 15], [14, 15]]) }
+  roller = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

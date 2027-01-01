@@ -1,0 +1,14 @@
+partdown 2
+part "Shoulder screw" {
+  bought
+  designation "Shoulder screw M4, 6 mm shoulder, low head"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  sketch shoulder_plan on xy { rod = circle(d: 6) }
+  shoulder = extrude(shoulder_plan, 6.4)
+  sketch head_plan on xy(6.4) { disc = circle(d: 11) }
+  head = extrude(head_plan, 1.4)
+  sketch thread_plan on xy { rod = circle(d: 4) }
+  threaded_end = extrude(thread_plan, 5, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Derailleur cage" {
+  material "7075-T6"
+  color "#c3c7cc"
+  made by machine then coat
+  or made by laser
+  param g_x: length = 6 mm "Guide pulley ahead"
+  param g_z: length = -66 mm "Guide pulley up"
+  param t_x: length = -14 mm "Tension pulley ahead"
+  param t_z: length = -122 mm "Tension pulley up"
+  let m_x = (g_x + t_x) / 2
+  let m_z = (g_z + t_z) / 2
+  let q = 0.24
+  sketch plate_plan on xz(3.4 mm) {
+    body = slot(from: [g_x, g_z], to: [t_x, t_z], width: 25 mm, end_width: 20 mm)
+    window = slot(from: [m_x + (g_x - t_x) * q, m_z + (g_z - t_z) * q], to: [m_x - (g_x - t_x) * q, m_z - (g_z - t_z) * q], width: 9 mm)
+    outline = body - window
+  }
+  outer_plate = extrude(plate_plan, 2.2 mm)
+  inner_plate = mirror(outer_plate, across: xz)
+  sketch pin_plan on xz { pins = circle(d: 6 mm, center: [g_x, g_z]) + circle(d: 6 mm, center: [t_x, t_z]) }
+  pins = extrude(pin_plan, 9 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

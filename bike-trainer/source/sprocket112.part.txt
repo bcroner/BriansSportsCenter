@@ -1,0 +1,14 @@
+partdown 3
+part "Large sprocket, 112 teeth" {
+  material "7075-T6"
+  color "#2f6f7d"
+  made by turn then mill then coat as "Turned, teeth milled, hard anodized"
+  // why: one stage of 112 to 22 teeth (5.09 to 1) replaces the two belts, middle shaft and clutch of version 1.
+  // why: a solid web with no spokes, so the plate windows beside it show only a smooth disc.
+  // rough: the 8 mm pitch teeth are not drawn; cut them to the belt maker's profile. Outside diameter 283.6 mm.
+  sketch half on xy { half = polygon([[7 mm, 35 mm], [12 mm, 35 mm], [12 mm, 134 mm], [21 mm, 134 mm], [21 mm, 141.8 mm], [-3 mm, 141.8 mm], [-3 mm, 134 mm], [7 mm, 134 mm]]) }
+  body = revolve(half, axis: x)
+  screw_holes = hole(body.right.near([12 mm, 45 mm, 0]), at: ring(center: [0, 0], d: 90 mm, count: 6), d: 8 mm)
+  frame screw_seats = axis(screw_holes, at: body.right.near([12 mm, 45 mm, 0]))
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

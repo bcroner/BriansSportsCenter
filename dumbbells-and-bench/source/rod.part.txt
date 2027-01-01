@@ -1,0 +1,13 @@
+partdown 2
+part "Steel rod" {
+  material "C45 steel" (density: 0.00785 g/mm3)
+  color "#c9ccd0"
+  made by saw then turn then coat
+  or made by turn
+  param d: length = 25 "Diameter"
+  param length: length = 440 "Length"
+  sketch plan on xy { rod = circle(d: d) }
+  bar = extrude(plan, length, both: true)
+  ends = chamfer(edges(bar.start + bar.end, bar.sides), 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

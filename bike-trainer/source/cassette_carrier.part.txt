@@ -1,0 +1,23 @@
+partdown 3
+part "Cassette carrier" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then mill then heat_treat then grind as "Turned, splines cut, hardened and ground"
+  param driver: count = 0 in 0..2 "0 is Shimano HG, 1 is SRAM XDR, 2 is SRAM XD"
+  // why: one steel piece from the cassette to the ratchet. All three kinds share the ratchet cup, so they swap on one sleeve.
+  // rough: the cassette's own splines and threads are not drawn. Every size outboard of the 40 mm shoulder is assumed and must be cut to the maker's drawing and gauge: Shimano HG, or SRAM XD and XDR.
+  sketch half on xy {
+    // why: a cup for the bought star ratchet, in place of fixed teeth, so the cassette freewheels here and nothing further in does.
+    // rough: the cup's inner spline is not drawn; cut it to DT Swiss's drawing for the ratchet ring.
+    drive = polygon([[-25 mm, 11 mm], [-22 mm, 11 mm], [-22 mm, 16.1 mm], [-13.6 mm, 16.1 mm], [-13.6 mm, 19.5 mm], [-23 mm, 19.5 mm], [-23 mm, 17.3 mm], [-25 mm, 17.3 mm]])
+    seat = polygon([[[-45 mm, -31 mm, -31 mm][driver], 13 mm], [-25 mm, 13 mm], [-25 mm, [17.3 mm, 18.7 mm, 18.7 mm][driver]], [[-45 mm, -31 mm, -31 mm][driver], [17.3 mm, 18.7 mm, 18.7 mm][driver]]])
+    lip = polygon([[[-45 mm, -47.6 mm, -45.75 mm][driver], 11.5 mm], [[-43 mm, -46.1 mm, -44.25 mm][driver], 11.5 mm], [[-43 mm, -46.1 mm, -44.25 mm][driver], 13.5 mm], [[-45 mm, -47.6 mm, -45.75 mm][driver], 13.5 mm]])
+    middle = polygon([[[-62.5 mm, -42.5 mm, -42.5 mm][driver], 13 mm], [[-44 mm, -30.5 mm, -30.5 mm][driver], 13 mm], [[-44 mm, -30.5 mm, -30.5 mm][driver], [17.3 mm, 16.75 mm, 16.75 mm][driver]], [[-62.5 mm, -42.5 mm, -42.5 mm][driver], [17.3 mm, 16.75 mm, 16.75 mm][driver]]])
+    nose = polygon([[[-68.5 mm, -61.75 mm, -59.9 mm][driver], [15.3 mm, 12 mm, 12 mm][driver]], [[-62 mm, -42 mm, -42 mm][driver], [15.3 mm, 12 mm, 12 mm][driver]], [[-62 mm, -42 mm, -42 mm][driver], [17.3 mm, 13.5 mm, 13.5 mm][driver]], [[-68.5 mm, -61.75 mm, -59.9 mm][driver], [17.3 mm, 13.5 mm, 13.5 mm][driver]]])
+    // why: a short cone at the root of the SRAM nose, in place of a sharp step. It lies inside the body of the HG carrier.
+    root = polygon([[[-50 mm, -42.5 mm, -42.5 mm][driver], [14 mm, 13.5 mm, 13.5 mm][driver]], [[-52 mm, -45 mm, -45 mm][driver], [14 mm, 13.5 mm, 13.5 mm][driver]], [[-50 mm, -42.5 mm, -42.5 mm][driver], [16 mm, 16 mm, 16 mm][driver]]])
+    half = drive + seat + lip + middle + nose + root
+  }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

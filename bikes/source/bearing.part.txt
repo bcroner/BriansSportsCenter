@@ -1,0 +1,15 @@
+partdown 3
+part "Ball bearing" {
+  material "Bearing steel" (density: 0.0058 g/mm3)
+  color "#c9ccd0"
+  bought
+  param inside: length = 30 mm in 20..41 mm "Bore"
+  param outside: length = 42 mm in 30..52 mm "Outside diameter"
+  param wide: length = 7 mm in 5..9 mm "Width"
+  designation "Sealed ball bearing {inside:mm} x {outside:mm} x {wide:mm}"
+  sketch plan on xy { outline = circle(d: outside) - circle(d: inside) }
+  rings = extrude(plan, wide)
+  sketch seal on xy(wide - 0.4 mm) { groove = circle(d: outside - 3 mm) - circle(d: inside + 3 mm) }
+  seal_line = cut(seal, depth: 0.6 mm, from: -0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

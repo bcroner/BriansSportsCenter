@@ -1,0 +1,12 @@
+partdown 2
+part "Handle strap loop" {
+  material "Polyester webbing" (density: 0.00138 g/mm3)
+  color "#7c7f84"
+  bought
+  designation ""
+
+  // The strap's own end, sewn back on itself round the bar
+  sketch plan on xz(-12.5) { loop = circle(d: 27.6) + rect(18, 2.6, center: [-21, 0]) - circle(d: 25.1) }
+  loop = extrude(plan, 25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

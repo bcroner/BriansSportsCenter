@@ -1,0 +1,17 @@
+partdown 2
+part "Front foot" {
+  material "6061-T6"
+  color "#5a5d61"
+  made by saw then drill then coat
+
+  param length: length = 600 in 500..700 "Width on the floor"
+  sketch plan on xz(-length / 2) { tube = rect(40, 40, center: [-1000, 42], corner: 5) - rect(34, 34, center: [-1000, 42], corner: 2) }
+  tube = extrude(plan, length)
+  // Rubber feet, cleats and wheel brackets bolt here
+  sketch base_plan on xy(30) { feet = repeat(circle(d: 11), at: [[-1000, 270], [-1000, -270]]) }
+  foot_holes = cut(base_plan, depth: 12)
+  sketch side_plan on yz { across = repeat(circle(d: 6.4), at: [[76, 42], [-76, 42], [222, 42], [238, 42], [-222, 42], [-238, 42]]) }
+  cross_holes = cut(side_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

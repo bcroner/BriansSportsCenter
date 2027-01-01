@@ -1,0 +1,14 @@
+partdown 2
+part "Snap button" {
+  material "1018 steel"
+  color "#ff6a13"
+  bought
+  designation "Spring snap button, 10 dia, for tube"
+
+  // why: springs out by itself when the halves meet, in case the lock pin is forgotten
+  sketch plan on xz(18) { button = circle(d: 10, center: [-318, 317]) }
+  button = extrude(plan, 15)
+  soft = fillet(edges(button.end), 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

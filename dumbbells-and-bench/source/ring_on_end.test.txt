@@ -1,0 +1,51 @@
+{
+ "title": "Ring on end at 5 g",
+ "format": "2.127",
+ "target": 1.5,
+ "body": "left.ring32_r",
+ "dependsOn": [
+  "left.plate32_r"
+ ],
+ "partMaterial": "7075-T6",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "others": "d17bcngf2166136261:155qd,1hsb4,24pvv,2oo0e,2u60a,34kmh,3gi4r,4k6s3,593qj,5gu83,6dptf,79mc0,7pbbb,7xkuy,ajsiy x4c3f o11hy 124 32000000 260 183 8 -19.4,aum9t,axvkq,bfugp,cbcwa,czyni,docxy,ezkw0,fnzsq,h2zen,h8u4c,heqig,hex1h,jmjpr,jui1l,kjl90,koeoj,mqyj3,n9hkq,n9jjm,nkvge,o1isn,o7ztq,oog3p,p6dbk,pjrla,q2jpv,q6mpg,qcbbe,qqivm,r1yfq,sdxnv,so56d,t9om4,tc0am,tw4aw,uojy0,v3e92,xhrnn",
+  "touchedWhenRun": [0.89,1,1],
+  "ranOn": "d17bcngf2166136261z 955147521 1972152198 [0,-0.383,0.924] 624867108 1"
+ },
+ "partBox": [
+  [0,-48,-48],
+  [47.5,48,48]
+ ],
+ "partUp": [0,-0.383,0.924],
+ "down": [1,0,0],
+ "clamps": [
+  {
+   "name": "Shaft",
+   "faces": [
+    "hub flat [0,0,1] from [0,-4.07,-7.05] to [47.5,4.07,-7.05] 0t7z-lpm3-100-@xq6j"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Plate on the boss",
+   "faces": [
+    "boss flat [-1,0,0] from [41.3,-17,-17] to [41.3,17,17] 0t7z-lpm3-51-@uwp2"
+   ],
+   "spot": [41.3,1,14],
+   "newtons": [531,0,0],
+   "supports": false
+  },
+  {
+   "name": "Plate on the rim",
+   "faces": [
+    "rim flat [-1,0,0] from [41.5,-4.2,-47.72] to [41.5,48,48] 0t7z-lpm3-14-@lsw5"
+   ],
+   "spot": [41.5,2,45.5],
+   "newtons": [266,0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Transport wheel" {
+  bought
+  designation "Wheel 80 x 24, 12 bore"
+  material "PA6" (density: 0.00114 g/mm3)
+  color "#77797c"
+  sketch plan on xy { outline = circle(d: 80) - circle(d: 12.3) - spin(circle(d: 14, center: [22, 0]), count: 6) }
+  tyre = extrude(plan, 24, both: true)
+  rims = fillet(edges(tyre.start + tyre.end, tyre.side(outline.rim)), 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Rear end cover" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 235 MPa)
+  color "#ece6d9"
+  made by machine then weld then coat
+  // Fixed to the frame. The small hole takes a hex key to the belt's tension bolt, so no guard comes off to centre the belt.
+  sketch wall_plan on xz(787 mm) { wall = rect(66 mm, 176 mm, center: [322 mm, 113 mm]) - circle(d: 10 mm, center: [312 mm, 161 mm]) }
+  wall = extrude(wall_plan, 3 mm)
+  sketch post_plan on xz(775 mm) { posts = circle(d: 12 mm, center: [312 mm, 186 mm]) + circle(d: 12 mm, center: [312 mm, 118 mm]) }
+  posts = extrude(post_plan, 13 mm)
+  screws = hole(wall.front, at: [[312 mm, 186 mm], [312 mm, 118 mm]], d: 5.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

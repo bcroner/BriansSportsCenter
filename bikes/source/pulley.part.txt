@@ -1,0 +1,11 @@
+partdown 3
+part "Derailleur pulley" {
+  material "7075-T6"
+  color "#ff6a13"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  let pr = 6.35 mm / sin(180 deg / 13)
+  sketch plan on xz { outline = circle(r: pr + 2.6 mm) - spin(circle(d: 8.1 mm, center: [pr, 0]), count: 13) - circle(d: 12 mm) - spin(circle(d: 6 mm, center: [12.6 mm, 0]), count: 6) }
+  wheel = extrude(plan, 2.2 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Bar tape, one side" {
+  material "Polyurethane foam" (density: 0.0004 g/mm3)
+  color "#ff6a13"
+  bought
+  designation "Bar tape"
+  param wide: length = 400 mm "Width at the hoods"
+  let h = wide / 2
+  let side = [[0 mm, -(h - 13 mm), 0 mm], [72 mm, -h, -4 mm], [92 mm, -(h + 5 mm), -62 mm], [58 mm, -(h + 9 mm), -118 mm], [-26 mm, -(h + 13 mm), -124 mm]]
+
+  right_wrap = tube(along: [[0, -(h - 80 mm), 0], side[0], side[1], side[2], side[3], side[4]], d: 30.5 mm, bend: 27 mm)
+  bar_space = cut(along: [[0, -(h - 90 mm), 0], side[0], side[1], side[2], side[3], [-40 mm, side[4][1], side[4][2]]], d: 25.4 mm, bend: 27 mm)
+  sketch open_plan on xz { room = circle(d: 25.4 mm) }
+  open_end = cut(open_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

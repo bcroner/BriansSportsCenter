@@ -1,0 +1,11 @@
+partdown 3
+part "Wire tube" {
+  material "PA6, 105 degC" (density: 1140 kg/m3)
+  color "#efeae0"
+  bought
+  designation "Rigid conduit 10 mm outside, 7 mm bore, 59 mm long, with a grommet at each end"
+  // why: carries the coil and thermostat wires straight across between the plates, below the belt, so no wire can reach a moving part.
+  sketch plan on yz(-22 mm) { tube = circle(d: 10 mm, center: [115.405 mm, 130.367 mm]) - circle(d: 7 mm, center: [115.405 mm, 130.367 mm]) }
+  tube = extrude(plan, 59 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

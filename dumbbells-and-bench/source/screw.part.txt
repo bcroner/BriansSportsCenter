@@ -1,0 +1,17 @@
+partdown 2
+part "Button screw" {
+  bought
+  designation "ISO 7380 M{size} x {length}, with threadlocker"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  param size: length = 6 "Thread size"
+  param length: length = 16 "Length"
+  sketch shank_plan on xy { rod = circle(d: size) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { disc = circle(d: 1.75 * size) }
+  head = extrude(head_plan, 0.55 * size)
+  dome = fillet(edges(head.end, head.sides), 0.35 * size)
+  sketch key_plan on head.end { key = ngon(6, across: 0.65 * size) }
+  key = cut(key_plan, depth: 0.35 * size)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Speed magnet" {
+  material "Neodymium" (density: 0.0075 g/mm3)
+  color "#c9ccd0"
+  bought
+  designation "Disc magnet 8 x 3"
+
+  sketch plan on xy(59) { all = circle(d: 8, center: [120.2, 0]) }
+  magnets = extrude(plan, 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

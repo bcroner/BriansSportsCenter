@@ -1,0 +1,13 @@
+partdown 3
+part "Belt edge guard" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#d7e3e6"
+  made by cnc_router then thermoform as "1.5 mm sheet strip, bent to the plates' outline, held by the spacers and the spine"
+  // why: closes the gap between the plates all round, so no finger reaches the belt from the edge.
+  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]))
+  sketch plan on yz(-8 mm) { strip = body() - offset(body(), -1.5 mm) }
+  strip = extrude(plan, 34 mm)
+  // The spine passes below; the strip stops at its top.
+  open_bottom = cut(below: xy(108.5 mm))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

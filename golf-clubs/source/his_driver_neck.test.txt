@@ -1,0 +1,48 @@
+{
+ "title": "His driver neck",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "his_driver.head",
+ "inputs": [],
+ "partMaterial": "Ti-6Al-4V aged",
+ "madeFor": {
+  "loads": "source=d3zxh9f2166136261@3;axis=z;parts=14mqu,7,0 29nj3,1,0 5l8dk,6,0 6pyxn,3,0 8fa01,1,0 brc4f,1,0 bwdm3,9,1 cjy31,2,1 cmr7d,13,0 cpyea,13,0 egyr0,14,0 f7krj,4,1 gwfyi,7,0 hq6t7,1,0 kp6z4,2,1 ldj12,13,0 le9ah,2,0 ljhu7,1,0 ltog5,1,0 nkvge,27,1 nl03i,14,1 oi8ex,2,1 p8cxo,13,0 pdygl,13,0 qtx73,3,1 t839t,3,0 tfnma,1,1 ttlf7,1,0 xid74,14,0 xo9ud,1,0 xrlg0,1,0 z8awf,2,0;bwdm3:contact=-59.5,73.3,-56.9,53.9 -45.1,50.2,-24.9,42.7 0,64.5,40.2,59.4;cjy31:contact=-59.5,73.3,43.2,58.8 -45.1,50.2,-29.2,-20.8 0,64.5,26.6,44.6;f7krj:contact=-59.5,73.3,-59.5,73.3 -45.1,50.2,-45.1,50.2 0,64.5,39.9,64.5;kp6z4:contact=-59.5,73.3,44.6,73.3 -45.1,50.2,-33.2,-16.8 0,64.5,32.1,64.5;nkvge:contact=-59.5,73.3,49.9,73.3 -45.1,50.2,-41.8,-17.4 0,64.5,40,64.5;nl03i:contact=-59.5,73.3,66.3,73.3 -45.1,50.2,-30.5,-19.8 0,64.5,64.4,64.5;oi8ex:contact=-59.5,73.3,-59.5,73.3 -45.1,50.2,-45.1,50.2 0,64.5,0,64.5;qtx73:contact=-59.5,73.3,-8,8 -45.1,50.2,23,41.6 0,64.5,0.1,15.7;tfnma:contact=-59.5,73.3,-59.5,73.3 -45.1,50.2,-45.1,50.2 0,64.5,0,64.5;bwdm3:material=Carbon/epoxy laminate;qtx73:material=7075-T6;kp6z4:layout=1190,374,362.5,-140.6,-137.2,132.8,95.2,64.5;nkvge:layout=366000,411.2,763,-297,118.1,132.8,95.2,64.5;#=1sdyjwl",
+  "touches": "0=0;1=0;2=1;2:kp6z4=1;2:nkvge=0.7",
+  "strength": "formed=weld and heat_treat;settings=1o5yncp;layers=;figures=2559055887;yield=965",
+  "answer": "source=d3zxh9f2166136261@3;axis=z;solid=362600872;strength=541228082;up=[0.53,0,0.848];asked=2073511661;seconds=45",
+  "edges": "1kv2190=y 0~50.17 -45.07~50.17 near min0:24.91 min1:28.13|post convex [0,-0.29,0.96] from [-5.5,24.91,9.19] to [5.5,36.72,16.61] 0t7z-lpm3-117-k@3-@vga3|tap hole [0,-0.29,0.96] from [-2.5,28.13,6.91] to [2.5,34.81,14.59] 0t7z-lpm3-199-k@3-@58cu"
+ },
+ "partBox": [
+  [-59.51,-45.07,0],
+  [73.3,50.17,64.51]
+ ],
+ "partUp": [0.53,0,0.848],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Face",
+   "faces": [
+    "outer curved [0,-0.98,0.18] from [-47.74,-45.07,6.67] to [47.01,-34.34,56.62] 0t7z-bt4j-85-p2ug"
+   ]
+  },
+  {
+   "name": "Shell behind",
+   "faces": [
+    "outer curved [0,0.14,-0.33] from [-59.51,-45.07,0] to [59.55,50.17,58.76] 0t7z-ahhc-156-rhba"
+   ],
+   "between": {
+    "y": [0,"50.17 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shaft at breaking",
+   "faces": [
+    "bore hole [-0.53,0,-0.85] from [46.53,-31.65,32.79] to [69.12,-18.35,59.11] 0t7z-m3x4-147-8gn0-@f00o"
+   ],
+   "torque": ["65000 N·mm",0,0],
+   "supports": false
+  }
+ ]
+}

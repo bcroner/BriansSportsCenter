@@ -1,0 +1,15 @@
+partdown 3
+part "Rear guard switch" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#d3202a"
+  bought
+  designation "Safety limit switch, IP54. Held pressed by the fitted guard, opens within 2 mm of travel. One channel each side, compared by the safety relay"
+  // Drawn pressed. The origin is on the roller's axis.
+  sketch plan on yz(238 mm) { case = rect(18 mm, 28 mm, center: [-67 mm, -85 mm], corner: 2 mm) }
+  case = extrude(plan, 28 mm)
+  sketch plunger_plan on xz(76 mm) { plunger = circle(d: 6 mm, center: [251 mm, -84 mm]) }
+  plunger = extrude(plunger_plan, 9 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Bottom bracket cup" {
+  material "7075-T6"
+  color "#ff6a13"
+  made by turn then thread then coat
+  param right: count = 1 in 0..1 "1 drive side, 0 left side"
+  param shell: length = 68 mm "Shell width"
+  // It screws into the frame's T47 thread (47 mm, 1 mm pitch) over 14 mm and holds a 30 x 42 x 7 bearing.
+  sketch section on xz { half = polygon([[15.4 mm, shell / 2 + 6 mm], [27 mm, shell / 2 + 6 mm], [27 mm, shell / 2], [23.5 mm, shell / 2], [23.5 mm, shell / 2 - 14 mm], [19 mm, shell / 2 - 14 mm], [19 mm, shell / 2 - 2 mm], [21 mm, shell / 2 - 2 mm], [21 mm, shell / 2 + 5 mm], [15.4 mm, shell / 2 + 5 mm]]) }
+  cup = revolve(section, axis: y)
+  sketch notch_plan on xy(shell / 2 + 6 mm) { notches = spin(circle(d: 7 mm, center: [28.5 mm, 0]), count: 12) }
+  notches = cut(notch_plan, depth: 6 mm)
+  // L marks the drive side's left-hand thread, and R the right-hand thread of the other cup.
+  sketch hand_plan on xy(shell / 2 + 6 mm) { hand = spin(text("L", height: 4 mm, font: bold, at: [0, [0, 18.6 mm][right]], align: center) + text("R", height: 4 mm, font: bold, at: [0, [18.6 mm, 0][right]], align: center), count: 3) }
+  hand_mark = cut(hand_plan, depth: 0.4 mm)
+  frame bearing_seat = place(origin: [0, 0, shell / 2 - 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis_in = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+item,value,status
+Use,home walking and jogging,design intent
+Walker limit,150 kg,estimated by the stress tests; must be proved on a sample
+Speed,0.8 to 12 km/h,target; motor turns about 1560 rpm at 12 km/h
+Start,0.8 km/h or slower; speeds up by at most 0.5 km/h each second,requirement for the drive unit
+Incline,0 to 10% (5.7 degrees) in about 25 s,from the model at 7 mm/s
+Walking surface,1400 x 500 mm,from the model
+Step up,207 mm to the foot rails,from the model
+Size,"832 mm wide, about 1903 mm long with the wheels, about 1360 mm high",from the model
+Mass,about 218 kg,from the model; tips onto two front wheels; needs a hoist to assemble and two or more people to move
+Mains,"120 V, 60 Hz, its own 20 A circuit and GFCI outlet, NEMA 5-20P to C19 cord, 12 AWG, no extension cord",requirement; an electrician must confirm it against local code
+Mains input limit,14 A held by the drive; about 17 A for up to 25 s while the deck lifts,by calculation: 14 A x 120 V x 0.98 = 1650 W
+Belt power limit,1.2 kW,by calculation. Above about 120 kg the belt must slow down at 12 km/h and 10% together. 150 kg gets 12 km/h up to about 4.5%
+Drive,"power factor 0.98 or better, leakage under 3.5 mA",requirement for the bought unit
+Fuses,"two 20 A in the drive, 10 A for each actuator, 3 A for the 24 V control circuit",requirement
+Wires,"mains and earth 12 AWG, motor and lift 14 AWG 105 degC, control 20 AWG double-insulated",requirement
+Earth,"studs on base and deck joined by a 12 AWG strap, an M6 bonding screw at each rail post, toothed washers at the cross-bolts; under 0.1 ohm from the plug to every metal part",requirement; test on every unit
+Cable between base and deck,"370 mm loop, 40 mm bend radius, between two clamps on the left, clear of lift and belt",path from the model at both ends of the tilt; the cable must be rated for it
+Stop button and safety key,two monitored channels each; open both motor contactors and the lift supply by hardware,requirement; test on every unit
+Rear guard,rides on the roller shaft; about 3.75 mm to the belt; pulls back 5 mm away from the belt; both switches open within 2 mm,gap from the model at three belt settings and both ends of the tilt; check on every unit
+Belt adjustment,"8 mm each way by two hex-key bolts, reached with every guard on",from the model
+Overspeed,"separate two-channel sensor on the drive roller; relay opens both contactors above 13 km/h, on a jump of more than 2 km/h in 1 s, or on a lost signal",requirement; test on every unit
+After a power cut or stop,belt and lift stay stopped until Start is pressed,requirement; test on every unit
+Child lock,no motor power without the magnetic key; start needs a code,requirement
+Radio,"Bluetooth Fitness Machine treadmill service: reports speed and incline, accepts incline 0 to 10% only, refuses every speed, start and resume command",requirement; no firmware written yet
+Lift,"two actuators, self-locking screw and second safety nut, matched within 3 mm or they stop",requirement for the bought parts
+Plastics over motor and mains,UL 94 V-0 with certificate,requirement
+Cooling,70 m3/h fan and slots at both sides; about 14 K air rise at full power,by hand estimate; not simulated
+Heat test,"2 hours at full power with 150 kg in a 25 degC room: hood under 60 degC, motor, belt and cables within their ratings; thermostat opens the relay at 80 degC",requirement; not done
+Floor,screw both front tabs down over 8 mm washers,requirement; without it a hard sideways pull can tip the empty machine
+Free space,2 m behind and 0.5 m at each side,warning
+Standards to test against,"ISO 20957-1, ISO 20957-6, IEC 60335-1, UL 1647",not tested; no claim is made

@@ -1,0 +1,12 @@
+partdown 2
+part "Foot pad" {
+  material "Rubber" (density: 0.0012 g/mm3)
+  color "#5f6266"
+  bought
+  designation "Rubber foot 45 x 22, M8 x 14 stud"
+
+  param high: length = 22 in 15..30 "Height"
+  sketch half on xz { shape = polygon([[0, 0], [21, 0], [22.5, 2], [19, high], [3.3, high], [3.3, high + 14], [0, high + 14]]) }
+  pad = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

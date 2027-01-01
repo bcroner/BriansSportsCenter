@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T10:50:00Z"
+ },
+ "title": "Aluminum road, gravel and mountain bikes",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Ride all three over rough ground"
+  },
+  {
+   "title": "Compare sizes",
+   "about": "Fit each frame to your height"
+  },
+  {
+   "title": "Build it",
+   "about": "Weld the frame and fit the parts"
+  },
+  {
+   "title": "Check gearing",
+   "about": "Speed and climbing in every gear"
+  }
+ ],
+ "risks": [
+  "weight",
+  "injury"
+ ],
+ "safetyCheck": {"risks":["weight","injury"],"outcome":"done","at":"2026-12-31T16:11:53.403Z"}
+}

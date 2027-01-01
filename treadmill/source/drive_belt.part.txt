@@ -1,0 +1,11 @@
+partdown 3
+part "Drive belt" {
+  material "Polychloroprene, glass cords" (density: 1250 kg/m3)
+  color "#2f3336"
+  bought
+  designation "Toothed belt 5M 380, 76 teeth, 25 mm wide, GT3 or equal. Maker must confirm 1.2 kW at 1560 rpm with a service factor of 1.5"
+  sketch plan on yz(265 mm) { loop = path([705.573 mm, 196.914 mm], line([806.932 mm, 181.187 mm]), arc([806.932 mm, 140.813 mm], through: [824.229 mm, 161 mm]), line([705.573 mm, 125.086 mm]), arc([705.573 mm, 196.914 mm], through: [663.656 mm, 161 mm])) - path([705.281 mm, 195.037 mm], line([806.641 mm, 179.309 mm]), arc([806.641 mm, 142.691 mm], through: [822.329 mm, 161 mm]), line([705.281 mm, 126.963 mm]), arc([705.281 mm, 195.037 mm], through: [665.556 mm, 161 mm])) }
+  belt = extrude(plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

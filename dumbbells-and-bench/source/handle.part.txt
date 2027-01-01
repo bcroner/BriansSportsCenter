@@ -1,0 +1,17 @@
+partdown 2
+part "Grip tube" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#a4a8ad"
+  made by saw then "knurling" then weld
+  or made by turn then weld
+
+  param grip_d: length = 32 in 28..35 "Grip diameter"
+  param grip_l: length = 132 in 110..150 "Grip length"
+  param wall: length = 1.6 "Tube wall"
+
+  // The grip, a tube that the selector shaft runs through
+  sketch grip_plan on yz { outline = circle(d: grip_d) - circle(d: grip_d - 2 * wall) }
+  grip = extrude(grip_plan, grip_l, both: true)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

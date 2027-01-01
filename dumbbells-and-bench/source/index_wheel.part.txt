@@ -1,0 +1,35 @@
+partdown 2
+part "Index wheel" {
+  material "7075-T6"
+  color "#c9ccd0"
+  made by turn then mill
+  or made by machine, material "303 stainless" (density: 0.008 g/mm3)
+  param hand: count = -1 in -1..1 "End it fits"
+  param notches: count = 32 "Notches"
+  param wheel_r: length = 30 "Wheel radius"
+
+  // The journal turns in the side plate's bush
+  sketch hub_plan on yz(-4.5) { outline = circle(d: 20) - (ngon(6, across: 14.1) & turn(rect(40, 40, center: [6.5 - 20, 0]), 90 deg + hand * 78 deg)) }
+  hub = extrude(hub_plan, 12.5)
+  // A collar bears on the side plate, so the rings can't shift when the bar is held on end
+  sketch collar_plan on yz(0.2) { outline = circle(d: 30) - circle(d: 19) }
+  collar = extrude(collar_plan, 2)
+  // why: each notch is a straight-sided lock below and a wide V above. The crests are sharp, so the tooth never rests between two settings, and in the cradle it clicks from V to V
+  sketch wheel_plan on yz(2) {
+    disc = circle(r: wheel_r) - circle(d: 19)
+    vee = polygon([[-2.99, -wheel_r - 0.2], [2.99, -wheel_r - 0.2], [1.61, -wheel_r + 2], [1.37, -wheel_r + 4.8], [-1.37, -wheel_r + 4.8], [-1.61, -wheel_r + 2]])
+    outline = disc - spin(vee, count: notches)
+  }
+  wheel = extrude(wheel_plan, 4)
+  // This flange stops the largest plate sliding inward
+  sketch flange_plan on yz(6.2) { outline = circle(r: 26) - circle(d: 19) }
+  flange = extrude(flange_plan, 1.8)
+  sketch mark_plan on flange.end {
+    // Only the letter that matches this wheel lies on it. The other is moved clear
+    right_mark = text("R", height: 7, font: bold, at: [500 * min(1, abs(hand + 1)), 14], align: center)
+    left_mark = text("L", height: 7, font: bold, at: [500 * min(1, abs(hand - 1)), 14], align: center)
+  }
+  mark = cut(mark_plan, depth: 0.4)
+  color mark.floor "#ff6a13"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

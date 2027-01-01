@@ -1,0 +1,17 @@
+partdown 3
+part "Stop button" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#d3202a"
+  bought
+  designation "Latching emergency stop, 60 mm head, two force-opened contacts, each on its own monitored channel of the safety relay. Cuts the motor and the lift"
+  sketch ring_plan on xy { ring = circle(d: 74 mm, center: [0, 44 mm]) }
+  ring = extrude(ring_plan, 4 mm)
+  color ring.top "#f5c400"
+  sketch neck_plan on xy { neck = circle(d: 34 mm, center: [0, 44 mm]) }
+  neck = extrude(neck_plan, 16 mm)
+  sketch head_plan on xy(14 mm) { head = circle(d: 60 mm, center: [0, 44 mm]) }
+  head = extrude(head_plan, 14 mm)
+  soft = fillet(edges(head.end, head.sides), 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "One-way clutch, inner ring" {
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#a4a8ad"
+  bought
+  designation ""
+
+  // Comes inside the one-way bearing. It turns with the shaft, the outer ring with the drum
+  sketch plan on xy(-17.4) { ring = circle(d: 45.6) - circle(d: 30) - rect(4.6, 8.05, center: [15, 0]) }
+  ring = extrude(plan, 15.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

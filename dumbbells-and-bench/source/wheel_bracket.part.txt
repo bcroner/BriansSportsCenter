@@ -1,0 +1,10 @@
+partdown 2
+part "Wheel bracket" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by laser then weld then coat
+  or made by waterjet then weld
+  sketch plan on yz { outline = polygon([[0, -18], [0, 18], [32, 31], [52, 31], [58, 24], [58, 10], [44, 2]], corner: 4) - circle(d: 12.2, center: [44, 16]) }
+  plate = extrude(plan, 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

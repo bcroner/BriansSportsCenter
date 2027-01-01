@@ -1,0 +1,10 @@
+partdown 2
+part "Spring stop" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#c9ccd0"
+  made by turn then thread
+  or made by machine
+  sketch plan on yz(24) { outline = circle(d: 20.2) - circle(d: 10.4) }
+  disc = extrude(plan, 5)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

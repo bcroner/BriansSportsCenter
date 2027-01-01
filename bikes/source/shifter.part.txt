@@ -1,0 +1,20 @@
+partdown 3
+part "Shift and brake lever" {
+  material "Glass-filled nylon" (density: 0.00135 g/mm3)
+  color "#5f6368"
+  bought
+  designation "Electronic shift and hydraulic brake lever, drop bar, sold as a set with its caliper, tested to ISO 4210-4"
+  param wide: length = 400 mm "Width at the hoods"
+  let h = wide / 2
+  let side = [[0 mm, -(h - 13 mm), 0 mm], [72 mm, -h, -4 mm], [92 mm, -(h + 5 mm), -62 mm], [58 mm, -(h + 9 mm), -118 mm], [-26 mm, -(h + 13 mm), -124 mm]]
+
+  let y0 = -(h + 1 mm)
+  sketch hood_a on yz(80 mm) { outline = rect(29 mm, 36 mm, center: [y0, 2 mm], corner: 11 mm) }
+  sketch hood_b on yz(118 mm) { outline = rect(28 mm, 34 mm, center: [y0, 7 mm], corner: 11 mm) }
+  sketch hood_c on yz(150 mm) { outline = rect(24 mm, 46 mm, center: [y0 + 1 mm, 18 mm], corner: 10 mm) }
+  hood = loft([hood_a, hood_b, hood_c])
+  sketch blade_plan on xz(-y0) { outline = path([128 mm, 2 mm], line([146 mm, 2 mm]), spline([[143 mm, -36 mm], [122 mm, -84 mm], [112 mm, -100 mm]]), line([102 mm, -96 mm]), spline([[112 mm, -74 mm], [130 mm, -34 mm], [128 mm, 2 mm]])) }
+  blade = extrude(blade_plan, 13 mm, both: true)
+  room = cut(along: [[0, -(h - 90 mm), 0], side[0], side[1], side[2], side[3], side[4]], d: 31 mm, bend: 27 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

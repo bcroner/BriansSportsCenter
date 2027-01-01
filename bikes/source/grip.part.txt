@@ -1,0 +1,17 @@
+partdown 3
+part "Grip" {
+  material "Rubber" (density: 0.0011 g/mm3)
+  color "#ff6a13"
+  bought
+  designation "Lock-on grip, 130 mm"
+  param wide: length = 740 mm "Bar width"
+  param rise: length = 20 mm "Rise"
+  let h = wide / 2
+  let bx = -8 mm - (h - 125 mm) * 0.15
+  let k = 131 / (h - 125 mm)
+  right_grip = tube(along: [[bx + (h - 125 mm) * 0.15 * k * 1 mm, -(h - 131 mm), rise + 8 mm - 8 * k * 1 mm2], [bx - 0.2 mm, -h - 1 mm, rise + 8 mm]], d: 31 mm)
+  sketch ring_plan on xz(h - 18 mm) { outline = circle(d: 35 mm, center: [bx + 2.5 mm, rise + 7.5 mm]) }
+  ring_a = extrude(ring_plan, 10 mm)
+  room = cut(along: [[bx + (h - 125 mm) * 0.15 * k * 2 * 1 mm, -(h - 262 mm), rise + 8 mm - 8 * k * 2 * 1 mm2], [bx - 3 mm, -h - 20 mm, rise + 8.6 mm]], d: 22.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

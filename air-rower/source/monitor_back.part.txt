@@ -1,0 +1,18 @@
+partdown 2
+part "Monitor back" {
+  material "ABS"
+  color "#74787d"
+  made by injection_mold
+  or made by print, material "PETG"
+
+  sketch plan on xy(-3) { lid = rect(190, 126, corner: 14) - repeat(circle(d: 3.3), at: [[-86, 54], [86, 54], [-86, -54], [86, -54]]) }
+  lid = extrude(plan, 3)
+  // Socket that the arm's end slides into
+  sketch clamp_plan on xy(-29) { boss = rect(40, 44, center: [0, -10], corner: 4) }
+  boss = extrude(clamp_plan, 26.5)
+  sketch bore_plan on xz { bore = circle(d: 22.2, center: [0, -15]) }
+  bore = cut(bore_plan)
+  sketch bolt_plan on yz { bolt = circle(d: 5.3, center: [-14, -15]) }
+  cross_bolt = cut(bolt_plan)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Boom" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by saw then drill
+
+  param wall: length = 4 in 3..5 "Wall"
+  // Stock 90 x 50 tube. Reaches 560 into the rail, so the rower parts into two halves
+  sketch plan on yz(-630) { tube = rect(50, 90, center: [0, 317], corner: 2) - rect(50 - 2 * wall, 90 - 2 * wall, center: [0, 317], corner: 1) }
+  tube = extrude(plan, 750)
+  sketch bolts on xz { holes = repeat(circle(d: 10.2), at: [[-608, 302], [-608, 343], [-490, 302], [-490, 343], [-360, 317], [-318, 317]]) }
+  bolt_holes = cut(bolts)
+  // Shallow seats that mark where the slide strips stick
+  sketch seat_top on xy(362) { s = repeat(rect(110, 5), at: [[-384, 21.5], [-384, -21.5], [64, 21.5], [64, -21.5]]) }
+  seats_top = cut(seat_top, depth: 0.1)
+  sketch seat_low on xy(272.1) { s = repeat(rect(110, 5), at: [[-384, 21.5], [-384, -21.5], [64, 21.5], [64, -21.5]]) }
+  seats_low = cut(seat_low, depth: 5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

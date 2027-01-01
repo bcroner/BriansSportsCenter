@@ -1,0 +1,36 @@
+partdown 2
+part "Weight plate" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#6d7278"
+  made by laser then "edge rounding" then weld then coat
+  or made by waterjet
+
+  param thick: length = 40 in 2.5..40 "Thickness, which sets the weight"
+  param width: length = 250 "Width"
+  param below: length = 142 "Bottom edge below the handle"
+  param above: length = 100 "Top edge above the handle"
+  // why: all five plates share one outline, so each stock thickness doubles the weight of the one before
+  param trim_d: length = 33 "Trim holes that tune the weight"
+  param lug_d: length = 7 "Lift lug"
+
+  sketch plan on yz {
+    body = rect(width, above + below, center: [0, (above - below) / 2])
+    sheared = polygon([[-width / 2, -below + 42], [-width / 2 + 42, -below], [width / 2 - 42, -below], [width / 2, -below + 42], [width / 2, above - 42], [width / 2 - 42, above], [-width / 2 + 42, above], [-width / 2, above - 42]], corner: 8)
+    // The handle's hub drops into this slot
+    hub_slot = slot(from: [0, 0], to: [0, above + 40], width: 20.8)
+    bar_slots = repeat(slot(from: [0, 0], to: [0, above + 40], width: 13), at: [[-52, 25.5], [52, 25.5]])
+    trims = repeat(circle(d: trim_d - 13.75 / (thick / 1 mm) / (thick / 1 mm)), at: [[-72, -62], [72, -62]])
+    // The lift lug passes through here and is welded at the back
+    lug_hole = circle(d: lug_d + 0.1, center: [0, -38])
+    outline = (body & sheared) - hub_slot - bar_slots - trims - lug_hole
+  }
+  plate = extrude(plan, thick)
+  // why: bare plate edges cut skin, so this side is bevelled here and both sides are rounded over by grinding
+  broken_edge = chamfer(edges(plate.end, plate.sides), 0.6)
+  // Only the thinnest plate, which is always outermost, has the warning. On the others it lies clear of the plate
+  sketch warning_plan on plate.end { words = text("DO NOT DROP", height: 13, font: bold, at: [500 * min(1, max(0, thick - 2.5)), -124], align: center) }
+  warning_mark = cut(warning_plan, depth: 0.4)
+  color warning_mark.floor "#ff6a13"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

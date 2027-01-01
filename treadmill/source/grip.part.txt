@@ -1,0 +1,10 @@
+partdown 3
+part "Rail grip" {
+  material "EVA foam" (density: 120 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Foam grip sleeve, 42 mm inside, 5 mm thick, 700 mm long"
+  grip = tube(along: [[385 mm, -350 mm, 912.83 mm], [385 mm, 350 mm, 943.81 mm]], d: 52 mm, wall: 4.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

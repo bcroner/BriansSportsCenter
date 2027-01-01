@@ -1,0 +1,15 @@
+partdown 3
+part "Centre spine" {
+  material "6061-T6"
+  color "#2b2f33"
+  made by saw then drill then coat as "30 x 60 x 4 mm box section, sawn, drilled, anodized"
+  // why: one low beam on the centre line, under the bottom bracket and between the cranks, in place of the side runners that lay where feet come down.
+  sketch section on xz(-385 mm) { outline = rect(30 mm, 60 mm, center: [9 mm, 78 mm], corner: 4 mm) - rect(22 mm, 52 mm, center: [9 mm, 78 mm], corner: 1 mm) }
+  tube = extrude(section, 1100 mm)
+  // why: the plate bolts sit close to the top and bottom walls, so tightening them cannot crush the side walls.
+  sketch bolt_plan on yz { holes = circle(d: 8.4 mm, center: [-105 mm, 62 mm]) + circle(d: 8.4 mm, center: [-105 mm, 100 mm]) + circle(d: 8.4 mm, center: [5 mm, 62 mm]) + circle(d: 8.4 mm, center: [5 mm, 100 mm]) + circle(d: 8.4 mm, center: [35 mm, 62 mm]) + circle(d: 8.4 mm, center: [35 mm, 100 mm]) }
+  bolt_holes = cut(bolt_plan)
+  sketch foot_plan on xy(52.5 mm) { holes = circle(d: 10.5 mm, center: [9 mm, -680 mm]) + circle(d: 8.4 mm, center: [9 mm, 335 mm]) + circle(d: 8.4 mm, center: [9 mm, 365 mm]) }
+  foot_holes = cut(foot_plan, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

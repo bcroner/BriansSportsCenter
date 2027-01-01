@@ -1,0 +1,16 @@
+partdown 3
+part "Flywheel guard band" {
+  material "S700MC steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 700 MPa)
+  color "#2b2f33"
+  made by bend then weld then machine then coat as "14 mm plate rolled to a ring, butt welded, six lugs welded on, faced, tapped, powder coated"
+  // why: 14 mm of high-strength steel right round the flywheel, sized by hand sums to hold it if it came loose at the highest speed a sprinter could reach with no power.
+  sketch ring_plan on yz(68 mm) { ring = circle(r: 162 mm) - circle(r: 148 mm) }
+  ring = extrude(ring_plan, 36 mm)
+  sketch lug_plan on yz(68 mm) { lugs = turn(spin(slot(from: [159 mm, 0], to: [168 mm, 0], width: 26 mm), count: 6), 5 deg) - circle(r: 150 mm) }
+  lugs = extrude(lug_plan, 10 mm)
+  lug_holes = hole(lugs.right, at: ring(center: [0, 0], d: 336 mm, count: 6, start: 5 deg), d: 8.5 mm)
+  frame screw_seats = axis(lug_holes, at: lugs.right)
+  frame post_seats = axis(lug_holes, at: lugs.left)
+  cover_taps = hole(ring.right, at: ring(center: [0, 0], d: 310 mm, count: 6, start: 30 deg), thread: "M6", depth: 14 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

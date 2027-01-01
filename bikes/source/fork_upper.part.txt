@@ -1,0 +1,37 @@
+partdown 3
+part "Suspension fork, upper half" {
+  material "7075-T6"
+  color "#8a8f96"
+  // Both halves are one bought fork, tested by its maker to ISO 4210. The drawing only matches its outside sizes.
+  bought
+  param fork_l: length = 520 mm in 470..540 mm "Crown to axle, along the steerer"
+  param steer_l: length = 175 mm in 120..330 mm "Steerer length"
+  designation "Suspension fork, {fork_l:mm} mm axle to crown, 44 mm offset, tapered steerer, 15x110 axle, 180 mm post mount"
+  mass 950 g
+  // rough: the damper, air spring and seals are bought and not drawn.
+  sketch steer_section on xz { half = polygon([[0, -14 mm], [19.9 mm, -14 mm], [19.9 mm, 9.5 mm], [14.3 mm, 60 mm], [14.3 mm, steer_l], [0, steer_l]]) }
+  steerer = revolve(steer_section, axis: y)
+  sketch crown_plan on xy {
+    bridge = polygon([[-24 mm, -26 mm], [24 mm, -26 mm], [42 mm, -44 mm], [42 mm, -90 mm], [6 mm, -90 mm], [6 mm, -58 mm], [-18 mm, -34 mm]], corner: 4 mm)
+    outline = bridge + mirror(bridge, across: x) + rect(48 mm, 60 mm, corner: 12 mm)
+  }
+  crown = extrude(crown_plan, 34 mm, down: true)
+  crown_edge = fillet(edges(crown.top, crown.sides), 1 mm)
+  // Slope the shoulders down at the back, so the down tube clears when the bars turn.
+  sketch shoulder_plan on yz(6 mm) {
+    side = polygon([[20 mm, 1 mm], [100 mm, 1 mm], [100 mm, -24 mm], [34 mm, -22 mm], [20 mm, -9 mm]])
+    outline = side + mirror(side, across: y)
+  }
+  shoulders = cut(shoulder_plan, depth: 60 mm)
+  sketch arch_plan on yz { relief = path([-42 mm, -60 mm], line([-42 mm, -36 mm]), arc([42 mm, -36 mm], through: [0, -19 mm]), line([42 mm, -60 mm])) }
+  tyre_relief = cut(arch_plan)
+  sketch leg_plan on xy(-2 mm) { legs = circle(d: 34 mm, center: [28 mm, -68 mm]) + circle(d: 34 mm, center: [28 mm, 68 mm]) }
+  legs = extrude(leg_plan, 300 mm, down: true)
+  sketch leg_bore_plan on xy(-8 mm) { bores = circle(d: 29.4 mm, center: [28 mm, -68 mm]) + circle(d: 29.4 mm, center: [28 mm, 68 mm]) }
+  leg_bores = cut(leg_bore_plan, depth: 300 mm)
+  sketch steer_bore on xz { half = polygon([[0, -40 mm], [15 mm, -40 mm], [15 mm, 8 mm], [11.9 mm, 62 mm], [11.9 mm, steer_l], [0, steer_l]]) }
+  steer_hollow = cut(steer_bore, axis: y)
+  frame crown_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem_seat = place(origin: [0, 0, steer_l], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [28 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

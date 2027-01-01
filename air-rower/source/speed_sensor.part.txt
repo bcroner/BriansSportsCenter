@@ -1,0 +1,15 @@
+partdown 2
+part "Fan speed sensor" {
+  material "ABS"
+  color "#ff6a13"
+  bought
+  designation "Hall sensor, M12 barrel, 3-wire"
+
+  // Reads four magnets on the fan, so a game or monitor knows the fan's speed
+  sketch plan on xz(-56.5) { body = circle(d: 12, center: [-880, 405]) }
+  body = extrude(plan, 22)
+  sketch nut_plan on xz(-51.9) { nut = move(ngon(6, across: 17), by: [-880, 405]) }
+  nut = extrude(nut_plan, 4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

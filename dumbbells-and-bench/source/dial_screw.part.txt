@@ -1,0 +1,17 @@
+partdown 2
+part "Dial screw" {
+  bought
+  designation "ISO 7380 M10 x 16 with 24 mm washer and threadlocker"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  sketch washer_plan on xy { disc = circle(d: 24) }
+  washer = extrude(washer_plan, 1.6)
+  sketch head_plan on xy(1.6) { disc = circle(d: 17.5) }
+  head = extrude(head_plan, 5)
+  dome = fillet(edges(head.end, head.sides), 2)
+  sketch key_plan on head.end { key = ngon(6, across: 6) }
+  key = cut(key_plan, depth: 2)
+  sketch shank_plan on xy { rod = circle(d: 10) }
+  shank = extrude(shank_plan, 14, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

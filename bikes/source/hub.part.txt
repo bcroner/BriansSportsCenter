@@ -1,0 +1,38 @@
+partdown 3
+part "Hub shell" {
+  material "7075-T6"
+  color "#ff6a13"
+  // why: complete bought and tested wheels, since a home-made hub needs bearings and a ratchet that only testing can prove.
+  // rough: the drawing shows the wheel's outside. Its sealed bearings and freehub ratchet are inside and not drawn.
+  bought
+  param width: length = 100 mm in 100..148 mm "Hub width"
+  param bore: length = 12 mm in 12..15 mm "Through axle"
+  param bsd: length = 622 mm "Bead seat diameter"
+  designation "Complete wheel tested to ISO 4210-7: {bsd:mm} mm rim, {spokes} spokes, {width:mm} mm hub for a {bore:mm} mm axle, sealed bearings, centre lock rotor mount"
+  param rear: count = 0 in 0..1 "0 front, 1 rear"
+  param boost: length = 0 in 0..6 mm "Extra width"
+  param rotor_y: length = 39.5 mm "Rotor from the middle"
+  param spokes: count = 24 in 20..32 "Spokes"
+  let right = [-32 mm, -15 mm - boost / 2][rear]
+  let left = [24 mm, 34 mm + boost / 2][rear]
+  let rf = [19 mm, 24 mm][rear]
+  let rt = [12.5 mm, 14.5 mm][rear]
+  let rb = [10.8 mm, 12.6 mm][rear]
+  // A waisted shell with two spoke flanges and a splined seat for the rotor.
+  sketch section on yz {
+    skin = polygon([[right - 5 mm, rb], [right - 5 mm, rf - 6 mm], [right - 1.6 mm, rf - 2.4 mm], [right - 1.2 mm, rf + 3 mm], [right + 1.2 mm, rf + 3 mm], [right + 1.6 mm, rf - 2.4 mm], [right + 5 mm, rf - 6 mm], [right + 14 mm, rt], [left - 14 mm, rt], [left - 5 mm, rf - 6 mm], [left - 1.6 mm, rf - 2.4 mm], [left - 1.2 mm, rf + 3 mm], [left + 1.2 mm, rf + 3 mm], [left + 1.6 mm, rf - 2.4 mm], [left + 4 mm, 17 mm], [rotor_y - 8 mm, 17 mm], [rotor_y - 7.6 mm, 20.4 mm], [rotor_y - 6 mm, 20.4 mm], [rotor_y - 6 mm, 17 mm], [rotor_y + 5.5 mm, 17 mm], [rotor_y + 5.5 mm, 14.5 mm], [rotor_y - 2.5 mm, 14.5 mm], [rotor_y - 3.5 mm, rb]])
+    outline = skin
+  }
+  shell_body = revolve(section, axis: x)
+  // Twenty splines turn the rotor, and a lockring screwed into the M30x1 thread in the end holds it on.
+  sketch spline_plan on xz(-(rotor_y + 5.5 mm)) { teeth = spin(rect(3 mm, 2.5 mm, center: [17.1 mm, 0]), count: 20) }
+  splines = extrude(spline_plan, 11.5 mm)
+  sketch flange_plan on xz { holes = spin(circle(d: 2.6 mm, center: [rf, 0]), count: spokes / 2) }
+  right_flange_holes = cut(flange_plan, depth: 45 mm, from: -45 mm)
+  sketch left_flange_plan on xz { holes = turn(spin(circle(d: 2.6 mm, center: [rf, 0]), count: spokes / 2), 360 deg / spokes) }
+  left_flange_holes = cut(left_flange_plan, depth: left + 3 mm)
+  frame rotor_lock = place(origin: [0, rotor_y + 6 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turning = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame around = spin(place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0]), count: spokes / 4, about: y)
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Foot cleat" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by saw then drill
+
+  // Bolts the front foot to each side plate
+  sketch angle on xy(24) { l = polygon([[-980, 56], [-946, 56], [-946, 61], [-975, 61], [-975, 90], [-980, 90]]) }
+  cleat = extrude(angle, 36)
+  sketch a_holes on xz { h = repeat(circle(d: 6.4), at: [[-955, 30], [-955, 54]]) }
+  plate_holes = cut(a_holes)
+  sketch b_holes on yz { h = circle(d: 6.4, center: [76, 42]) }
+  tube_hole = cut(b_holes)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

@@ -1,0 +1,1278 @@
+{
+ "title": "Build it",
+ "about": "What each shop makes, what to buy, assembly, and the tests in order",
+ "show": "build",
+ "format": "4.163",
+ "tools": [
+  "Hex keys 2.5, 3, 4, 5, 6 and 8 mm",
+  "Torque wrench",
+  "36 mm and 13, 16 and 17 mm spanners",
+  "Feeler gauges",
+  "Bearing press",
+  "Belt tension gauge",
+  "Cassette lockring tool",
+  "4.5 mm probe rod",
+  "Non-magnetic (brass or plastic) wedge for handling the magnet pods"
+ ],
+ "buy": [
+  {
+   "name": "24 V DC power supply, 200 W, double insulated, IEC 62368-1 certified, plug-in lead",
+   "count": 1
+  },
+  {
+   "name": "Trainer control board with Bluetooth Fitness Machine Service and ANT+ FE-C; its firmware is not written yet",
+   "count": 1
+  },
+  {
+   "name": "Brake driver, 24 V, two channels of 3 A, with an enable input that needs a live watchdog pulse",
+   "count": 1
+  },
+  {
+   "name": "Brake supply relay with a fixed 5 second off-delay, 24 V coil",
+   "count": 1
+  },
+  {
+   "name": "Buzzer, 24 V piezo, 85 dB, and a red 24 V panel lamp",
+   "count": 1
+  },
+  {
+   "name": "Blade fuse holders with fast fuses: two of 2 A for the coil strings, 1 A for sensors, 0.5 A for buzzer and lamp",
+   "count": 4
+  },
+  {
+   "name": "Silicone-insulated wire: 16 AWG (1.3 mm\u00b2) for supply, driver and coils; 22 AWG for sensors and thermostats",
+   "note": "About 3 m of each"
+  },
+  {
+   "name": "DT Swiss ring tool for the ratchet's threaded ring, and DT Swiss special grease",
+   "count": 1
+  },
+  {
+   "name": "Steel thread inserts, M8, for a 10 mm plate",
+   "count": 6
+  },
+  {
+   "name": "Steel rivet nuts, M8, for a 4 mm wall (levelling pads)",
+   "count": 6
+  },
+  {
+   "name": "Keys 6 x 6 x 20 mm for the two taper bushes",
+   "count": 2
+  },
+  {
+   "name": "Silver brazing alloy and flux for the copper ring (shop supply)"
+  },
+  {
+   "name": "Epoxy rated 200 degC, for the magnets"
+  },
+  {
+   "name": "Medium thread lock"
+  },
+  {
+   "name": "Labels: hot surface; rider 115 kg, rider and bike 160 kg; do not run with the guard off; red sector for the dial from 70 degC",
+   "count": 1
+  },
+  {
+   "name": "Factory test gear: drive motor with torque transducer, spin pit time, thermocouples or an infrared camera, belt tension gauge, torque arm to 940 N\u00b7m",
+   "note": "For the tests in the last step; hire or use a test house"
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "plate_brake_side.part",
+    "plate_cassette_side.part"
+   ],
+   "inputs": ["method = Waterjet, bored, tapped, hard anodized"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the side plates",
+     "note": "6061-T6 plate by waterjet: the brake-side plate {plate_l.xsize as length} thick, the cassette-side plate {plate_r.xsize as length}.",
+     "outsourced": true,
+     "do": "waterjet"
+    },
+    {
+     "title": "Bore, pocket and tap both plates",
+     "note": "Bore both to one datum so the axle and flywheel lines agree within 0.03 mm.\nCassette side: wide bearing seat 90 N7, 11 mm deep from the inside face, leaving a 1 mm lip.\nBrake side: axle bore 24 H7; idler pocket 6.5 mm deep in the inside face; countersink the yoke and spacer holes.\nTap the marked holes; fit steel thread inserts in the six M8 guard holes.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "carrier_taps"
+      }
+     ]
+    },
+    {
+     "title": "Hard anodize",
+     "note": "Mask the bearing seats and the axle bore.",
+     "outsourced": true,
+     "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "axle.part"
+   ],
+   "inputs": ["method = Turned, needle journals induction harden"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the axle",
+     "note": "34CrNiMo6 quenched and tempered, bar no thicker than 40 mm, yield at least 900 MPa: ask for the mill certificate.\nLeave 0.3 mm on the 20 and 25 mm journals. Cut the M24 x 1.5 thread. Blend the cone with 10 mm radii; no tool marks across it.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Harden and grind the journals",
+     "note": "Induction harden the 20 mm journal (two needle tracks) and the 25 mm journal to 58 HRC, about 1 mm deep; do not harden the cone.\nGrind to 20 h5 and 25 k5. Crack test. Nickel plate or oil.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "oven",
+       "does": "heat_treat"
+      },
+      {
+       "tool": "cnc_lathe",
+       "does": "grind",
+       "on": "axle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cassette_carrier.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the carrier and cut its splines",
+     "note": "One carrier for each kind of cassette you use: Shimano HG, SRAM XDR or SRAM XD, cut to that maker's drawing and gauge.\nCut the ratchet cup's inner spline to DT Swiss's drawing for the star ratchet: a ring must slide in it freely.\nBores for the needle bearings as the bearing maker gives for a drawn-cup press fit.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Harden and grind",
+     "note": "Through harden and temper to 36 to 40 HRC. Grind the bearing bores.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "oven",
+       "does": "heat_treat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sleeve.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the sleeve",
+     "note": "42CrMo4. Bearing seat 55 k5 outside, needle bearing seat 38 N6 inside. Cut the M34 x 1 thread for the ratchet's threaded ring to DT Swiss's drawing, 8.5 mm long, with its shoulder square.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "tap",
+       "on": "sprocket_taps"
+      }
+     ]
+    },
+    {
+     "title": "Harden, temper and grind",
+     "note": "Quench and temper to 30 to 34 HRC before finishing the seats.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "oven",
+       "does": "heat_treat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sprocket112.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the large sprocket and mill its teeth",
+     "note": "7075-T6. 112 teeth, 8 mm pitch, to the belt maker's tooth profile; outside diameter 283.6 mm.\nReam the six screw holes 8 H7 together with the sleeve's flange.\nHard anodize the teeth.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "cnc_mill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "flywheel.part"
+   ],
+   "inputs": ["method = Cut from 25 mm plate, turned all over, b"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and turn the flywheel",
+     "note": "S355J2 plate 25 mm thick, ultrasonically tested. Plasma or waterjet the blank, then turn all over.\nBore the taper for a 1610 bush to the bush maker's drawing.\nRecess 1.0 mm deep for the copper ring and 3.0 mm for the stainless ring.\nDrill the six windows and tap eight M4.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "tap",
+       "on": "ring_taps"
+      }
+     ]
+    },
+    {
+     "title": "Balance and blacken",
+     "note": "Balance with both rings fitted to G6.3 at 5400 rpm by drilling the rim's outer face. Black oxide.",
+     "outsourced": true,
+     "do": {
+      "tool": "none"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "yoke.part"
+   ],
+   "inputs": ["method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Laser cut and tap the yoke",
+     "note": "5 mm mild steel. Countersink eight holes for M6 on the plate side; tap four M5. Zinc plate.",
+     "outsourced": true,
+     "do": [
+      "laser_cutter",
+      {
+       "tool": "tap",
+       "on": "plate_taps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "core.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn and tap the pole cores",
+     "note": "Mild steel, 24 mm stem, 34 mm shoe. M6, 14 mm deep, in the screw end. Zinc plate.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "tap",
+       "on": "tap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "jack_block.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill and tap the jack block",
+     "note": "6061-T6. M6 right through for the jack screw.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "jack_tap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "nut_bar.part",
+    "leg_bar.part"
+   ],
+   "inputs": ["nut_bar.method = Saw","leg_bar.method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and tap the nut bars",
+     "note": "6 mm mild steel. M8: two in the skid's bar, four in the leg's. Zinc plate.",
+     "outsourced": true,
+     "do": [
+      "laser_cutter",
+      {
+       "tool": "tap",
+       "on": "taps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "copper_ring.part",
+    "stainless_ring.part",
+    "retainer.part",
+    "spine_shim.part"
+   ],
+   "inputs": ["method = laser"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Laser cut the flat rings and shims",
+     "note": "Copper ring from 1.0 mm Cu-ETP sheet, stainless ring from 3 mm 304, yoke from 5 mm mild steel, retainer from 2.5 mm 304, shims from 2 mm 6061.\nDrill, countersink and tap as drawn. Zinc plate the yoke.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fly_shaft.part",
+    "fly_spacer.part",
+    "end_washer.part",
+    "axle_spacer.part",
+    "spacer.part",
+    "guard_post.part",
+    "carrier_left.part",
+    "carrier_right.part",
+    "idler_pin.part"
+   ],
+   "inputs": ["fly_shaft.method = machine","fly_spacer.method = Turn","end_washer.method = Turn","axle_spacer.method = Turn","spacer.method = Turn","guard_post.method = Turn","carrier_left.method = Turn","carrier_right.method = Turn","idler_pin.method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the small round parts",
+     "note": "Pole cores from mild steel, zinc plated. Flywheel shaft from 42CrMo4: journals 20 k5 and 25 h6, two 6 mm keyways, M8 thread 22 mm deep in the flywheel end.\nFlywheel spacer from 304: leave it 0.5 mm long, to be ground at assembly.\nCarriers: bearing pocket 47 H7.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guard_band.part"
+   ],
+   "inputs": ["method = 14 mm plate rolled to a ring, butt welde"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Roll and weld the guard band",
+     "note": "S700MC plate 14 mm thick, 36 mm wide. Roll to 296 mm inside, full-penetration butt weld, weld on six lugs 10 mm thick.\nA coded welder, a weld procedure for S700MC, and 100 % ultrasonic or X-ray of the butt weld: the band is what holds a loose flywheel.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "slip_roll",
+       "does": "bend",
+       "on": "all"
+      },
+      {
+       "tool": "welder",
+       "does": "weld",
+       "on": "lugs"
+      }
+     ]
+    },
+    {
+     "title": "Face, drill and tap; powder coat",
+     "note": "Face both edges square. Drill the lugs 8.5 mm and tap six M6, 14 mm deep, in the outer edge.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "tap",
+       "on": "cover_taps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "skirt.part",
+    "touch_guard.part"
+   ],
+   "inputs": ["skirt.method = 1 mm sheet, slots laser cut, rolled to a","touch_guard.method = 1 5 mm sheet, 9 mm holes, face and rim s"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and roll the skirt and the touch guard",
+     "note": "Skirt: 1 mm 304, slots 4 mm wide, rolled to 310 mm outside and spot welded.\nTouch guard: 1.5 mm 5052 perforated with 9 mm holes; roll the rim, rivet it to the face, powder coat. Deburr every edge a hand can reach.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "laser_cutter"
+      },
+      {
+       "tool": "slip_roll",
+       "does": "bend",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guard_cover.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill the finned cover",
+     "note": "6061-T6 from 20 mm plate: base 4.5 mm, fins 2.5 mm thick, 12.5 mm high, fully rounded tops. Inlet slots 4 mm wide. Anodize black.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spine.part",
+    "front_foot.part",
+    "main_leg.part",
+    "rear_skid.part"
+   ],
+   "inputs": ["spine.method = 30 x 60 x 4 mm box section, sawn, drille","front_foot.method = 60 x 30 x 4 mm box section, sawn, drille","main_leg.method = 60 x 30 x 4 mm box section, sawn, drille","rear_skid.method = 60 x 30 x 4 mm box section, sawn, drille"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Saw and drill the four tubes",
+     "note": "6061-T6 box section: spine 30 x 60 x 4, the other three 60 x 30 x 4. Deburr. Anodize.",
+     "outsourced": true,
+     "do": {
+      "tool": "none"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "l_block.part",
+    "skid_spacer.part",
+    "magnet_pod.part"
+   ],
+   "inputs": ["l_block.method = machine","skid_spacer.method = Saw","magnet_pod.method = Turned steel cup, M27 x 1 5 outside, mag"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill the blocks; make the magnet pods",
+     "note": "Leg blocks from 6061-T6, inside corner radius 2 mm, no sharper.\nNut bar from mild steel, two M8.\nMagnet pods: turn the steel cup, thread M27 x 1.5, bond in a 22 x 10 mm N42SH magnet with 200 degC epoxy, north pole out on two pods and south on two, then roll the lip over it.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "edge_guard.part"
+   ],
+   "inputs": ["method = 1 5 mm sheet strip, bent to the plates"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and bend the belt edge guard",
+     "note": "1.5 mm polycarbonate strip 34 mm wide; bend warm around a former to the plates' outline.",
+     "outsourced": true,
+     "do": {
+      "tool": "none"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "control_box.part"
+   ],
+   "inputs": ["method = Injection mold"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould or print the control box",
+     "note": "Flame-retardant PC/ABS (UL 94 V-0).",
+     "outsourced": true,
+     "do": "injection_molder"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Fit the rings to the flywheel",
+   "note": "The copper ring is silver brazed into its recess by the shop that turned the flywheel; check it lies flat within 0.1 mm.\nScrew on the stainless ring with eight M4 countersunk screws, thread lock, 2.5 N\u00b7m.",
+   "moves": [
+    {
+     "on": "flywheel",
+     "up": "-x"
+    },
+    {
+     "add": "copper_ring",
+     "on": "flywheel",
+     "from": "-x"
+    },
+    {
+     "add": "stainless_ring",
+     "on": "flywheel",
+     "from": "-x"
+    },
+    {
+     "add": "ring_screws",
+     "on": "stainless_ring",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Build the pole ring",
+   "note": "Slip each coil over its core from the screw end first: the shoe is wider than the coil.\nScrew each core to the yoke from behind, M6 countersunk, thread lock, 8 N\u00b7m.\nWire two strings of four coils in series, alternating north and south round the ring.",
+   "moves": [
+    {
+     "on": "yoke",
+     "up": "+x"
+    },
+    {
+     "add": "coils",
+     "on": "yoke",
+     "from": "+x"
+    },
+    {
+     "add": "cores",
+     "on": "yoke",
+     "from": "+x"
+    },
+    {
+     "add": "core_screws",
+     "on": "yoke",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Dress the brake-side plate",
+   "note": "Screw the yoke on from the inside face with four M5 countersunk screws, 5 N\u00b7m.\nTurn the four magnet pods in until they stand 34.5 mm proud, and run their locknuts on loosely. Keep steel tools and fingers clear: each pod pulls hard.\nFit the two thermostats and the speed sensor.",
+   "moves": [
+    {
+     "on": "plate_l",
+     "up": "+x"
+    },
+    {
+     "add": "yoke",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "yoke_screws",
+     "on": "plate_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pods",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pod_nuts",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "thermostats",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "speed_sensor",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Fix the axle in the plate",
+   "note": "Push the axle through from the inside until its shoulder seats. Locknut M24 x 1.5 outside, 80 N\u00b7m.",
+   "moves": [
+    {
+     "add": "axle",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "axle_nut",
+     "on": "axle",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Build the sleeve",
+   "note": "Screw the threaded ring into the sleeve with DT Swiss's ring tool, as tight as their manual says.\nPress the needle bearing in from the other end until it meets its shoulder.\nBolt on the large sprocket: six M8 x 14 class 12.9, thread lock, 35 N\u00b7m.",
+   "moves": [
+    {
+     "on": "sleeve",
+     "up": "+x"
+    },
+    {
+     "add": "thread_ring",
+     "on": "sleeve",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "needle_bearing",
+     "on": "sleeve",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "sprocket",
+     "on": "sleeve",
+     "from": "+x"
+    },
+    {
+     "add": "sprocket_screws",
+     "on": "sprocket",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the sleeve to the cassette-side plate",
+   "note": "Press the wide bearing into the plate from the inside face and screw its retainer on, three M4.\nPush the sleeve through the bearing from the same side and fit the retaining ring in its groove outside.",
+   "moves": [
+    {
+     "on": "plate_r",
+     "up": "+x"
+    },
+    {
+     "add": "wide_bearing",
+     "on": "plate_r",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "retainer",
+     "on": "plate_r",
+     "from": "+x"
+    },
+    {
+     "add": "retainer_screws",
+     "on": "retainer",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "sleeve",
+     "on": "plate_r",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "sleeve_clip",
+     "on": "sleeve",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Build the flywheel shaft",
+   "note": "Key and taper bush for the small sprocket: tighten the bush's two screws to its maker's torque.\nPress a 6204 bearing on each journal.",
+   "moves": [
+    {
+     "on": "fly_shaft",
+     "up": "+x"
+    },
+    {
+     "add": "bush_small",
+     "on": "fly_shaft",
+     "from": "-x"
+    },
+    {
+     "add": "small_sprocket",
+     "on": "bush_small",
+     "from": "-x"
+    },
+    {
+     "add": "shaft_bearing_r",
+     "on": "fly_shaft",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "shaft_bearing_l",
+     "on": "fly_shaft",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Stand the spine between the plates",
+   "note": "Lay the brake-side plate outside face down on blocks. Slide the axle spacer on.\nStand the spine on edge with a shim each side, the three spacers and the wire tube.\nLoop the belt over both sprockets and lower the cassette-side plate on, feeding the needle bearing over the axle and the shaft's bearings through both plates.\nPut the idler and its bolt in as the plates close: the bolt's plain end sits in the pocket.",
+   "moves": [
+    {
+     "add": "axle_spacer",
+     "on": "axle",
+     "from": "-x"
+    },
+    {
+     "add": "shim_l",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "spine",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "shims",
+     "on": "spine",
+     "from": "-x"
+    },
+    {
+     "add": "spacers",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "wire_tube",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "fly_shaft",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "belt",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "idler",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "idler_pin",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "edge_guard",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "plate_r",
+     "on": "plate_l",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the plates, spine and leg blocks",
+   "note": "Two M8 x 65 at the front, and four M8 x 85 through both leg blocks, with self-locking nuts: 20 N\u00b7m.\nSix M8 x 20 into the spacers, the brake-side ones countersunk: 20 N\u00b7m.",
+   "moves": [
+    {
+     "add": "block_l",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "block_r",
+     "on": "plate_r",
+     "from": "-x"
+    },
+    {
+     "add": "spine_bolts",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "block_bolts",
+     "on": "block_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "spine_nuts",
+     "on": "plate_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "spacer_screws_l",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "spacer_screws_r",
+     "on": "plate_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the bearing carriers",
+   "note": "Slide a carrier over each shaft bearing through its plate. Four M6 x 12 each, thread lock, 9 N\u00b7m.",
+   "moves": [
+    {
+     "add": "carrier_left",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "carrier_screws_l",
+     "on": "carrier_left",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "carrier_right",
+     "on": "plate_r",
+     "from": "-x"
+    },
+    {
+     "add": "carrier_screws_r",
+     "on": "carrier_right",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Tension the belt",
+   "note": "Screw the jack block to the cassette-side plate. Run the idler's nut on finger tight.\nTurn the jack screw until the belt gauge reads about 250 N a span (the belt maker's figure for this drive rules), then tighten the idler's nut to 40 N\u00b7m.\nNothing has to come off to do this again later.",
+   "moves": [
+    {
+     "add": "jack_r",
+     "on": "plate_r",
+     "from": "-x"
+    },
+    {
+     "add": "jack_fix_r",
+     "on": "jack_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "jack_screw",
+     "on": "jack_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "idler_nut",
+     "on": "idler_pin",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Bolt on the main leg",
+   "note": "Stand the trainer up on the main leg. Slide the nut bar into the leg from one end on a length of M8 studding until its threads show in the four holes.\nFour M8 x 25 down through the leg blocks into the bar, thread lock, 20 N\u00b7m.\nLevelling pads in the rivet nuts at each end, and an end plug each side.",
+   "moves": [
+    {
+     "add": "main_leg",
+     "on": "plate_l",
+     "from": "-z"
+    },
+    {
+     "add": "leg_bar",
+     "on": "main_leg",
+     "from": "+x"
+    },
+    {
+     "add": "block_screws",
+     "on": "block_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pads[2]",
+      "pads[3]"
+     ],
+     "on": "main_leg",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "plug_c",
+     "on": "main_leg",
+     "from": "+x"
+    },
+    {
+     "add": "plug_d",
+     "on": "main_leg",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Hang the front foot and the rear skid",
+   "note": "Front: rubber seat between foot and spine, one M10 x 25 up through both, self-locking nut inside the spine's open end. Tighten until the rubber just grips, no more: the foot must rock by hand.\nRear: spacer, then two M8 x 22 up into the nut bar slid into the spine's rear end: 20 N\u00b7m.\nPads and plugs. Level all six pads so none rocks.",
+   "moves": [
+    {
+     "add": "rubber_seat",
+     "on": "spine",
+     "from": "-z"
+    },
+    {
+     "add": "front_foot",
+     "on": "spine",
+     "from": "-z"
+    },
+    {
+     "add": "pivot_bolt",
+     "on": "front_foot",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pivot_nut",
+     "on": "spine",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "skid_spacer",
+     "on": "spine",
+     "from": "-z"
+    },
+    {
+     "add": "rear_skid",
+     "on": "spine",
+     "from": "-z"
+    },
+    {
+     "add": "nut_bar_r",
+     "on": "spine",
+     "from": "+y"
+    },
+    {
+     "add": "foot_screws_r",
+     "on": "rear_skid",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pads[0]",
+      "pads[1]"
+     ],
+     "on": "front_foot",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "pads[4]",
+      "pads[5]"
+     ],
+     "on": "rear_skid",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "plug_a",
+     "on": "front_foot",
+     "from": "+x"
+    },
+    {
+     "add": "plug_b",
+     "on": "front_foot",
+     "from": "-x"
+    },
+    {
+     "add": "plug_e",
+     "on": "rear_skid",
+     "from": "+x"
+    },
+    {
+     "add": "plug_f",
+     "on": "rear_skid",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the flywheel and set the gap",
+   "note": "The magnets pull the flywheel toward the plate with about 260 N as it goes on: guide it with both hands and keep fingers out of the gap.\nSpacer, then flywheel on its taper bush and key; tighten the bush's screws to its maker's torque.\nGap between pole shoes and copper ring: 0.8 mm all round by feeler gauge, within 0.1 mm. Grind the spacer or shim it to get there.\nEnd washer and M8 countersunk screw, thread lock, 20 N\u00b7m.",
+   "moves": [
+    {
+     "add": "fly_spacer",
+     "on": "fly_shaft",
+     "from": "+x"
+    },
+    {
+     "add": "bush_fly",
+     "on": "fly_shaft",
+     "from": "+x"
+    },
+    {
+     "add": "flywheel",
+     "on": "bush_fly",
+     "from": "+x"
+    },
+    {
+     "add": "end_washer",
+     "on": "fly_shaft",
+     "from": "+x"
+    },
+    {
+     "add": "end_screw",
+     "on": "end_washer",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Close the guard",
+   "note": "Skirt, six posts, then the band: six M8 x 50 class 10.9 into the plate's thread inserts, 25 N\u00b7m, paint-marked.\nCover with its fins outside; six standoffs, seven bumpers pushed into the touch guard, then the touch guard: six M6 x 40, 9 N\u00b7m.\nProbe every opening: none may pass a 4.5 mm rod.",
+   "moves": [
+    {
+     "add": "skirt",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "posts",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "band",
+     "on": "posts",
+     "from": "+x"
+    },
+    {
+     "add": "band_screws",
+     "on": "band",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "cover",
+     "on": "band",
+     "from": "+x"
+    },
+    {
+     "add": "standoffs",
+     "on": "cover",
+     "from": "+x"
+    },
+    {
+     "add": "bumpers",
+     "on": "cover",
+     "from": "+x"
+    },
+    {
+     "add": "touch_guard",
+     "on": "standoffs",
+     "from": "+x"
+    },
+    {
+     "add": "cover_screws",
+     "on": "touch_guard",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Wire it and fit the thermometer",
+   "note": "Coil and thermostat leads through the wire tube into the control box: 16 AWG to the coils, 22 AWG for the rest, a 2 A fast fuse in each coil string.\nThe two thermostats go in series in the driver's enable line.\nThermometer bulb through its gland into the guard; clip the capillary along the top of the spine; stick the dial on the front foot, face up.\nLabels: hot surface on the band; rider 115 kg, rider and bike 160 kg; park a long thru-axle lever pointing forward.",
+   "moves": [
+    {
+     "add": "box",
+     "on": "plate_r",
+     "from": "-x"
+    },
+    {
+     "add": "box_screws",
+     "on": "box",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "thermometer",
+     "on": "plate_l",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the ratchet and the cassette",
+   "note": "Grease the two star ratchets with DT Swiss's special grease only. Spring, ratchet, ratchet, spring, as in DT Swiss's hub manual.\nPress the two needle bearings into the carrier and slide it on over the axle.\nChain guard disc, cassette and lockring (40 N\u00b7m), then the two end caps for your bike's axle.\nTo change to XDR or XD: pull the cap and the carrier off by hand and push the other carrier on.",
+   "moves": [
+    {
+     "add": "ratchet_springs[1]",
+     "on": "sleeve",
+     "from": "-x"
+    },
+    {
+     "add": "ratchets[1]",
+     "on": "sleeve",
+     "from": "-x"
+    },
+    {
+     "add": "ratchets[0]",
+     "on": "sleeve",
+     "from": "-x"
+    },
+    {
+     "add": "ratchet_springs[0]",
+     "on": "sleeve",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "carrier_bearing",
+      "carrier_bearing_in"
+     ],
+     "on": "carrier",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "carrier",
+     "on": "axle",
+     "from": "-x"
+    },
+    {
+     "add": "chain_guard",
+     "on": "carrier",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "big_cog",
+      "cassette"
+     ],
+     "on": "carrier",
+     "from": "-x"
+    },
+    {
+     "add": "lockring",
+     "on": "carrier",
+     "from": "-x"
+    },
+    {
+     "add": "cap_l",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "cap_r",
+     "on": "axle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Test it before anyone rides",
+   "note": "These tests can throw parts. Run every spinning test behind a barrier, with no one in the plane of the flywheel.\nNone of the figures below has been measured yet; they are hand estimates that could be half or double. A qualified engineer should check the design before it is built or used.\nORDER. Do not change it. Nothing is ever turned with the skirt, band, cover or touch guard off, or with any opening wider than 4 mm.\n1. Standing still. Clamp the frame to a test bed and pin the flywheel. Put 940 N\u00b7m on the cassette for one minute, both on the HG, XDR and XD carriers you will use: the ratchet, its threaded ring, the six sprocket screws, the belt, both taper bushes and their keys must not slip, crack or take a set. (The ratchet cup, the M34 thread and the keyed bushes are unproven here until this passes.)\n2. Standing still, on the floor, with a bike and 115 kg of weights placed 0.65 m ahead of the axle: apply 705 N\u00b7m at the cassette. The main leg's pads must stay down. Then 2158 N down at the axle with 400 N sideways at axle height and 250 N\u00b7m: no pad may lift. Then 1000 N by foot on the band and 1000 N on the cover: nothing may touch the flywheel.\n3. Burst test, in a spin pit, flywheel alone with both rings: 6400 rpm for two minutes (1.2 times the highest speed estimated for a sprinter with one magnet lost). Check it for growth, cracks and a moved copper ring.\n4. Guard test, in a spin pit or behind a barrier rated for it, on a second band, posts and plate: release a flywheel from its shaft at 5320 rpm. The band, its lugs and six screws must keep it in. Until tests 3 and 4 have passed, nothing is run above 30 km/h (1240 rpm).\n5. Run in at up to 30 km/h with a motor on the cassette: gap 0.8 mm all round, nothing rubbing, belt tracking, ratchet freewheeling when the motor stops. Measure vibration.\n6. Drag, unplugged, motor driven: set the four magnet pods so the magnets take 261 W at 40 km/h (accept 248 to 274 W) and lock their nuts. Record 20 to 120 km/h: the power must keep rising as the square of speed, within 10 %. With one pod removed it must still take at least 185 W at 40 km/h.\n7. Heat, unplugged, 22 degC room, slots open: 250 W for an hour. Limits set beforehand: rim 110 degC, flywheel-side bearing 100, belt sprocket 70, band, cover and touch guard 60; the dial must stay below its red sector.\n8. Heat, unplugged, every slot and inlet taped: 250 W until steady or two hours. Limits: rim and rings 180 degC, magnets 120, bearing 150, sprocket 85, touch guard 60. The band and cover are expected near 90 degC here: that is why the touch guard and the hot label are there. The dial must be in its red sector before any limit is reached. Stop if a limit is reached: that is a failed test, not a reason to move the limit.\n9. Powered: at 6.6 km/h the brake must hold at least 88 N\u00b7m at the cassette cold and 44 N\u00b7m with the rim at 100 degC. 1800 W at 40 km/h for ten seconds. Hold the guard's air at 90 degC: the coils must fade out over about 3 s and their relay open 5 s later. Stop the controller's watchdog pulse: the coils must go off. Short each fused branch in turn: its fuse must open.\n10. Only then a rider, from low power up, with the dial in view.",
+   "show": [
+    "flywheel",
+    "band",
+    "cover",
+    "touch_guard"
+   ]
+  }
+ ],
+ "inputs": [
+  "main.fit = 1"
+ ],
+ "flexible": [
+  "belt",
+  "edge_guard",
+  "thermometer"
+ ]
+}

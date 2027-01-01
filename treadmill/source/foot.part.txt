@@ -1,0 +1,12 @@
+partdown 3
+part "Rubber foot" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Bonded rubber foot, 50 mm across, 8 mm high"
+  sketch plan on xy { pad = circle(d: 50 mm) }
+  pad = extrude(plan, 8 mm)
+  edge = fillet(edges(pad.bottom, pad.sides), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Selector shaft" {
+  material "42CrMo4 steel, quenched" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 750 MPa)
+  color "#c9ccd0"
+  made by saw then drill then turn then thread
+  or made by turn then thread, material "17-4 PH stainless" (density: 0.0078 g/mm3)
+  // why: one shaft turns both ends, so left and right can't be set to different weights
+  param length: length = 418 "Length"
+  // why: one corner is planed off at a slant, so every ring, wheel and dial goes on one way only, and left ones don't fit the right end
+  sketch plan on yz { outline = ngon(6, across: 14) & turn(rect(40, 40, center: [6.4 - 20, 0]), 12 deg) }
+  bar = extrude(plan, length, both: true)
+  // Bored through to save weight, and tapped M10 at both ends for the dial screws
+  bore = hole(bar.end, at: [0, 0], d: 8.5)
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

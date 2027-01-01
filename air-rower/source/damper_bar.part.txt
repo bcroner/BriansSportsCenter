@@ -1,0 +1,14 @@
+partdown 2
+part "Damper bar" {
+  material "6061-T6"
+  color "#ff6a13"
+  made by saw then thread then coat
+
+  // Joins both damper discs so the two fans always open together
+  let hub = [-965 + 258 * cos(182 deg), 320 + 258 * sin(182 deg)]
+  sketch plan on xz(-140.3) { bar = circle(d: 14, center: hub) - circle(d: 6.8, center: hub) }
+  bar = extrude(plan, 280.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ends = place(origin: [hub[0], 142.5, hub[1]], z: [0, 1, 0])
+  frame ends_b = place(origin: [hub[0], -142.5, hub[1]], z: [0, -1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Roller socket" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by saw then drill then weld then coat
+  or made by laser then weld then coat
+  sketch plan on xz { outline = rect(50, 50, corner: 5) - rect(42, 42, corner: 2) }
+  tube = extrude(plan, 75, down: true)
+  pin_hole = hole(tube.top, at: [0, 35], d: 10.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

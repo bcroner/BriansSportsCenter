@@ -1,0 +1,21 @@
+check,load,safety factor,needed,result,basis
+"Deck board, jogging",3680 N on one foot (2.5 x 150 kg),3.64,3,estimated pass,simulated
+"Deck frame, jogging","3680 N, 73% on one side",2.79,2.5,estimated pass,simulated; moves 0.63 mm
+"Deck frame, one actuator alone",3680 N near the front,1.73,1.5,estimated pass,simulated
+"Foot rail, standing on its edge",2200 N,2.71,1.5,estimated pass,simulated
+"Handrail, falling against it",1000 N sideways at mid-length,2.52,1.5,estimated pass,simulated; moves 6.6 mm
+"Handrail, whole weight on it",1500 N down at mid-length,2.78,1.5,estimated pass,simulated
+Handrail post in the sill,550 N m at one post,2.0,1.5,rough estimate on the whole base; estimated pass on a finer model of that corner,simulated; the joint first read 0.49 and failed
+"Front bar, stumble",1000 N back and 500 N down,6.11,1.5,estimated pass,simulated; now hollow
+"Rear guard, kick",500 N on its middle,2.76,1.5,estimated pass,simulated; first read 1.34 and failed
+Rear roller shaft,1200 N belt pull and 3680 N footfall,3.29,2,estimated pass,simulated
+Rear pivot in the sill,3000 N,5.31,2,estimated pass,simulated
+Rear pivot pin,"3000 N, 30 mm lever",6.5,3,estimate,by hand
+One actuator alone,3.6 kN against 6 kN rated,1.7,1.5,estimate,by hand; the maker must prove the rating with the drive nut removed
+Drive belt,"418 N at 1.2 kW, against about 700 N",1.7,1.5,estimate,"by hand; 28 N/mm of width assumed, so the maker must confirm it"
+Guard carrier dog screws,500 N kick on the guard,5,2,estimate,by hand
+Console screws,500 N pull on the top of the console,2,1.5,estimate,by hand; 1.3 kN for each brass insert assumed
+"Tipping sideways, 1000 N held, both front tabs screwed down",1000 N at 950 mm,2.1,1.5,estimate,by hand; 1500 N for each floor screw assumed
+"Tipping sideways, 1000 N held on the empty machine, tabs not screwed down",1000 N at 950 mm,0.9,1.5,FAILS as a steady load,by hand; so the tabs must be screwed to the floor
+"Tipping sideways, leaning out steadily",150 kg person pulling with half their weight at 950 mm,2.1,1.5,estimate,by hand
+Not checked,"fatigue life of welds and belt, screws as a group, motor braking time, heat (hand estimate only), electrical safety, noise, vibration, belt tracking, dropping, guard springs over time",,,,

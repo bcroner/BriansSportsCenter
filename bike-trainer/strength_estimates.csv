@@ -1,0 +1,23 @@
+Test,Part,What it asks,Target (set first),Factor,Other limit,Verdict,Peak stress,Where it is weakest,Note
+"Axle, rider lands",axle,Right dropout,1.5,2.51,0.267 mm,ESTIMATED PASS,358 MPa,"[-10.5,0.9,-10]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+Axle in a sprint,axle,"Right dropout; Carrier bearing, inner; Carrier bearing, outer; Left dropout",2,2.08,0.356 mm,ESTIMATED PASS,432 MPa,"[-11.2,-7.2,6.9]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Guard band, a foot on top",band,Foot,1.5,18.9,0.0102 mm,ESTIMATED PASS,37 MPa,"[78,69.2,148.4]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Leg block, rocking",block_l,Leg screws,1.5,1.99,0.166 mm,ESTIMATED PASS,138 MPa,"[46,34.9,57.3]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Carrier, hardest push",carrier,Cassette,2,2.43,0.0279 mm,ESTIMATED PASS,308 MPa,"[-23,-16,6.6]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+Flywheel bearing carrier,carrier_right,"Bearing, belt pull; Magnet pull",2,5.23,0.0271 mm,ESTIMATED PASS,52.7 MPa,"[-24,-25.4,21.5]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Guard cover, a kick",cover,Kick,1.5,1.88,0.363 mm of 3 mm,ESTIMATED PASS,145 MPa,"[104,0.6,151.8]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Front foot, hardest push",front_foot,"Pad, brake side; Pad, cassette side",1.5,7.82,0.128 mm,ESTIMATED PASS,35.3 MPa,"[9.3,-692,12]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Touch guard, a kick",touch_guard,Kick,1,0.0914,42.5 mm,NOT MET (declared may-fail: reports its limit),2500 MPa,"[132.5,130.9,77.8]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Main leg, push and rocking",main_leg,Block that lifts; Loaded pad; Other pad,1.5,1.39,2.27 mm,FAIL,198 MPa,"[68.4,-3,13]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Main leg, a foot on it",main_leg,Foot,1.5,3.37,0.168 mm,ESTIMATED PASS,81.7 MPa,"[218.1,-5.9,37.4]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Brake-side plate, rocking",plate_l,Axle; Flywheel bearing; Guard and brake weight,1.5,5.31,1.31 mm of 2 mm,ESTIMATED PASS,38.9 MPa,"[36,-108.7,102]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Cassette-side plate, rocking",plate_r,Wide bearing,1.5,4.17,1.08 mm of 2 mm,ESTIMATED PASS,66.1 MPa,"[-8.7,41.4,321]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Flywheel shaft, belt at full load",fly_shaft,Belt pull; Flywheel weight and magnet pull,2,42.8,0.00223 mm,ESTIMATED PASS,17.5 MPa,"[28,-9.1,4.2]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Sleeve, hardest push",sleeve,Ratchet ring,2,13.4,0.00264 mm,ESTIMATED PASS,55.8 MPa,"[-5,-12.9,11.1]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Spine, hardest push",spine,Front foot,1.5,2.04,3.9 mm,ESTIMATED PASS,135 MPa,"[19.7,-106.3,104]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Large sprocket, hardest push",sprocket,Belt,2,15.9,0.0186 mm,ESTIMATED PASS,31.6 MPa,"[7,49,0]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+"Flywheel, brake and magnet pull",flywheel,Brake torque; Magnet pull,2,14.7,0.0342 mm,ESTIMATED PASS,23.4 MPa,"[78,-50.8,10]","One part, steady load, solver estimate; screws, welds, fatigue and heat are not in it"
+Containment of a loose flywheel,guard band 14 mm S700MC,v1 hand method at the no-power speed bound,1.5,2.24 as designed; 1.77 with one magnet lost and drag 10 % low,,ESTIMATED PASS,,,"Hand sum; the band, lugs and weld are unproven until the spin-pit test"
+Pitch under the hardest push,whole trainer,"1.5 x 470 N·m about the front pads, lightest axle load",1.5,see specification,,see specification,,,Hand sum; pull test in Build it
+Pitch and rocking together,whole trainer,"2158 N, 400 N sideways, 250 N·m and 470 N·m",1.5,see specification,,see specification,,,Hand sum
+"Bought-freehub axle (17 mm journal), trial only",axle variant not used,sprint loads,2,1.5,,FAIL: why the bought freehub body was dropped,1060 MPa,journal root,Recorded so the result is not lost

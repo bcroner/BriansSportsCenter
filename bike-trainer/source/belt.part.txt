@@ -1,0 +1,12 @@
+partdown 3
+part "Toothed belt" {
+  material "Carbon-cord polyurethane belt" (density: 1250 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "Gates Poly Chain GT Carbon 8MGT-1040-21: 1040 mm long (130 teeth), 21 mm wide"
+  // why: a toothed belt, because a ribbed one would slip under a standing rider.
+  // rough: drawn as a plain 3 mm band without teeth; the idler takes up about 2.5 mm of slack.
+  sketch plan on yz(-1.5 mm) { outline = path([15.721 mm, 201.053 mm], line([203.574 mm, 221.569 mm]), arc([225.409 mm, 268.393 mm], center: [200.294 mm, 251.601 mm], way: ccw), line([120.375 mm, 425.485 mm]), arc([15.721 mm, 201.053 mm], center: [0.000 mm, 345.000 mm], way: ccw)) - path([15.397 mm, 204.015 mm], line([203.250 mm, 224.531 mm]), arc([222.931 mm, 266.737 mm], center: [200.294 mm, 251.601 mm], way: ccw), line([117.897 mm, 423.828 mm]), arc([15.397 mm, 204.015 mm], center: [0.000 mm, 345.000 mm], way: ccw)) }
+  belt = extrude(plan, 21 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

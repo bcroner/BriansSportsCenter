@@ -1,0 +1,16 @@
+partdown 2
+part "Rail end cap" {
+  material "PA12"
+  color "#ff6a13"
+  made by injection_mold
+  or made by print, material "PETG"
+
+  sketch plan on yz(1190) { cap = round(rect(60, 101.5, center: [0, 317.75]), 3) }
+  cap = extrude(plan, 10)
+  // Plug that presses into the tube
+  sketch plug_plan on yz(1172) { plug = rect(51.7, 91.7, center: [0, 317]) - rect(45, 85, center: [0, 317]) - rect(60, 20, center: [0, 352]) }
+  plug = extrude(plug_plan, 18.5)
+  soft = fillet(edges(cap.end), 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

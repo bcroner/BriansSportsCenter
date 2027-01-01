@@ -1,0 +1,10 @@
+partdown 2
+part "Seat cross bar" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by laser then weld then coat
+  or made by saw then drill then weld
+  sketch plan on xy { outline = rect(220, 40, corner: 6) - repeat(circle(d: 9), at: [[-85, 0], [85, 0]]) }
+  bar = extrude(plan, 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

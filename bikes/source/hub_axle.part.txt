@@ -1,0 +1,18 @@
+partdown 3
+part "Hub axle and end caps" {
+  material "7075-T6"
+  color "#8a8f96"
+  bought
+  designation "Part of the complete bought wheel: axle and end caps, {width:mm} mm for a {bore:mm} mm axle"
+  param width: length = 100 mm in 100..148 mm "Hub width"
+  param bore: length = 12 mm in 12..15 mm "Through axle"
+  // A plain sleeve; the caps set the hub's width in the dropouts.
+  sketch section on yz {
+    half = rect(width, 2 mm, center: [0, bore / 2 + 1.1 mm])
+    cap_a = rect(3 mm, 3.4 mm, center: [width / 2 - 1.5 mm, bore / 2 + 1.8 mm])
+    cap_b = rect(3 mm, 3.4 mm, center: [-width / 2 + 1.5 mm, bore / 2 + 1.8 mm])
+    outline = half + cap_a + cap_b
+  }
+  sleeve = revolve(section, axis: x)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

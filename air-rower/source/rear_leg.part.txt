@@ -1,0 +1,30 @@
+partdown 2
+part "Rear leg" {
+  material "6061-T6"
+  color "#5a5d61"
+  made by laser then bend then weld then coat
+
+  param sheet: length = 4 in 3..6 "Plate thickness"
+  let outline = [[-36, 263], [36, 263], [225, 66], [225, 22], [160, 22], [62, 137], [28, 153], [-28, 153], [-62, 137], [-160, 22], [-225, 22], [-225, 66]]
+  // Flat web
+  sketch web_plan on yz(1128) { web = polygon(outline, corner: 8) }
+  web = extrude(web_plan, sheet)
+  // Folded edge all round makes it stiff
+  sketch edge_plan on yz(1108) {
+    solid = polygon(outline, corner: 8)
+    ring = solid - offset(solid, -sheet)
+  }
+  edge = extrude(edge_plan, 44)
+  // Saddle that the rail bolts into
+  sketch saddle_plan on yz(1095) { saddle = polygon([[-34.2, 260], [-34.2, 312], [-30.2, 312], [-30.2, 266.9], [30.2, 266.9], [30.2, 312], [34.2, 312], [34.2, 260]]) }
+  saddle = extrude(saddle_plan, 70)
+  sketch bolts on xz { holes = repeat(circle(d: 8.2), at: [[1110, 294], [1150, 294]]) }
+  bolt_holes = cut(bolts)
+  // Solid blocks that the rubber feet screw into
+  sketch blocks on xy(22) { b = repeat(rect(40, 40), at: [[1130, 195], [1130, -195]]) }
+  foot_blocks = extrude(blocks, 24)
+  sketch feet on xy(40) { holes = repeat(circle(d: 6.8), at: [[1130, 195], [1130, -195]]) }
+  foot_holes = cut(feet, depth: 22)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

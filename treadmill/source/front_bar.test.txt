@@ -1,0 +1,47 @@
+{
+ "title": "Pulling back on the bar",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "front_bar",
+ "inputs": [
+  "front_bar.xsize"
+ ],
+ "partMaterial": "S355 steel",
+ "madeFor": {
+  "loads": "source=d128vtoi2166136261;axis=z;parts=05s8d,1,0 067zc,4,0 10ck4,2,0 2cxaa,2,0 2exv5,1,0 2u60a,4,0 2w0xw,1,0 3wrfa,1,0 40t0x,1,0 428bg,1,0 49k5b,4,0 5gjkq,1,0 6cmw2,1,0 al1va,2,0 aukwf,1,0 cie9w,10,0 czyni,70,10 ddj9l,1,1 f8r95,2,0 gh43u,1,0 gv02i,2,0 gy7lw,2,0 i0zo4,1,0 ivygt,1,0 jjmic,1,0 kfu2l,2,0 kgsxf,1,0 m5nyt,1,0 mpdrh,1,0 mqyj3,2,0 njw7t,2,0 qcbbe,2,0 rfz6d,1,0 rqrq4,4,0 rycub,1,0 sdxnv,2,0 skgpn,1,0 syq3g,1,0 us0gj,2,2 uzi12,1,0 vgf6h,2,0 wbizb,2,0 wiyr7,2,0 xid74,2,0 zoqr1,1,0;czyni:contact=-407,407,-407,-4.1,4.1,407 655.9,726.7,657.1,673.9,687.3,709.7 993.3,1153.8,1029.5,1115.9,1131.4,1153.8;ddj9l:contact=-407,407,-310,310 655.9,726.7,655.9,726.7 993.3,1153.8,1140,1153.8;us0gj:contact=-407,407,-406.2,363.8,-363.8,406.2 655.9,726.7,655.9,655.9,726.7,726.7 993.3,1153.8,993.3,993.3,1078.4,1078.4;us0gj:material=S355 steel;front_bar.xsize @ front_bar.xsize:mm1:814 @ front_bar.xsize=814;#=1rgszgv",
+  "touches": "0=1;0:us0gj=1;1=1;1:us0gj=1;2=0",
+  "strength": "formed=weld;settings=1o5yncp;layers=;figures=1440318287;yield=355",
+  "answer": "source=d128vtoi2166136261;axis=z;solid=1108789969;strength=357838450;up=[0,0,1];asked=3587440707;seconds=25",
+  "edges": "uqwfkm=x 0~0 -373.91~373.91 median max0:-112.02 min1:170,y 671.93~671.93 671.87~709.87 near min:671.87 min2:675.87,z 1114~1114 1095.49~1133.48 middle min2:1099.48 max2:1129.48|cable_in hole [0,0.16,-0.99] from [-127.98,680.22,1125.74] to [-112.02,696.71,1133.47] 0t7z-lpm3-81-@aveo|shelf flat [-1,0,0] from [170,655.92,1134.86] to [170,700.2,1153.84] 0t7z-lpm3-27-@rg9p|bar_way hole [1,0,0] from [-385,675.87,1099.48] to [385,705.87,1129.48] 0t7z-lpm3-309-@ft3k"
+ },
+ "partBox": [
+  [-407,655.92,993.31],
+  [407,726.94,1153.84]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right post",
+   "faces": [
+    "spigot convex [0,0.16,-0.99] from [368,680.36,993.31] to [402,726.94,1078.72] 0t7z-lpm3-216-@z5vy"
+   ]
+  },
+  {
+   "name": "Left post",
+   "faces": [
+    "spigot_left convex [0,0.16,-0.99] from [-402,680.36,993.31] to [-368,726.94,1078.72] 0t7z-o4ff-216-766p-@980w"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Stumbling person",
+   "faces": [
+    "bar convex [1,0,0] from [-373.91,671.87,1095.49] to [373.91,709.87,1133.48] 0t7z-lpm3-305-@uhvb"
+   ],
+   "spot": [0,"671.93 mm","1114 mm"],
+   "force": [0,"-1000 N","-500 N"]
+  }
+ ]
+}

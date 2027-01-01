@@ -1,0 +1,17 @@
+partdown 2
+part "Drive belt" {
+  material "Rubber" (density: 0.0012 g/mm3)
+  color "#5f6266"
+  bought
+  designation "8M timing belt, 840 mm, 20 wide"
+
+  // rough: the belt's teeth are left out
+  sketch plan on xz(-40.5) {
+    outside = path([-811.2652, 168.6588], line([-982.8257, 295.9807]), arc([-963.2290, 349.8588], through: [-993.1096, 330.2241]), line([-749.9596, 337.2091]), arc([-811.2652, 168.6588], through: [-667.5629, 211.8153]))
+    inside = path([-809.7753, 170.6664], line([-981.3358, 297.9882]), arc([-963.3770, 347.3632], through: [-990.7602, 329.3696]), line([-750.1076, 334.7135]), arc([-809.7753, 170.6664], through: [-669.9123, 212.6698]))
+    outline = outside - inside
+  }
+  belt = extrude(plan, 20)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

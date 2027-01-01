@@ -1,0 +1,15 @@
+partdown 3
+part "Rear pivot pin" {
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#b9bdc1"
+  made by turn then heat_treat
+  sketch plan on yz(290 mm) { pin = circle(d: 20 mm, center: [-745 mm, 132 mm]) }
+  pin = extrude(plan, 120 mm)
+  // why: this flange is bolted to the sill, so the pin can neither turn nor work out.
+  sketch head_plan on yz(410 mm) { head = slot(from: [-769 mm, 132 mm], to: [-721 mm, 132 mm], width: 26 mm) }
+  head = extrude(head_plan, 6 mm)
+  soft = fillet(edges(head.end, head.sides), 1.5 mm)
+  screws = hole(head.end, at: [[-769 mm, 132 mm], [-721 mm, 132 mm]], d: 6.4 mm, countersink_d: 12.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Console" {
+  material "PC/ABS, UL 94 V-0" (density: 1190 kg/m3, modulus: 2.4 GPa, yield: 55 MPa)
+  color "#ece6d9"
+  made by injection_mold as "Two molded halves"
+  or made by thermoform
+  sketch side_plan on yz(-310 mm) { side = polygon([[648 mm, 1157 mm], [708 mm, 1137 mm], [793 mm, 1285 mm], [768 mm, 1355 mm]], corner: [14 mm, 14 mm, 18 mm, 14 mm]) }
+  body = extrude(side_plan, 620 mm)
+  soft = fillet(edges(body.left + body.right, body.sides), 5 mm)
+  hollow = shell(open: body.side(side.edge[1]), wall: 4 mm)
+  // A back panel closes it.
+  sketch back_plan on yz(-307 mm) { back = polygon([[714 mm, 1147.4 mm], [787 mm, 1274.6 mm], [783.5 mm, 1276.6 mm], [710.5 mm, 1149.4 mm]]) }
+  back = extrude(back_plan, 614 mm)
+  // Bosses with brass inserts take the four screws from the front bar's shelves.
+  frame floor = place(origin: [0, 678 mm, 1147 mm], z: [0, 0.31623, 0.94868], x: [1, 0, 0])
+  sketch boss_plan on floor { bosses = repeat(circle(d: 14 mm), at: [[181 mm, -15 mm], [219 mm, -15 mm], [-181 mm, -15 mm], [-219 mm, -15 mm], [181 mm, 8 mm], [219 mm, 8 mm], [-181 mm, 8 mm], [-219 mm, 8 mm]]) }
+  bosses = extrude(boss_plan, 16 mm, from: 2 mm)
+  frame under = place(origin: [0, 678 mm, 1147 mm], z: [0, -0.31623, -0.94868], x: [1, 0, 0])
+  inserts = hole(under, at: [[181 mm, 15 mm], [219 mm, 15 mm], [-181 mm, 15 mm], [-219 mm, 15 mm], [181 mm, -8 mm], [219 mm, -8 mm], [-181 mm, -8 mm], [-219 mm, -8 mm]], thread: "M5", depth: 13 mm)
+  cable_hole = hole(under, at: [-120 mm, 0], d: 16 mm, depth: 8 mm)
+  // The tablet stands on this shelf.
+  frame face = place(origin: [0, 648 mm, 1157 mm], z: [0, -0.85517, 0.51835], x: [1, 0, 0])
+  sketch shelf_plan on face { shelf = rect(300 mm, 8 mm, center: [0, 88 mm], corner: 3 mm) }
+  shelf = extrude(shelf_plan, 34 mm)
+  sketch edge_plan on face { edge = rect(300 mm, 16 mm, center: [0, 92 mm], corner: 3 mm) }
+  edge = extrude(edge_plan, 4 mm, from: 30 mm)
+  frame screen_seat = place(origin: [0, 727.9 mm, 1288.9 mm], z: [0, -0.85517, 0.51835], x: [1, 0, 0])
+  frame c = place(origin: [0, 648 mm, 1157 mm], z: [0, -0.85517, 0.51835], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

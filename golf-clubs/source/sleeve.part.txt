@@ -1,0 +1,34 @@
+partdown 2
+part "Loft sleeve" {
+  material "Ti-6Al-4V aged" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 965 MPa)
+  color "#8b9096"
+  made by machine then heat_treat
+  param tilt: angle = 0.5 in 0..1.5 "Bore tilt"
+  param d: length = 13.2 in 9..14 "Outside"
+  param collar_d: length = 16.4 in 11..17 "Collar"
+  param collar_h: length = 8.4 in 6..14 "Collar height"
+  param top_d: length = 11.4 in 9..14 "Collar at its top"
+  param swell: length = 0.35 in 0..1 "Extra radius under the collar"
+  param root_r: length = 0.9 in 0.3..1.4 "Radius under the collar"
+  param bore: length = 8.7 in 8..10 "Shaft bore"
+  param deep: length = 28 in 20..45 "Length in the neck"
+  param flats: length = 10.4 in 7..13 "Across the flats"
+  param flat_h: length = 6 in 3..9 "Length of the flats"
+  sketch half on xz { wall = polygon([[0, -deep], [d / 2 - 0.6, -deep], [d / 2, -deep + 0.6], [d / 2, -5], [d / 2 + swell, -0.9], [d / 2 + swell, 0], [collar_d / 2, 0], [collar_d / 2, 2.4], [top_d / 2, collar_h], [0, collar_h]]) }
+  body = revolve(half, axis: y)
+  // Rounded root, where a sharp corner would start a crack.
+  collar_root = fillet(edges(body.near([0, d / 2 + swell, -0.4]), body.near([0, collar_d / 2 - 0.3, 0])), root_r)
+  // Two flats at the far end stop it turning, well away from the bending under the collar.
+  sketch flat_plan on xy(-deep) { sides = rect(40, 40) - rect(40, flats) }
+  end_flats = cut(flat_plan, depth: flat_h, from: -flat_h)
+  frame shaft_seat = place(origin: [0, 0, -deep + 9], z: [0 - sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, sin(tilt)])
+  sketch bore_plan on shaft_seat { outline = circle(d: bore) }
+  shaft_bore = cut(bore_plan, depth: 60, from: -60)
+  // Coned, rounded mouth, so no edge can cut the carbon shaft.
+  let mx = bore / 2 / cos(tilt) - collar_h * tan(tilt)
+  mouth_cone = chamfer(edges(shaft_bore.walls, body, near: [mx, 0, collar_h]), [0.7, 1.2], along: body.near([top_d / 2 - 0.2, 0, collar_h]))
+  mouth_round = fillet(edges(mouth_cone, shaft_bore.walls), 0.8)
+  screw_tap = hole(body.bottom, at: [0, 0], thread: "M5", depth: 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ferrule_seat = place(origin: [0 - collar_h * sin(tilt), 0, collar_h * cos(tilt)], z: [0 - sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, sin(tilt)])
+}

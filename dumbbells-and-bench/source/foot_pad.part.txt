@@ -1,0 +1,13 @@
+partdown 2
+part "Rubber foot" {
+  bought
+  designation "Rubber foot {d} x {h}"
+  material "Rubber" (density: 0.00115 g/mm3)
+  color "#55585c"
+  param d: length = 28 "Diameter"
+  param h: length = 6 "Height"
+  sketch plan on xy { disc = circle(d: d) }
+  pad = extrude(plan, h)
+  soft = fillet(edges(pad.end, pad.sides), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

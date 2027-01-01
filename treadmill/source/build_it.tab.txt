@@ -1,0 +1,1444 @@
+{
+ "title": "Build it",
+ "about": "What each shop makes, what to buy, and assembly",
+ "show": "build",
+ "format": "4.163",
+ "tools": [
+  "Hex keys 4, 5, 8 and 10 mm",
+  "Torque wrench",
+  "Bearing press",
+  "Hoist, 300 kg",
+  "Insulation and earth tester"
+ ],
+ "buy": [
+  {
+   "name": "Control firmware for the display",
+   "note": "Not written yet. It must report speed and incline by Bluetooth, refuse radio speed and start commands, and take incline from 0 to 10% only.",
+   "count": 1
+  },
+  {
+   "name": "Power cord, NEMA 5-20P to C19, 12 AWG, 2.5 m, UL listed",
+   "count": 1
+  },
+  {
+   "name": "Mains cable, 3 x 12 AWG high-flex, 10 mm, 1.5 m",
+   "count": 1
+  },
+  {
+   "name": "Earth strap, 12 AWG fine-strand green, 400 mm, with M8 lugs",
+   "count": 1
+  },
+  {
+   "name": "M8 nuts and toothed washers for the earth studs",
+   "count": 2
+  },
+  {
+   "name": "Toothed washers M6 and M8, for the bonding screws and cross-bolts",
+   "count": 6
+  },
+  {
+   "name": "Safety cable, 10 x 20 AWG, double-insulated, 8 mm, 4 m",
+   "count": 1
+  },
+  {
+   "name": "Grommets for 22, 16 and 14 mm holes, and edge strip for the cable slot",
+   "count": 1
+  },
+  {
+   "name": "24 V supply, 400 W, UL listed, inside the drive case, with 3 A and two 10 A fuses",
+   "count": 1
+  },
+  {
+   "name": "Hood thermostat, opens the relay at 80 °C",
+   "count": 1
+  },
+  {
+   "name": "Screws M4 x 40 with nuts and 4 mm rubber washers, for the fan",
+   "count": 4
+  },
+  {
+   "name": "Screws M4 x 35, for the guard switches",
+   "count": 4
+  },
+  {
+   "name": "Medium thread lock",
+   "count": 1
+  },
+  {
+   "name": "Silicone belt lubricant",
+   "count": 1
+  },
+  {
+   "name": "Floor screws, 8 x 60 mm, or anchors to suit the floor",
+   "count": 2
+  },
+  {
+   "name": "Labels: 150 kg limit, 2 m clear behind, keep children away, use the key, own 20 A outlet",
+   "count": 1
+  }
+ ],
+ "flexible": [
+  "run_belt",
+  "drive_belt",
+  "front_roller",
+  "rear_shaft",
+  "grip_r",
+  "grip_l",
+  "guard_springs",
+  "drive_pulley",
+  "tone_ring"
+ ],
+ "making": [
+  {
+   "parts": [
+    "deck_frame.part"
+   ],
+   "inputs": ["method = Welded and powder coated"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Weld the frame in a jig",
+     "note": "100 x 40 x 3, 40 x 40 x 3 and 40 x 40 x 4 mm S355 tube. Certified welder.\nWeld the lift lugs all round: they carry the walker. Crack-test those welds.\nThen bore in one setup, so rollers and pivots are parallel within 0.2 mm. Bearing seats 42 N7, pivot bores 23 H7.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Tap the frame",
+     "note": "M5, M6 and M8 as drawn. The two bolt holes in the end plates stay plain, 10.5 mm, or the belt can never be tightened.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Mask bores, threads and the earth stud with its pad.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "base_frame.part"
+   ],
+   "inputs": ["method = Folded, welded and powder coated"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Fold and weld the base",
+     "note": "S235, 2.5 mm folded sills and a 2 mm pan. Deburr every edge.\nWeld the 4 mm ribs and 6 mm plates at all four posts: they carry a falling person.\nBore the pivot bosses in line after welding.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Tap the base",
+     "note": "M6 at the pivots, M5 in the clamp block.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Mask the earth stud, the threads and a 16 mm ring round each M6 bonding hole.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side_panel.part"
+   ],
+   "inputs": ["method = Plate with a welded skirt, anodized"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Weld the skirt to the plate",
+     "note": "6061-T6, 5 mm top and 3 mm skirt. Continuous weld, and grind the outer corner smooth.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Tap the hood blocks",
+     "note": "M5.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    },
+    {
+     "title": "Anodize",
+     "outsourced": true,
+     "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_skirt.part"
+   ],
+   "inputs": ["method = Rolled sheet, anodized"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and roll the front skirt",
+     "note": "3 mm sheet, laser cut flat, then rolled to 1705 mm radius. Keep the notch for the cables at the lower left.",
+     "outsourced": true,
+     "do": {
+      "tool": "none"
+     }
+    },
+    {
+     "title": "Anodize",
+     "outsourced": true,
+     "do": "dip_tank"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_guard.part"
+   ],
+   "inputs": ["method = Laser and bend"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and fold the guard",
+     "note": "3 mm S355, laser cut, then folded. The lip must stand 3.5 to 4 mm off the belt all along. Check it on a 75 mm gauge bar.",
+     "outsourced": true,
+     "do": {
+      "tool": "none"
+     }
+    },
+    {
+     "title": "Weld on ears, webs, tabs and pads",
+     "note": "The two tabs must be level with each other within 0.3 mm.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "ears"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Round and smooth the lip first.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "guard_carrier.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Machine the carriers",
+     "note": "12 mm S235. Bore 20 H8, so it slides on the shaft without shake.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Tap it",
+     "note": "M6 and M4.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Mask bores and threads.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "end_cover.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the covers",
+     "note": "3 mm S235.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    },
+    {
+     "title": "Weld on the posts",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "posts"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Mask bores and threads.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tone_ring.part"
+   ],
+   "inputs": ["method = machine"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Machine the speed ring",
+     "note": "Clamp it to the shaft with a keyed taper bush. It must not slip.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "deck_board.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and drill the board",
+     "note": "25 mm phenolic-faced birch plywood. Seal the edges.",
+     "outsourced": true,
+     "do": {
+      "tool": "cnc_router"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_roller.part"
+   ],
+   "inputs": ["method = Turned, welded, balanced"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn and weld the drive roller",
+     "note": "Shaft seats 20 k6. Turn the tube after welding, with a 0.3 mm crown.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Check it",
+     "note": "Balanced to G6.3 at 1000 rpm.",
+     "outsourced": true,
+     "do": {
+      "tool": "calipers",
+      "on": "tube"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_roller.part"
+   ],
+   "inputs": ["method = Turned with a slight crown"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn and weld the rear roller",
+     "note": "Bearing seats 42 N7 and a 0.5 mm crown.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_shaft.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the shaft",
+     "note": "20 h6.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Drill and tap for the tension bolts",
+     "note": "M10 across the shaft.",
+     "outsourced": true,
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "holes"
+      },
+      {
+       "tool": "tap",
+       "on": "holes"
+      }
+     ]
+    },
+    {
+     "title": "Drill the two dimples",
+     "note": "4.2 mm, 3 mm deep, square to the M10 holes' front.",
+     "outsourced": true,
+     "do": {
+      "tool": "drill_press",
+      "on": "dimples"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pivot_pin.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the pivot pins",
+     "note": "20 h7. The bolted flange stops it turning or working out.",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    },
+    {
+     "title": "Harden and temper",
+     "note": "With a certificate.",
+     "outsourced": true,
+     "do": {
+      "tool": "oven",
+      "does": "heat_treat"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pivot_spacer.part"
+   ],
+   "inputs": ["method = Turn"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the spacers",
+     "outsourced": true,
+     "do": "cnc_lathe"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "handrail.part"
+   ],
+   "inputs": ["method = Bent, welded and powder coated"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Bend rail and post",
+     "note": "42.4 mm S355 tube.",
+     "outsourced": true,
+     "do": {
+      "tool": "tube_bender",
+      "does": "bend",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Weld the rail to its post",
+     "note": "Weld all round. This joint carries a falling person.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "rail"
+     }
+    },
+    {
+     "title": "Tap for the post bolts",
+     "note": "Weld M10 and M6 bosses inside. Leave a bare ring round each M6 hole.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    },
+    {
+     "title": "Drill the cable hole and cross-bolt hole",
+     "note": "Smooth the cable hole.",
+     "outsourced": true,
+     "do": {
+      "tool": "drill",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Mask bores and threads.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_bar.part"
+   ],
+   "inputs": ["method = Weld"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Weld the front bar",
+     "note": "The spigots must slide into the posts by hand. Keep the cable way inside clear and smooth.",
+     "outsourced": true,
+     "do": {
+      "tool": "welder",
+      "on": "bar"
+     }
+    },
+    {
+     "title": "Tap for the cross-bolts",
+     "note": "M8.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    },
+    {
+     "title": "Powder coat",
+     "note": "Mask bores and threads.",
+     "outsourced": true,
+     "do": "spray_booth"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hood.part"
+   ],
+   "inputs": ["method = Thermoform"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Form the hood",
+     "note": "Only UL 94 V-0 sheet, with its certificate. It covers the motor and mains. Trim the slots to 4 mm at most.",
+     "outsourced": true,
+     "do": {
+      "tool": "vacuum_former",
+      "does": "bend",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "console.part"
+   ],
+   "inputs": ["method = Two molded halves"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mold the console",
+     "note": "Two halves in UL 94 V-0 plastic. Press in the eight M5 brass inserts while warm.",
+     "outsourced": true,
+     "do": "injection_molder"
+    },
+    {
+     "title": "Tap the inserts",
+     "note": "M5, if they come plain.",
+     "outsourced": true,
+     "do": {
+      "tool": "tap",
+      "on": "threads"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Press the pulley on the motor",
+   "note": "Key and clamp. Thread lock.",
+   "moves": [
+    {
+     "on": "motor",
+     "up": "+z"
+    },
+    {
+     "add": "motor_pulley",
+     "on": "motor",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Press the bearings into the rear roller",
+   "moves": [
+    {
+     "on": "rear_roller",
+     "up": "+z"
+    },
+    {
+     "add": "rear_bearings[0]",
+     "on": "rear_roller",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "rear_bearings[1]",
+     "on": "rear_roller",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Slide the shaft and guard carriers in",
+   "note": "Both carriers must point the same way.\nTheir dog-point screws must drop into the dimples. Thread lock.",
+   "moves": [
+    {
+     "add": "rear_shaft",
+     "on": "rear_roller",
+     "from": "+x"
+    },
+    {
+     "add": "guard_carrier_r",
+     "on": "rear_shaft",
+     "from": "+x"
+    },
+    {
+     "add": "guard_carrier_l",
+     "on": "rear_shaft",
+     "from": "-x"
+    },
+    {
+     "add": "dog_screw_r",
+     "on": "guard_carrier_r",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "dog_screw_l",
+     "on": "guard_carrier_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Lay the rubber strips in the frame",
+   "note": "Press the bronze bushes in first.",
+   "moves": [
+    {
+     "on": "deck_frame",
+     "up": "+z"
+    },
+    {
+     "add": "bushes[0]",
+     "on": "deck_frame",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "bushes[1]",
+     "on": "deck_frame",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "bushes[2]",
+     "on": "deck_frame",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "bushes[3]",
+     "on": "deck_frame",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "cushions",
+     "on": "deck_frame",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lower in the deck, belt and rollers",
+   "note": "Slip the walking belt round the board first, with both rollers inside its ends.\nHold the pulley and speed ring in place, and feed the drive roller's left end through both.\nThe rear shaft drops in at an angle, one end after the other.",
+   "moves": [
+    {
+     "add": "deck_board",
+     "on": "cushions",
+     "from": "+z"
+    },
+    {
+     "add": "run_belt",
+     "on": "deck_board",
+     "from": "+z"
+    },
+    {
+     "add": "front_roller",
+     "on": "deck_frame",
+     "from": "+z"
+    },
+    {
+     "add": "drive_pulley",
+     "on": "front_roller",
+     "from": "+z"
+    },
+    {
+     "add": "tone_ring",
+     "on": "front_roller",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "rear_roller"
+     ],
+     "on": "deck_frame",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the bearings and deck screws",
+   "note": "Deck screws snug, not tight, so the rubber can move.",
+   "moves": [
+    {
+     "add": "front_bearings[0]",
+     "on": "deck_frame",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "front_bearings[1]",
+     "on": "deck_frame",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "deck_screws",
+     "on": "deck_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Tighten and centre the belt",
+   "note": "Turn both tension bolts by equal amounts until the belt is 0.5% longer.\nThe head pulls against the end plate and the shaft moves back. If it doesn't move, the end-plate hole is wrongly threaded.",
+   "moves": [
+    {
+     "add": "tension_bolts",
+     "on": "rear_shaft",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Mount the motor and safety parts",
+   "note": "Mains can kill. Only an electrician does this step and the wiring.\nSlide the motor to set the belt, then tighten its four M8 screws to 25 N·m.\nSet the speed sensor 2 mm below the ring.",
+   "moves": [
+    {
+     "add": "motor",
+     "on": "deck_frame",
+     "from": "+z"
+    },
+    {
+     "add": "motor_screws",
+     "on": "deck_frame",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "drive_belt",
+     "on": "motor_pulley",
+     "from": "+z"
+    },
+    {
+     "add": "drive_unit",
+     "on": "deck_frame",
+     "from": "+z"
+    },
+    {
+     "add": "safety_relay",
+     "on": "deck_frame",
+     "from": "+y"
+    },
+    {
+     "add": "unit_screws",
+     "on": "deck_frame",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "speed_sensor",
+     "on": "deck_frame",
+     "from": "-z"
+    },
+    {
+     "add": "deck_clamp",
+     "on": "deck_frame",
+     "from": "-z"
+    },
+    {
+     "add": "clamp_screws_deck",
+     "on": "deck_clamp",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the switches and rear guard",
+   "note": "A child's finger or hair can be drawn in here without it.\nSqueeze each spring on its screw. The guard must sit hard forward on both carriers and hold both switches pressed.\nCheck 3.5 to 4 mm to the belt. Pull the guard back 2 mm: both switches must open.",
+   "moves": [
+    {
+     "add": "guard_switch_r",
+     "on": "guard_carrier_r",
+     "from": "-z"
+    },
+    {
+     "add": "guard_switch_l",
+     "on": "guard_carrier_l",
+     "from": "-z"
+    },
+    {
+     "add": "rear_guard",
+     "on": "deck_frame",
+     "from": "-y"
+    },
+    {
+     "add": "guard_springs",
+     "on": "rear_guard",
+     "from": "-y"
+    },
+    {
+     "add": "guide_screws",
+     "on": "rear_guard",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the end covers",
+   "note": "They stay on for good. A hex key reaches the belt bolts through the small hole.",
+   "moves": [
+    {
+     "add": [
+      "end_cover_r",
+      "end_cover_l"
+     ],
+     "on": "deck_frame",
+     "from": "-y"
+    },
+    {
+     "add": "cover_screws",
+     "on": "end_cover_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Pin the lift actuators to the base",
+   "note": "Both the same type, wired as a pair. Bend every split pin over.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "feet",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "lift_r",
+      "rod_r",
+      "lift_l",
+      "rod_l"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "low_pin_r",
+     "on": "base",
+     "from": "+z",
+     "slide": [
+      "60 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "low_pin_l",
+     "on": "base",
+     "from": "+z",
+     "slide": [
+      "-60 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "base_clamp",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "clamp_screws",
+     "on": "base_clamp",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hoist the deck into the base",
+   "note": "A falling deck can crush hands. Use a hoist and wooden blocks, and never reach under it.\nFit the rear pins, then lock each flange with two M6 screws and thread lock, 9 N·m.",
+   "moves": [
+    {
+     "add": "deck_frame",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "pivot_spacer_r",
+      "pivot_spacer_l"
+     ],
+     "on": "deck_frame",
+     "from": "+z"
+    },
+    {
+     "add": "pivot_pin_r",
+     "on": "base",
+     "from": "+x"
+    },
+    {
+     "add": "pivot_pin_l",
+     "on": "base",
+     "from": "-x"
+    },
+    {
+     "add": "pin_screws_r",
+     "on": "pivot_pin_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pin_screws_l",
+     "on": "pivot_pin_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "top_pin_r",
+     "on": "deck_frame",
+     "from": "+y",
+     "slide": [
+      "-60 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "top_pin_l",
+     "on": "deck_frame",
+     "from": "+y",
+     "slide": [
+      "60 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the skirts and foot rails",
+   "note": "9 N·m. Check about 5 mm to the sills, all the way up and down.",
+   "moves": [
+    {
+     "add": "front_skirt",
+     "on": "deck_frame",
+     "from": "+z"
+    },
+    {
+     "add": "skirt_screws",
+     "on": "front_skirt",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      "250 mm"
+     ],
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "side_r",
+      "side_l"
+     ],
+     "on": "deck_frame",
+     "from": "+z"
+    },
+    {
+     "add": "rail_screws",
+     "on": "side_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Set the handrails",
+   "note": "Slide the foam on first. Push each post right down to the floor pan.\nM10 bolts, thread lock, 45 N·m. The M6 screw with a toothed washer is the rail's earth.",
+   "moves": [
+    {
+     "add": [
+      "handrail_r",
+      "grip_r"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "handrail_l",
+      "grip_l"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "post_bolts_r",
+     "on": "base",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "post_bolts_l",
+     "on": "base",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "bond_screws_r",
+     "on": "base",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "bond_screws_l",
+     "on": "base",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the wheels and front bar",
+   "note": "The two M8 cross-bolts stop the bar lifting out. Toothed washers, thread lock, 20 N·m.",
+   "moves": [
+    {
+     "add": [
+      "wheel_r",
+      "wheel_l"
+     ],
+     "on": "base",
+     "from": "+y"
+    },
+    {
+     "add": "wheel_axle_r",
+     "on": "wheel_r",
+     "from": "+x"
+    },
+    {
+     "add": "wheel_axle_l",
+     "on": "wheel_l",
+     "from": "-x"
+    },
+    {
+     "add": "front_bar",
+     "on": "handrail_r",
+     "from": [
+      0,
+      -0.16075,
+      0.98699
+     ]
+    },
+    {
+     "add": "bar_bolts_r",
+     "on": "front_bar",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "bar_bolts_l",
+     "on": "front_bar",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the console",
+   "note": "Lead its cable down the hollow bar and left post first, with a draw cord.",
+   "moves": [
+    {
+     "add": "console",
+     "on": "front_bar",
+     "from": "+z"
+    },
+    {
+     "add": "console_screws",
+     "on": "console",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      0,
+      "-12.65 mm",
+      "-37.95 mm"
+     ],
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "screen",
+      "buttons",
+      "stop_button",
+      "safety_key"
+     ],
+     "on": "console",
+     "from": [
+      0,
+      -0.85517,
+      0.51835
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the mains and earth",
+   "note": "Unplugged. Electrician only.\nMains: 3 x 12 AWG high-flex cable, 10 mm, in the larger clamp ring. Leave a 370 mm loop between the two clamps.\nEarth: 12 AWG green, 400 mm, from the base stud to the deck stud. Under 0.1 ohm to deck, sills, rails and bar.\nMotor leads: 14 AWG, 105 °C.",
+   "moves": [
+    {
+     "add": "inlet",
+     "on": "base",
+     "from": "+y"
+    }
+   ],
+   "wires": [
+    {
+     "color": "#2b2b2b",
+     "d": "9 mm",
+     "from": [
+      "inlet",
+      "-280 mm",
+      "976 mm",
+      "110 mm"
+     ],
+     "to": [
+      "drive_unit",
+      "-187.5 mm",
+      "800 mm",
+      "125 mm"
+     ],
+     "via": [
+      [
+       "-300 mm",
+       "965 mm",
+       "16 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    },
+    {
+     "color": "#2e8b57",
+     "d": "4 mm",
+     "from": [
+      "base",
+      "-338 mm",
+      "800 mm",
+      "35 mm"
+     ],
+     "to": [
+      "deck_frame",
+      "-215 mm",
+      "835 mm",
+      "123 mm"
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    },
+    {
+     "color": [
+      "#c0392b",
+      "#2b2b2b"
+     ],
+     "d": "3.5 mm",
+     "from": [
+      "drive_unit",
+      "-40 mm",
+      "770 mm",
+      "202 mm"
+     ],
+     "to": [
+      "motor",
+      "10 mm",
+      "803.8 mm",
+      "216 mm"
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the safety circuit",
+   "note": "24 V, 20 AWG double-insulated, 3 A fuse. Lift supply 14 AWG, one 10 A fuse for each actuator.\nStop, key, guard and speed sensor each have two channels to the safety relay. A cut or shorted wire must also stop it.\nThe relay opens both motor contactors and the lift supply.",
+   "moves": [
+    {
+     "add": "fan",
+     "on": "deck_frame",
+     "from": "-y"
+    }
+   ],
+   "wires": [
+    {
+     "color": "#e4572e",
+     "d": "6 mm",
+     "from": [
+      "console",
+      "-100 mm",
+      "678 mm",
+      "1147 mm"
+     ],
+     "to": [
+      "base",
+      "-322 mm",
+      "964 mm",
+      "16 mm"
+     ],
+     "via": [
+      [
+       "-120 mm",
+       "687 mm",
+       "1138 mm"
+      ],
+      [
+       "-120 mm",
+       "690.8 mm",
+       "1115 mm"
+      ],
+      [
+       "-380 mm",
+       "691 mm",
+       "1114 mm"
+      ],
+      [
+       "-385 mm",
+       "703 mm",
+       "1036 mm"
+      ],
+      [
+       "-385 mm",
+       "825 mm",
+       "300 mm"
+      ],
+      [
+       "-385 mm",
+       "835 mm",
+       "75 mm"
+      ],
+      [
+       "-385 mm",
+       "987 mm",
+       "75 mm"
+      ],
+      [
+       "-340 mm",
+       "987 mm",
+       "40 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    },
+    {
+     "color": "#e4572e",
+     "d": "6 mm",
+     "from": [
+      "base",
+      "-322 mm",
+      "964 mm",
+      "16 mm"
+     ],
+     "to": [
+      "safety_relay",
+      "224 mm",
+      "790 mm",
+      "142 mm"
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    },
+    {
+     "color": "#3b6fb5",
+     "d": "4 mm",
+     "from": [
+      "speed_sensor",
+      "-277 mm",
+      "700 mm",
+      "77 mm"
+     ],
+     "to": [
+      "safety_relay",
+      "210 mm",
+      "790 mm",
+      "142 mm"
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    },
+    {
+     "color": "#3b6fb5",
+     "d": "4 mm",
+     "from": [
+      "guard_switch_r",
+      "252 mm",
+      "-53 mm",
+      "-85 mm"
+     ],
+     "to": [
+      "safety_relay",
+      "235 mm",
+      "790 mm",
+      "142 mm"
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Close the hood",
+   "note": "Only V-0 plastic here. Tamper-resistant screws.",
+   "moves": [
+    {
+     "add": "hood",
+     "on": "deck_frame",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "200 mm"
+     ]
+    },
+    {
+     "add": "hood_screws_r",
+     "on": "hood",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "hood_screws_l",
+     "on": "hood",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Test it before anyone walks",
+   "note": "With nobody on it: pull the key, press stop, pull the rear guard back, unplug the speed sensor, cut the power. Each must stop belt and lift, and they must stay stopped.\nStart must be 0.8 km/h or less. Drive it past 13 km/h from the bench: the relay must cut it.\nLoad the raised deck with 450 kg at the front for an hour.\nRun 150 kg at full power for 2 hours in a 25 °C room: hood under 60 °C, motor winding and cables within their ratings.",
+   "show": [
+    "stop_button"
+   ]
+  },
+  {
+   "title": "Set it in place",
+   "note": "It weighs about 218 kg. Two or more people lift the back, and it rolls on the front wheels.\nScrew both front tabs to the floor, with 8 mm washers under them. Without that, a hard sideways pull on a rail can tip it when nobody is on it.\nIts own 120 V, 20 A outlet with GFCI. Never an extension cord.\nKeep 2 m clear behind and 0.5 m at each side. Limit 150 kg.",
+   "show": [
+    "base"
+   ]
+  }
+ ],
+ "inputs": [
+  "deck_frame.xsize > 660 mm"
+ ]
+}

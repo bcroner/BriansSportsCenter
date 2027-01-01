@@ -1,0 +1,18 @@
+partdown 2
+part "Bolt" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "ISO 4762 M{d} x {length}"
+
+  param d: length = 8 in 3..12 "Thread"
+  param length: length = 20 in 6..150 "Length"
+  param head_h: length = 5 in 2..12 "Head height"
+  sketch rod_plan on xy(-length) { rod = circle(d: 0.82 * d) }
+  rod = extrude(rod_plan, length)
+  sketch head_plan on xy { head = circle(d: 1.7 * d) }
+  head = extrude(head_plan, head_h)
+  sketch key_plan on head.top { key = ngon(6, across: 0.7 * d) }
+  key = cut(key_plan, depth: head_h * 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

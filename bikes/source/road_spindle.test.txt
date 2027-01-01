@@ -1,0 +1,91 @@
+{
+ "title": "Road spindle load",
+ "format": "5.163",
+ "target": 1.3,
+ "body": "road.spindle",
+ "inputs": [
+  "main.road_size",
+  "road.crank_trim"
+ ],
+ "partMaterial": "Ti-6Al-4V",
+ "madeFor": {
+  "loads": "source=d1o07myq2166136261@3;axis=z;parts=067zc,12,2 0hpwb,3,0 16zj5,3,0 1iw72,1,0 1jptn,3,0 1uwez,1,0 2r37i,6,0 361l2,1,0 3dxql,2,0 3f666,4,0 3gi4r,1,0 423jg,3,1 4aw2i,6,0 5gku2,1,0 60sha,152,0 7gss1,1,0 8t3c3,6,0 9a93x,3,1 9lcl2,1,0 b1xhy,3,1 b5uka,6,0 bpbau,1,0 d6t3q,3,0 dsd06,3,0 e9ca9,3,0 fdsb2,1,0 fqqeb,4,0 fwmus,1,1 gzcab,3,0 h9nxd,6,0 i4hi7,3,1 iy060,3,0 k59wv,4,0 kusvu,3,0 kyv5u,6,1 l25lj,1,0 lqlmr,3,0 m7z8h,3,0 mfyzd,6,2 ml5xm,3,0 n8vkc,2,0 nz1w9,3,0 oeee9,6,2 qftl8,3,0 qpg64,2,0 sg6q7,2,0 skaq5,66,0 uojy0,3,0 ve4w3,9,0 vz3gq,6,1 wbqkj,1,0 wiyr7,6,0 x1gv9,3,0 xid74,2,0 xp1eo,3,0 ylte7,1,0 yn7b3,6,0 yw14c,6,0 zcuzh,1,0 zywng,6,0;067zc:contact=-15,15,-15,-15,15,15 -15,15,-15,-15,15,15 -76.5,76.5,-39,32,-32,39;423jg:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,51,76.5;9a93x:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,42.7,47.8;b1xhy:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,-76.5,-59;fwmus:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,-76.5,76.5;i4hi7:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,42.8,58.9;kyv5u:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,-13.5,13.5;mfyzd:contact=-15,15,-15,-15,15,15 -15,15,-15,-15,15,15 -76.5,76.5,-76.5,62.5,-62.5,76.5;oeee9:contact=-15,15,-15,-15,15,15 -15,15,-15,-15,15,15 -76.5,76.5,-40,20,-20,40;vz3gq:contact=-15,15,-15,15 -15,15,-15,15 -76.5,76.5,-14,14;fwmus:material=6061-T6;oeee9:material=7075-T6;067zc:material=Bearing steel;main.road_size @ main.road_size:1:3 @ main.road_size=3;road.crank_trim @ road.crank_trim:mm1:0 @ road.crank_trim=0;fwmus:layout=517000,0,102.6,243.5,-1.2,30,30,153;wbqkj:layout=77000,0,555.8,151.6,0,30,30,153;yn7b3:layout=24000,873.3,147.7,37.4,-911.9,30,30,153;4aw2i:layout=14400,872.8,147.7,37.4,-900,30,30,153;kyv5u:layout=2400000,872.8,147.9,37.4,-900,30,30,153;vz3gq:layout=3030000,872.8,147.7,37.4,-900,30,30,153;60sha:layout=4310000,892.5,150.4,37.2,-948.7,30,30,153;16zj5:layout=3960,599.5,-351.9,219.2,-855.8,30,30,153;1uwez:layout=16300,0,-356.6,206.4,45.3,30,30,153;7gss1:layout=20700,0,-356.6,206.4,23.6,30,30,153;b5uka:layout=160000,874.1,147.8,37.4,-947.2,30,30,153;yw14c:layout=17300,824.1,156.9,60.7,-950.5,30,30,153;e9ca9:layout=6460,599.5,-355.6,209.7,-816,30,30,153;nz1w9:layout=13500,598.2,-375.8,165.2,-817.9,30,30,153;xp1eo:layout=14700,597.4,-399.5,107.7,-849.8,30,30,153;wiyr7:layout=20300,610,-401.2,107,-849.8,30,30,153;9a93x:layout=382000,598,-166.2,70.3,-849.8,30,30,153;oeee9:layout=17300,610.6,19.6,11,-900,30,30,153;i4hi7:layout=81500,599.6,19.6,11,-844.9,30,30,153;423jg:layout=43600,599.7,96.8,11,-831.1,30,30,153;b1xhy:layout=39100,607,-59.1,11,-972.9,30,30,153;ml5xm:layout=22300,593.9,187.9,11,-786.5,30,30,153;iy060:layout=22300,615.9,-148.7,11,-1013.5,30,30,153;zywng:layout=16800,872.8,147.7,37.4,-902,30,30,153;qftl8:layout=8420,609,598,416.3,-900,30,30,153;uojy0:layout=4100,608.9,598,433.8,-900,30,30,153;8t3c3:layout=25800,613.2,654.4,471,-900,30,30,153;skaq5:layout=18300,817.1,209.5,290.6,-889.7,30,30,153;d6t3q:layout=3890,608.5,598,486.3,-900,30,30,153;dsd06:layout=58000,602.4,56.6,505.2,-900,30,30,153;lqlmr:layout=7520,603.6,75.2,675.8,-900,30,30,153;h9nxd:layout=9070,609.2,72.1,667.1,-900,30,30,153;gzcab:layout=585,603.6,70.5,662.9,-935,30,30,153;x1gv9:layout=109000,603.6,95.5,690.5,-900,30,30,153;0hpwb:layout=6570,601.5,46.4,424.9,-900,30,30,153;3dxql:layout=139000,450.2,668.2,380.6,-450,30,30,153;3f666:layout=81500,450.2,669,378.2,-450,30,30,153;k59wv:layout=39500,450.2,751.9,382.6,-450,30,30,153;ve4w3:layout=13000,843,-18.8,98,-912.5,30,30,153;m7z8h:layout=957,599.5,-369,195.7,-810.5,30,30,153;mfyzd:layout=6930,624.7,19.6,11,-900,30,30,153;067zc:layout=24000,752.7,308.6,180.5,-900,30,30,153;1jptn:layout=6350,612.1,597.3,285.2,-900,30,30,153;2r37i:layout=2720,684.3,623.1,411.9,-900,30,30,153;kusvu:layout=1780,608.8,598,448.3,-900,30,30,153;qpg64:layout=2160,450.6,569.5,-71.2,-501.7,30,30,153;fqqeb:layout=441,450.9,566.4,-76.7,-501.7,30,30,153;#=k2hpka",
+  "touches": "0=1;0:fwmus=1;0:oeee9=1;0:067zc=1;1=1;1:fwmus=1;1:b1xhy=1;1:mfyzd=0.87",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d1o07myq2166136261@3;axis=z;solid=3613831096;strength=1632801875;up=[0.342,0.94,0];asked=236575082;seconds=23",
+  "edges": "1a1l5ud=z -39~-32 -76.5~76.5 median min0:-59 min1:59|left_grooves flat [0,0,-1] from [14.1,-1.2,-59] to [15,1.2,-59] 0t7z-yejy-97-u9ys-vwub-@ksbw|right_grooves flat [0,0,1] from [14.1,-1.2,59] to [15,1.2,59] 0t7z-yejy-97-ggbe-6w8z-@znyd;rrec6u=x 167.5~167.5 -14.95~14.95 near max:14.95 max:14.95,y 0~0 -14.95~14.95 middle min0:1.2 min1:-1.2,z -139.5~-139.5 -76.5~-59 near min:-76.5 min:-76.5|left_grooves flat [0,-1,0] from [14.1,1.2,-76.5] to [14.95,1.2,-59] 0t7z-xghk-100-yx6p-5eac-@9cmn|left_grooves flat [0,1,0] from [14.1,-1.2,-76.5] to [14.95,-1.2,-59] 0t7z-e7qj-100-qd1y-vrf1-@9rh5"
+ },
+ "partBox": [
+  [-15,-15,-76.5],
+  [15,15,76.5]
+ ],
+ "partUp": [0.342,0.94,0],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "100,000 hard pedal strokes",
+   "strength": 0.45
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Left bearing",
+   "faces": [
+    "tube_body convex [0,0,1] from [-15,-15,-76.5] to [15,15,76.5] 0t7z-lpm3-277-@6skz"
+   ],
+   "between": {
+    "z": ["-39 mm","-32 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rider on left pedal",
+   "faces": [
+    "left_grooves flat [0,-1,0] from [14.1,1.2,-76.5] to [14.95,1.2,-59] 0t7z-xghk-100-yx6p-5eac-@9cmn",
+    "left_grooves flat [0,1,0] from [14.1,-1.2,-76.5] to [14.95,-1.2,-59] 0t7z-e7qj-100-qd1y-vrf1-@9rh5",
+    "left_grooves flat [0.31,-0.95,0] from [13.04,5.5,-76.5] to [13.85,5.76,-59] 0t7z-s09d-105-r0pc-pakb-@4ogy",
+    "left_grooves flat [-0.31,0.95,0] from [13.78,3.22,-76.5] to [14.59,3.48,-59] 0t7z-xghk-105-ljoy-f9wm-@n1x0",
+    "left_grooves flat [0.59,-0.81,0] from [10.7,9.26,-76.5] to [11.39,9.76,-59] 0t7z-s09d-124-m9ai-v2vq-@4a5x",
+    "left_grooves flat [-0.59,0.81,0] from [12.11,7.32,-76.5] to [12.8,7.82,-59] 0t7z-xghk-124-c826-l2jz-@mnlz",
+    "left_grooves flat [0.81,-0.59,0] from [7.32,12.11,-76.5] to [7.82,12.8,-59] 0t7z-eww0-124-9x6u-1r4j-@72b4",
+    "left_grooves flat [-0.81,0.59,0] from [9.26,10.7,-76.5] to [9.76,11.39,-59] 0t7z-s09d-124-1sy0-vruu-@nuj2",
+    "left_grooves flat [0.95,-0.31,0] from [3.22,13.78,-76.5] to [3.48,14.59,-59] 0t7z-eww0-105-8hca-jv62-@6o03",
+    "left_grooves flat [-0.95,0.31,0] from [5.5,13.04,-76.5] to [5.76,13.85,-59] 0t7z-s09d-105-cyf8-r4b5-@ng81",
+    "left_grooves flat [1,0,0] from [-1.2,14.1,-76.5] to [-1.2,14.95,-59] 0t7z-b6gb-100-03f2-6e2t-@69p2",
+    "left_grooves flat [-1,0,0] from [1.2,14.1,-76.5] to [1.2,14.95,-59] 0t7z-eww0-100-vi41-u8fw-@on54",
+    "left_grooves flat [0.95,0.31,0] from [-5.76,13.04,-76.5] to [-5.5,13.85,-59] 0t7z-b6gb-105-zunj-z5xg-@5ve1",
+    "left_grooves flat [-0.95,-0.31,0] from [-3.48,13.78,-76.5] to [-3.22,14.59,-59] 0t7z-eww0-105-bxof-dshd-@o8u3",
+    "left_grooves flat [0.81,0.59,0] from [-9.76,10.7,-76.5] to [-9.26,11.39,-59] 0t7z-b6gb-124-aj6t-lq6t-@2ams",
+    "left_grooves flat [-0.81,-0.59,0] from [-7.82,12.11,-76.5] to [-7.32,12.8,-59] 0t7z-eww0-124-5ak5-nqf0-@pfr6",
+    "left_grooves flat [0.59,0.81,0] from [-12.8,7.32,-76.5] to [-12.11,7.82,-59] 0t7z-nq4e-124-32lb-uzy0-@1wbr",
+    "left_grooves flat [-0.59,-0.81,0] from [-11.39,9.26,-76.5] to [-10.7,9.76,-59] 0t7z-b6gb-124-gmeh-xdut-@p1g5",
+    "left_grooves flat [0.31,0.95,0] from [-14.59,3.22,-76.5] to [-13.78,3.48,-59] 0t7z-nq4e-105-fufl-fn9p-@qbjh",
+    "left_grooves flat [-0.31,-0.95,0] from [-13.85,5.5,-76.5] to [-13.04,5.76,-59] 0t7z-b6gb-105-p8b1-ish6-@odrb",
+    "left_grooves flat [0,1,0] from [-14.95,-1.2,-76.5] to [-14.1,-1.2,-59] 0t7z-kx01-100-qd1y-tt00-@qpui",
+    "left_grooves flat [0,-1,0] from [-14.95,1.2,-76.5] to [-14.1,1.2,-59] 0t7z-nq4e-100-yx6p-8l77-@os2c",
+    "left_grooves flat [-0.31,0.95,0] from [-13.85,-5.76,-76.5] to [-13.04,-5.5,-59] 0t7z-kx01-105-ljoy-sms3-@r45j",
+    "left_grooves flat [0.31,-0.95,0] from [-14.59,-3.48,-76.5] to [-13.78,-3.22,-59] 0t7z-nq4e-105-r0pc-m4gs-@nl59",
+    "left_grooves flat [-0.59,0.81,0] from [-11.39,-9.76,-76.5] to [-10.7,-9.26,-59] 0t7z-kx01-124-c826-bg0g-@rigk",
+    "left_grooves flat [0.59,-0.81,0] from [-12.8,-7.82,-76.5] to [-12.11,-7.32,-59] 0t7z-nq4e-124-m9ai-utxx-@nzga",
+    "left_grooves flat [-0.81,0.59,0] from [-7.82,-12.8,-76.5] to [-7.32,-12.11,-59] 0t7z-rmna-124-1sy0-8mub-@rwrl",
+    "left_grooves flat [0.81,-0.59,0] from [-9.76,-11.39,-76.5] to [-9.26,-10.7,-59] 0t7z-kx01-124-9x6u-a7gg-@pyzf",
+    "left_grooves flat [-0.95,0.31,0] from [-3.48,-14.59,-76.5] to [-3.22,-13.78,-59] 0t7z-rmna-105-cyf8-1m54-@sb2m",
+    "left_grooves flat [0.95,-0.31,0] from [-5.76,-13.85,-76.5] to [-5.5,-13.04,-59] 0t7z-kx01-105-8hca-gk0h-@qdag",
+    "left_grooves flat [-1,0,0] from [1.2,-14.95,-76.5] to [1.2,-14.1,-59] 0t7z-rmna-100-vi41-nv4v-@spdn",
+    "left_grooves flat [1,0,0] from [-1.2,-14.95,-76.5] to [-1.2,-14.1,-59] 0t7z-kx01-100-03f2-h1q8-@p6dd",
+    "left_grooves flat [-0.95,-0.31,0] from [5.5,-13.85,-76.5] to [5.76,-13.04,-59] 0t7z-e7qj-105-bxof-1owu-@t3oo",
+    "left_grooves flat [0.95,0.31,0] from [3.22,-14.59,-76.5] to [3.48,-13.78,-59] 0t7z-rmna-105-zunj-xz2l-@pkoe",
+    "left_grooves flat [-0.81,-0.59,0] from [9.26,-11.39,-76.5] to [9.76,-10.7,-59] 0t7z-e7qj-124-5ak5-mnm1-@thzp",
+    "left_grooves flat [0.81,0.59,0] from [7.32,-12.8,-76.5] to [7.82,-12.11,-59] 0t7z-rmna-124-aj6t-xa0u-@rk7j",
+    "left_grooves flat [-0.59,-0.81,0] from [12.11,-7.82,-76.5] to [12.8,-7.32,-59] 0t7z-xghk-124-gmeh-uocg-@twaq",
+    "left_grooves flat [0.59,0.81,0] from [10.7,-9.76,-76.5] to [11.39,-9.26,-59] 0t7z-e7qj-124-32lb-mc0t-@ryik",
+    "left_grooves flat [-0.31,-0.95,0] from [13.78,-3.48,-76.5] to [14.59,-3.22,-59] 0t7z-xghk-105-p8b1-eahx-@3t06",
+    "left_grooves flat [0.31,0.95,0] from [13.04,-5.76,-76.5] to [13.85,-5.5,-59] 0t7z-e7qj-105-fufl-l8xc-@4zyk"
+   ],
+   "through": ["167.5 mm",0,"-139.5 mm"],
+   "force": ["1273 N","-1273 N",0],
+   "supports": false
+  }
+ ]
+}

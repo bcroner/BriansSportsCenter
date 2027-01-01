@@ -1,0 +1,46 @@
+partdown 2
+part "Back frame" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5f6368"
+  made by saw then laser then weld then drill then coat
+  or made by saw then waterjet then weld then drill
+  param tube: length = 50 "Tube size"
+  param wall: length = 5 in 4..6 "Tube wall"
+  param reach: length = 680 "Beam length from the hinge"
+  param pin_r: length = 230 "Hinge to locking pin"
+
+  // Beam under the back pad
+  sketch beam_plan on xz(32) { outline = rect(tube, tube, corner: 7) }
+  beam = extrude(beam_plan, reach + 32, down: true)
+  // Lever that hangs between the two angle plates
+  sketch lever_plan on place(origin: [0, 0, 0], z: [0, -0.573576, -0.819152], x: [1, 0, 0]) { outline = rect(tube, tube, corner: 7) }
+  lever = extrude(lever_plan, pin_r + 25)
+  sketch beam_hollow_plan on xz(27) { outline = rect(tube - 2 * wall, tube - 2 * wall, corner: 3) }
+  beam_hollow = cut(beam_hollow_plan, depth: reach + 60)
+  sketch lever_hollow_plan on place(origin: [0, -0.573576 * (pin_r + 30), -0.819152 * (pin_r + 30)], z: [0, -0.573576, -0.819152], x: [1, 0, 0]) { outline = rect(tube - 2 * wall, tube - 2 * wall, corner: 3) }
+  lever_hollow = cut(lever_hollow_plan, depth: pin_r - 5)
+  // Gussets tie lever and beam together where the bending is greatest
+  sketch gusset_plan on yz(24.9) { outline = polygon([[-31.000, 20.000], [170.000, 20.000], [170.000, -20.000], [-77.438, -147.205], [-111.842, -123.115], [-43.013, -24.817]], corner: 10) }
+  gusset_right = extrude(gusset_plan, 4.1)
+  gusset_left = mirror(gusset_right, across: yz)
+  // Steel sleeves carry the hinge axle and the locking pin right through the tubes
+  sketch sleeve_plan on yz {
+    hinge_sleeve = circle(d: 36)
+    pin_sleeve = circle(d: 32, center: [-131.923, -188.405])
+  }
+  sleeves = extrude(sleeve_plan, 59, both: true)
+  sketch sleeve_bore_plan on yz {
+    hinge_bore = circle(d: 25.2)
+    pin_bore = circle(d: 20.3, center: [-131.923, -188.405])
+  }
+  sleeve_bores = cut(sleeve_bore_plan)
+  // Cross bars that the back pad bolts to
+  sketch bar_plan on xy(24.9) {
+    bars = repeat(rect(220, 40, corner: 6), at: [[0, 80], [0, 370], [0, 645]])
+    outline = bars - repeat(circle(d: 9), at: [[-85, 80], [85, 80], [-85, 370], [85, 370], [-85, 645], [85, 645]])
+  }
+  pad_bars = extrude(bar_plan, 10.1)
+  frame pin_seat = place(origin: [0, -131.923, -188.405], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

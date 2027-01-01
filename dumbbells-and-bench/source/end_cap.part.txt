@@ -1,0 +1,27 @@
+partdown 2
+part "End plate" {
+  material "7075-T6"
+  color "#6d7278"
+  made by machine then coat
+  or made by waterjet
+  param thick: length = 4 "Thickness"
+  sketch plan on yz {
+    // why: the flat bottom edge rests on the cradle's gate pin, which sets the handle's height
+    blank = polygon([[-61, 18], [-61, 34], [-13, 55], [13, 55], [61, 34], [61, 18], [26, 2], [49, -37], [49, -49], [36, -49], [15, -33], [-15, -33], [-36, -49], [-49, -49], [-49, -37], [-26, 2]], corner: [5, 5, 5, 5, 5, 5, 4, 5, 5, 5, 2, 2, 5, 5, 5, 4])
+    bush = circle(d: 24)
+    bars = repeat(circle(d: 6.5), at: [[-52, 26], [52, 26]])
+    posts = repeat(circle(d: 4.4), at: [[-41, -41], [41, -41]])
+    window_r = polygon([[17, 7], [42, 19], [40, 29], [17, 42]], corner: 4)
+    window_l = polygon([[-17, 7], [-42, 19], [-40, 29], [-17, 42]], corner: 4)
+    outline = blank - bush - bars - posts - window_r - window_l
+  }
+  plate = extrude(plan, thick)
+  // Countersunk from the plates' side, so nothing stands in their way
+  sketch sink_plan on plate.start { sinks = repeat(circle(d: 8.4), at: [[-41, -41], [41, -41]]) }
+  sinks = cut(sink_plan, depth: 2, draft: 45 deg)
+  // The mark that the dial's figures line up with
+  sketch mark_plan on plate.end { mark = polygon([[-3.5, 51.5], [3.5, 51.5], [0, 44]]) }
+  mark = cut(mark_plan, depth: 0.6)
+  color mark.floor "#ff6a13"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Strap mouth" {
+  material "Acetal" (density: 0.00141 g/mm3)
+  color "#ff6a13"
+  made by machine
+
+  // Lets only the strap through, and stops the handle before the roller
+  sketch plan on yz(-1088) { face = rect(103.8, 60, center: [0, 664], corner: 3) - rect(29, 7, center: [0, 665.6], corner: 3) }
+  face = extrude(plan, 9)
+  taps = hole(face.near([-1083, 51.9, 650]), at: [-1083.5, 50, 642], d: 3.4, depth: 14)
+  taps_b = hole(face.near([-1083, -51.9, 650]), at: [-1083.5, -50, 642], d: 3.4, depth: 14)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Cradle rib" {
+  material "S355 steel" (density: 0.00785 g/mm3, modulus: 210000 MPa, yield: 355 MPa)
+  color "#5c6066"
+  made by laser then weld then coat
+  or made by waterjet then weld
+  param t: length = 4 "Sheet thickness"
+  let starts = [77.75, 125.25, 152.75, 170.25, 182.75]
+  let thicks = [40, 20, 10, 5, 2.5]
+  // Slotted ribs keep the unused plates upright and in line
+  sketch rib_plan on xz {
+    bar = polygon([[70, 10], [195, 10], [195, 58], [191, 62], [74, 62], [70, 58]])
+    s0 = polygon([[starts[0] - 0.4, 18], [starts[0] + thicks[0] + 0.4, 18], [starts[0] + thicks[0] + 0.4, 54], [starts[0] + thicks[0] + 2.4, 63], [starts[0] - 2.4, 63], [starts[0] - 0.4, 54]])
+    s1 = polygon([[starts[1] - 0.4, 18], [starts[1] + thicks[1] + 0.4, 18], [starts[1] + thicks[1] + 0.4, 54], [starts[1] + thicks[1] + 2.4, 63], [starts[1] - 2.4, 63], [starts[1] - 0.4, 54]])
+    s2 = polygon([[starts[2] - 0.4, 18], [starts[2] + thicks[2] + 0.4, 18], [starts[2] + thicks[2] + 0.4, 54], [starts[2] + thicks[2] + 2.4, 63], [starts[2] - 2.4, 63], [starts[2] - 0.4, 54]])
+    s3 = polygon([[starts[3] - 0.4, 18], [starts[3] + thicks[3] + 0.4, 18], [starts[3] + thicks[3] + 0.4, 54], [starts[3] + thicks[3] + 2.4, 63], [starts[3] - 2.4, 63], [starts[3] - 0.4, 54]])
+    s4 = polygon([[starts[4] - 0.4, 18], [starts[4] + thicks[4] + 0.4, 18], [starts[4] + thicks[4] + 0.4, 54], [starts[4] + thicks[4] + 2.4, 63], [starts[4] - 2.4, 63], [starts[4] - 0.4, 54]])
+    outline = bar - s0 - s1 - s2 - s3 - s4
+  }
+  rib = extrude(rib_plan, t, down: true)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

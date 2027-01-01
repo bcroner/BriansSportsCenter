@@ -1,0 +1,11 @@
+partdown 3
+part "End washer" {
+  material "304 stainless"
+  color "#a4a8ad"
+  made by turn
+  
+  // why: so the taper bush cannot walk off the shaft end.
+  sketch half on xy { half = polygon([[95 mm, 4.2 mm], [96 mm, 4.2 mm], [100 mm, 8.2 mm], [100 mm, 20 mm], [95 mm, 20 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Idler bolt" {
+  material "4140 steel"
+  color "#9ea3a7"
+  made by turn then thread
+  // "Made to order or from a 12 mm shoulder bolt: 12 mm pin, 20 mm collar, M10 thread 22 mm long"
+  // why: it slides in a slot in the cassette-side plate and a pocket in the other; one jack screw pushes it to tighten the belt with nothing taken off, then its nut clamps it.
+  sketch half on xy { half = polygon([[-42 mm, 0], [32 mm, 0], [32 mm, 6 mm], [-5 mm, 6 mm], [-5 mm, 10 mm], [-8 mm, 10 mm], [-8 mm, 6 mm], [-20 mm, 6 mm], [-20 mm, 5 mm], [-42 mm, 5 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

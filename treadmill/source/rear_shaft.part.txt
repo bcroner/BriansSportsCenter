@@ -1,0 +1,22 @@
+partdown 3
+part "Rear shaft" {
+  material "C45 steel +N" (density: 7850 kg/m3, modulus: 205 GPa, yield: 340 MPa)
+  color "#9ea3a7"
+  made by turn then drill then thread
+  sketch plan on yz(-330 mm) { shaft = circle(d: 20 mm) }
+  shaft = extrude(plan, 660 mm)
+  // The tension bolts screw through here.
+  frame tap_r = place(origin: [312 mm, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame tap_l = place(origin: [-312 mm, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  taps_r = hole(tap_r, at: [0, 0], d: 8.5 mm)
+  taps_l = hole(tap_l, at: [0, 0], d: 8.5 mm)
+  // Dimples on the neutral axis for the guard carriers' dog-point screws.
+  frame dog_r = place(origin: [272 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame dog_l = place(origin: [-272 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch dimple_plan on xz(-7.5 mm) { dimples = circle(d: 4.2 mm, center: [272 mm, 0]) + circle(d: 4.2 mm, center: [-272 mm, 0]) }
+  dimples = cut(dimple_plan, depth: 3 mm)
+  frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Bar end cap" {
+  material "PA12"
+  color "#5f6266"
+  bought
+  designation "Domed tube plug, 25 OD x 3 wall"
+
+  param od: length = 25 in 15..60 "Tube size"
+  sketch plug_plan on xy(-3) { plug = circle(d: od - 6.1) }
+  plug = extrude(plug_plan, 3)
+  sketch cap_plan on xy { cap = circle(d: od + 4) }
+  cap = extrude(cap_plan, 4)
+  soft = fillet(edges(cap.top), 2.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

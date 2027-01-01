@@ -1,0 +1,11 @@
+partdown 3
+part "Taper bush 1108" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3f4447"
+  bought
+  designation "Taper bush 1108, 25 mm bore with keyway, two grub screws"
+  // why: a standard keyed taper bush, so the joint is a bought, rated one.
+  sketch half on xy { half = polygon([[-2 mm, 12.5 mm], [20 mm, 12.5 mm], [20 mm, 19 mm], [-2 mm, 19 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

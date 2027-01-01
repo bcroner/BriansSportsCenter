@@ -1,0 +1,12 @@
+partdown 3
+part "Bearing retainer ring" {
+  material "304 stainless"
+  color "#a4a8ad"
+  made by laser then drill
+  // Keeps the wide bearing's outer ring in the plate.
+  sketch half on xy { half = polygon([[-8 mm, 41 mm], [-5.5 mm, 41 mm], [-5.5 mm, 54 mm], [-8 mm, 54 mm]]) }
+  body = revolve(half, axis: x)
+  screw_holes = hole(body.right.near([-5.5 mm, 49.5 mm, 0]), at: ring(center: [0, 0], d: 99 mm, count: 3, start: 90 deg), d: 4.5 mm, countersink_d: 8.2 mm)
+  frame screw_seats = axis(screw_holes, at: body.right.near([-5.5 mm, 49.5 mm, 0]))
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

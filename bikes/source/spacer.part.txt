@@ -1,0 +1,10 @@
+partdown 3
+part "Stem spacer" {
+  material "6061-T6"
+  color "#8a8f96"
+  made by turn
+  param h: length = 20 mm in 2..40 mm "Height"
+  sketch plan on xy { outline = circle(d: 37 mm) - circle(d: 28.9 mm) }
+  ring_body = extrude(plan, h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

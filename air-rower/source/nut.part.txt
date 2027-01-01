@@ -1,0 +1,13 @@
+partdown 2
+part "Lock nut" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "ISO 7040 M{d}"
+
+  param d: length = 8 in 4..18 "Thread"
+  param high: length = 8 in 2..16 "Height"
+  sketch plan on xy { nut = ngon(6, across: 1.6 * d) - circle(d: d) }
+  nut = extrude(plan, high)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

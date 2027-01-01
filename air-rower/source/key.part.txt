@@ -1,0 +1,14 @@
+partdown 2
+part "Shaft key" {
+  material "1018 steel"
+  color "#d2d5d8"
+  bought
+  designation "DIN 6885 A {wide} x {high} x {length}"
+
+  param wide: length = 8 in 4..10 "Width"
+  param high: length = 7 in 4..10 "Height"
+  param length: length = 18 in 10..40 "Length"
+  sketch plan on xy { bar = rect(high, wide) }
+  bar = extrude(plan, length, both: true)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,76 @@
+Item,Value,Status
+Version,2 (clean redesign; version 1 is in the artifact history),"not built, not tested"
+Mass,37.6 kg against an aim of 30 kg and a budget of 31.3 kg set before drawing,estimate: aim NOT met
+Drive,"one 8M 21 mm carbon belt, 112:22 (5.09:1); bought DT Swiss star ratchet between made cassette carrier (HG, XDR, XD) and sleeve; no clutch further in",dimensions of the ratchet seat to be taken from DT Swiss
+Rider limit,"115 kg rider, 160 kg rider and bike",as version 1
+Drive rating,470 N·m at the cassette; belt sized for 611 N·m; proof test 940 N·m,not tested
+Axle fits,"130 and 135 mm quick release, 142 x 12, 148 x 12 (end caps)",caps as version 1
+FLYWHEEL,"FLYWHEEL: mass 6.88 kg, inertia 0.0747 kg.m2 (+ small sprocket, shaft and the large sprocket referred: 0.0754 ); coasting weight at the tyre 17.5 kg (target >= 17) PASS by estimate",estimated pass
+UNPOWERED DRAG,"UNPOWERED DRAG: four magnets 22 mm on the 3 mm stainless ring at 91 mm radius. Aim P = 2.114 v^2 (v in m/s at the tyre): 65/147/261/408/587 W at 20/30/40/50/60 km/h. Flux needed at the ring about 0.66 T (N42SH 10 mm thick over 1.5 mm air + 3 mm stainless gives roughly 0.7 T: set by turning the pods in or out at the coast-down test). Critical speed 273 m/s at the ring against 46 m/s at 120 km/h, so the force stays close to proportional to speed.",estimate
+tolerance taken for the speed bound,"tolerance taken for the speed bound: drag 10 % low (hot or mis-set), and the case of one of the four magnets lost (25 % low).",estimate
+SPEED BOUND with no power (set before sizing the guard),"SPEED BOUND with no power (set before sizing the guard): rider power falls with cadence as P = Pmax.4.(c/c0)(1-c/c0); elite track sprinter Pmax 2500 W (v1's bound), zero-power cadence c0 260 rpm, highest gear 54x10; the flywheel stops gaining speed where that equals the drag.",estimate
+drag as designed,"drag as designed: 117 km/h, 4736 rpm at the flywheel, 9.3 kJ stored",estimate
+drag 10 % low,"drag 10 % low: 121 km/h, 4901 rpm at the flywheel, 9.9 kJ stored",estimate
+one magnet lost,"one magnet lost: 128 km/h, 5172 rpm at the flywheel, 11.1 kJ stored",estimate
+one magnet lost and 10 % low,"one magnet lost and 10 % low: 131 km/h, 5319 rpm at the flywheel, 11.7 kJ stored",estimate
+"an ordinary strong rider (1300 W peak, 220 rpm, 50x11)","an ordinary strong rider (1300 W peak, 220 rpm, 50x11): 87 km/h",estimate
+"with the coils on, the speed is lower still; they are not co","with the coils on, the speed is lower still; they are not counted.",estimate
+CONTAINMENT (v1 method,CONTAINMENT (v1 method: whole flywheel loose and rolling; sideways share kk/(1+kk)^2 with kk = I/(M r^2) = 0.55 -> 0.229; band capacity 0.3 x 0.6 UTS x 0.18 t^2 = 4763 J for 14 mm S700MC; target 1.5 set first; hub and shaft retention not counted),estimate
+drag as designed,"drag as designed: 2128 J into the band, factor 2.24 PASS by estimate",estimated pass
+drag 10 % low,"drag 10 % low: 2279 J into the band, factor 2.09 PASS by estimate",estimated pass
+one magnet lost,"one magnet lost: 2538 J into the band, factor 1.88 PASS by estimate",estimated pass
+one magnet lost and 10 % low,"one magnet lost and 10 % low: 2684 J into the band, factor 1.77 PASS by estimate",estimated pass
+"a third of the rim loose (v1's second case, half its energy ","a third of the rim loose (v1's second case, half its energy taken as translation): 1312 J, factor 3.63",estimate
+rim hoop stress at 131 km/h,"rim hoop stress at 131 km/h: 48 MPa against 345 MPa yield (factor 7.2): bursting of the one-piece steel wheel is remote, the band is for a loosened wheel.",estimate
+POWERED BRAKE,"POWERED BRAKE: eight poles, 34 mm shoes, 1000 ampere-turns each, 0.8 mm air gap, 1.0 mm copper ring at 122 mm radius; flux about 0.56 T (20 % leakage allowed); critical speed 10.0 m/s at the ring.",estimate
+hill target (v1),"hill target (v1): 44.0 N.m at the cassette at 6.6 km/h, x2 margin = 88.0. Estimate cold: 99.7 N.m = 2.27 x the hill PASS by estimate",estimated pass
+"copper ring at 100 degC, coil current held","copper ring at 100 degC, coil current held: 1.81 x; ring at 100 degC and current 20 % down (hot coils on a fixed voltage): 1.16 x. The x2 margin is met cold only; hot, the estimate still covers the hill itself.",estimate
+at 40 km/h the poles could absorb about 4248 W plus 261 W fr,"at 40 km/h the poles could absorb about 4248 W plus 261 W from the magnets (target 1800 W): force is not the limit there, heat is. PASS by estimate",estimated pass
+lowest resistance (coils off) is the magnets' drag; at 30 km,lowest resistance (coils off) is the magnets' drag; at 30 km/h 147 W. Highest at 15 km/h about 2008 W.,estimate
+pull of poles and magnets on the flywheel toward the plate,"pull of poles and magnets on the flywheel toward the plate: about 1163 N at full brake (262 N from the magnets alone, always); 6204 bearing static rating 6.55 kN, so about 18 % of it axially.",estimate
+coils,"coils: 11.6 W each cold, 93 W for eight cold, 122 W at 100 degC with current held: inside the 24 V 200 W supply (8.3 A).",estimate
+"HEAT (rotating-disc estimate, both faces and rim)","HEAT (rotating-disc estimate, both faces and rim): rim-to-air conductance 1.7 / 4.1 / 5.7 / 7.2 W/K at 6.6 / 20 / 30 / 40 km/h.",estimate
+"unplugged, 261 W at 40 km/h, slots open","unplugged, 261 W at 40 km/h, slots open: rim about 52 K above the room (air inside taken 16 K above the room; flow not measured)",estimate
+"unplugged, 250 W, slots open","unplugged, 250 W, slots open: rim about 50 K above the room (air inside taken 15 K above the room; flow not measured)",estimate
+"plugged, 250 W at 30 km/h, slots open","plugged, 250 W at 30 km/h, slots open: rim about 59 K above the room (air inside taken 15 K above the room; flow not measured)",estimate
+"plugged, 400 W at 35 km/h, slots open","plugged, 400 W at 35 km/h, slots open: rim about 86 K above the room (air inside taken 24 K above the room; flow not measured)",estimate
+16 % hill held at 6.6 km/h is 242 W into a rim that sheds on,"16 % hill held at 6.6 km/h is 242 W into a rim that sheds only 1.7 W/K there: it warms about 4.5 K a minute (3232 J/K), so the 90 degC thermostats would fade the coils after roughly 14 minutes from cold. A long steep climb at walking wheel speed is heat-limited, as on any fanless eddy trainer.",estimate
+BLOCKED AIR at 250 W (slots taped; limits set first,"BLOCKED AIR at 250 W (slots taped; limits set first: rim/rings 180, magnets 120, flywheel-side bearing 120 (CHANGED to 150 after the first estimate gave 121: the bearing is now specified heat-stabilised S0 with 150 degC grease; said here because a limit moved), belt sprocket 85 degC; touch aim 60 degC): outside area counted 0.38 m2 (band 0.037, cover 0.082, fins at 75 % 0.147, skirt 0.031, half the plate 0.080) at 9 W/m2K -> skin about 71 K above the room = 93 degC in a 22 degC room; rim about 152 degC; magnets and bearing near the skin and rim figures; sprocket well below the rim.",estimate
+"rim PASS, magnets PASS, bearing PASS (about 121 degC","rim PASS, magnets PASS, bearing PASS (about 121 degC: between plate and hub) (all estimated); touch aim 60 degC: band and cover NOT MET (about 93 degC); the touch guard in front of them is estimated at about 47 degC (a third of the skin's rise; crude), to be measured. Without the cover's fins the skin estimate would be 138 degC.",FAIL / not met
+draped completely (no outside air either),draped completely (no outside air either): nothing passive sheds 250 W; the dial thermometer is the protection.,estimate
+hub to belt sprocket,hub to belt sprocket: stainless spacer and 20 mm shaft conduct about 0.4 W/K; sprocket and belt shed about 1 W/K; with the hub at the rim's 152 degC the sprocket sits near 81 degC (limit 85).,estimate
+BELT,"BELT: 611 N.m at the 112-tooth sprocket = 4285 N in the tight span (v1's 90-tooth first stage: 5330 N on the same 21 mm belt); installed tension about 257 N a span. Shaft load at the 22-tooth sprocket about 4542 N: each 6204 (dynamic 12.7 kN, static 6.55 kN) about 2271 N.",estimate
+"torque at the flywheel shaft 120 N.m at 611 N.m, 185 N.m at ","torque at the flywheel shaft 120 N.m at 611 N.m, 185 N.m at the 940 N.m proof: taper bush 1108 about 147 N.m with key, 1610 about 490 N.m (makers' figures from memory: confirm).",estimate
+ELECTRICS (v1 scheme kept),"ELECTRICS (v1 scheme kept): 24 V 200 W supply outside, 9 A electronic breaker; two strings of four coils, 2.0 A a string, 16 AWG from driver to coils, 2 A fast fuse in each string; two 90 degC thermostats in series in the driver's enable line with an RC fade (3 s) and a relay that opens the coil supply 5 s later; sensors 22 AWG on a 1 A fuse; buzzer and lamp 0.5 A. Driver outputs off unless a watchdog pulse arrives, so no firmware = coils off = magnets only.",estimate
+"208 bodies 37.62 kg; centre of mass (box centres) x 41, y 10","208 bodies 37.62 kg; centre of mass (box centres) x 41, y 106, z 236 mm",estimate
+"flywheel with rings, bush, shaft, small sprocket  8.02 kg","flywheel with rings, bush, shaft, small sprocket  8.02 kg",estimate
+"guard band, posts, skirt                          4.60 kg","guard band, posts, skirt                          4.60 kg",estimate
+"finned cover, touch guard                         2.34 kg","finned cover, touch guard                         2.34 kg",estimate
+"poles, coils, yoke, magnets                       4.06 kg","poles, coils, yoke, magnets                       4.06 kg",estimate
+"two plates, spacers, edge guard                   8.37 kg","two plates, spacers, edge guard                   8.37 kg",estimate
+"spine, foot, leg, pads                            5.43 kg","spine, foot, leg, pads                            5.43 kg",estimate
+"axle, sleeve, carrier, ratchet, bearings          2.03 kg","axle, sleeve, carrier, ratchet, bearings          2.03 kg",estimate
+"large sprocket, belt, idler                       1.62 kg","large sprocket, belt, idler                       1.62 kg",estimate
+"cassette (rider's), guard disc                    0.51 kg","cassette (rider's), guard disc                    0.51 kg",estimate
+"electrics, thermometer                            0.34 kg","electrics, thermometer                            0.34 kg",estimate
+other                                             0.29 kg [',other                                             0.29 kg ['leg_bar'],estimate
+SUPPORTS,"SUPPORTS: front foot on a rocking seat (pads y -680, +-135), main leg under the axle (y 20, +-335), rear skid (y 350, +-105).",estimate
+PITCH (v1 method),"PITCH (v1 method): every torque path puts the cassette torque on the body nose-down; margin set first: 1.5 x 470 N.m about the front pads, main and rear pads carrying nothing.",estimate
+"rider 115 kg, centre 0.65 m ahead of the axle, torque 470 N.","rider 115 kg, centre 0.65 m ahead of the axle, torque 470 N.m: axle load 904 N; restoring moment 905 N.m = 1.93 x the torque PASS by estimate",estimated pass
+"rider 115 kg, centre 0.70 m ahead of the axle, torque 470 N.","rider 115 kg, centre 0.70 m ahead of the axle, torque 470 N.m: axle load 848 N; restoring moment 867 N.m = 1.84 x the torque PASS by estimate",estimated pass
+"rider 115 kg, centre 0.55 m ahead of the axle, torque 470 N.","rider 115 kg, centre 0.55 m ahead of the axle, torque 470 N.m: axle load 1017 N; restoring moment 982 N.m = 2.09 x the torque PASS by estimate",estimated pass
+"rider 80 kg, centre 0.65 m ahead of the axle, torque 327 N.m","rider 80 kg, centre 0.65 m ahead of the axle, torque 327 N.m: axle load 641 N; restoring moment 726 N.m = 2.22 x the torque PASS by estimate",estimated pass
+"rider 50 kg, centre 0.65 m ahead of the axle, torque 204 N.m","rider 50 kg, centre 0.65 m ahead of the axle, torque 204 N.m: axle load 416 N; restoring moment 573 N.m = 2.80 x the torque PASS by estimate",estimated pass
+main pads leave the floor at about 905 N.m (115 kg rider); t,"main pads leave the floor at about 905 N.m (115 kg rider); the 940 N.m proof test is above that, so it is done with the frame clamped to the bed",estimate
+no bike on it,no bike on it: main pads lift at 290 N.m at the cassette,estimate
+load through the front foot's seat for the stress tests,"load through the front foot's seat for the stress tests: 1.5 x 470 N.m reacted between the front foot and the main leg 700 mm apart = 1007 N, shared by both pads because the foot rocks on its seat (v1 put it all on one pad of a rigid frame: CHANGED by mechanism, declared).",estimate
+PITCH AND ROCKING TOGETHER (asked by check 5),"PITCH AND ROCKING TOGETHER (asked by check 5): v1 base_rock loads: 2158 N down at the axle, 400 N sideways at axle height and 250 N.m, with the full 470 N.m drive torque. Only the main leg resists rocking (the front foot rocks, the skid carries almost nothing).",estimate
+"front foot carries 688 N, main leg 1839 N; rolling moment 38","front foot carries 688 N, main leg 1839 N; rolling moment 388 N.m; moment at which one main pad unloads: 604 N.m -> factor 1.56 (target 1.5 set first) PASS by estimate",estimated pass
+same without drive torque,same without drive torque: factor 2.14,estimate
+loads for the tests,"loads for the tests: rocking couple on the two leg blocks (screw lines 120 mm apart): +-3233 N; main leg load shared 920 N a block; so one block pulls up with 2314 N, the other presses down with 4153 N; pad reactions 341 and 1499 N.",estimate
+PULL-OVER with no bike on it (steady pull at the top of the ,"PULL-OVER with no bike on it (steady pull at the top of the plates, 505 mm up, to start tipping): backward 178 N, forward 574 N, to the brake side 177 N, to the cassette side 224 N",estimate
+STORAGE,"STORAGE: it does not fold; it is stored standing as used. Least distance from the centre of mass to a tipping edge 199 mm, centre of mass 236 mm up: tips at about 40 deg (need 20) PASS by estimate",estimated pass
+"box 732 x 1100 x 519 mm (x -357..375, y -715..385)","box 732 x 1100 x 519 mm (x -357..375, y -715..385)",estimate
+CLEARANCES (by sums from the drawn boxes; bike meshes of v1 ,"CLEARANCES (by sums from the drawn boxes; bike meshes of v1 not rerun): heel: 405 mm stays, 177.5 mm cranks, heel taken 190 mm behind the pedal axle -> rearmost heel point at y -38; nearest trainer part outside the dropouts is the touch guard's front edge at y 15, so heel room about 53 mm (need 25) PASS by estimate",estimated pass
+left axle end,left axle end: touch guard is 49 mm from the axle centre line (thru-axle levers up to about 45 mm swing clear; longer levers must be parked pointing forward or up).,estimate
+dismount zone (check 5,"dismount zone (check 5: y -110..-600, |x| 190..400 from the bike line): nothing of the trainer lies in it; the front foot is at y -650..-710 and only 320 mm wide, the spine within 24 mm of the centre line; the main leg lies under the axle at y -10..50.",estimate

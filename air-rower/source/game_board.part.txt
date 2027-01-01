@@ -1,0 +1,14 @@
+partdown 2
+part "Bluetooth board" {
+  material "Circuit board" (density: 0.0019 g/mm3)
+  color "#3f7d5a"
+  bought
+  designation "Bluetooth LE microcontroller board, 60 x 30"
+
+  // Turns fan speed into stroke rate and power, and sends it to a game
+  sketch plan on xy(3) { board = rect(60, 30, center: [-42, 30]) }
+  board = extrude(plan, 1.6)
+  sketch chip_plan on xy(4.6) { chip = rect(18, 25, center: [-58, 30]) }
+  chip = extrude(chip_plan, 3)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

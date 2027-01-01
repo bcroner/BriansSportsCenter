@@ -1,0 +1,57 @@
+partdown 3
+part "Stem" {
+  material "7075-T6"
+  color "#5f6368"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V"
+  param reach: length = 100 mm in 35..140 mm "Stem length"
+  param level: angle = 18 deg "Turns the bar level"
+  param piece: count = 0 in 0..1 "0 stem body, 1 faceplate"
+  let rise = 6 deg
+  let bx = reach * cos(rise)
+  let bz = 20 mm + reach * sin(rise)
+  // The clamp, the beam and the back half of the bar clamp are machined from one block.
+  sketch clamp_plan on xy { round_clamp = circle(d: 39 mm) + rect(18 mm, 26 mm, center: [-19 mm, 0], corner: 4 mm) }
+  clamp = extrude(clamp_plan, 40 mm)
+  frame beam_a = place(origin: [6 mm, 0, 20 mm], z: [cos(rise), 0, sin(rise)], x: [0, 1, 0])
+  frame beam_b = place(origin: [bx - 8 mm, 0, bz], z: [cos(rise), 0, sin(rise)], x: [0, 1, 0])
+  sketch beam_a_plan on beam_a { outline = rect(34 mm, 32 mm, corner: 11 mm) }
+  sketch beam_b_plan on beam_b { outline = rect(40 mm, 36 mm, corner: 11 mm) }
+  beam = loft([beam_a_plan, beam_b_plan])
+  sketch grip_plan on xz { barrel = circle(d: 42 mm, center: [bx, bz]) + rect(26 mm, 56 mm, center: [bx, bz], corner: 6 mm) }
+  bar_grip = extrude(grip_plan, 46 mm, both: true)
+  sketch steer_plan on xy { bore = circle(d: 28.8 mm) }
+  steer_bore = cut(steer_plan)
+  sketch bar_plan on xz { bore = circle(d: 31.9 mm, center: [bx, bz]) }
+  bar_bore = cut(bar_plan)
+  sketch split_plan on xy { slit = rect(24 mm, 1.6 mm, center: [-24 mm, 0]) }
+  clamp_slit = cut(split_plan)
+  // Two pinch bolts close on the steerer.
+  // Each goes in through a plain hole and screws into an M5 thread on the far side of the slit.
+  frame pinch_tap_a = place(origin: [-22 mm, -0.8 mm, 10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pinch_tap_b = place(origin: [-22 mm, 0.8 mm, 30 mm], z: [0, -1, 0], x: [1, 0, 0])
+  pinch_thread_a = hole(pinch_tap_a, at: [0, 0], thread: "M5", depth: 14 mm)
+  pinch_thread_b = hole(pinch_tap_b, at: [0, 0], thread: "M5", depth: 14 mm)
+  sketch pinch_plan_a on xz { room = circle(d: 5.3 mm, center: [-22 mm, 10 mm]) }
+  sketch pinch_plan_b on xz { room = circle(d: 5.3 mm, center: [-22 mm, 30 mm]) }
+  pinch_hole_a = cut(pinch_plan_a, depth: 14 mm)
+  pinch_hole_b = cut(pinch_plan_b, depth: 14 mm, from: -14 mm)
+  // Four bolts hold the faceplate, so no single bolt holds the bar.
+  sketch face_bolt_plan on yz(bx + 13 mm) { holes = repeat(circle(d: 5.3 mm), at: [[15 mm, bz + 21.5 mm], [-15 mm, bz + 21.5 mm], [15 mm, bz - 21.5 mm], [-15 mm, bz - 21.5 mm]]) }
+  // Plain holes in the faceplate, and M5 threads 11 mm deep in the stem.
+  frame face_tap = place(origin: [bx + 1.2 mm, 0, bz], z: [1, 0, 0], x: [0, 1, 0])
+  face_threads = hole(face_tap, at: [[15 mm, 21.5 mm], [-15 mm, 21.5 mm], [15 mm, -21.5 mm], [-15 mm, -21.5 mm]], thread: "M5", depth: 11.5 mm)
+  face_holes = cut(face_bolt_plan, depth: 11 mm)
+  sketch face_plan on xz { slit = rect(1.6 mm, 70 mm, center: [bx + 2 mm, bz]) }
+  face_slit = cut(face_plan)
+  kept = split(by: yz(bx + 2 mm), half: piece)
+  frame bolt_a = place(origin: [bx + 13 mm, 15 mm, bz + 21.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_b = place(origin: [bx + 13 mm, -15 mm, bz + 21.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_c = place(origin: [bx + 13 mm, 15 mm, bz - 21.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_d = place(origin: [bx + 13 mm, -15 mm, bz - 21.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinch_a = place(origin: [-22 mm, 13 mm, 10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pinch_b = place(origin: [-22 mm, -13 mm, 30 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame bar_seat = place(origin: [bx, 0, bz], z: [sin(level), 0, cos(level)], x: [cos(level), 0, -sin(level)])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 40 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

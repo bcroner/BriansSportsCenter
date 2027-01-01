@@ -1,0 +1,20 @@
+partdown 3
+part "Largest cog, 34 teeth" {
+  material "7075-T6"
+  color "#ff6a13"
+  bought
+  designation ""
+  param inner: length = 17.4 mm in 17..20 mm "Bore radius"
+  // The largest cog is aluminium, and its arms carry the dome's open end.
+  sketch cog_plan on xz(22.750 mm) {
+    teeth = circle(r: 72.021 mm) - spin(circle(d: 8.1 mm, center: [68.821 mm, 0]), count: 34) - circle(r: 57.821 mm)
+    arms = spin(slot(from: [16 mm, 0], to: [59.82 mm, 4 mm], width: 10 mm, end_width: 7 mm), count: 6)
+    core = circle(r: 21 mm)
+    outline = teeth + arms + core - circle(r: inner)
+  }
+  cog = extrude(cog_plan, 2.4 mm, both: true)
+  // Six lugs reach into the dome.
+  sketch lug_plan on xz(22.750 mm) { outline = spin(rect(3 mm, 8 mm, center: [54.499 mm, 0]), count: 6) }
+  lugs = extrude(lug_plan, 2.85 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

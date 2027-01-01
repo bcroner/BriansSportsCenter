@@ -1,0 +1,14 @@
+partdown 2
+part "Damper detent" {
+  material "1018 steel"
+  color "#a4a8ad"
+  bought
+  designation "Spring plunger M8, ball nose"
+
+  // Clicks into the cover's ten holes
+  let at_pt = [-965 + 212 * cos(182 deg), 320 + 212 * sin(182 deg)]
+  sketch plan on xz(-152) { body = circle(d: 11, center: at_pt) }
+  body = extrude(plan, 9.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

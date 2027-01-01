@@ -1,0 +1,27 @@
+partdown 3
+part "Side plate, cassette side" {
+  material "6061-T6"
+  color "#1f4e5a"
+  made by waterjet then machine then thread then coat as "Waterjet, bored, tapped, hard anodized"
+  or made by laser then machine
+  // why: 12 mm, so the wide bearing (11 mm) sits wholly inside it behind a lip.
+  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]))
+  sketch plan on yz(-20 mm) {
+    outline = body() - move((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)), by: [0, 345 mm])
+  }
+  plate = extrude(plan, 12 mm)
+  sketch bore_plan on yz { bores = circle(d: 82 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 56 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) + slot(from: [74.2 mm, 179.1 mm], to: [74.2 mm, 195.1 mm], width: 12.4 mm) }
+  bores = cut(bore_plan)
+  // why: the bearing goes in from between the plates against a 1 mm lip, and a ring screwed on inside keeps it there.
+  sketch seat_plan on yz(-8 mm) { seat = circle(d: 90 mm, center: [0.000 mm, 345.000 mm]) }
+  bearing_seat = cut(seat_plan, depth: 11 mm)
+  bolt_holes = hole(plate.left, at: [[-20 mm, -105.000 mm, 62.000 mm], [-20 mm, -105.000 mm, 100.000 mm], [-20 mm, 5.000 mm, 62.000 mm], [-20 mm, 5.000 mm, 100.000 mm], [-20 mm, 35.000 mm, 62.000 mm], [-20 mm, 35.000 mm, 100.000 mm]], d: 8.4 mm)
+  frame nut_seats = axis(bolt_holes, at: plate.left)
+  spacer_holes = hole(plate.left, at: [[-20 mm, -112.000 mm, 232.000 mm], [-20 mm, 60.000 mm, 140.000 mm], [-20 mm, 0.000 mm, 505.000 mm]], d: 8.4 mm)
+  frame spacer_seats = axis(spacer_holes, at: plate.left)
+  carrier_taps = hole(plate.left, at: [[-20 mm, 225.043 mm, 276.350 mm], [-20 mm, 175.545 mm, 276.350 mm], [-20 mm, 175.545 mm, 226.853 mm], [-20 mm, 225.043 mm, 226.853 mm]], thread: "M6")
+  box_taps = hole(plate.left, at: [[-20 mm, 112.000 mm, 92.000 mm], [-20 mm, 159.000 mm, 92.000 mm], [-20 mm, 112.000 mm, 183.000 mm], [-20 mm, 159.000 mm, 183.000 mm]], thread: "M4")
+  retainer_taps = hole(plate.right, at: [[-8 mm, 0.000 mm, 394.500 mm], [-8 mm, -42.868 mm, 320.250 mm], [-8 mm, 42.868 mm, 320.250 mm]], thread: "M4")
+  jack_taps = hole(plate.left, at: [[-20 mm, 66.200 mm, 161.100 mm], [-20 mm, 82.200 mm, 161.100 mm]], thread: "M4")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

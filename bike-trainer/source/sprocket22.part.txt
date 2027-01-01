@@ -1,0 +1,11 @@
+partdown 3
+part "Small sprocket, 22 teeth" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5f666b"
+  bought
+  designation "Gates Poly Chain 8MX-22S-21 sprocket with flanges, for taper bush 1108"
+  // rough: teeth not drawn.
+  sketch half on xy { half = polygon([[-4 mm, 19 mm], [22 mm, 19 mm], [22 mm, 32 mm], [20.5 mm, 32 mm], [20.5 mm, 27.2 mm], [-2.5 mm, 27.2 mm], [-2.5 mm, 32 mm], [-4 mm, 32 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

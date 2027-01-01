@@ -1,0 +1,16 @@
+partdown 2
+part "Light grip" {
+  material "Foamed rubber compound" (density: 0.00055 g/mm3)
+  color "#5a5e62"
+  bought
+  designation "Light foamed round tapered grip {long} mm, bore {shaft_d} mm"
+  param long: length = 267 in 178..360 "Length"
+  param size_d: length = 27 in 22..34 "Outside at the butt"
+  param shaft_d: length = 15.2 in 13..16 "Shaft at the butt"
+  param slope: ratio = 0.0068 in 0..0.02 "Shaft taper per mm"
+  let low_d = shaft_d - slope * long
+  sketch half on xz { wall = polygon([[0, 0], [shaft_d / 2, 0], [low_d / 2, -long], [low_d / 2 + 2, -long], [low_d / 2 + 2.6, -long + 5], [size_d / 2, -16], [size_d / 2 + 0.4, 0], [size_d / 2 - 0.8, 3.4], [0, 3.4]]) }
+  sleeve = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 3.4], z: [0, 0, 1])
+}

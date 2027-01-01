@@ -1,0 +1,13 @@
+partdown 2
+part "Threaded insert" {
+  material "1018 steel"
+  color "#d2d5d8"
+  bought
+  designation "Clinch or rivet nut, M{d}"
+
+  param d: length = 4 in 3..10 "Thread"
+  param high: length = 2 in 1..14 "Height"
+  sketch plan on xy { ring = circle(d: 1.35 * d - 0.05) - circle(d: 0.84 * d) }
+  ring = extrude(plan, high)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

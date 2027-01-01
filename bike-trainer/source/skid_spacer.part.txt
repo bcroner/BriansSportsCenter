@@ -1,0 +1,10 @@
+partdown 3
+part "Skid spacer" {
+  material "6061-T6"
+  color "#b9bdc1"
+  made by saw then drill
+  // Fills the 6 mm between the skid and the spine.
+  sketch plan on xy(42 mm) { pad = rect(30 mm, 60 mm, center: [9 mm, 350 mm]) - (circle(d: 8.4 mm, center: [9 mm, 335 mm]) + circle(d: 8.4 mm, center: [9 mm, 365 mm])) }
+  pad = extrude(plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

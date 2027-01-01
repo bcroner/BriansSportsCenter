@@ -1,0 +1,12 @@
+partdown 3
+part "Stainless drag ring" {
+  material "304 stainless"
+  color "#c3c7ca"
+  made by laser then drill
+  // why: stainless is a poor conductor, so the permanent magnets' drag keeps rising with speed instead of levelling off.
+  sketch half on xy { half = polygon([[72 mm, 80 mm], [75 mm, 80 mm], [75 mm, 103.5 mm], [72 mm, 103.5 mm]]) }
+  body = revolve(half, axis: x)
+  screw_holes = hole(body.left.near([72 mm, 92 mm, 0]), at: ring(center: [0, 0], d: 184 mm, count: 8), d: 4.5 mm, countersink_d: 8.6 mm)
+  frame screw_seats = axis(screw_holes, at: body.left.near([72 mm, 92 mm, 0]))
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

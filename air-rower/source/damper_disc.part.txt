@@ -1,0 +1,22 @@
+partdown 2
+part "Damper disc" {
+  material "6061-T6"
+  color "#ff6a13"
+  made by laser then coat
+
+  // Slides over the cover's five groups of slots
+  sketch plan on xz(-142.5) {
+    disc = circle(r: 199)
+    window = turn(polygon([[0, 0], [230, 74.7], [230, -74.7]]), 18 deg)
+    windows = spin(window, count: 5) & (circle(r: 191) - circle(r: 47))
+    arm = turn(slot(from: [190, 0], to: [258, 0], width: 30), 182 deg)
+    eye = turn(circle(d: 8.2, center: [258, 0]), 182 deg)
+    bore = circle(d: 44.4)
+    pointer = turn(polygon([[197, -6], [197, 6], [204.5, 0]]), 142 deg)
+    outline = move(disc + pointer + arm - windows - eye - bore, by: [-965, 320])
+  }
+  disc = extrude(plan, 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+  frame pivot = place(origin: [-965, 0, 320], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Flywheel spacer" {
+  material "304 stainless"
+  color "#a4a8ad"
+  made by turn then grind
+  
+  // why: its length sets the 1 mm gap between the poles and the flywheel; grind it to suit at assembly.
+  // why: stainless, a poor conductor, to slow heat from the hub to the bearing.
+  sketch half on xy { half = polygon([[42 mm, 10.05 mm], [72 mm, 10.05 mm], [72 mm, 13.5 mm], [42 mm, 13.5 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

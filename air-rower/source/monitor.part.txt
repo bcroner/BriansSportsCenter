@@ -1,0 +1,22 @@
+partdown 2
+part "Monitor case" {
+  material "ABS"
+  color "#5a5d61"
+  made by injection_mold
+  or made by print, material "PETG"
+
+  // Open at the back for the display board, Bluetooth board and batteries
+  sketch plan on xy { case = rect(190, 126, corner: 14) }
+  case = extrude(plan, 34)
+  soft = fillet(edges(case.end), 4)
+  hollow = shell(open: case.start, wall: 3)
+  sketch post_plan on xy(0.2) { posts = repeat(circle(d: 8), at: [[-86, 54], [86, 54], [-86, -54], [86, -54]]) - repeat(circle(d: 2.5), at: [[-86, 54], [86, 54], [-86, -54], [86, -54]]) }
+  posts = extrude(post_plan, 31.5)
+  sketch screen_plan on case.end { screen = rect(152, 80, center: [0, 13], corner: 4) }
+  screen = cut(screen_plan, depth: 1.2)
+  sketch keys_plan on case.end { keys = repeat(rect(26, 10, corner: 3), at: row(from: [-52, -44], to: [52, -44], count: 4)) }
+  keys = extrude(keys_plan, 1.2)
+  color screen.floor "#cfe0d2"
+  color keys.end "#ff6a13"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

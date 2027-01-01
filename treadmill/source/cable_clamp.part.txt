@@ -1,0 +1,15 @@
+partdown 3
+part "Cable clamp" {
+  material "304 stainless"
+  color "#9ea3a7"
+  bought
+  designation "Rubber-lined double cable clamp for 10 and 8 mm cable, M5"
+  sketch plan on xz(-7 mm) { strap = rect(60 mm, 3 mm, center: [22 mm, 11.5 mm]) + rect(4 mm, 11 mm, center: [50 mm, 7.5 mm]) + rect(12 mm, 3 mm, center: [-1 mm, 11.5 mm])
+    rings = circle(d: 13 mm, center: [38 mm, 6.5 mm]) + circle(d: 11 mm, center: [16 mm, 5.5 mm])
+    holes = circle(d: 10 mm, center: [38 mm, 6.5 mm]) + circle(d: 8 mm, center: [16 mm, 5.5 mm])
+    outline = strap + rings - holes }
+  strap = extrude(plan, 14 mm)
+  screw_hole = hole(strap.top, at: [0, 0], d: 5.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

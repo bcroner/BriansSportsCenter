@@ -1,0 +1,25 @@
+partdown 3
+part "Motor hood" {
+  material "PC/ABS, UL 94 V-0" (density: 1190 kg/m3, modulus: 2.4 GPa, yield: 55 MPa)
+  color "#ece6d9"
+  made by thermoform
+  or made by injection_mold
+  sketch plan on yz(-355 mm) { side = path([704 mm, 207 mm], line([704 mm, 211 mm]), line([756 mm, 222 mm]), line([846 mm, 356 mm]), arc([872 mm, 372 mm], radius: 32 mm, way: cw), line([943.02399 mm, 372 mm]), arc([958.34964 mm, 207 mm], center: [-745 mm, 132 mm], way: cw)) }
+  body = extrude(plan, 710 mm)
+  hollow = shell(open: body.bottom, wall: 3 mm)
+  // A lip closes the gap where the belt comes out.
+  sketch lip_plan on yz(-244 mm) { lip = rect(3 mm, 10 mm, center: [705.5 mm, 206.6 mm]) }
+  lip = extrude(lip_plan, 488 mm)
+  // The cover comes off only with a tool.
+  screws = hole(body.right, at: [[790 mm, 228 mm], [900 mm, 228 mm]], d: 5.3 mm, depth: 4 mm)
+  screws_left = hole(body.left, at: [[-790 mm, 228 mm], [-900 mm, 228 mm]], d: 5.3 mm, depth: 4 mm)
+  // Slots let the motor's heat out. 4 mm is too narrow for a finger.
+  sketch vent_plan on xz(-930 mm) { vents = repeat(slot(from: [-100 mm, 290 mm], to: [100 mm, 290 mm], width: 4 mm), at: [[0, -55 mm], [0, -43 mm], [0, -31 mm], [0, -19 mm], [0, -7 mm], [0, 17 mm]])
+    fan_holes = repeat(circle(d: 4.4 mm), at: [[35.75 mm, 297.75 mm], [-35.75 mm, 297.75 mm], [35.75 mm, 226.25 mm], [-35.75 mm, 226.25 mm]]) }
+  vents = cut(vent_plan, depth: 40 mm)
+  // Cool air comes in at both sides.
+  sketch side_vent_plan on yz(360 mm) { inlets = repeat(slot(from: [855 mm, 262 mm], to: [925 mm, 262 mm], width: 4 mm), at: [[0, 0], [0, 12 mm], [0, 24 mm], [0, 36 mm], [0, 48 mm], [0, 60 mm]]) }
+  side_vents = cut(side_vent_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

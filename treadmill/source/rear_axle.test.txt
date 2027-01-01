@@ -1,0 +1,62 @@
+{
+ "title": "Belt and foot, rear shaft",
+ "format": "5.163",
+ "target": 2,
+ "body": "rear_shaft",
+ "inputs": [
+  "150 kg * gravity * 2.5",
+  "600 N * 2"
+ ],
+ "partMaterial": "C45 steel +N",
+ "madeFor": {
+  "loads": "source=d128vtoi2166136261;axis=z;parts=05s8d,1,0 067zc,4,2 10ck4,2,0 2cxaa,2,2 2exv5,1,0 2u60a,4,0 2w0xw,1,0 3wrfa,1,0 40t0x,1,0 428bg,1,0 49k5b,4,0 5gjkq,1,0 6cmw2,1,0 al1va,2,0 aukwf,1,1 cie9w,10,0 czyni,70,2 ddj9l,1,0 f8r95,2,2 gh43u,1,0 gv02i,2,0 gy7lw,2,2 i0zo4,1,0 ivygt,1,1 jjmic,1,0 kfu2l,2,0 m5nyt,1,1 mpdrh,1,1 mqyj3,2,0 njw7t,2,0 qcbbe,2,0 r03eh,1,0 rfz6d,1,0 rqrq4,4,0 rycub,1,0 sdxnv,2,0 skgpn,1,0 syq3g,1,0 us0gj,2,0 uzi12,1,0 vgf6h,2,0 wbizb,2,0 wiyr7,2,0 xid74,2,0 zoqr1,1,0;067zc:contact=-330,330,-253,241,-241,253 -10,10,-10,-10,10,10 -9.9,9.9,-9.9,-9.9,9.9,9.9;2cxaa:contact=-330,330,-330,246,-246,330 -10,10,-10,-10,10,10 -9.9,9.9,-9.9,-9.9,9.9,9.9;aukwf:contact=-330,330,-262,262 -10,10,-10,10 -9.9,9.9,-9.9,9.9;czyni:contact=-330,330,-319.5,304.5,-304.5,319.5 -10,10,-10,-10,10,10 -9.9,9.9,-7.5,-7.5,7.5,7.5;f8r95:contact=-330,330,-275,269,-269,275 -10,10,7.8,7.8,10,10 -9.9,9.9,-3,-3,3,3;gy7lw:contact=-330,330,-278,266,-266,278 -10,10,-10,-10,10,10 -9.9,9.9,-9.9,-9.9,9.9,9.9;ivygt:contact=-330,330,-330,330 -10,10,-10,10 -9.9,9.9,-9.9,9.9;m5nyt:contact=-330,330,-250,250 -10,10,-10,10 -9.9,9.9,-9.9,9.9;mpdrh:contact=-330,330,-330,330 -10,10,-10,10 -9.9,9.9,-9.9,9.9;mpdrh:material=S235 steel;ivygt:material=S355 steel;2cxaa:material=6061-T6;czyni:material=4140 steel;150 kg * gravity * 2.5 @  @ ((150000*9806.65*2.5)/1000000)=3677.494;600 N * 2 @  @ 600*2=1200;mpdrh:layout=1570000,0,0,819,-59.5,660,20,19.9;ivygt:layout=1210000,0,0,790,50,660,20,19.9;2cxaa:layout=783000,300.5,0,783.5,-34.5,660,20,19.9;m5nyt:layout=737000,0,0,700.3,0,660,20,19.9;aukwf:layout=36600,0,0,0.1,0,660,20,19.9;067zc:layout=7050,754.3,0,700,0,660,20,19.9;#=g75grf",
+  "touches": "0=1;0:mpdrh=1;0:ivygt=1;0:2cxaa=1;0:czyni=0.55;1=1;1:mpdrh=1;1:ivygt=1;1:2cxaa=1;1:czyni=0.52;2=1;2:mpdrh=1;2:ivygt=1;2:2cxaa=1;2:m5nyt=1;2:aukwf=1;2:067zc=1;3=1;3:mpdrh=1;3:ivygt=1;3:2cxaa=1;3:m5nyt=1;3:aukwf=1;3:067zc=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1557158862;yield=340",
+  "answer": "source=dhi0u6e2166136261;axis=z;solid=515732221;strength=3106517728;up=[0,0,1];asked=3272676790;seconds=10",
+  "edges": "184wc1q=x 292~330 -330~330 near min0:307.76 max0:316.24|taps_r hole [0,1,0] from [307.76,-10,-4.24] to [316.24,10,4.24] 0t7z-lpm3-300-@8t1a;1sn9bmw=x -330~-292 -330~330 near max0:-307.76 min0:-316.24|taps_l hole [0,1,0] from [-316.24,-10,-4.24] to [-307.76,10,4.24] 0t7z-lpm3-300-@pq4g;1ft0npx=x 247~247 -330~330 near min0:269.9 max1:-269.9,y 0~0 -10~10 middle min:-10 max:10,z 10~10 -10~10 near max:10 max:10|dimples hole [0,1,0] from [269.9,7.5,-2.1] to [274.1,10,2.1] 0t7z-s0yb-178-rpav-@5v78|dimples hole [0,1,0] from [-274.1,7.5,-2.1] to [-269.9,10,2.1] 0t7z-m3x4-178-42fc-@4s91;fqty5a=x -247~-247 -330~330 near max0:-269.9 min1:269.9,y 0~0 -10~10 middle min:-10 max:10,z 9.97~9.97 -10~10 near max:10 min:-10|dimples hole [0,1,0] from [-274.1,7.5,-2.1] to [-269.9,10,2.1] 0t7z-m3x4-178-42fc-@4s91|dimples hole [0,1,0] from [269.9,7.5,-2.1] to [274.1,10,2.1] 0t7z-s0yb-178-rpav-@5v78"
+ },
+ "partBox": [
+  [-330,-10,-10],
+  [330,10,10]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right slot",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "between": {
+    "x": ["292 mm","330 mm"]
+   }
+  },
+  {
+   "name": "Left slot",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "between": {
+    "x": ["-330 mm","-292 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Right bearing",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "spot": ["247 mm",0,"10 mm"],
+   "force": [0,"600 N","-1840 N"]
+  },
+  {
+   "name": "Left bearing",
+   "faces": [
+    "shaft convex [1,0,0] from [-330,-10,-10] to [330,10,10] 0t7z-lpm3-312-@wft9"
+   ],
+   "spot": ["-247 mm",0,"9.97 mm"],
+   "force": [0,"600 N","-1840 N"]
+  }
+ ]
+}

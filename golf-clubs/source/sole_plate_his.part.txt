@@ -1,0 +1,13 @@
+partdown 2
+part "Putter sole plate, his" {
+  material "7075-T6"
+  color "#ff5a1f"
+  made by machine then coat
+  param long: length = 95.8 in 60..120 "Length"
+  param deep: length = 18.8 in 10..50 "Depth"
+  sketch plan on xy { outline = rect(long, deep, corner: 5.9) }
+  plate = extrude(plan, 3, down: true)
+  soft = fillet(edges(plate.bottom, plate.sides), 0.8)
+  screws = hole(plate.bottom, at: [[-long / 2 + 9, 0], [long / 2 - 9, 0]], d: 4.3, countersink_d: 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

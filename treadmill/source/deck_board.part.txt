@@ -1,0 +1,13 @@
+partdown 3
+part "Deck board" {
+  material "Phenolic-faced birch plywood" (density: 720 kg/m3, modulus: 8 GPa, yield: 35 MPa, ultimate: 60 MPa)
+  color "#5b4636"
+  made by saw then drill
+  or made by cnc_router
+  sketch plan on xy(171 mm) { board = rect(572 mm, 1310 mm, corner: 4 mm) }
+  board = extrude(plan, 25 mm)
+  screws = hole(board.top, at: [[277 mm, -600 mm], [277 mm, 600 mm], [-277 mm, -600 mm], [-277 mm, 600 mm]], d: 6.5 mm, counterbore_d: 12 mm, counterbore_depth: 8 mm)
+  frame screw_seats = axis(screws, at: screws[0].counterbore_floor)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

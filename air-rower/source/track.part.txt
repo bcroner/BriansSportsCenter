@@ -1,0 +1,12 @@
+partdown 2
+part "Wheel track" {
+  material "304 stainless"
+  color "#d2d5d8"
+  made by laser then drill
+
+  // Stainless strip that the wheels run on. It holds nothing down
+  sketch plan on xy(367) { strip = rect(1630, 59.8, center: [375, 0], corner: 2) - repeat(circle(d: 4.1), at: [[-260, 0], [1160, 0]]) }
+  strip = extrude(plan, 1.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

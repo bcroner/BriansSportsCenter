@@ -1,0 +1,12 @@
+partdown 2
+part "Ferrule, hers" {
+  material "Cellulose acetate" (density: 0.0013 g/mm3)
+  color "#0f8c95"
+  made by turn
+  param base_d: length = 13 in 10..16 "Wide end"
+  param bore: length = 9.6 in 7..11 "Bore"
+  param long: length = 18 in 6..30 "Length"
+  sketch half on xz { ring = polygon([[bore / 2, 0], [base_d / 2, 0], [base_d / 2, 3], [bore / 2 + 0.6, long], [bore / 2, long]]) }
+  body = revolve(half, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

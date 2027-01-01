@@ -1,0 +1,88 @@
+partdown 3
+part "Fixed base" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 235 MPa)
+  color "#ece6d9"
+  made by weld then coat as "Folded, welded and powder coated"
+  // why: these fixed sills stand all round the moving deck, so no edge ever comes down onto a hand or foot.
+  sketch sill_plan on xz(-1010 mm) { right = rect(50 mm, 185 mm, center: [385 mm, 102.5 mm]) - rect(45 mm, 185 mm, center: [385 mm, 100 mm])
+    left = rect(50 mm, 185 mm, center: [-385 mm, 102.5 mm]) - rect(45 mm, 185 mm, center: [-385 mm, 100 mm]) }
+  sills = extrude(sill_plan, 1834 mm)
+  sketch front_plan on yz(-362 mm) { sill = rect(46 mm, 185 mm, center: [987 mm, 102.5 mm]) - rect(41 mm, 185 mm, center: [987 mm, 100 mm]) }
+  front_sill = extrude(front_plan, 724 mm)
+  sketch cap_plan on xz(824 mm) { caps = rect(50 mm, 185 mm, center: [385 mm, 102.5 mm]) + rect(50 mm, 185 mm, center: [-385 mm, 102.5 mm]) }
+  rear_caps = extrude(cap_plan, 3 mm, down: true)
+  sketch front_cap_plan on xz(-1010 mm) { caps = rect(50 mm, 185 mm, center: [385 mm, 102.5 mm]) + rect(50 mm, 185 mm, center: [-385 mm, 102.5 mm]) }
+  front_caps = extrude(front_cap_plan, 3 mm)
+  // The floor pan closes the whole underside.
+  sketch pan_plan on xy(8 mm) { pan = rect(820 mm, 1834 mm, center: [0, 93 mm]) }
+  pan = extrude(pan_plan, 2 mm)
+  sketch rear_plan on yz(-362 mm) { wall = rect(3 mm, 52 mm, center: [-820 mm, 34.5 mm]) }
+  rear_wall = extrude(rear_plan, 724 mm)
+  sketch cross_plan on yz(-362 mm) { a = rect(40 mm, 34 mm, center: [-745 mm, 28 mm]) - rect(34 mm, 28 mm, center: [-745 mm, 28 mm])
+    b = rect(40 mm, 34 mm, center: [250 mm, 28 mm]) - rect(34 mm, 28 mm, center: [250 mm, 28 mm]) }
+  crosses = extrude(cross_plan, 724 mm)
+  // Bosses for the rear pivot pins, right through both walls of a sill.
+  sketch boss_plan on yz(360 mm) { boss = circle(d: 36 mm, center: [-745 mm, 132 mm]) }
+  // Threaded bosses for the two screws that lock each pin in.
+  sketch lock_plan on yz(392 mm) { locks = circle(d: 14 mm, center: [-769 mm, 132 mm]) + circle(d: 14 mm, center: [-721 mm, 132 mm]) }
+  locks = extrude(lock_plan, 18 mm)
+  locks_left = mirror(locks, across: yz)
+  boss = extrude(boss_plan, 50 mm)
+  boss_left = mirror(boss, across: yz)
+  sketch pin_plan on yz { pin = circle(d: 20.1 mm, center: [-745 mm, 132 mm]) }
+  pin_holes = cut(pin_plan)
+  frame lock_r = place(origin: [410 mm, -745 mm, 132 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lock_l = place(origin: [-410 mm, -745 mm, 132 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  lock_threads_r = hole(lock_r, at: [[-24 mm, 0], [24 mm, 0]], thread: "M6", depth: 16 mm)
+  lock_threads_l = hole(lock_l, at: [[-24 mm, 0], [24 mm, 0]], thread: "M6", depth: 16 mm)
+  // Feet of the two actuators.
+  sketch plate_plan on xy(10 mm) { right = rect(110 mm, 90 mm, center: [235 mm, 900 mm])
+    left = rect(110 mm, 90 mm, center: [-235 mm, 900 mm]) }
+  plates = extrude(plate_plan, 8 mm)
+  sketch lug_plan on yz(221 mm) { lug = path([882 mm, 16 mm], line([918 mm, 16 mm]), line([918 mm, 40 mm]), arc([882 mm, 40 mm], through: [900 mm, 58 mm])) - circle(d: 12.6 mm, center: [900 mm, 40 mm]) }
+  lug_a = extrude(lug_plan, 6 mm)
+  lugs_right = repeat(lug_a, count: 2, by: [22 mm, 0, 0])
+  lugs_left = mirror(lug_a + lugs_right, across: yz)
+  // Sockets for the handrail posts, with two bolts through the outer wall into each.
+  sketch post_plan on xy(205 mm) { posts = repeat(circle(d: 43 mm), at: [[385 mm, 830 mm], [385 mm, -640 mm], [-385 mm, 830 mm], [-385 mm, -640 mm]]) }
+  post_holes = cut(post_plan, depth: 100 mm)
+  // why: ribs and a thick outer plate at each post. The bare 2.5 mm wall was far too weak for someone falling on the rail.
+  sketch rib_plan on xz(-866 mm) { rib = rect(49 mm, 185 mm, center: [385 mm, 101.5 mm]) - circle(d: 16 mm, center: [385 mm, 75 mm]) }
+  rib_a = extrude(rib_plan, 4 mm)
+  rib_b = repeat(rib_a, at: [[0, 0, 0], [0, -68 mm, 0], [0, -1470 mm, 0], [0, -1538 mm, 0]])
+  sketch pad_plan on yz(409 mm) { front = rect(100 mm, 180 mm, center: [830 mm, 101 mm])
+    rear = rect(100 mm, 180 mm, center: [-640 mm, 101 mm]) }
+  pads = extrude(pad_plan, 6 mm)
+  // Two M10 bolts and an M6 earth-bonding screw go through into each post.
+  bolt_holes = hole(pads.end.near([415 mm, 830 mm, 100 mm]), at: [[830 mm, 40 mm], [830 mm, 165 mm], [-640 mm, 40 mm], [-640 mm, 165 mm]], d: 10.5 mm, depth: 10 mm)
+  bond_holes = hole(pads.end.near([415 mm, 830 mm, 100 mm]), at: [[830 mm, 102 mm], [-640 mm, 102 mm]], d: 6.4 mm, depth: 10 mm)
+  left_side = mirror(rib_a + rib_b + pads + bolt_holes + bond_holes, across: yz)
+  // Mains inlet at the front, low and away from the walker.
+  sketch inlet_plan on xz(-1000 mm) { window = rect(60 mm, 34 mm, center: [-280 mm, 110 mm]) }
+  inlet_hole = cut(inlet_plan, depth: 20 mm)
+  // The cables leave the front sill here, flat on the floor pan, under the notch in the front skirt.
+  sketch wire_plan on xz(-960 mm) { slot = rect(48 mm, 14 mm, center: [-311 mm, 17 mm]) }
+  wire_slot = cut(wire_plan, depth: 10 mm)
+  sketch pass_plan on yz(-356 mm) { pass = circle(d: 16 mm, center: [987 mm, 60 mm]) }
+  wire_pass = cut(pass_plan, depth: 10 mm)
+  // Earth stud, welded to the pan beside the cable entry.
+  sketch earth_plan on xy(10 mm) { stud = circle(d: 8 mm, center: [-338 mm, 800 mm]) }
+  earth_stud = extrude(earth_plan, 24 mm)
+  // Saddles for the cable clamps, welded to the pan.
+  sketch saddle_plan on xy(10 mm) { pads = rect(14 mm, 14 mm, center: [-338 mm, 840 mm]) }
+  saddle = extrude(saddle_plan, 10 mm)
+  clamp_thread = hole(saddle.top, at: [-338 mm, 840 mm], thread: "M5", depth: 9 mm)
+  // why: screw these two tabs to the floor, so the empty machine can't be pulled over sideways.
+  sketch tab_plan on xy(8 mm) { tabs = rect(40 mm, 44 mm, center: [335 mm, 1030 mm], corner: 6 mm) + rect(40 mm, 44 mm, center: [-335 mm, 1030 mm], corner: 6 mm) - circle(d: 9 mm, center: [335 mm, 1036 mm]) - circle(d: 9 mm, center: [-335 mm, 1036 mm]) }
+  floor_tabs = extrude(tab_plan, 5 mm)
+  // Cheeks for the two wheels it tips onto when the back is lifted.
+  sketch cheek_plan on yz(366 mm) { cheek = polygon([[1008 mm, 20 mm], [1040 mm, 20 mm], [1062 mm, 30 mm], [1062 mm, 48 mm], [1044 mm, 60 mm], [1008 mm, 90 mm]]) - circle(d: 10.2 mm, center: [1046 mm, 40 mm]) }
+  cheek_a = extrude(cheek_plan, 4 mm)
+  cheeks_right = repeat(cheek_a, count: 2, by: [36 mm, 0, 0])
+  cheeks_left = mirror(cheek_a + cheeks_right, across: yz)
+  frame pivot = place(origin: [0, -745 mm, 132 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bottom_pin_r = place(origin: [235 mm, 900 mm, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bottom_pin_l = place(origin: [-235 mm, 900 mm, 40 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

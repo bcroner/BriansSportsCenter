@@ -1,0 +1,23 @@
+partdown 2
+part "Seat rail" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by saw then drill then coat
+
+  param length: length = 1630 in 1400..1800 "Length"
+  // Stock 100 x 60 x 4 tube
+  sketch section on yz(-440) { box = rect(60, 100, center: [0, 317], corner: 1.5) - rect(52, 92, center: [0, 317], corner: 2) }
+  rail = extrude(section, length)
+  sketch side_plan on xz {
+    lock = repeat(circle(d: 10.2), at: [[-360, 317], [-318, 317]])
+    leg = repeat(circle(d: 8.2), at: [[1110, 294], [1150, 294]])
+    studs = repeat(circle(d: 6.1), at: [[-429, 352], [-413, 352], [1164, 352], [1180, 352]])
+    // Tapped M5 for the keeper rails
+    keeper_screws = repeat(circle(d: 4.2), at: [[-375, 343.5], [-250, 343.5], [-125, 343.5], [0, 343.5], [125, 343.5], [250, 343.5], [375, 343.5], [500, 343.5], [625, 343.5], [750, 343.5], [875, 343.5], [1000, 343.5], [1125, 343.5]])
+  }
+  side_holes = cut(side_plan)
+  sketch top_plan on xy(367) { rivets = repeat(circle(d: 4.1), at: [[-260, 0], [1160, 0]]) }
+  rivet_holes = cut(top_plan, depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

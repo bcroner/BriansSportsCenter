@@ -1,0 +1,60 @@
+{
+ "title": "Pin hole at 300 kg",
+ "format": "2.127",
+ "target": 2.5,
+ "body": "bench.angle_plate_far",
+ "dependsOn": [
+  "bench.back_frame"
+ ],
+ "partMaterial": "S355 steel",
+ "partMade": {
+  "formedBy": "weld",
+  "mark": 3637985209,
+  "figuresMark": 4208345949,
+  "yieldWhenRun": 355,
+  "others": "d17bcngf2166136261:155qd,1hsb4,24pvv,2oo0e,2u60a,34kmh,3gi4r,4k6s3,593qj,5gu83,6dptf,79mc0,7pbbb,7xkuy,ajsiy,aum9t,axvkq,bfugp,cbcwa,czyni,ezkw0,fnzsq,h2zen iz4ai 5ybud 10.4 134000000 0 38 248 114.9,h8u4c,heqig,hex1h,jmjpr,jui1l,kjl90,koeoj,mqyj3,n9hkq,n9jjm,nkvge,o1isn,o7ztq,oog3p,p6dbk,pjrla,q2jpv,q6mpg,qcbbe,qqivm,r1yfq,sdxnv,so56d,t9om4,tc0am,tw4aw,uojy0,v3e92,xhrnn",
+  "touchedWhenRun": [0,0,1],
+  "ranOn": "d17bcngf2166136261z 210777656 940501086 [0,0,1] 814998478 12"
+ },
+ "partBox": [
+  [0,-265.57,-325],
+  [8,246.15,33.99]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "at the welds",
+   "strength": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Weld to spine",
+   "faces": [
+    "plate flat [1,0,0] from [8,-265.57,-325] to [8,246.15,33.99] 0t7z-lpm3-55-@69vo"
+   ],
+   "between": {
+    "z": [-325,-277]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Locking pin",
+   "faces": [
+    "plate hole [1,0,0] from [0,-142.17,-198.66] to [6.25,-121.67,-178.16] 0t7z-mt6r-96-4uy7-cwjg-@rgph"
+   ],
+   "newtons": [0,-3825,2680],
+   "supports": false
+  },
+  {
+   "name": "Hinge",
+   "faces": [
+    "plate hole [1,0,0] from [0,-12.6,-12.6] to [8,12.6,12.6] 0t7z-qxep-100-ksrc-jiiu-@wnpf"
+   ],
+   "newtons": [0,1912,-2811],
+   "supports": false
+  }
+ ]
+}

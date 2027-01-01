@@ -1,0 +1,16 @@
+partdown 2
+part "Side guard" {
+  material "5052-H32 aluminium" (density: 0.00268 g/mm3, modulus: 70000 MPa, yield: 193 MPa)
+  color "#5f6368"
+  made by laser then bend then coat
+  or made by shear then bend then coat
+  param length: length = 196 "Length"
+  param drop: length = 110 "Depth below the pad board"
+  // why: hangs beside the beam, so fingers are kept out of the gap where the beam sinks between the angle plates
+  sketch web_plan on yz { web = rect(length, drop, center: [length / 2, -drop / 2], corner: [0, 0, 20, 20]) }
+  web = extrude(web_plan, 2)
+  sketch flange_plan on xy { flange = rect(26, length, center: [13, length / 2], corner: 3) }
+  flange = extrude(flange_plan, 2, down: true)
+  screws = hole(flange.start, at: [[15, 25], [15, length / 2], [15, length - 25]], d: 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

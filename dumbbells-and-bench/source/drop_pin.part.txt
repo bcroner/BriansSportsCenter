@@ -1,0 +1,13 @@
+partdown 2
+part "Drop pin" {
+  bought
+  designation "Quick release pin 10 x 60 with spring ball"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#ff6a13"
+  sketch shank_plan on xy { rod = circle(d: 10) }
+  shank = extrude(shank_plan, 60, down: true)
+  sketch head_plan on xy { disc = circle(d: 26) }
+  head = extrude(head_plan, 14)
+  dome = fillet(edges(head.end, head.sides), 4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

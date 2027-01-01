@@ -1,0 +1,13 @@
+partdown 3
+part "Bar end plug" {
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#ff6a13"
+  bought
+  param inside: length = 19.6 mm in 15..21 mm "Bar bore"
+  designation "Expanding bar end plug, {inside:mm} mm bore, 70 N pull"
+  sketch cap_plan on xy { outline = circle(d: inside + 2.4 mm) }
+  cap = extrude(cap_plan, 1.6 mm)
+  sketch stem_plan on xy(-14 mm) { outline = circle(d: inside - 0.2 mm) }
+  stub = extrude(stem_plan, 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

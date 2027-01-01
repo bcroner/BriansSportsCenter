@@ -1,0 +1,15 @@
+partdown 3
+part "Through axle" {
+  material "7075-T6"
+  color "#8a8f96"
+  made by turn then thread
+  param half: length = 80 mm "Middle of the bike to the threaded end"
+  param grip: length = 80 mm "Middle of the bike to the head"
+  param d: length = 12 mm in 12..15 mm "Diameter"
+  // The last 12 mm on the right carry the thread, M12x1.5 or M15x1.5. The model shows a plain rod there.
+  sketch section on xz(-grip) { rod = circle(d: d) - circle(d: d - 6 mm) }
+  rod = extrude(section, grip + half)
+  sketch head_plan on xz(-grip) { head = circle(d: d + 6 mm) - ngon(6, across: 6 mm) }
+  head = extrude(head_plan, 5 mm, down: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

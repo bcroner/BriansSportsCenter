@@ -1,0 +1,11 @@
+partdown 3
+part "Deck cushion strip" {
+  material "Rubber 60 Shore A" (density: 1150 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Rubber strip 26 x 8 mm, 60 Shore A, 1270 mm long"
+  sketch plan on xy { pad = rect(26 mm, 1270 mm) - circle(d: 12 mm, center: [0, 600 mm]) - circle(d: 12 mm, center: [0, -600 mm]) }
+  pad = extrude(plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

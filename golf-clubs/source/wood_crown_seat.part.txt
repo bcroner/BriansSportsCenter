@@ -1,0 +1,27 @@
+partdown 2
+part "Crown seat, cut from the body" {
+  material "Carbon/epoxy laminate" (density: 0.00156 g/mm3)
+  color "#5b6066"
+  made by layup
+  param loft: angle = 9.5 in 7..30 "Loft"
+  param half_w: length = 59.5 in 35..63.4 "Half of heel to toe"
+  param half_d: length = 53.5 in 25..63 "Half of front to back"
+  param high: length = 58 in 25..70 "Height"
+  param face_y: length = -42 in -60..-10 "Face centre from the middle"
+  param split: length = 40 in 10..120 "Height of the crown joint"
+  param front_strip: length = 17 in 6..40 "Metal strip above the face"
+  param crown_t: length = 0.8 in 0.5..2 "Crown thickness"
+  param gap: length = 0.15 in 0..1 "Bond gap"
+  param grow: length = 0 in 0..2 "Oversize, for cutting its seat"
+  use form = part("wood_form.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, inset: -grow)
+  use inner = part("wood_form.part", loft: loft, half_w: half_w, half_d: half_d, high: high, face_y: face_y, inset: crown_t)
+  let cy = face_y + front_strip
+  let notch = half_w - 30
+  skin = import(form)
+  sketch rim on xy(split) { outline = polygon([[-90, cy + gap], [notch - gap, cy + gap], [notch + 13 - gap, cy + 14 + gap], [90, cy + 14 + gap], [90, 90], [-90, 90]], corner: [0, 8, 8, 0, 0, 0]) }
+  // Everything but the crown panel.
+  trim = cut(rim, outside: true)
+  under = cut(below: xy(split + gap))
+  hollow = cut(import: inner)
+  frame crown_ground = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

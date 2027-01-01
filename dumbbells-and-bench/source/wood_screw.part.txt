@@ -1,0 +1,13 @@
+partdown 2
+part "Pan head wood screw" {
+  bought
+  designation "Pan head wood screw 4 x 16"
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#8a8f96"
+  sketch shank_plan on xy { rod = circle(d: 4) }
+  shank = extrude(shank_plan, 16, down: true)
+  sketch head_plan on xy { disc = circle(d: 8) }
+  head = extrude(head_plan, 2.6)
+  dome = fillet(edges(head.end, head.sides), 1.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

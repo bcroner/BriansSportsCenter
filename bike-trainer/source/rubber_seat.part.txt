@@ -1,0 +1,11 @@
+partdown 3
+part "Rubber seat" {
+  material "Natural rubber, 70 Shore A" (density: 1150 kg/m3)
+  color "#1b1b1b"
+  bought
+  designation "Rubber pad 60 x 30 x 6 mm, 70 Shore A, one 11 mm hole"
+  // why: lets the front foot rock a degree or two, so an uneven floor cannot put the whole push on one pad.
+  sketch plan on xy(42 mm) { pad = rect(30 mm, 60 mm, center: [9 mm, -680 mm]) - (circle(d: 11 mm, center: [9 mm, -680 mm])) }
+  pad = extrude(plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Cross bolt nut" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#c9ccd0"
+  bought
+  designation "ISO 7040 M8 lock nut, class 10"
+  sketch plan on xy { outline = ngon(6, across: 13 mm) }
+  body = extrude(plan, 8 mm)
+  thread_hole = hole(body.top, at: [0, 0], thread: "M8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

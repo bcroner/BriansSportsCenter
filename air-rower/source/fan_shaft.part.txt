@@ -1,0 +1,18 @@
+partdown 2
+part "Fan shaft" {
+  material "1018 steel"
+  color "#a4a8ad"
+  made by turn then grind
+
+  sketch half on xz {
+    line = polygon([[0, -98], [7.5, -98], [8.5, -97], [8.5, -57], [10, -57], [10, -43], [12, -43], [12, 43], [10, 43], [10, 57], [8.5, 57], [8.5, 97], [7.5, 98], [0, 98]])
+  }
+  shaft = revolve(half, axis: y)
+  // Key seats: pulley in the middle, a fan at each end
+  sketch seat_mid on yz(12.5) { s = rect(8, 18.1, center: [0, 30.5]) }
+  seat_mid_cut = cut(seat_mid, depth: 4.5)
+  sketch seat_ends on yz(9) { s = repeat(rect(5, 16.1), at: [[0, 70], [0, -70]]) }
+  seat_end_cut = cut(seat_ends, depth: 3.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

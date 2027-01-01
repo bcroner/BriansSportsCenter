@@ -1,0 +1,15 @@
+partdown 2
+part "Monitor arm" {
+  material "6061-T6"
+  color "#74787d"
+  made by saw then bend then weld then coat
+
+  // Tilts on a bolt between the plates; the sensor cable runs inside it
+  arm = tube(along: [[-1160, 0, 598], [-1184, 0, 780], [-1042.205, 0, 954.769], [-1074.004, 0, 1034.674]], d: 22, wall: 2, bend: 34)
+  sketch hub_plan on xz(-51.8) { hub = circle(d: 28, center: [-1160, 598]) }
+  hub = extrude(hub_plan, 103.6)
+  sketch bore_plan on xz(-51.8) { bore = circle(d: 10.2, center: [-1160, 598]) + circle(d: 5.3, center: [-1064.760, 1011.446]) }
+  bore = cut(bore_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+
+}

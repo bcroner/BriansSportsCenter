@@ -1,0 +1,12 @@
+partdown 3
+part "Copper brake ring" {
+  material "Copper, Cu-ETP" (density: 8940 kg/m3)
+  color "#b87333"
+  made by laser then braze as "Laser cut, silver brazed into the flywheel's recess"
+  
+  // why: brazed into a recess, so there is no glue line to soften and no gap to open when hot.
+  // The electromagnets brake against this ring.
+  sketch half on xy { half = polygon([[72 mm, 105 mm], [73 mm, 105 mm], [73 mm, 139.5 mm], [72 mm, 139.5 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

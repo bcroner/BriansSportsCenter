@@ -1,0 +1,13 @@
+partdown 3
+part "Countersunk bolt" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#c9ccd0"
+  bought
+  param long: length = 10 mm in 8..20 mm "Whole length"
+  designation "ISO 10642 M5 x {long:mm}, class 10.9"
+  sketch half on xz { side = polygon([[0, 0], [4.6 mm, 0], [2.5 mm, -2.1 mm], [2.5 mm, -long], [0, -long]]) }
+  body = revolve(half, axis: y)
+  sketch key on xy { hex = ngon(6, across: 3 mm) }
+  socket = cut(key, depth: 1.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

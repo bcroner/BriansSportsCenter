@@ -1,0 +1,19 @@
+partdown 3
+part "Finned guard cover" {
+  material "6061-T6"
+  color "#2b2f33"
+  made by machine then coat as "Machined from 20 mm plate, anodized black"
+  // why: the fins are on the outside, 8.5 mm apart, so they can be brushed clean and no air has to pass through them; they carry the heat away if the guard's slots are blocked.
+  sketch base_plan on yz(104 mm) { base = circle(r: 162 mm) }
+  base = extrude(base_plan, 4.5 mm)
+  sketch fin_plan on yz(107 mm) { fins = repeat(rect(2.5 mm, 330 mm, corner: 1.2 mm), at: row(from: [-148.5 mm, 0], to: [148.5 mm, 0], count: 28)) & circle(r: 158 mm) }
+  fins = extrude(fin_plan, 14 mm)
+  // why: air goes in here through 4 mm slots, the same width as the skirt's.
+  sketch inlet_plan on yz { inlets = spin(slot(from: [16 mm, 0], to: [46 mm, 0], width: 4 mm), count: 12) }
+  inlets = cut(inlet_plan)
+  sketch relief_plan on yz(121 mm) { reliefs = repeat(circle(d: 15 mm), at: ring(center: [0, 0], d: 310 mm, count: 6, start: 30 deg)) }
+  reliefs = cut(relief_plan, depth: 14 mm)
+  sketch hole_plan on yz { holes = repeat(circle(d: 6.6 mm), at: ring(center: [0, 0], d: 310 mm, count: 6, start: 30 deg)) }
+  screw_holes = cut(hole_plan)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

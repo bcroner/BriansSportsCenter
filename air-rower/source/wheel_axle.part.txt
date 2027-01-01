@@ -1,0 +1,14 @@
+partdown 2
+part "Seat axle" {
+  material "4140 steel"
+  color "#a4a8ad"
+  made by turn then thread
+
+  sketch plan on xy(-54) { rod = circle(d: 12) }
+  rod = extrude(plan, 108)
+  sketch heads on xy(54) { head = circle(d: 19) }
+  head = extrude(heads, 5)
+  sketch nuts on xy(-59) { nut = ngon(6, across: 18) }
+  nut = extrude(nuts, 5)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

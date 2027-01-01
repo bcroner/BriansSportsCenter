@@ -1,0 +1,11 @@
+partdown 3
+part "Pivot spacer" {
+  material "POM" (density: 1410 kg/m3)
+  color "#f4f1e8"
+  made by turn
+  // Keeps the deck centred between the sills.
+  sketch plan on yz(332.5 mm) { ring = circle(d: 34 mm, center: [-745 mm, 132 mm]) - circle(d: 20.4 mm, center: [-745 mm, 132 mm]) }
+  ring = extrude(plan, 27 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

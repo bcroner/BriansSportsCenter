@@ -1,0 +1,13 @@
+partdown 3
+part "Pole core" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#5f666b"
+  made by turn then thread then coat
+  // why: a 24 mm stem with a 34 mm shoe: the shoe gives the pole area, the thin stem saves a third of the steel and copper.
+  sketch stem_plan on xy { outline = circle(d: 24 mm) }
+  stem = extrude(stem_plan, 26.2 mm)
+  sketch shoe_plan on xy(26.2 mm) { outline = circle(d: 34 mm) }
+  shoe = extrude(shoe_plan, 4 mm)
+  tap = hole(stem.bottom, at: [0, 0], thread: "M6", depth: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
