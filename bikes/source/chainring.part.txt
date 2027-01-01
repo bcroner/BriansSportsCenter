@@ -20,19 +20,21 @@ part "Chainring" {
     core = circle(r: 36 mm)
     outline = band + arms + core - circle(r: 15.2 mm)
   }
-  web = extrude(web_plan, 5 mm, both: true)
-  sketch core_plan on xy { outline = circle(r: 34 mm) - circle(r: 15.2 mm) }
+  web = extrude(web_plan, 5.6 mm, both: true)
+  // why: the hub is only as thick as the splines and the five screw pillars need. A solid hub weighed 50 g more and carried nothing.
+  sketch core_plan on xy { outline = circle(r: 28.5 mm) + circle(d: 10.5 mm, center: [-4.602 mm, 26.097 mm]) + circle(d: 10.5 mm, center: [-20.3 mm, 17.034 mm]) + circle(d: 10.5 mm, center: [-26.5 mm, 0]) + circle(d: 10.5 mm, center: [-20.3 mm, -17.034 mm]) + circle(d: 10.5 mm, center: [-4.602 mm, -26.097 mm]) - circle(r: 15.2 mm) }
   core_tube = extrude(core_plan, reach)
   // why: the lands between the splines fit the collar closely, H7 on 39 mm, so they carry the chain's side pull and the splines only turn the ring.
   // Nine splines take the drive from the crank arm's collar.
-  sketch key_plan on xy(reach) { sockets = circle(d: 39.05 mm) + spin(rect(4.6 mm, 7.1 mm, center: [19.6 mm, 0], corner: 0.8 mm), count: 9) }
-  key_socket = cut(key_plan, depth: 8.3 mm)
+  sketch key_plan on xy(reach) { sockets = circle(d: 39.05 mm) + spin(rect(4.6 mm, 7.1 mm, center: [19.6 mm, 0], corner: 2.1 mm), count: 9) }
+  // why: the socket runs right through, so the collar holds the ring over its whole hub and the arm's nose can pass through to the bearing.
+  key_socket = cut(key_plan)
   // Five M4 screws only clamp the ring against the arm. They go through into the right crank arm, with their heads sunk in the back.
   bolts = hole(web.bottom, at: [[-4.602 mm, 26.097 mm], [-20.3 mm, 17.034 mm], [-26.5 mm, 0.0 mm], [-20.3 mm, -17.034 mm], [-4.602 mm, -26.097 mm]], d: 4.3 mm, counterbore_d: 7.2 mm, counterbore_depth: 4.3 mm)
-  frame bolt_a = place(origin: [-4.602 mm, 26.097 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_b = place(origin: [-20.3 mm, 17.034 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_c = place(origin: [-26.5 mm, 0.0 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_d = place(origin: [-20.3 mm, -17.034 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame bolt_e = place(origin: [-4.602 mm, -26.097 mm, 1.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_a = place(origin: [-4.602 mm, 26.097 mm, 1.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [-20.3 mm, 17.034 mm, 1.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_c = place(origin: [-26.5 mm, 0.0 mm, 1.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_d = place(origin: [-20.3 mm, -17.034 mm, 1.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_e = place(origin: [-4.602 mm, -26.097 mm, 1.5 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

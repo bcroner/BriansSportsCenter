@@ -1,0 +1,94 @@
+{
+ "title": "Mountain left crank, forward",
+ "format": "5.163",
+ "target": 1.3,
+ "body": "mountain.arm_left",
+ "inputs": [
+  "main.mountain_size",
+  "mountain.crank_trim"
+ ],
+ "partMaterial": "7075-T6",
+ "madeFor": {
+  "loads": "source=dpn23o12166136261@3;axis=z;parts=067zc,6,1 0hpwb,3,0 16zj5,3,0 1iw72,1,0 1jptn,3,0 1uwez,1,0 2r37i,6,0 361l2,1,0 3dxql,2,0 3f666,4,0 3gi4r,1,0 423jg,3,0 4aw2i,6,0 4yklf,6,0 5gku2,1,0 60sha,152,1 7gss1,1,0 8t3c3,6,0 9a93x,3,0 9lcl2,1,0 b1xhy,2,0 b5uka,6,0 bpbau,1,0 d6t3q,3,0 dsd06,3,0 e9ca9,3,0 fdsb2,1,0 fqqeb,4,0 fwmus,1,0 gzcab,3,0 h9nxd,6,0 i4hi7,3,0 il3hj,3,0 iy060,3,1 k59wv,4,0 kusvu,3,0 kyv5u,6,0 l25lj,1,0 lqlmr,3,0 m7z8h,3,0 mfyzd,3,0 ml5xm,3,0 n8vkc,2,0 nz1w9,3,0 o6l8n,3,1 oeee9,6,1 qftl8,3,0 qiaz0,3,1 qpg64,2,0 sbksf,2,0 sg6q7,3,1 skaq5,72,2 uojy0,3,0 ve4w3,7,0 vz3gq,6,0 wbqkj,1,0 wiyr7,6,0 x1gv9,3,0 xid74,2,0 xp1eo,3,0 ylte7,1,1 yn7b3,6,0 yw14c,6,0 zcuzh,1,0 zywng,6,0;067zc:contact=-31,189,-26.9,26.9 -30,30,-26.9,26.9 41.5,90.5,41.5,41.5;60sha:contact=-31,189,175.5,189 -30,30,-30,30 41.5,90.5,41.5,41.5;iy060:contact=-31,189,120.5,189 -30,30,-24.1,24.1 41.5,90.5,73.5,90.5;o6l8n:contact=-31,189,-30.8,-13.1 -30,30,-0.7,0.7 41.5,90.5,60.5,88.5;oeee9:contact=-31,189,-31,34.4 -30,30,-30,30 41.5,90.5,41.5,42.5;qiaz0:contact=-31,189,-18.5,18.5 -30,30,-18.5,18.5 41.5,90.5,79.5,90.5;sg6q7:contact=-31,189,-15,15 -30,30,-15,15 41.5,90.5,41.5,89;skaq5:contact=-31,189,-25.1,-25.1,-14.9,-14.9 -30,30,-14.5,-14.5,16.5,16.5 41.5,90.5,61.9,76.9,72.1,87.1;ylte7:contact=-31,189,-31,189 -30,30,-30,30 41.5,90.5,41.5,90.5;sg6q7:material=Ti-6Al-4V;qiaz0:material=7075-T6;ylte7:material=6061-T6;main.mountain_size @ main.mountain_size:1:3 @ main.mountain_size=3;mountain.crank_trim @ mountain.crank_trim:mm1:0 @ mountain.crank_trim=0;yn7b3:layout=24000,873.3,-108.5,7,-888.1,220,60,49;4aw2i:layout=14400,872.8,-108.5,7,-900,220,60,49;kyv5u:layout=2400000,872.8,-108.6,7,-900,220,60,49;vz3gq:layout=3030000,872.8,-108.5,7,-900,220,60,49;60sha:layout=4310000,892.5,-111.2,6.8,-851.3,220,60,49;16zj5:layout=4550,600.7,391.1,188.8,-941.3,220,60,49;b5uka:layout=160000,874.1,-108.5,7,-852.8,220,60,49;yw14c:layout=17300,824.1,-117.7,30.3,-849.5,220,60,49;e9ca9:layout=6460,599.5,394.9,179.3,-985,220,60,49;nz1w9:layout=13500,598.2,415,134.8,-982.1,220,60,49;xp1eo:layout=14700,597.4,438.7,77.3,-950.2,220,60,49;wiyr7:layout=20300,610,440.4,76.6,-950.2,220,60,49;9a93x:layout=382000,598,205.4,39.9,-950.2,220,60,49;sg6q7:layout=14600,603.1,19.6,-19.5,-899.3,220,60,49;oeee9:layout=17300,610.6,19.6,-19.5,-900,220,60,49;i4hi7:layout=81500,599.6,19.6,-19.5,-955,220,60,49;423jg:layout=43600,600.9,-57.5,-19.5,-961.5,220,60,49;ml5xm:layout=22300,593.9,-148.7,-19.5,-1013.5,220,60,49;iy060:layout=22300,615.9,188,-19.5,-786.5,220,60,49;zywng:layout=17200,873.1,-108.5,7,-896.3,220,60,49;qftl8:layout=8420,609,-558.7,389.2,-900,220,60,49;uojy0:layout=4100,608.9,-558.7,403.4,-900,220,60,49;8t3c3:layout=25800,613.2,-615.2,440.6,-900,220,60,49;skaq5:layout=20200,811,-156.1,237,-904,220,60,49;d6t3q:layout=3890,608.5,-558.7,455.9,-900,220,60,49;dsd06:layout=58000,602.4,-17.3,474.7,-900,220,60,49;lqlmr:layout=7520,603.6,-36,645.4,-900,220,60,49;h9nxd:layout=9070,609.2,-32.8,636.7,-900,220,60,49;gzcab:layout=585,603.6,-31.3,632.5,-865,220,60,49;x1gv9:layout=109000,603.6,-56.3,660.1,-900,220,60,49;0hpwb:layout=6570,601.5,-7.1,394.5,-900,220,60,49;ve4w3:layout=10900,896.4,-36.5,31.1,-993.7,220,60,49;m7z8h:layout=957,599.5,408.2,165.3,-989.5,220,60,49;mfyzd:layout=3470,599.7,19.6,-19.5,-976.7,220,60,49;qiaz0:layout=4110,607,19.6,-19.5,-820.8,220,60,49;o6l8n:layout=1490,607,-2.3,-19.5,-832.8,220,60,49;067zc:layout=10600,612.4,19.6,-19.5,-900,220,60,49;1jptn:layout=6350,612.1,-558,254.8,-900,220,60,49;4yklf:layout=13400,626.1,-558.4,319.7,-900,220,60,49;il3hj:layout=3310,609,-558.7,383.6,-900,220,60,49;2r37i:layout=2720,684.3,-583.9,381.5,-900,220,60,49;kusvu:layout=1780,608.8,-558.7,417.9,-900,220,60,49;sbksf:layout=2050,448.8,388.8,195.2,-506.5,220,60,49;ylte7:layout=653000,0,-129.9,266.1,0.4,220,60,49;zcuzh:layout=85100,0,-648.3,257,0,220,60,49;9lcl2:layout=74600,0,-673.1,-6,0,220,60,49;1iw72:layout=34000,0,386.2,202.3,-47.6,220,60,49;fdsb2:layout=47000,0,386.2,202.3,-34.8,220,60,49;3gi4r:layout=53100,0,-661.1,501.2,0,220,60,49;xid74:layout=13800,305,-651.9,520.4,0,220,60,49;n8vkc:layout=24700,243.5,-681.4,496.5,0,220,60,49;#=13abklr",
+  "touches": "0=1;0:sg6q7=0.99;0:qiaz0=0.39;0:ylte7=1;1=1;1:sg6q7=0.99;1:qiaz0=0.4;1:ylte7=1;2=0.85;2:iy060=0.85",
+  "strength": "formed=forge;settings=1o5yncp;layers=",
+  "answer": "source=dpn23o12166136261@3;axis=z;solid=208925874;strength=2969316076;up=[-0.342,0.94,0];asked=4198013809;seconds=4",
+  "edges": "4jbbzf=x 170~170 163.49~176.51 middle min:163.49 max:176.51,y 0~0 -6.51~6.51 middle min:-6.51 max:6.51,z 150.5~150.5 70~85.5 near max:85.5 max:85.5"
+ },
+ "partBox": [
+  [-31,-29.98,41.5],
+  [189,29.98,90.5]
+ ],
+ "partUp": [-0.342,0.94,0],
+ "down": [0,0,0],
+ "allowances": [
+  {
+   "name": "100,000 hard pedal strokes",
+   "strength": 0.45
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Driving flanks",
+   "faces": [
+    "spindle_seat flat [-0.41,0.91,0] from [14.2,0.5,58.5] to [15,0.86,90.5] 0t7z-lp7b-110-7ljh-9vsh-@ubfk",
+    "spindle_seat flat [-0.59,0.8,0] from [13.79,3.44,58.5] to [14.49,3.96,90.5] 0t7z-lp7b-124-wu7g-7ljh-@yv4h",
+    "spindle_seat flat [-0.75,0.66,0] from [12.77,6.23,58.5] to [13.35,6.89,90.5] 0t7z-lp7b-134-63b9-wu7g-@z9fi",
+    "spindle_seat flat [-0.87,0.49,0] from [11.19,8.75,58.5] to [11.63,9.51,90.5] 0t7z-5d2p-115-aeko-63b9-@y2if",
+    "spindle_seat flat [-0.95,0.3,0] from [9.13,10.89,58.5] to [9.39,11.72,90.5] 0t7z-5d2p-105-44hj-aeko-@ygtg",
+    "spindle_seat flat [-1,0.1,0] from [6.67,12.55,58.5] to [6.75,13.42,90.5] 0t7z-nz28-100-0um1-44hj-@x9wd",
+    "spindle_seat flat [-0.99,-0.11,0] from [3.81,13.66,58.5] to [3.91,14.53,90.5] 0t7z-q9qj-101-xiei-0um1-@xo7e",
+    "spindle_seat flat [-0.95,-0.32,0] from [0.71,14.17,58.5] to [0.99,15,90.5] 0t7z-q9qj-105-zg1t-xiei-@2u6r",
+    "spindle_seat flat [-0.86,-0.51,0] from [-2.42,14.07,58.5] to [-1.98,14.82,90.5] 0t7z-q9qj-116-cdpu-zg1t-@38hs",
+    "spindle_seat flat [-0.74,-0.67,0] from [-5.45,13.35,58.5] to [-4.86,14,90.5] 0t7z-q9qj-136-h0w1-cdpu-@7w6w",
+    "spindle_seat flat [-0.58,-0.81,0] from [-8.24,12.05,58.5] to [-7.53,12.56,90.5] 0t7z-s1d6-123-v16e-h0w1-@7hvv",
+    "spindle_seat flat [-0.4,-0.92,0] from [-10.67,10.22,58.5] to [-9.87,10.57,90.5] 0t7z-8sm5-109-ogvc-v16e-@73ku",
+    "spindle_seat flat [-0.2,-0.98,0] from [-12.64,7.94,58.5] to [-11.78,8.12,90.5] 0t7z-8sm5-102-2vsw-ogvc-@6p9t",
+    "spindle_seat flat [0.01,-1,0] from [-14.05,5.31,58.5] to [-13.18,5.32,90.5] 0t7z-k4dz-100-t9eh-2vsw-@6ays",
+    "spindle_seat flat [0.22,-0.98,0] from [-14.85,2.28,58.5] to [-13.99,2.46,90.5] 0t7z-k4dz-102-pm09-t9eh-@5wnr",
+    "spindle_seat flat [0.59,-0.8,0] from [-14.49,-3.96,58.5] to [-13.79,-3.44,90.5] 0t7z-k4dz-124-hghy-sbup-@541p",
+    "spindle_seat flat [0.75,-0.66,0] from [-13.35,-6.89,58.5] to [-12.77,-6.23,90.5] 0t7z-k4dz-134-zyax-hghy-@b2n4",
+    "spindle_seat flat [0.87,-0.49,0] from [-11.63,-9.51,58.5] to [-11.19,-8.75,90.5] 0t7z-qu18-115-z57u-zyax-@aoc3",
+    "spindle_seat flat [0.95,-0.3,0] from [-9.39,-11.72,58.5] to [-9.13,-10.89,90.5] 0t7z-btwd-105-31g7-z57u-@3zsj",
+    "spindle_seat flat [1,-0.1,0] from [-6.75,-13.42,58.5] to [-6.67,-12.55,90.5] 0t7z-r8c9-100-31g7-320a-@4e3k",
+    "spindle_seat flat [0.99,0.11,0] from [-3.91,-14.53,58.5] to [-3.81,-13.66,90.5] 0t7z-xpmj-101-yof4-yv64-@376h",
+    "spindle_seat flat [0.95,0.32,0] from [-0.99,-15,58.5] to [-0.71,-14.17,90.5] 0t7z-6prf-105-jlw9-yof4-@3lhi",
+    "spindle_seat flat [0.86,0.51,0] from [1.98,-14.82,58.5] to [2.42,-14.07,90.5] 0t7z-6prf-116-i834-jlw9-@2ekf",
+    "spindle_seat flat [0.74,0.67,0] from [4.86,-14,58.5] to [5.45,-13.35,90.5] 0t7z-6prf-136-1igh-i834-@2svg",
+    "spindle_seat flat [0.58,0.81,0] from [7.53,-12.56,58.5] to [8.24,-12.05,90.5] 0t7z-xpmj-123-4jwc-1igh-@1lyd",
+    "spindle_seat flat [0.4,0.92,0] from [9.87,-10.57,58.5] to [10.67,-10.22,90.5] 0t7z-htq9-109-6hpu-4jwc-@209e",
+    "spindle_seat flat [0.2,0.98,0] from [11.78,-8.12,58.5] to [12.64,-7.94,90.5] 0t7z-ml3l-102-7oss-6hpu-@0tcb",
+    "spindle_seat flat [-0.01,1,0] from [13.18,-5.32,58.5] to [14.05,-5.31,90.5] 0t7z-ffum-100-z58z-7oss-@17nc",
+    "spindle_seat flat [-0.22,0.98,0] from [13.99,-2.46,58.5] to [14.85,-2.28,90.5] 0t7z-lp7b-102-9vsh-z58z-@9fii"
+   ]
+  },
+  {
+   "name": "Bore, loaded half only",
+   "faces": [
+    "spindle_seat concave [0,0,-1] from [-13.35,6.89,58.5] to [-12.64,8.12,90.5] 0t7z-3km4-115-j7mf-py56-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-14.49,3.96,58.5] to [-14.05,5.31,90.5] 0t7z-ceyg-105-qxzq-etps-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-14.49,-5.31,58.5] to [-14.05,-3.96,90.5] 0t7z-4k4q-105-axhl-6s81-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-13.35,-8.12,58.5] to [-12.64,-6.89,90.5] 0t7z-xwgh-115-r9c3-4uz0-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-11.63,-10.57,58.5] to [-10.67,-9.51,90.5] 0t7z-qtol-135-axhl-1u1i-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-9.39,-12.56,58.5] to [-8.24,-11.72,90.5] 0t7z-410x-124-dvs5-r9c3-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-6.75,-14,58.5] to [-5.45,-13.42,90.5] 0t7z-ov4m-109-1u1i-o5nq-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-3.81,-14.82,58.5] to [-2.42,-14.53,90.5] 0t7z-up6m-102-a6zz-dvs5-@ey3t",
+    "spindle_seat concave [0,0,-1] from [-0.71,-15.02,58.5] to [0.71,-15,90.5] 0t7z-pi4p-100-nyg1-o5nq-@ey3t",
+    "spindle_seat concave [0,0,-1] from [2.42,-14.82,58.5] to [3.81,-14.53,90.5] 0t7z-jyqa-102-a6zz-j4is-@ey3t",
+    "spindle_seat concave [0,0,-1] from [5.45,-14,58.5] to [6.75,-13.42,90.5] 0t7z-bo7i-109-m6df-nyg1-@ey3t",
+    "spindle_seat concave [0,0,-1] from [8.24,-12.56,58.5] to [9.39,-11.72,90.5] 0t7z-pjp5-124-j4is-eosy-@ey3t"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rider on pedal",
+   "faces": [
+    "pedal_thread hole [0,0,-1] from [163.49,-6.51,70] to [176.51,6.51,85.5] 0t7z-lpm3-314-@zsi4"
+   ],
+   "through": ["170 mm",0,"150.5 mm"],
+   "force": ["1273 N","1273 N",0],
+   "supports": false
+  }
+ ]
+}

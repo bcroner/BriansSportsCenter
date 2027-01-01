@@ -1,0 +1,15 @@
+partdown 3
+part "Headset bearing" {
+  material "Bearing steel" (density: 0.0058 g/mm3)
+  color "#c9ccd0"
+  bought
+  param inside: length = 30.2 mm in 20..41 mm "Bore"
+  param outside: length = 41.8 mm in 30..52 mm "Outside diameter"
+  param wide: length = 7 mm in 5..9 mm "Width"
+  param cone: length = 1.5 mm in 0..2 mm "45 degree seat inside the top"
+  designation "Part of the bought headset: sealed angular contact bearing, 45 x 45 degrees, {inside:mm} x {outside:mm} x {wide:mm}"
+  // rough: drawn as one ring. Its 45 degree seat inside the top takes the split compression ring.
+  sketch section on xz { half = polygon([[inside / 2, 0], [outside / 2, 0], [outside / 2, wide], [inside / 2 + cone, wide], [inside / 2, wide - cone]]) }
+  rings = revolve(section, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

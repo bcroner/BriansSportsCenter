@@ -28,6 +28,5 @@
  "risks": [
   "weight",
   "injury"
- ],
- "safetyCheck": {"risks":["weight","injury"],"outcome":"done","at":"2026-12-31T16:11:53.403Z"}
+ ]
 }

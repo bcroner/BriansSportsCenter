@@ -1,6 +1,7 @@
 partdown 3
 part "Replaceable hanger" {
-  material "6061-T6"
+  material "7075-T6"
+  // why: 7075, because the relief that lets it sit on the dropout's foot left a 6061 hanger too weak at the lower screw (it failed its test at 0.95).
   color "#8a8f96"
   made by machine then thread
   // It bends before the frame does. It sits round the dropout's axle boss, and two M4 screws hold it.
@@ -10,13 +11,16 @@ part "Replaceable hanger" {
     outline = round(eye + tail, 2 mm) - circle(d: 20.1 mm)
   }
   plate = extrude(plan, 8 mm)
+  // A countersink sits on the 2 mm foot round the dropout's boss.
+  sketch boss_room_plan on xz { room = circle(d: 44.6 mm) }
+  boss_room = cut(boss_room_plan, depth: 2.1 mm, from: -2.1 mm)
   // Extra thickness round the screws, where it bends first. It stops short of the derailleur.
   sketch pad_plan on xz(8 mm) { pad = circle(d: 37 mm) & rect(40 mm, 33 mm, center: [0, 3.5 mm]) - circle(d: 20.1 mm) }
-  screw_pad = extrude(pad_plan, 2 mm)
+  screw_pad = extrude(pad_plan, 4 mm)
   mech_thread = hole(plate.front.near([-8 mm, -8 mm, -37 mm]), at: [-8 mm, -28 mm], thread: "M10x1")
-  screws = hole(screw_pad.front, at: [[-14.05 mm, 6.55 mm], [-10 mm, -11.7 mm]], d: 4.3 mm, counterbore_d: 7.4 mm, counterbore_depth: 6.5 mm)
+  screws = hole(screw_pad.front, at: [[-14.05 mm, 6.55 mm], [-10 mm, -11.7 mm]], d: 4.3 mm, counterbore_d: 7.4 mm, counterbore_depth: 6.4 mm)
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_a = place(origin: [-14.05 mm, -3.5 mm, 6.55 mm], z: [0, -1, 0], x: [1, 0, 0])
-  frame screw_b = place(origin: [-10 mm, -3.5 mm, -11.7 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_a = place(origin: [-14.05 mm, -5.6 mm, 6.55 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_b = place(origin: [-10 mm, -5.6 mm, -11.7 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame mech_seat = place(origin: [-8 mm, -15 mm, -28 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

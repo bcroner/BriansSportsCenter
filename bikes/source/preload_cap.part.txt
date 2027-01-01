@@ -1,0 +1,12 @@
+partdown 3
+part "Crank preload cap" {
+  material "7075-T6"
+  color "#ff6a13"
+  made by turn then thread then coat
+  // It screws into the spindle's left end and pushes the left arm inward, which takes the play out of the bearings. Hand tight only, 1 to 1.5 N m. It also stops the arm sliding off outward.
+  sketch half on xz { side = polygon([[0, -3 mm], [9 mm, -3 mm], [9 mm, -11 mm], [12 mm, -11 mm], [12 mm, 0], [18.5 mm, 0], [18.5 mm, 3 mm], [0, 3 mm]]) }
+  body = revolve(half, axis: y)
+  sketch key on xy(3 mm) { hex = ngon(6, across: 10 mm) }
+  socket = cut(key, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

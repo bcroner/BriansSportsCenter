@@ -3,23 +3,26 @@ Rear axle into right dropout,M12x1.5,Through axle,Frame 6061-T6,10,12,All,
 Front axle into fork,"M12x1.5 (road, gravel) or M15x1.5 (mountain)","Through axle, or the fork's own",Bought fork,11,Fork maker's figure,All,Use the axle sold with the fork if it differs
 "Stem on steerer, 2 bolts",M5x0.8,"M5 x 24, 12.9",Stem 7075-T6,10.25,5 to 6,All,"Set headset play first, then tighten in turn"
 "Stem faceplate, 4 bolts",M5x0.8,"M5 x 22, 12.9",Stem 7075-T6,10.25,5,All,Tighten crosswise with equal gaps. Never above the bar maker's limit
-Top cap preload,M6x1,M6 x 40,Expander plug,12,2 to 3,All,Cut the steerer 3 mm below the top of the stem. Only removes play
+Top cap preload,M6x1,M6 x 40,Expander plug,12,2 to 3,All,Cut the steerer 3 mm below the top of the stem. It presses the split compression ring into the upper bearing until the fork has no play and still turns freely. Then tighten the stem
 Seat post collar,M5x0.8,M5 x 20,Collar 7075-T6,8.5,5,All,Red ring on the post must be hidden inside the frame
 "Saddle tilt, 2 bolts",M5x0.8,M5 x 30,Cradle 7075-T6,11.5,5,All,
-Saddle rail clamp,M8x1.25,"M8 x 70, 12.9",Steel nut,8,14,All,For 7 mm round metal rails only
-"Crank bolts, 2",M24x1.5,Crank bolt,Spindle Ti-6Al-4V,14,40,All,Anti-seize on the titanium. Check again after the first ride
+Saddle rail clamp,M8x1.25,"M8 x 70, 12.9",Steel prevailing-torque (nylon insert) nut,8,14,All,For 7 mm round metal rails only. The locking nut keeps the one cross bolt from backing off. Replace the nut after three uses
+Right crank bolt,M24x1.5,Crank bolt,Spindle Ti-6Al-4V,14,40,All,"Factory fitted. The right arm is pressed on, 0.03 to 0.05 mm tight, until its end wall meets the spindle. Threadlocker. Not taken apart by the rider"
+"Crank preload cap, left",M24x1.5,Preload cap,Spindle Ti-6Al-4V,8,1 to 1.5,All,"Hand tight only, until the cranks have no side play and still turn freely. Do this before the pinch bolts"
+"Left crank pinch bolts, 2",M6x1,"M6 x 25, 12.9",Left crank 7075-T6,12.5,10,All,"Push the safety plate fully in first, so its pin is in the spindle. Tighten in turn, a little at a time, three rounds. Threadlocker. Check before each ride"
 "Chainring, 5 bolts",M4x0.7,"M4 x 22 (road, mountain) or M4 x 18 (gravel), 12.9",Right crank 7075-T6,9.5,3.5,All,Threadlocker. They only hold the ring on. The splined collar turns it
 Right pedal,9/16-20 right-hand,Pedal axle,Right crank 7075-T6,12,35,All,Grease. Tightens clockwise
 Left pedal,9/16-20 LEFT-HAND,Pedal axle,Left crank 7075-T6,12,35,All,Grease. Tightens anticlockwise. The left arm is its own drawing with a left-hand thread
 "Bottom bracket cup, drive side",M47x1 (T47) LEFT-HAND,Cup marked L,Frame 6061-T6,14,40,All,Tightens anticlockwise. The frame drawing has the left-hand thread
 "Bottom bracket cup, left side",M47x1 (T47) right-hand,Cup marked R,Frame 6061-T6,14,40,All,Tightens clockwise
-Cassette lockring,M22x1 or M28x1,Lockring,Bought freehub,5.5,40,All,Use the wheel maker's figure if it differs
+"Cassette lockring, road","M28x1 as drawn, ASSUMED",Lockring,Bought HG freehub,5.5,40,Road,The real HG lockring thread must be taken from the wheel maker. Use the maker's torque if it differs
+"Cassette lock tube, gravel and mountain","M26x1 as drawn, ASSUMED","Lock tube, part of the cassette",Bought XDR or XD driver,8,40,"Gravel, mountain",Screws onto the driver's own thread and presses dome and largest cog against the driver's stop. Thread and sizes must be taken from the wheel maker's driver drawing
 Rotor lockrings,M30x1 as drawn. Use the one sold with the rotor,Lockring,Bought hub,5.5,40,All,Use the rotor maker's figure if it differs
 "Rear brake caliper, 2 bolts",M5x0.8,"M5 x 50 (road, gravel), M5 x 45 (mountain), 12.9",Bought caliper,8,6,All,"From below, through the mount. Use the brake maker's figure if it differs"
 "Front bracket to fork, 2 bolts",M5x0.8,M5 x 16,Bought fork,11.75,"Fork maker's figure, about 6","Road, gravel",
 "Front caliper to bracket, 2 screws",M5x0.8,"M5 x 12 countersunk, 10.9",Bought caliper,7.75,6,"Road, gravel","Shortest M5 grip on the bike, 1.55 diameters"
 "Front caliper to fork, 2 bolts",M6x1,M6 x 20,Bought fork,10,8,Mountain,Use the fork and brake makers' figures
-"Hanger, 2 screws",M4x0.7,M4 x 10,Frame 6061-T6,6.5,2.5,All,Threadlocker
+"Hanger, 2 screws",M4x0.7,M4 x 10,Frame 6061-T6,6.4,2.5,All,Threadlocker. The hanger sits on the 2 mm foot round the axle boss
 Derailleur bolt,M10x1,M10x1 bolt,Hanger 6061-T6,7,9,All,
 
 "Torques are starting figures worked out by hand for clean, lightly greased threads. A qualified mechanic or engineer must confirm them before use."

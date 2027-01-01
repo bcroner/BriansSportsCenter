@@ -2,9 +2,10 @@ partdown 3
 part "Headset top cover" {
   material "7075-T6"
   color "#ff6a13"
-  made by turn then coat
-  // Its sleeve centres the steerer in the upper bearing, and only the bearing's inner ring carries it.
-  sketch section on xz { half = polygon([[14.35 mm, -6 mm], [15 mm, -6 mm], [15 mm, -0.5 mm], [17 mm, -0.5 mm], [17 mm, 0.6 mm], [26.5 mm, 0.6 mm], [26.5 mm, 2 mm], [19 mm, 9 mm], [14.35 mm, 9 mm]]) }
+  bought
+  designation "Part of the bought headset: top cover with seal for an IS42/28.6 upper bearing. Buy the complete headset, IS42/28.6 upper and IS52/40 lower, with its compression ring and crown race"
+  // It rests on the compression ring and passes the top cap's push to it. It doesn't touch the frame.
+  sketch section on xz { half = polygon([[14.4 mm, 0.6 mm], [26.5 mm, 0.6 mm], [26.5 mm, 2 mm], [19 mm, 9 mm], [14.4 mm, 9 mm]]) }
   cover = revolve(section, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

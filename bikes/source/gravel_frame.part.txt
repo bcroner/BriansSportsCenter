@@ -2,7 +2,7 @@ partdown 3
 part "Gravel frame" {
   material "6061-T6"
   color "#c3c7cc"
-  made by saw then bend then machine then weld then heat_treat as "Welded, then solution treated and aged to T6"
+  made by saw then bend then machine then weld then heat_treat as "Vented, clean and dry, TIG welded with ER4943 or ER4643, then solution treated and aged to T6"
   or made by saw then bend then machine then weld then heat_treat, material "7075-T6", warning "7075 cracks when welded. Use 7005 or 6069 if you want more strength than 6061"
 
   param size: count = 3 in 0..7 "Size: 0 is 147-155 cm, 7 is 193-200 cm"
@@ -66,7 +66,7 @@ part "Gravel frame" {
   sketch seat_plan on seat_low { tube_round = circle(d: 31.8 mm) }
   seat_tube = extrude(seat_plan, seat_l)
   // A sleeve thickens the seat tube where the top tube and seatstays land.
-  sketch sleeve_plan on seat_low { band = circle(d: 39.8 mm) }
+  sketch sleeve_plan on seat_low { band = circle(d: 41.8 mm) }
   stay_sleeve = extrude(sleeve_plan, 137 mm, from: seat_l - 153 mm)
 
   // The top tube drops toward the seat for standover room.
@@ -85,14 +85,14 @@ part "Gravel frame" {
   frame top_b = place(origin: [j_x, 0, j_z], z: [-cos(t_b), 0, -sin(t_b)], x: [0, 1, 0])
   sketch top_a_plan on top_a { outline = rect(40 mm, 36 mm, corner: 11 mm) }
   sketch top_m_plan on top_m { outline = rect(38 mm, 34 mm, corner: 11 mm) }
-  sketch top_b_plan on top_b { outline = rect(34 mm, 35 mm, corner: 11 mm) }
+  sketch top_b_plan on top_b { outline = rect(37.5 mm, 35 mm, corner: 11 mm) }
   top_front = loft([top_a_plan, top_m_plan])
   top_rear = loft([top_m_plan, top_b_plan])
 
   // Weld beads at the two joints that carry the front wheel's load.
   head_weld = fillet(edges(head_tube.sides, down_tube.sides + top_front.sides, concave) + edges(lower_ring.sides, down_tube.sides, concave), 7 mm)
 
-  seat_weld = fillet(edges(stay_sleeve.sides, top_rear.sides, concave), 5 mm)
+  seat_weld = fillet(edges(stay_sleeve.sides, top_rear.sides, concave), 7 mm)
 
   // Chainstays pass the tyre, the chainring and the trainer's cassette.
   let cx = bb_x - 88 mm
@@ -100,10 +100,31 @@ part "Gravel frame" {
   let chain_path = [[bb_x - 8 mm, -13 mm, bb_z], [bb_x - 42 mm, -26 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, -36 mm, cz], [cx * 0.62, -46 mm, bb_z + (wheel_r - bb_z) * 0.42], [28 mm, -74.5 mm, wheel_r - 13 mm]]
   chain_stay = tube(along: spline(chain_path), d: 20 mm)
 
+  // why: beside the chainring the right stay is a slim solid arm, machined with the yoke. It leaves room for our ring and for bought 1x cranksets.
+  sketch arm_gap_plan on xy(bb_z) { gap = rect(74 mm, 44 mm, center: [bb_x - 69 mm, -36 mm]) }
+  arm_gap = cut(arm_gap_plan, depth: 90 mm, both: true)
+  let c_z = wheel_r - bb_z
+  frame arm_1 = place(origin: [bb_x - 14 mm, -18 mm, bb_z], z: [-1, -0.3, 0], x: [-0.3, 1, 0])
+  frame arm_2 = place(origin: chain_path[1], z: [-1, -0.31, c_z * 0.0017 / 1 mm], x: [-0.31, 1, 0])
+  frame arm_3 = place(origin: [cx, -34.6 mm, cz], z: [-1, -0.15, c_z * 0.0023 / 1 mm], x: [-0.15, 1, 0])
+  frame arm_4 = place(origin: [cx - 28 mm, -38.8 mm, cz + c_z * 0.063], z: [-1, -0.12, c_z * 0.0022 / 1 mm], x: [-0.12, 1, 0])
+  sketch arm_1_plan on arm_1 { outline = rect(14 mm, 24 mm, corner: 5 mm) }
+  sketch arm_2_plan on arm_2 { outline = rect(14 mm, 24 mm, corner: 5 mm) }
+  sketch arm_3_plan on arm_3 { outline = rect(14 mm, 24 mm, corner: 5 mm) }
+  sketch arm_4_plan on arm_4 { outline = rect(21 mm, 21 mm, corner: 9.0 mm) }
+  drive_arm = loft([arm_1_plan, arm_2_plan, arm_3_plan, arm_4_plan])
+
   // why: the left chainstay is thicker, because the rear brake pushes down on it.
   // It keeps 3 mm or more from the left crank and from the tyre.
-  let left_chain = [[bb_x - 8 mm, 13 mm, bb_z], [bb_x - 42 mm, 29 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, 38 mm, cz], [cx * 0.62, 44 mm, bb_z + (wheel_r - bb_z) * 0.42], [112 mm, 61 mm, wheel_r - 13 mm + (bb_z + (wheel_r - bb_z) * 0.42 - wheel_r + 13 mm) * (84 mm / (cx * 0.62 - 28 mm))], [28 mm, 74.5 mm, wheel_r - 13 mm]]
-  left_chain_stay = tube(along: spline(left_chain), d: 26 mm)
+  let left_chain = [[bb_x - 8 mm, 13 mm, bb_z], [bb_x - 42 mm, 29.75 mm, bb_z + (wheel_r - bb_z) * 0.05], [cx, 38.75 mm, cz], [cx * 0.62, 44.75 mm, bb_z + (wheel_r - bb_z) * 0.42], [112 mm, 61 mm, wheel_r - 13 mm + (bb_z + (wheel_r - bb_z) * 0.42 - wheel_r + 13 mm) * (84 mm / (cx * 0.62 - 28 mm))], [28 mm, 74.5 mm, wheel_r - 13 mm]]
+  left_chain_stay = tube(along: spline(left_chain), d: 27.5 mm)
+  // why: rocking on a trainer also bends the chainstays sideways where they leave the yoke. A flat web joins them there, cut back in a curve that keeps 9 mm from the widest tyre.
+  let web_z = bb_z + c_z * 0.1
+  let web_tyre = [47 mm, 47 mm, 42 mm, 42 mm, 42 mm, 42 mm, 42 mm, 42 mm][size]
+  let web_r = web_tyre / 2 + 9 mm
+  let web_tip = sqrt(wheel_r * wheel_r - (wheel_r - web_z) * (wheel_r - web_z))
+  sketch stay_web_plan on xy(web_z - 4 mm) { outline = polygon([[left_chain[1][0] + 8 mm, left_chain[1][1]], [left_chain[2][0], left_chain[2][1]], [chain_path[2][0], chain_path[2][1]], [chain_path[1][0] + 8 mm, chain_path[1][1]]]) - circle(r: web_r, center: [web_tip + 9 mm - web_r, 0]) }
+  stay_web = extrude(stay_web_plan, 8 mm)
 
   // A machined yoke ties the chainstays together behind the shell.
   sketch yoke_plan on xz { outline = rect(56 mm, 27 mm, center: [bb_x - 20 mm, bb_z + 1 mm], corner: 8 mm) }
@@ -111,14 +132,14 @@ part "Gravel frame" {
   // A weld bead where the seat tube stands on the shell.
   post_weld = fillet(edges(bb_shell.sides, seat_tube.sides, concave), 6 mm)
   // Weld beads where the chainstays leave the yoke.
-  yoke_weld = fillet(edges(yoke.sides, chain_stay.sides, concave), 8 mm)
+  yoke_weld = fillet(edges(yoke.sides, drive_arm.sides, concave), 8 mm)
   left_yoke_weld = fillet(edges(yoke.sides, left_chain_stay.sides, concave), 8 mm)
 
   // Seatstays bend out round the tyre and flex a little.
   let s_l = seat_l - 79 mm
   let sx = bb_x - cs * s_l
   let sz = bb_z + ss * s_l
-  let seat_path = [[sx - 2 mm, -11 mm, sz], [sx + (12 mm - sx) * 0.2, -37 mm, sz + (wheel_r + 20 mm - sz) * 0.2], [sx + (12 mm - sx) * 0.55, -57 mm - [4 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size], sz + (wheel_r + 20 mm - sz) * 0.55], [8 mm, -79 mm, wheel_r + 18 mm]]
+  let seat_path = [[sx - 2 mm, -11 mm, sz], [sx + (12 mm - sx) * 0.2, -40.5 mm, sz + (wheel_r + 20 mm - sz) * 0.2], [sx + (12 mm - sx) * 0.55, -57 mm - [4 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm, 0 mm][size], sz + (wheel_r + 20 mm - sz) * 0.55], [8 mm, -79 mm, wheel_r + 18 mm]]
   seat_stay = tube(along: spline(seat_path), d: 20 mm)
 
   // The rear dropout takes a 12 mm through axle and a standard replaceable hanger.
@@ -137,6 +158,19 @@ part "Gravel frame" {
   let g_t = 0.09
   sketch bridge_plan on xz { outline = slot(from: [sx - 6 mm, sz - 2 mm], to: [sx + (12 mm - sx) * g_t, sz + (wheel_r + 20 mm - sz) * g_t], width: 28 mm) }
   stay_bridge = extrude(bridge_plan, 66 mm, both: true)
+  // why: rocking on a trainer bends the seatstays sideways where they leave the wishbone. They are butted there: thicker at the wishbone, tapering to the plain stay.
+  let stay_butt_v = [seat_path[1][0] - seat_path[0][0], seat_path[1][1] - seat_path[0][1], seat_path[1][2] - seat_path[0][2]]
+  let stay_butt_l = sqrt(stay_butt_v[0] * stay_butt_v[0] + stay_butt_v[1] * stay_butt_v[1] + stay_butt_v[2] * stay_butt_v[2])
+  let stay_butt_h = sqrt(stay_butt_v[0] * stay_butt_v[0] + stay_butt_v[2] * stay_butt_v[2])
+  frame stay_butt_top = place(origin: seat_path[0], z: [stay_butt_v[0] / stay_butt_l, stay_butt_v[1] / stay_butt_l, stay_butt_v[2] / stay_butt_l], x: [-stay_butt_v[2] / stay_butt_h, 0, stay_butt_v[0] / stay_butt_h])
+  frame stay_butt_low = place(origin: seat_path[1], z: [stay_butt_v[0] / stay_butt_l, stay_butt_v[1] / stay_butt_l, stay_butt_v[2] / stay_butt_l], x: [-stay_butt_v[2] / stay_butt_h, 0, stay_butt_v[0] / stay_butt_h])
+  sketch stay_butt_top_plan on stay_butt_top { ring = circle(d: 26 mm) }
+  sketch stay_butt_low_plan on stay_butt_low { ring = circle(d: 21 mm) }
+  stay_butt = loft([stay_butt_top_plan, stay_butt_low_plan])
+  left_butt = mirror(stay_butt, across: xz)
+  // Weld beads where the seatstays leave the wishbone.
+  bridge_weld = fillet(edges(stay_bridge, stay_butt, concave), 5 mm)
+  left_bridge_weld = fillet(edges(stay_bridge, left_butt, concave), 5 mm)
 
   // The rotor needs a slot beside the left chainstay.
   sketch rotor_plan on xz(-52.25 mm) { disc = circle(d: 169 mm, center: [0, wheel_r]) }
@@ -163,13 +197,19 @@ part "Gravel frame" {
   frame top_d = place(origin: [j_x + cos(t_b) * 22 mm, 0, j_z + sin(t_b) * 22 mm], z: [-cos(t_b), 0, -sin(t_b)], x: [0, 1, 0])
   sketch top_c_plan on top_c { outline = rect(34.4 mm - 2 * extra, 30.4 mm - 2 * extra, corner: 8 mm) }
   sketch top_n_plan on top_m { outline = rect(34.4 mm - 0.8 * extra, 30.4 mm - 0.8 * extra, corner: 9 mm) }
-  sketch top_d_plan on top_d { outline = rect(31.2 mm - 1.2 * extra, 32.2 mm - 1.2 * extra, corner: 9.4 mm) }
+  sketch top_d_plan on top_d { outline = rect(31.1 mm - 1.2 * extra, 30.6 mm - 1.2 * extra, corner: 8.4 mm) }
   top_bore_front = cut(loft: [top_c_plan, top_n_plan])
   top_bore_rear = cut(loft: [top_n_plan, top_d_plan])
   chain_bore = cut(along: spline(chain_path), d: 13.6 mm - 1.6 * extra)
   seat_bore_stay = cut(along: spline(seat_path), d: 15.0 mm - 1.6 * extra)
   left_chain_bore = cut(along: spline(left_chain), d: 13.5 mm - 1.6 * extra)
   left_bores = mirror(seat_bore_stay, across: xz)
+
+  // The arm stays solid where the stay's bore ran through it.
+  arm_web = loft([arm_1_plan, arm_2_plan, arm_3_plan, arm_4_plan])
+  // The web goes back where the right stay's bore ran into it.
+  sketch web_back_plan on xy(web_z - 4 mm) { outline = polygon([[left_chain[1][0] + 8 mm, left_chain[1][1] - 9 mm], [left_chain[2][0], left_chain[2][1] - 9 mm], [chain_path[2][0], chain_path[2][1]], [chain_path[1][0] + 8 mm, chain_path[1][1]]]) - circle(r: web_r, center: [web_tip + 9 mm - web_r, 0]) }
+  web_back = extrude(web_back_plan, 8 mm)
 
   // Room for the chain on the smallest cog, inside the drive-side dropout.
   sketch chain_room_plan on xz(61.5 mm) { room = circle(d: [60 mm, 60 mm, 60 mm, 60 mm, 60 mm, 60 mm, 57 mm, 60 mm][size], center: [0, wheel_r]) }
@@ -178,6 +218,16 @@ part "Gravel frame" {
   // Put the dropout, the shell and the tubes back where a bore ran into them.
   dropout_web = extrude(drop_plan, 7 mm)
   left_web = mirror(dropout_web, across: xz)
+  // why: on a trainer the axle is held rigid, so rocking the bike bends the dropouts sideways. Ribs outside the arms make them thicker there. The hanger's seat is machined into the right one.
+  sketch rib_plan on xz(78 mm) {
+    chain_arm = slot(from: [0, wheel_r], to: [66 mm, wheel_r - 25 mm], width: 34 mm, end_width: 12 mm)
+    seat_arm = slot(from: [0, wheel_r], to: [10 mm, wheel_r + 36 mm], width: 30 mm, end_width: 16 mm)
+    // Fills the notch between the two stays, where the pedalling load turns.
+    gusset = circle(d: 32 mm, center: [18 mm, wheel_r + 11 mm])
+    outline = chain_arm + seat_arm + gusset
+  }
+  drop_rib = extrude(rib_plan, 11 mm)
+  left_rib = mirror(drop_rib, across: xz)
   seat_wall = extrude(seat_plan, seat_l)
 
   // why: a machined plate ties the brake mount to both stays. Without it the chainstay bends alone under braking and fails.
@@ -189,7 +239,8 @@ part "Gravel frame" {
   brake_plate = extrude(plate_plan, 5 mm, from: -6 mm)
   // A wider eye round the left end of the axle, which the rotor pushes up.
   sketch left_eye_plan on xz(-71 mm) { eye = circle(d: 52 mm, center: [2 mm, wheel_r + 2 mm]) }
-  left_eye = extrude(left_eye_plan, 8 mm, down: true)
+  // why: the left eye is thicker than before, level with the rib. Held rigid in a trainer, the axle bends this plate at the hole's rim.
+  left_eye = extrude(left_eye_plan, 8 mm + 10 mm, down: true)
   // The left dropout, the end of its chainstay and the flat brake mount are one machined piece.
   // The hole pattern is the usual flat mount for a 160 mm rotor: bolts 45 and 79 mm along the mount, its face 21 mm above the axle.
   let mount_a = 18 deg
@@ -236,11 +287,14 @@ part "Gravel frame" {
   // The axle slides through the left dropout and screws into the right one, 10 mm deep.
   // The outside is machined flat after welding, so the hanger seats squarely.
   // Its rim slopes at 45 degrees, so no sharp step is left where the stays meet it.
+  // why: a 2 mm foot under the hanger makes the plate 9 mm thick round the axle's thread. Held rigid in a trainer, the axle bends the plate there. The hanger is relieved to sit on it.
+  sketch boss_foot_plan on xz(78 mm) { foot = circle(d: 44 mm, center: [0, wheel_r]) }
+  boss_foot = extrude(boss_foot_plan, 2 mm)
   frame hanger_side = place(origin: [0, 0, wheel_r], z: [1, 0, 0], x: [0, 1, 0])
-  sketch hanger_face_plan on hanger_side { half = polygon([[-78 mm, 0], [-78 mm, 18.8 mm], [-98 mm, 38.8 mm], [-98 mm, 0]]) }
+  sketch hanger_face_plan on hanger_side { half = polygon([[-80 mm, 0], [-80 mm, 19 mm], [-80.15 mm, 20.5 mm], [-80.6 mm, 22 mm], [-81.4 mm, 23.5 mm], [-82.5 mm, 25 mm], [-90 mm, 27 mm], [-98 mm, 40.5 mm], [-98 mm, 0]]) }
   hanger_face = cut(hanger_face_plan, axis: x)
   sketch thread_boss_plan on xz(78 mm) { boss = circle(d: 20 mm, center: [0, wheel_r]) }
-  thread_boss = extrude(thread_boss_plan, 3 mm)
+  thread_boss = extrude(thread_boss_plan, 5 mm)
   sketch axle_plan on xz(70 mm) { bore = circle(d: 12.1 mm, center: [0, wheel_r]) }
   axle_bore = cut(axle_plan, depth: 300 mm)
   frame axle_end = place(origin: [0, -81 mm, wheel_r], z: [0, -1, 0], x: [1, 0, 0])
@@ -250,6 +304,45 @@ part "Gravel frame" {
   // The seat clamp closes this slot on the post.
   sketch slot_plan on post_mouth { slit = rect(16 mm, 2 mm, center: [-15.5 mm, 0]) }
   post_slot = cut(slot_plan, depth: 24 mm)
+
+  // why: every tube is vented, so that hot gas and wash water can leave when the frame is welded and heat treated, and rain can drain out.
+  // Each hole opens inside the head tube, the seat tube or the cranks' shell, on the middle line of its tube, where bending is least.
+  vent_down_head = cut(along: [[d_x + du * 14 mm, 0, d_z + dv * 14 mm], [d_x + du * (bore_from + 6 mm), 0, d_z + dv * (bore_from + 6 mm)]], d: 4 mm)
+  vent_down_shell = cut(along: [[bb_x - du * 18 mm, 0, bb_z - dv * 18 mm], [bb_x - du * 40 mm, 0, bb_z - dv * 40 mm]], d: 4 mm)
+  vent_top_head = cut(along: [[t_x - cos(t_a) * 16 mm, 0, t_z - sin(t_a) * 16 mm], [t_x - cos(t_a) * 44 mm, 0, t_z - sin(t_a) * 44 mm]], d: 4 mm)
+  vent_top_seat = cut(along: [[j_x + cos(t_b) * 9 mm, 0, j_z + sin(t_b) * 9 mm], [j_x + cos(t_b) * 28 mm, 0, j_z + sin(t_b) * 28 mm]], d: 4 mm)
+  vent_right_stay = cut(along: [seat_path[0], [seat_path[0][0] + (seat_path[1][0] - seat_path[0][0]) * 0.35, seat_path[0][1] + (seat_path[1][1] - seat_path[0][1]) * 0.35, seat_path[0][2] + (seat_path[1][2] - seat_path[0][2]) * 0.35]], d: 4 mm)
+  vent_left_stay = mirror(vent_right_stay, across: xz)
+  // The arm's vent is drilled from inside the shell, along the solid arm to the hollow stay.
+  vent_arm = cut(along: [[bb_x - 18 mm, -21 mm, bb_z], [cx - 34 mm, -39 mm, cz + c_z * 0.075]], d: 4 mm)
+  drain_seat = cut(along: [[bb_x - cs * 18 mm, 0, bb_z + ss * 18 mm], [bb_x - cs * 30 mm, 0, bb_z + ss * 30 mm]], d: 4 mm)
+  drain_shell = cut(along: [[bb_x, 0, bb_z - 18 mm], [bb_x, 0, bb_z - 45 mm]], d: 4 mm)
+
+  // why: the rear brake hose needs fixed guides, or it could catch a crank or rub through. The holes take a 5 mm hose.
+  // It runs under the down tube and the left chainstay, inside the left crank.
+  let hose_s = [190 mm, d_l * 0.55, d_l - 120 mm]
+  let hose_v = formula(s, is: 33.0 mm + -6.0 mm * s / d_l)
+  let hose_on = formula(s, is: [d_x + du * s, 0, d_z + dv * s])
+  let clip = formula(v, y, is: rect(9 mm, 9 mm, center: [y, v + 3.2 mm], corner: 2 mm) - circle(d: 5.4 mm, center: [y, v + 3.9 mm]))
+  frame clip_a = place(origin: hose_on(hose_s[0]), z: [du, 0, dv], x: [0, 1, 0])
+  frame clip_b = place(origin: hose_on(hose_s[1]), z: [du, 0, dv], x: [0, 1, 0])
+  frame clip_c = place(origin: hose_on(hose_s[2]), z: [du, 0, dv], x: [0, 1, 0])
+  sketch clip_a_plan on clip_a { clip_outline = clip(hose_v(hose_s[0]), 6 mm) }
+  sketch clip_b_plan on clip_b { clip_outline = clip(hose_v(hose_s[1]), 6 mm) }
+  sketch clip_c_plan on clip_c { clip_outline = clip(hose_v(hose_s[2]), 6 mm) }
+  hose_guide_a = extrude(clip_a_plan, 10 mm, both: true)
+  hose_guide_b = extrude(clip_b_plan, 10 mm, both: true)
+  hose_guide_c = extrude(clip_c_plan, 10 mm, both: true)
+  frame clip_d = place(origin: left_chain[2], z: [-1, 0.15, c_z * 0.0023 / 1 mm], x: [0.15, 1, 0])
+  frame clip_e = place(origin: left_chain[3], z: [-1, 0.1, c_z * 0.0024 / 1 mm], x: [0.1, 1, 0])
+  sketch clip_d_plan on clip_d { clip_outline = clip(12.4 mm, 0) }
+  sketch clip_e_plan on clip_e { clip_outline = clip(12.4 mm, 0) }
+  // This one holds the hose 5 mm clear of the bottom bracket shell, in a gentle curve.
+  frame clip_f = place(origin: [bb_x, 0, bb_z], z: [-cos(10 deg), 0, -sin(10 deg)], x: [0, 1, 0])
+  sketch clip_f_plan on clip_f { clip_outline = rect(9 mm, 13 mm, center: [14 mm, 34 mm], corner: 2 mm) - circle(d: 5.4 mm, center: [14 mm, 36 mm]) }
+  hose_guide_f = extrude(clip_f_plan, 10 mm, both: true)
+  hose_guide_d = extrude(clip_d_plan, 10 mm, both: true)
+  hose_guide_e = extrude(clip_e_plan, 10 mm, both: true)
 
   // Joints for the other parts.
   frame ground = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

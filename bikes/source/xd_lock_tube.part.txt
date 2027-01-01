@@ -1,0 +1,15 @@
+partdown 3
+part "Cassette lock tube" {
+  material "7075-T6"
+  color "#8a8f96"
+  made by turn then thread then coat
+  param inner: length = 27.75 mm "The driver's cassette stop from the wheel's middle"
+  param face: length = 65.4 mm "Outer face of the smallest cog"
+  // why: it screws onto the driver's own thread and its flange presses the dome and the largest cog against the driver's stop, as SRAM's XD cassettes do. The dome's small end rides on it. 40 N m with the usual 12-notch cassette tool.
+  // ASSUMED: thread M26x1 and the driver's sizes are from memory of the standard. Check them against the wheel maker's drawing.
+  sketch section on yz { half = polygon([[-inner - 15.3 mm, 12.5 mm], [-inner - 15.3 mm, 14.15 mm], [-face, 14.15 mm], [-face, 16 mm], [-face - 2 mm, 16 mm], [-face - 2 mm, 12.1 mm], [-inner - 23.2 mm, 12.1 mm], [-inner - 23.2 mm, 12.5 mm]]) }
+  body = revolve(section, axis: x)
+  sketch notch_plan on xz(face + 2 mm) { notches = spin(circle(d: 2.2 mm, center: [0, 12.1 mm]), count: 12) }
+  notches = cut(notch_plan, depth: 4 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,19 +1,30 @@
 partdown 3
 part "Largest cog, 52 teeth" {
-  material "7075-T6"
-  color "#ff6a13"
-  made by machine then coat
-  or made by print(process: "DMLS"), material "Ti-6Al-4V"
-  // The largest cog is aluminium, and its arms carry the dome's open end.
-  sketch cog_plan on xz(25.750 mm) {
-    teeth = circle(r: 108.370 mm) - spin(circle(d: 8.1 mm, center: [105.170 mm, 0]), count: 52) - circle(r: 94.170 mm)
-    arms = spin(slot(from: [16 mm, 0], to: [96.17 mm, 6 mm], width: 10 mm, end_width: 7 mm), count: 6)
-    core = circle(r: 21 mm)
-    outline = teeth + arms + core - circle(r: 17.4 mm)
-  }
-  cog = extrude(cog_plan, 2.4 mm, both: true)
-  // Six lugs reach into the dome.
-  sketch lug_plan on xz(25.750 mm) { outline = spin(rect(3 mm, 8 mm, center: [82.761 mm, 0]), count: 6) }
-  lugs = extrude(lug_plan, 2.85 mm)
+  material "Ti-6Al-4V"
+  color "#8a8f96"
+  made by machine
+  // why: titanium, because the body's short splines press too hard on an aluminium hub (aluminium failed this test). The largest cog has its own splined hub on the driver's base, 15 mm long, so the body turns it directly. It is dished: the hub sits outboard of the teeth, round the body's base.
+  // ASSUMED: spline count, sizes and the stop's place are from memory of the standard (SRAM XD driver) and must be cut from the wheel maker's drawing.
+  // Teeth 1.8 mm thick, like the dome's, so one chain fits every cog.
+  sketch teeth_plan on xz(25.750 mm) { outline = circle(r: 108.370 mm) - spin(circle(d: 8.1 mm, center: [105.170 mm, 0]), count: 52) - circle(r: 94.170 mm) }
+  teeth = extrude(teeth_plan, 1.8 mm, both: true)
+  // why: a web with six round windows carries the chain's pull to the hub. Thin spokes would bend, because the chain turns the cog about its middle. The dome's ring steadies the web sideways.
+  sketch arm_plan on xz(25.750 mm) { outline = circle(r: 96.170 mm) - circle(r: 21.5 mm)  }
+  arms = extrude(arm_plan, 3 mm, both: true)
+  sketch cup_plan on xz(34.750 mm) { outline = circle(r: 24.5 mm) - circle(r: 21.5 mm) }
+  cup = extrude(cup_plan, 21.000 mm, both: true)
+  sketch hub_plan on xz(37.750 mm) { outline = circle(r: 24.5 mm) - (circle(r: 16.25 mm) - spin(rect(2.4 mm, 1.3 mm, center: [0, 15.7 mm]), count: 20)) }
+  hub = extrude(hub_plan, 15.000 mm, both: true)
+  // Two small steps soften the corner where the dished cup meets the hub.
+  sketch step_a_plan on xz(29.250 mm) { outline = circle(r: 21.6 mm) - circle(r: 20.5 mm) }
+  step_a = extrude(step_a_plan, 2.000 mm, both: true)
+  sketch step_b_plan on xz(29.750 mm) { outline = circle(r: 20.6 mm) - circle(r: 19.5 mm) }
+  step_b = extrude(step_b_plan, 1.000 mm, both: true)
+  // Lugs reach into the notches of the dome's ring and turn it.
+  sketch lugs_plan on xz(28.075 mm) { outline = spin(rect(7 mm, 4.2 mm, center: [0, 66.446 mm]), count: 18) }
+  lugs = extrude(lugs_plan, 4.650 mm, both: true)
+  // why: a register ring inside the lugs centres the dome and carries the chain's pull, so the lugs only turn it.
+  sketch register_plan on xz(28.075 mm) { outline = circle(r: 64.596 mm) - circle(r: 63.146 mm) }
+  register = extrude(register_plan, 4.650 mm, both: true)
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

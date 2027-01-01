@@ -1,0 +1,13 @@
+partdown 3
+part "Headset compression ring" {
+  material "7075-T6"
+  color "#8a8f96"
+  bought
+  designation "Part of the bought headset: split 45 degree compression ring for a 28.6 mm steerer"
+  // why: the top cap presses this split wedge into the upper bearing, and it closes on the steerer. That takes out all the play. A plain sleeve, as drawn before, always left some.
+  sketch section on xz { half = polygon([[14.35 mm, -2.3 mm], [14.8 mm, -2.3 mm], [16.6 mm, -0.5 mm], [16.6 mm, 0.6 mm], [14.35 mm, 0.6 mm]]) }
+  ring = revolve(section, axis: y)
+  sketch split_plan on xy { gap = rect(6 mm, 1.5 mm, center: [15.5 mm, 0]) }
+  split = cut(split_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

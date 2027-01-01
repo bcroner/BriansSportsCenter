@@ -1,0 +1,15 @@
+partdown 3
+part "Crank safety plate" {
+  material "304 stainless"
+  color "#c9ccd0"
+  made by stamp
+  param inner: length = 58 mm "The left arm's inside face from the middle of the bike"
+  // why: it sits in the left arm's slit with its pin in the spindle, and both pinch bolts pass through it. If the bolts lose their grip, the pin still stops the arm sliding off, and the plate can't leave while a bolt is in.
+  sketch plan on xz {
+    body = rect(15 mm, 28 mm, center: [-23.3 mm, inner + 4.5 mm], corner: 1.5 mm)
+    pin = rect(3.4 mm, 2.4 mm, center: [-14.8 mm, inner + 4.5 mm])
+    outline = body + pin - circle(d: 6.5 mm, center: [-20 mm, inner - 3 mm]) - circle(d: 6.5 mm, center: [-20 mm, inner + 12 mm])
+  }
+  plate = extrude(plan, 1.4 mm, both: true)
+  frame axis_in = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

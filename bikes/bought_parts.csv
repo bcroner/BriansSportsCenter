@@ -3,9 +3,9 @@ Fork,Road,1,"Tested to ISO 4210-6 for disc brakes, with a certificate for at lea
 Fork,Gravel,1,"Tested to ISO 4210-6 for disc brakes, with a certificate for at least the total weight on this sheet. Axle to crown / offset / steerer length after cutting, in mm: 2XS 385/52/177; XS 385/52/195; S 400/52/185; M 400/51/204; ML 400/50/227; L 400/50/250; XL 400/50/275; 2XL 400/50/303. Same steerer. 12x100 through axle, flat mount, 160 mm rotor, room for 50 mm tyres",ISO 4210-6,The 385 mm forks for 2XS and XS are rare. The same rule applies
 Suspension fork,Mountain,1,"Tested to ISO 4210-6 for disc brakes, with a certificate for at least the total weight on this sheet. Axle to crown / offset / steerer length after cutting, in mm: 2XS 478/44/174; XS 488/44/183; S 520/44/171; M 520/44/171; ML 520/44/183; L 520/44/197; XL 520/44/213; 2XL 520/44/232. Tapered steerer, 15x110 through axle, 180 mm post mount, 110 mm travel (100 mm on 2XS), room for 60 mm tyres",ISO 4210-6,"Check axle to crown, not travel alone"
 "Front wheel, complete","Road, gravel",1,"Hub 12x100, sealed bearings, centre lock, 24 spokes or more. Rim about 22 mm inside (road) or 26 mm (gravel). Bead seat 622 mm, or 584 mm for 2XS and XS",ISO 4210-7,Weight limit at least the total weight on this sheet. Rim marked with its tyre sizes and highest pressure
-"Rear wheel, complete","Road, gravel",1,"Hub 12x142, sealed bearings, centre lock, 24 spokes or more. HG freehub for the road 11-34 cassette, XDR for the gravel 10-44",ISO 4210-7,As above
+"Rear wheel, complete","Road, gravel",1,"Hub 12x142, sealed bearings, centre lock, 24 spokes or more. Shimano HG 11-speed road freehub for the road 11-34 cassette, SRAM XDR driver for the gravel 10-44. Ask the wheel maker for the freehub drawing first",ISO 4210-7,As above
 "Front wheel, complete",Mountain,1,"Hub 15x110, sealed bearings, centre lock, 28 spokes or more, rim about 30 mm inside",ISO 4210-7,As above
-"Rear wheel, complete",Mountain,1,"Hub 12x148, sealed bearings, centre lock, 28 spokes or more, XD freehub for the 10-52 cassette",ISO 4210-7,As above
+"Rear wheel, complete",Mountain,1,"Hub 12x148, sealed bearings, centre lock, 28 spokes or more, SRAM XD driver for the 10-52 cassette. Ask the wheel maker for the driver drawing first",ISO 4210-7,As above
 "Tyres, tubeless",Road,2,"28 mm. Marked TSS, hookless or TC-compatible by the tyre maker, and on the wheel maker's list",ISO 5775 and ETRTO,Never an ordinary clincher or a tube-type tyre on a hookless rim
 "Tyres, tubeless",Gravel,2,"42 mm (47 mm on 2XS and XS), marked for hookless rims",ISO 5775 and ETRTO,As above
 "Tyres, tubeless",Mountain,2,"60 mm, marked for hookless rims",ISO 5775 and ETRTO,As above
@@ -15,9 +15,9 @@ Rotors,All,2,"Centre lock, 1.8 mm thick, named by the brake's maker for its cali
 Handlebar,All,1,"31.8 mm clamp, drawn width for the size",ISO 4210-5,
 Saddle,All,1,"7 mm round metal rails, 44 mm apart",ISO 4210-9,Not oval carbon rails
 Pedals,All,1,"9/16-20, right-hand thread on the right and left-hand on the left. With reflectors, or carry others",ISO 4210-8,
-Headset bearings and crown race,All,1,"Upper 30.2 x 41.9 x 7, lower 40 x 52 x 7 mm as drawn, with matching angles",,Buy the frame seats' match before machining the head tube
-Bottom bracket bearings,All,2,30 x 42 x 7 mm sealed (6806),,
-"Derailleur, shifters, chain",All,1,"12-speed set matched to the cassette. The drawn derailleur body, cage and cassettes have had no test",,A complete bought set is the lower risk
+"Headset, complete",All,1,"Integrated, IS42/28.6 upper and IS52/40 lower: two 45 x 45 degree angular contact bearings, split compression ring, top cover with seal, crown race",SHIS IS42/28.6 | IS52/40,"Machine the head tube seats to this headset maker's drawing. The model draws them flat-bottomed, without the 45 degree seats"
+Bottom bracket bearings,All,2,30 x 42 x 7 mm sealed (6806),,"Pressed into the cups from outside, against the inner shoulder. The crank arms' noses bear on their inner rings"
+"Derailleur, shifters, chain",All,1,12-speed set matched to the cassette. The drawn derailleur body and cage have had no test,,A complete bought set is the lower risk
 Reflectors,All,1,"White front, red rear, amber on both sides of each pedal, and side reflectors or reflective tyre walls on both wheels",ISO 6742-2 or local law,Fit before any road ride
 Lights,All,1,White front and red rear for riding in the dark or poor light,ISO 6742-1 or local law,
 Bell,All,1,"22.2 or 31.8 mm bar clamp, reached without letting go of the bar",ISO 14878 or local law,Fit before any road ride

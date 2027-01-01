@@ -6,16 +6,16 @@
  "inputs": [
   "mountain.derailleur.mass"
  ],
- "partMaterial": "6061-T6",
+ "partMaterial": "7075-T6",
  "madeFor": {
-  "loads": "source=d1o07myq2166136261@3;axis=z;parts=067zc,12,0 0hpwb,3,0 16zj5,3,0 1iw72,1,0 1jptn,3,0 1uwez,1,0 2r37i,6,0 361l2,1,0 3dxql,2,0 3f666,4,0 3gi4r,1,0 423jg,3,0 4aw2i,6,0 5gku2,1,0 60sha,152,0 7gss1,1,0 8t3c3,6,0 9a93x,3,0 9lcl2,1,0 b1xhy,3,0 b5uka,6,0 bpbau,1,0 d6t3q,3,0 dsd06,3,0 e9ca9,2,0 fdsb2,1,0 fqqeb,4,0 fwmus,1,0 gzcab,3,0 h9nxd,6,0 i4hi7,3,0 iy060,3,0 k59wv,4,0 kusvu,3,0 kyv5u,6,0 l25lj,1,0 lqlmr,3,0 m7z8h,3,1 mfyzd,6,0 ml5xm,3,0 n8vkc,2,0 nz1w9,3,1 oeee9,6,0 qftl8,3,0 qpg64,2,0 sg6q7,3,0 skaq5,66,2 uojy0,3,0 ve4w3,9,0 vz3gq,6,0 wbqkj,1,0 wiyr7,6,0 x1gv9,3,0 xid74,2,0 xp1eo,3,0 ylte7,1,1 yn7b3,6,0 yw14c,6,0 zcuzh,1,0 zywng,6,1;m7z8h:contact=-19,18.5,-16.4,0.4 -10,0,-10,-1 -39,18.5,-36.4,-19.6;nz1w9:contact=-19,18.5,-19,18.5 -10,0,-10,0 -39,18.5,-39,-15.5;skaq5:contact=-19,18.5,-17.4,-13.4,-10.6,-6.6 -10,0,-7.5,-7.5,0,0 -39,18.5,-15.1,3.2,-8.3,9.9;ylte7:contact=-19,18.5,-19,18.5 -10,0,-10,0 -39,18.5,-39,18.5;zywng:contact=-19,18.5,-9,9 -10,0,-3,0 -39,18.5,-9,9;zywng:material=7075-T6;ylte7:material=6061-T6;skaq5:material=Alloy steel;mountain.derailleur.mass @ mountain.derailleur.mass:g1:157.3707 @ mountain.derailleur.mass=157.3707;nz1w9:layout=13500,598.2,-4,-901.1,-73.3,37.5,10,57.5;m7z8h:layout=957,599.5,-8,-908.5,-42.3,37.5,10,57.5;ylte7:layout=641000,0,463.2,81.5,242.7,37.5,10,57.5;making=iyvxux;weighed=8psbs0,xvdnbs;#=i29yv6",
-  "touches": "0=1;0:zywng=0.36;0:ylte7=1;1=1;1:skaq5=1;1:ylte7=1;2=1;2:nz1w9=1;2:m7z8h=1;2:ylte7=1",
+  "loads": "source=dpn23o12166136261@3;axis=z;parts=067zc,6,0 0hpwb,3,0 16zj5,3,0 1iw72,1,0 1jptn,3,0 1uwez,1,0 2r37i,6,0 361l2,1,0 3dxql,2,0 3f666,4,0 3gi4r,1,0 423jg,3,0 4aw2i,6,0 4yklf,6,0 5gku2,1,0 60sha,152,0 7gss1,1,0 8t3c3,6,0 9a93x,3,0 9lcl2,1,0 b1xhy,3,0 b5uka,6,0 bpbau,1,0 d6t3q,3,0 dsd06,3,0 e9ca9,2,0 fdsb2,1,0 fqqeb,4,0 fwmus,1,0 gzcab,3,0 h9nxd,6,0 i4hi7,3,0 il3hj,3,0 iy060,3,0 k59wv,4,0 kusvu,3,0 kyv5u,6,0 l25lj,1,0 lqlmr,3,0 m7z8h,3,1 mfyzd,3,0 ml5xm,3,0 n8vkc,2,0 nz1w9,3,1 o6l8n,3,0 oeee9,6,0 qftl8,3,0 qiaz0,3,0 qpg64,2,0 sbksf,2,0 sg6q7,3,0 skaq5,72,2 uojy0,3,0 ve4w3,7,0 vz3gq,6,0 wbqkj,1,0 wiyr7,6,0 x1gv9,3,0 xid74,2,0 xp1eo,3,0 ylte7,1,1 yn7b3,6,0 yw14c,6,0 zcuzh,1,0 zywng,6,1;m7z8h:contact=-19,18.5,-16.4,0.4 -12,0,-12,-1 -39,18.5,-36.4,-19.6;nz1w9:contact=-19,18.5,-19,18.5 -12,0,-12,0 -39,18.5,-39,-15.5;skaq5:contact=-19,18.5,-17.4,-13.4,-10.6,-6.6 -12,0,-9.6,-9.6,0,0 -39,18.5,-15.1,3.2,-8.3,9.9;ylte7:contact=-19,18.5,-19,18.5 -12,0,-10.4,0 -39,18.5,-39,18.5;zywng:contact=-19,18.5,-9,9 -12,0,-3,0 -39,18.5,-9,9;ylte7:material=6061-T6;skaq5:material=Alloy steel;mountain.derailleur.mass @ mountain.derailleur.mass:g1:157.3707 @ mountain.derailleur.mass=157.3707;nz1w9:layout=13500,598.2,-4,-901.1,-73.3,37.5,12,57.5;m7z8h:layout=957,599.5,-8,-908.5,-42.3,37.5,12,57.5;ylte7:layout=653000,0,463.2,81.4,236.5,37.5,12,57.5;making=iyvxux;weighed=8psbs0,xvdnbs;#=1a0rcwr",
+  "touches": "0=0.94;0:ylte7=0.94;1=1;1:skaq5=1;1:ylte7=1;2=1;2:nz1w9=1;2:m7z8h=1;2:ylte7=1",
   "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d1o07myq2166136261@3;axis=z;solid=643211219;strength=4088209702;up=[0,0,1];asked=2243812136;seconds=8",
+  "answer": "source=dpn23o12166136261@3;axis=z;solid=3872762762;strength=1413663294;up=[0,0,1];asked=1247575449;seconds=7",
   "edges": "ng3dga=x 8~8 -12.5~-3.5 near max:-3.5 max:-3.5,y 25.25~25.25 -8~0 near max:0 max:0,z -104~-104 -32.5~-23.5 near min:-32.5 min:-32.5"
  },
  "partBox": [
-  [-19,-10,-39],
+  [-19,-12,-39],
   [18.5,0,18.5]
  ],
  "partUp": [0,0,1],
@@ -30,14 +30,14 @@
   {
    "name": "Dropout boss",
    "faces": [
-    "screw_pad hole [0,-1,0] from [-10.05,-10,-10.05] to [10.05,0,10.05] 0t7z-lpm3-156-@3d9b"
+    "screw_pad hole [0,-1,0] from [-10.05,-12,-10.05] to [10.05,-2.1,10.05] 0t7z-lpm3-155-@3d9b"
    ]
   },
   {
    "name": "Screws",
    "faces": [
-    "screws flat [0,-1,0] from [-17.63,-3.5,2.86] to [-10.35,-3.5,10.25] 0t7z-bt4j-49-7u5o-@fzwv",
-    "screws flat [0,-1,0] from [-13.7,-3.5,-15.4] to [-6.3,-3.5,-8] 0t7z-s0yb-52-brgn-@ydra"
+    "screws flat [0,-1,0] from [-17.63,-5.6,2.86] to [-10.35,-5.6,10.25] 0t7z-bt4j-49-ekyt-@fzwv",
+    "screws flat [0,-1,0] from [-13.7,-5.6,-15.4] to [-6.3,-5.6,-8] 0t7z-s0yb-52-39lk-@ydra"
    ]
   }
  ],

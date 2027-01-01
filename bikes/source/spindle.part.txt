@@ -4,12 +4,22 @@ part "Crank spindle" {
   color "#8a8f96"
   made by turn then machine then thread
   param half: length = 70 mm "Half length"
-  // Each end has 20 splines that turn the crank, and an M24x1.5 thread inside for the bolt that holds it on.
-  sketch section on xy(-half) { tube_round = circle(d: 30 mm) - circle(d: 22.5 mm) }
-  tube_body = extrude(section, 2 * half)
-  sketch groove_plan on xy(half - 17.5 mm) { grooves = spin(rect(3 mm, 2.4 mm, center: [15.6 mm, 0]), count: 20) }
-  right_grooves = cut(groove_plan, depth: 25 mm, from: -25 mm)
-  left_grooves = mirror(right_grooves, across: xy)
+  param catch: length = 63.5 mm "Safety pin hole from the middle, on the left"
+  // Each end has 29 serrations with 30 degree flanks and one blank place, so each arm goes on one way only. An M24x1.5 thread inside each end takes the right arm's bolt and the left arm's preload cap.
+  // why: flanks that lean wedge tight when the right arm is pressed on and when the left arm is pinched, so neither arm has play. Straight-sided splines always keep some.
+  // The bearings sit on the plain 30 mm part (g6), each between a crank arm's nose and its cup's shoulder.
+  // The left end is 1.5 mm longer, so the left arm's longer hub is held to its end.
+  sketch section on xy(-half - 1.5 mm) { tube_round = circle(d: 30 mm) - circle(d: 22.5 mm) }
+  tube_body = extrude(section, 2 * half + 1.5 mm)
+  sketch groove_plan on xy(half) { grooves = spin(polygon([[14.15 mm, -0.52 mm], [15.3 mm, -1.02 mm], [15.3 mm, 1.02 mm], [14.15 mm, 0.52 mm]]), count: 30) - rect(3 mm, 3 mm, center: [15 mm, 0]) }
+  right_grooves = cut(groove_plan, depth: 34 mm)
+  sketch left_groove_plan on xy(29.5 mm - half) { grooves = spin(polygon([[14.15 mm, -0.52 mm], [15.3 mm, -1.02 mm], [15.3 mm, 1.02 mm], [14.15 mm, 0.52 mm]]), count: 30) - rect(3 mm, 3 mm, center: [15 mm, 0]) }
+  left_grooves = cut(left_groove_plan, depth: 31 mm)
+  // Between the bearings the bore is wider, where the wall has strength to spare.
+  sketch relief_plan on xy(30 mm) { relief_bore = circle(d: 25.4 mm) }
+  relief = cut(relief_plan, depth: 60 mm)
+  // A shallow hole takes the pin of the left arm's safety plate.
+  pin_hole = cut(along: [[16 mm, 0, -catch], [13 mm, 0, -catch]], d: 3 mm)
   frame far_side = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
   frame axis_in = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

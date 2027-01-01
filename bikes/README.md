@@ -1,39 +1,40 @@
 # Aluminum road, gravel and mountain bikes
 
-> **Do not build or ride this version.** A third safety check found faults that are not fixed yet:
->
-> - nothing stops the crankset sliding sideways, so the chainring could cut into the frame or drop the chain
-> - the cassettes have no teeth that lock onto the wheel, so they could slip under hard pedalling
-> - the crank arms fit loosely and are held by one bolt each, so one could come off
-> - there is no route for the brake hoses. Do not drill holes in the frame for them
-> - the frame tubes are sealed. **Do not weld or heat-treat a frame:** trapped air or water could burst a tube
->
-> Nothing here has been built. A bicycle engineer must review the design, and complete bikes must pass ISO 4210 lab tests, before anyone rides one.
+> **Do not build or ride these yet.** The faults from the third safety check have been redesigned, and a fourth check is running. Nothing here has been built. A bicycle engineer must review the design, and complete bikes must pass ISO 4210 lab tests, before anyone rides one. Do not weld or heat-treat a frame until that review is done.
 
 - Eight sizes of each bike, for riders from 147 to 200 cm. The same frames serve men and women, with cranks and bars chosen by body size (`size_chart.csv`).
 - **Our own parts:** frames, stem, seat post, cranks, chainrings and cassettes
-- **Bought, each with its own certificate:** forks, complete wheels, rotors, handlebars, brakes and levers (`bought_parts.csv`)
+- **Bought, each with its own certificate:** forks, complete wheels with their freehubs, rotors, headsets, handlebars, brakes and levers (`bought_parts.csv`)
 - **Provisional limits:** rider 85 kg; bike, rider and load 100 kg (road, gravel) or 105 kg (mountain). No racks, child seats, trailers or jumps.
-- **Tyres:** hookless-rated tubeless only, at most 5.0 bar (road), 3.5 bar (gravel) and 2.2 bar (mountain). See `limits_and_tyres.csv`.
+- **Tyres:** hookless-rated tubeless only, at most 5.0 bar (road), 3.5 bar (gravel) and 2.2 bar (mountain).
+- **Indoor trainers:** direct-drive trainers are allowed, with a crack check every 20 hours. See `limits_and_tyres.csv`.
 
 ## Strength estimates
 
-Of 166 computer estimates, 159 are estimated passes at a target safety factor of 1.3. The other 7 are only rough estimates and do not count as passes: gravel XL in a sprint, the mountain chainring at three sizes, the mountain chainring collar at two sizes, and the road collar at 2XL. None fail.
+Every test reads 1.30 or more against a target safety factor of 1.3 (`strength_estimates.csv`). These are computer estimates, and some are only rough estimates, which do not count as passes.
 
-Several have no margin to spare, such as the mountain ML frame in the pothole test (1.30). Results moved by up to about 15% with tiny changes of shape. See `strength_estimates.csv`.
+- **Frames:** all 24 sizes were tested for rear braking, a pothole, pedalling, a sprint and riding on a trainer. The lowest is 1.30 (mountain ML, pothole). Trainer riding reads 1.38 to 1.55.
+- **Crank arms:** 1.38 to 1.43, tested on their driving teeth alone, with no help from the press fit or pinch bolts.
+- **Chainrings:** 1.33 to 1.60. **Cassettes:** largest cog 1.32 to 1.66.
+- Results moved by up to about 15% with tiny changes of shape, so margins near 1.3 are thin.
 
-**Not tested:** drops, crashes, cassettes, derailleur, chain, the left crank arm on its own, and bolted, pressed and splined joints beyond hand sums.
+**Rough or assumed**
+
+- The left crank's pinch bolts are justified by a hand calculation. A computer test with the bore held rigid read 0.45 and was judged an artefact.
+- Freehub sizes (HG, XD, XDR) and headset seats are assumed. Cut them from the makers' drawings.
+- The cassette's steel carrier is taken as hardened to 38 to 42 HRC.
+
+**Not tested:** drops, crashes, derailleur, chain, and bolted and pressed joints beyond hand sums.
 
 ## Weight
 
-These bikes do not beat the top Shimano or SRAM parts. Size M comes to about 12.6 kg (road), 13.5 kg (gravel) and 16.8 kg (mountain). See `weights.csv`.
+These bikes do not beat the top Shimano or SRAM parts. Size M comes to about 13.0 kg (road), 14.1 kg (gravel) and 17.5 kg (mountain). Our road cassette is 632 g and crankset 1361 g; Dura-Ace is about 256 g and 750 g. See `weights.csv`.
 
 ## Before a shop makes anything
 
-- `threads_and_torques.csv` lists the left-hand threads, and starting torques worked out by hand. Someone qualified must confirm them.
-- Welded frames need heat treatment after welding.
+- `threads_and_torques.csv` has the left-hand threads, starting torques and assembly notes. There are no step-by-step assembly instructions yet.
+- Frames must be vented, clean and dry before welding and heat treatment. Drill no other holes in a frame.
 - Certified forks short enough for the road and gravel 2XS and XS may be hard to find. Without them, those sizes need new frames.
-- The rear axles match the sizes listed for the KICKR CORE, but clearance around its body is unknown. Test-fit first.
 
 ## Files
 

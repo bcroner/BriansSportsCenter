@@ -1,62 +1,66 @@
 partdown 3
 part "Cassette dome, HG 11-34" {
-  material "4140 steel"
+  material "4140 steel, hardened and tempered to 38-42 HRC" (density: 7850 kg/m3, modulus: 205 GPa, yield: 1000 MPa)
   color "#a4a8ad"
-  made by machine then heat_treat as "Machined from one forging, hardened and nickel plated"
-  or made by stamp
-
+  made by machine then heat_treat as "Machined from one forging, hardened and tempered to 38-42 HRC, then nickel plated"
+  // why: the strength figure is for the hardened state. Check the hardness of every batch, because soft steel has less than half of it.
+  // One hollow steel piece with 11 cogs. Nine teeth inside its small end sit in the freehub body's grooves, and twelve notches in its open end grip the largest cog.
+  // ASSUMED: every size that meets the bought wheel (Shimano HG, 11-speed road body) is from memory of the standard and must be cut from the wheel maker's drawing.
   // 11 teeth.
-  sketch cog_11_plan on xz(64.000 mm) { outline = circle(r: 25.739 mm) - spin(circle(d: 8.1 mm, center: [22.539 mm, 0]), count: 11) - circle(r: 17.400 mm) }
-  cog_11 = extrude(cog_11_plan, 1.8 mm, both: true)
+  sketch cog_11_plan on xz(63.900 mm) { outline = circle(r: 25.739 mm) - spin(circle(d: 8.1 mm, center: [22.539 mm, 0]), count: 11) - circle(r: 17.5 mm) }
+  cog_11 = extrude(cog_11_plan, 2.000 mm, both: true)
   // 12 teeth.
-  sketch cog_12_plan on xz(60.250 mm) { outline = circle(r: 27.735 mm) - spin(circle(d: 8.1 mm, center: [24.535 mm, 0]), count: 12) - circle(r: 17.400 mm) }
-  cog_12 = extrude(cog_12_plan, 1.8 mm, both: true)
-  sketch wall_12_plan on xz(62.125 mm) { outline = circle(r: 19.000 mm) - circle(r: 17.400 mm) }
-  wall_12 = extrude(wall_12_plan, 3.75 mm, both: true)
+  sketch cog_12_plan on xz(60.250 mm) { outline = circle(r: 27.735 mm) - spin(circle(d: 8.1 mm, center: [24.535 mm, 0]), count: 12) - (circle(r: 17.5 mm) - spin(rect(2.9 mm, 1.5 mm, center: [0, 16.9 mm]), count: 9)) }
+  cog_12 = extrude(cog_12_plan, 1.800 mm, both: true)
+  sketch wall_12_plan on xz(62.125 mm) { outline = circle(r: 19.000 mm) - (circle(r: 17.5 mm) - spin(rect(2.9 mm, 1.5 mm, center: [0, 16.9 mm]), count: 9)) }
+  wall_12 = extrude(wall_12_plan, 3.750 mm, both: true)
   // 13 teeth.
-  sketch cog_13_plan on xz(56.500 mm) { outline = circle(r: 29.734 mm) - spin(circle(d: 8.1 mm, center: [26.534 mm, 0]), count: 13) - circle(r: 17.400 mm) }
-  cog_13 = extrude(cog_13_plan, 1.8 mm, both: true)
-  sketch wall_13_plan on xz(58.375 mm) { outline = circle(r: 20.085 mm) - circle(r: 17.400 mm) }
-  wall_13 = extrude(wall_13_plan, 3.75 mm, both: true)
+  sketch cog_13_plan on xz(56.500 mm) { outline = circle(r: 29.734 mm) - spin(circle(d: 8.1 mm, center: [26.534 mm, 0]), count: 13) - (circle(r: 17.5 mm) - spin(rect(2.9 mm, 1.5 mm, center: [0, 16.9 mm]), count: 9)) }
+  cog_13 = extrude(cog_13_plan, 1.800 mm, both: true)
+  sketch wall_13_plan on xz(58.375 mm) { outline = circle(r: 20.085 mm) - (circle(r: 17.5 mm) - spin(rect(2.9 mm, 1.5 mm, center: [0, 16.9 mm]), count: 9)) }
+  wall_13 = extrude(wall_13_plan, 3.750 mm, both: true)
   // 14 teeth.
   sketch cog_14_plan on xz(52.750 mm) { outline = circle(r: 31.737 mm) - spin(circle(d: 8.1 mm, center: [28.537 mm, 0]), count: 14) - circle(r: 18.884 mm) }
-  cog_14 = extrude(cog_14_plan, 1.8 mm, both: true)
-  sketch wall_14_plan on xz(54.625 mm) { outline = circle(r: 22.084 mm) - circle(r: 18.884 mm) }
-  wall_14 = extrude(wall_14_plan, 3.75 mm, both: true)
+  cog_14 = extrude(cog_14_plan, 1.800 mm, both: true)
+  sketch wall_14_plan on xz(54.625 mm) { outline = circle(r: 20.284 mm) - circle(r: 18.884 mm) }
+  wall_14 = extrude(wall_14_plan, 3.750 mm, both: true)
   // 15 teeth.
   sketch cog_15_plan on xz(49.000 mm) { outline = circle(r: 33.742 mm) - spin(circle(d: 8.1 mm, center: [30.542 mm, 0]), count: 15) - circle(r: 20.887 mm) }
-  cog_15 = extrude(cog_15_plan, 1.8 mm, both: true)
-  sketch wall_15_plan on xz(50.875 mm) { outline = circle(r: 24.087 mm) - circle(r: 20.887 mm) }
-  wall_15 = extrude(wall_15_plan, 3.75 mm, both: true)
+  cog_15 = extrude(cog_15_plan, 1.800 mm, both: true)
+  sketch wall_15_plan on xz(50.875 mm) { outline = circle(r: 22.287 mm) - circle(r: 20.887 mm) }
+  wall_15 = extrude(wall_15_plan, 3.750 mm, both: true)
   // 17 teeth.
   sketch cog_17_plan on xz(45.250 mm) { outline = circle(r: 37.758 mm) - spin(circle(d: 8.1 mm, center: [34.558 mm, 0]), count: 17) - circle(r: 22.892 mm) }
-  cog_17 = extrude(cog_17_plan, 1.8 mm, both: true)
-  sketch wall_17_plan on xz(47.125 mm) { outline = circle(r: 26.092 mm) - circle(r: 22.892 mm) }
-  wall_17 = extrude(wall_17_plan, 3.75 mm, both: true)
+  cog_17 = extrude(cog_17_plan, 1.800 mm, both: true)
+  sketch wall_17_plan on xz(47.125 mm) { outline = circle(r: 24.292 mm) - circle(r: 22.892 mm) }
+  wall_17 = extrude(wall_17_plan, 3.750 mm, both: true)
   // 19 teeth.
   sketch cog_19_plan on xz(41.500 mm) { outline = circle(r: 41.780 mm) - spin(circle(d: 8.1 mm, center: [38.580 mm, 0]), count: 19) - circle(r: 26.908 mm) }
-  cog_19 = extrude(cog_19_plan, 1.8 mm, both: true)
-  sketch wall_19_plan on xz(43.375 mm) { outline = circle(r: 30.108 mm) - circle(r: 26.908 mm) }
-  wall_19 = extrude(wall_19_plan, 3.75 mm, both: true)
+  cog_19 = extrude(cog_19_plan, 1.800 mm, both: true)
+  sketch wall_19_plan on xz(43.375 mm) { outline = circle(r: 28.308 mm) - circle(r: 26.908 mm) }
+  wall_19 = extrude(wall_19_plan, 3.750 mm, both: true)
   // 21 teeth.
   sketch cog_21_plan on xz(37.750 mm) { outline = circle(r: 45.805 mm) - spin(circle(d: 8.1 mm, center: [42.605 mm, 0]), count: 21) - circle(r: 30.930 mm) }
-  cog_21 = extrude(cog_21_plan, 1.8 mm, both: true)
-  sketch wall_21_plan on xz(39.625 mm) { outline = circle(r: 34.130 mm) - circle(r: 30.930 mm) }
-  wall_21 = extrude(wall_21_plan, 3.75 mm, both: true)
+  cog_21 = extrude(cog_21_plan, 1.800 mm, both: true)
+  sketch wall_21_plan on xz(39.625 mm) { outline = circle(r: 32.330 mm) - circle(r: 30.930 mm) }
+  wall_21 = extrude(wall_21_plan, 3.750 mm, both: true)
   // 24 teeth.
   sketch cog_24_plan on xz(34.000 mm) { outline = circle(r: 51.849 mm) - spin(circle(d: 8.1 mm, center: [48.649 mm, 0]), count: 24) - circle(r: 34.955 mm) }
-  cog_24 = extrude(cog_24_plan, 1.8 mm, both: true)
-  sketch wall_24_plan on xz(35.875 mm) { outline = circle(r: 38.155 mm) - circle(r: 34.955 mm) }
-  wall_24 = extrude(wall_24_plan, 3.75 mm, both: true)
+  cog_24 = extrude(cog_24_plan, 1.800 mm, both: true)
+  sketch wall_24_plan on xz(35.875 mm) { outline = circle(r: 36.355 mm) - circle(r: 34.955 mm) }
+  wall_24 = extrude(wall_24_plan, 3.750 mm, both: true)
   // 27 teeth.
   sketch cog_27_plan on xz(30.250 mm) { outline = circle(r: 57.898 mm) - spin(circle(d: 8.1 mm, center: [54.698 mm, 0]), count: 27) - circle(r: 40.999 mm) }
-  cog_27 = extrude(cog_27_plan, 1.8 mm, both: true)
-  sketch wall_27_plan on xz(32.125 mm) { outline = circle(r: 44.199 mm) - circle(r: 40.999 mm) }
-  wall_27 = extrude(wall_27_plan, 3.75 mm, both: true)
+  cog_27 = extrude(cog_27_plan, 1.800 mm, both: true)
+  sketch wall_27_plan on xz(32.125 mm) { outline = circle(r: 42.399 mm) - circle(r: 40.999 mm) }
+  wall_27 = extrude(wall_27_plan, 3.750 mm, both: true)
   // 30 teeth.
   sketch cog_30_plan on xz(26.500 mm) { outline = circle(r: 63.949 mm) - spin(circle(d: 8.1 mm, center: [60.749 mm, 0]), count: 30) - circle(r: 47.048 mm) }
-  cog_30 = extrude(cog_30_plan, 1.8 mm, both: true)
-  sketch wall_30_plan on xz(28.375 mm) { outline = circle(r: 50.248 mm) - circle(r: 47.048 mm) }
-  wall_30 = extrude(wall_30_plan, 3.75 mm, both: true)
+  cog_30 = extrude(cog_30_plan, 1.800 mm, both: true)
+  sketch wall_30_plan on xz(28.375 mm) { outline = circle(r: 48.448 mm) - circle(r: 47.048 mm) }
+  wall_30 = extrude(wall_30_plan, 3.750 mm, both: true)
+  // why: a ring inside the open end has notches that grip the largest cog's lugs, so the dome is turned by parts that fit, not by the lockring's friction. The ring also rests on that cog's face.
+  sketch drive_ring_plan on xz(25.675 mm) { outline = circle(r: 47.548 mm) - circle(r: 42.448 mm) - spin(rect(7.12 mm, 6 mm, center: [0, 43.448 mm], corner: 0.8 mm), count: 12) }
+  drive_ring = extrude(drive_ring_plan, 3.450 mm, both: true)
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
