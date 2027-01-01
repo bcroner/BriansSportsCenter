@@ -2,12 +2,15 @@ partdown 3
 part "Magnet pod" {
   material "Steel cup with a neodymium magnet" (density: 7500 kg/m3)
   color "#7d4e57"
-  made by turn then thread then glue as "Turned steel cup, M27 x 1.5 outside, magnet bonded in and held by a rolled lip"
+  made by turn then thread then mill then glue as "Turned steel plug, M27 x 1.5, 30 mm hexagon shoulder, magnet bonded in and held by a rolled lip"
   // why: permanent magnets need no power, so there is drag that rises with speed even with the plug out or the electronics dead.
   // why: each magnet sits in its own steel cup behind a lip, so a failed bond cannot let it reach the flywheel.
+  // why: it screws in from the cassette side until its shoulder meets the plate. That is the closest it can ever come: 1.5 mm from the ring. Slotted shims under the shoulder back it off to set the drag, and tightening the hexagon locks it, all from behind with the flywheel in place.
   // rough: magnet 22 mm across and 10 mm thick, grade N42SH (150 degC); the cup is drawn solid.
-  mass 95 g
+  mass 125 g
   sketch plan on xy(-10 mm) { outline = circle(d: 27 mm) }
   pod = extrude(plan, 44.5 mm)
+  sketch head_plan on xy(-16 mm) { outline = ngon(6, across: 30 mm) }
+  head = extrude(head_plan, 6 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

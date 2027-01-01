@@ -6,8 +6,7 @@ part "Rolling bearing" {
   param bore: length = 17 mm "Bore"
   param od: length = 40 mm "Outside diameter"
   param wide: length = 12 mm "Width"
-  param needle: count = 0 in 0..1 "1 is a needle roller bearing"
-  designation "Rolling bearing, {bore:mm} x {od:mm} x {wide:mm} mm; the parts list names each one"
+  designation "Deep-groove ball bearing, {bore:mm} x {od:mm} x {wide:mm} mm, sealed both sides (2RS), C3 clearance, 150 degC grease"
   let t = (od - bore) / 2
   sketch plan on yz { inner = circle(d: bore + t * 0.55) - circle(d: bore + 0.02 mm)
     outer = circle(d: od) - circle(d: od - t * 0.55) }

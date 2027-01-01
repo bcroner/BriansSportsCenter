@@ -3,15 +3,14 @@ part "Side plate, brake side" {
   material "6061-T6"
   color "#1f4e5a"
   made by waterjet then machine then thread then coat as "Waterjet, bored, tapped, hard anodized"
-  or made by laser then machine
   // why: the outline covers the whole belt and the back of the flywheel guard, so the plate is also their guard.
   sketch plan on yz(26 mm) {
-    body = slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + circle(r: 162 mm, center: [200.294 mm, 251.601 mm]) + circle(r: 13 mm, center: [367.655 mm, 266.244 mm]) + circle(r: 13 mm, center: [271.294 mm, 403.861 mm]) + circle(r: 13 mm, center: [103.933 mm, 389.219 mm]) + circle(r: 13 mm, center: [32.933 mm, 236.959 mm]) + circle(r: 13 mm, center: [129.294 mm, 99.342 mm]) + circle(r: 13 mm, center: [296.655 mm, 113.984 mm])
-    // why: windows only where the smooth sprocket web is behind them, and none under the magnet ring.
-    outline = body - move((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg) - polygon([[0, 0], [200 mm, 200 mm], [200 mm, -200 mm], [-200 mm, -200 mm]])), by: [0, 345 mm])
+    body = slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]) + polygon([[44 mm, 455 mm], [96 mm, 455 mm], [90 mm, 545 mm], [50 mm, 545 mm]]) + circle(r: 22 mm, center: [70 mm, 545 mm]) + circle(r: 162 mm, center: [200.294 mm, 251.601 mm]) + circle(r: 13 mm, center: [367.655 mm, 266.244 mm]) + circle(r: 13 mm, center: [271.294 mm, 403.861 mm]) + circle(r: 13 mm, center: [103.933 mm, 389.219 mm]) + circle(r: 13 mm, center: [32.933 mm, 236.959 mm]) + circle(r: 13 mm, center: [129.294 mm, 99.342 mm]) + circle(r: 13 mm, center: [296.655 mm, 113.984 mm])
+    // why: no window anywhere: a turning sprocket and its screws are behind this plate (safety check 6).
+    outline = body
   }
   plate = extrude(plan, 10 mm)
-  sketch bore_plan on yz { bores = circle(d: 24.1 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 56 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) + circle(d: 10.2 mm, center: [270.294 mm, 251.601 mm]) }
+  sketch bore_plan on yz { bores = circle(d: 80 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 30 mm, center: [70.000 mm, 545.000 mm]) + circle(d: 60 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) }
   bores = cut(bore_plan)
   // why: a blind pocket, not a slot, so the idler bolt's end is held without anything sticking out under the magnet ring.
   sketch pocket_plan on plate.left { pocket = slot(from: [-74.2 mm, 179.1 mm], to: [-74.2 mm, 195.1 mm], width: 12.4 mm) }
@@ -25,15 +24,34 @@ part "Side plate, brake side" {
   // why: countersunk from between the plates, so no screw head stands in the sprocket's way.
   yoke_holes = hole(plate.left, at: [[26 mm, 158.568 mm, 136.959 mm], [26 mm, 314.937 mm, 209.875 mm], [26 mm, 242.020 mm, 366.244 mm], [26 mm, 85.652 mm, 293.328 mm]], d: 5.5 mm, countersink_d: 10.4 mm)
   frame yoke_seats = axis(yoke_holes, at: plate.left)
-  // why: the magnet pods screw through the plate, so turning them sets their gap and a locknut holds it.
-  pod_taps = hole(plate.right, at: [[36 mm, 117.820 mm, 213.143 mm], [36 mm, 238.752 mm, 169.127 mm], [36 mm, 282.768 mm, 290.060 mm], [36 mm, 161.836 mm, 334.075 mm]], thread: "M27x1.5")
+  // why: the magnet pods screw in from the cassette side until their shoulder meets this face; that shoulder is the hard stop, so no pod can reach the ring.
+  pod_taps = hole(plate.right, at: [[36 mm, 238.752 mm, 169.127 mm], [36 mm, 285.806 mm, 220.478 mm], [36 mm, 282.768 mm, 290.060 mm], [36 mm, 238.752 mm, 334.075 mm]], thread: "M27x1.5")
   frame pod_seats = axis(pod_taps, at: plate.right)
   frame pod_backs = axis(pod_taps, at: plate.left)
+  // why: a second bearing for the sleeve sits in this plate, so the sleeve is held in both plates and no bearing has to resist tilting.
+  flange_taps = hole(plate.right, at: [[36 mm, -33.588 mm, 311.412 mm], [36 mm, 12.294 mm, 299.119 mm], [36 mm, 45.881 mm, 332.706 mm], [36 mm, 33.588 mm, 378.588 mm], [36 mm, -12.294 mm, 390.881 mm]], thread: "M6")
+  retainer_taps = hole(plate.left, at: [[26 mm, 41.136 mm, 368.750 mm], [26 mm, -41.136 mm, 368.750 mm], [26 mm, -0.000 mm, 297.500 mm]], thread: "M4")
+  // why: the thermometer's pocket screws in here from the cassette side up to its flange.
+  well_tap = hole(plate.left, at: [26 mm, 270.294 mm, 251.601 mm], thread: "M10x1")
   // Fit steel thread inserts in the M8 holes for the guard.
   post_taps = hole(plate.right, at: [[36 mm, 367.655 mm, 266.244 mm], [36 mm, 271.294 mm, 403.861 mm], [36 mm, 103.933 mm, 389.219 mm], [36 mm, 32.933 mm, 236.959 mm], [36 mm, 129.294 mm, 99.342 mm], [36 mm, 296.655 mm, 113.984 mm]], thread: "M8")
-  thermo_taps = hole(plate.right, at: [[36 mm, 229.877 mm, 315.043 mm], [36 mm, 170.711 mm, 188.160 mm]], thread: "M4")
+  thermo_taps = hole(plate.right, at: [[36 mm, 240.829 mm, 295.838 mm], [36 mm, 170.711 mm, 188.160 mm]], thread: "M4")
   frame thermo_seats = axis(thermo_taps, at: plate.right)
   speed_tap = hole(plate.right, at: [36 mm, 256.485 mm, 225.399 mm], thread: "M6")
   frame speed_seat = axis(speed_tap, at: plate.right)
+  // why: the top window is a pocket cut from between the plates, so a 3 mm skin closes it on the outside.
+  sketch light_plan on yz(33 mm) { pockets = move(((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)) & polygon([[0, 0], [-200 mm, 200 mm], [200 mm, 200 mm]])), by: [0, 345 mm]) }
+  light_pockets = cut(light_plan, depth: 7 mm)
+  // why: the front window is a pocket cut from the outside, with its 3 mm skin next to the sprocket: the bikes' brake caliper needs that room (it stood 0.5 mm inside this face).
+  sketch front_plan on yz(36 mm) { pocket = move(((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)) & polygon([[0, 0], [-200 mm, 200 mm], [-200 mm, -200 mm]])), by: [0, 345 mm]) }
+  front_pocket = cut(front_plan, depth: 7 mm)
+  // why: 4 mm off the outer face wherever the caliper comes, from the bearing's ring outward.
+  sketch caliper_plan on yz(36 mm) { room = move(((circle(r: 110 mm) - circle(r: 41.5 mm)) & polygon([[0.00 mm, 0.00 mm], [-205.69 mm, 245.13 mm], [-245.13 mm, 205.69 mm], [-277.13 mm, 160.00 mm], [-300.70 mm, 109.45 mm], [-315.14 mm, 55.57 mm], [-320.00 mm, 0.00 mm], [-315.14 mm, -55.57 mm], [-300.70 mm, -109.45 mm]])), by: [0, 345 mm]) }
+  caliper_room = cut(caliper_plan, depth: 4 mm)
+  // why: the left chainstay closes in on this plate toward its front rim: 3 mm off from 117 mm out, 6.5 mm off from 130 mm out.
+  sketch stay_a_plan on yz(36 mm) { room = move(((circle(r: 153 mm) - circle(r: 117 mm)) & polygon([[0.00 mm, 0.00 mm], [-316.89 mm, 44.54 mm], [-319.81 mm, -11.17 mm], [-313.01 mm, -66.53 mm], [-296.70 mm, -119.87 mm], [-282.54 mm, -150.23 mm]])), by: [0, 345 mm]) }
+  stay_room_a = cut(stay_a_plan, depth: 3 mm)
+  sketch stay_b_plan on yz(36 mm) { room = move(((circle(r: 153 mm) - circle(r: 130 mm)) & polygon([[0.00 mm, 0.00 mm], [-316.89 mm, 44.54 mm], [-319.81 mm, -11.17 mm], [-313.01 mm, -66.53 mm], [-296.70 mm, -119.87 mm], [-282.54 mm, -150.23 mm]])), by: [0, 345 mm]) }
+  stay_room_b = cut(stay_b_plan, depth: 6.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

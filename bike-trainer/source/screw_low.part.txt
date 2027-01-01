@@ -1,0 +1,20 @@
+partdown 3
+part "Low-head screw" {
+  material "4140 steel"
+  color "#9ea3a7"
+  bought
+  param d: length = 8 mm "Thread"
+  param long: length = 25 mm "Length under the head"
+  param key: length = 6 mm "Hexagon key"
+  param cls: count = 0 in 0..2 "Property class: 0 is 8.8, 1 is 10.9, 2 is 12.9"
+  designation "{d:mm} mm x {long:mm} mm low-head socket cap screw DIN 7984, metric coarse, class {grade}"
+  let grade = [8.8, 10.9, 12.9][cls]
+  let hd = 1.5 * d
+  let hh = 0.625 * d
+  // The origin is the bearing face of a cap head, or the flush top of a flat head.
+  sketch half on xz { half = polygon([[0, -long], [d / 2, -long], [d / 2, 0], [hd / 2, 0], [hd / 2, hh], [0, hh]]) }
+  body = revolve(half, axis: y)
+  sketch key_plan on xy(hh) { hexagon = ngon(6, across: key) }
+  socket = cut(key_plan, depth: d * 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

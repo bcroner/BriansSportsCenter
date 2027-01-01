@@ -1,0 +1,13 @@
+partdown 3
+part "Carry bar" {
+  material "6061-T6"
+  color "#b9bdc1"
+  made by saw then drill then coat as "22.2 x 3 mm tube, sawn, cross-drilled, anodized"
+  // why: two people lift by it, one each side. It is above the centre of mass, so the trainer hangs steady, and its two grips are the same distance either side of that centre, so each person carries half.
+  // why: it sits above and behind the axle, where a bike has no frame tube, 150 mm from the nearest hot part and away from every opening.
+  sketch section on yz(-125 mm) { tube = circle(d: 22.2 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 16.2 mm, center: [70.000 mm, 545.000 mm]) }
+  tube = extrude(section, 337 mm)
+  sketch pin_plan on xy { hole = circle(d: 5.3 mm, center: [9 mm, 70.0 mm]) }
+  pin_hole = cut(pin_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

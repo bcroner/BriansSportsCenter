@@ -4,7 +4,7 @@ part "Flywheel sensor" {
   color "#e4572e"
   bought
   param tall: length = 31.5 mm in 15..40 mm "Height above the plate"
-  designation "Hall speed sensor on an M6 standoff, {tall:mm} mm tall; it counts the six windows in the flywheel web"
+  designation "Gear-tooth Hall speed sensor rated for a 3 mm gap, one piece with its M6 stud and 10 mm shoulder, {tall:mm} mm tall; the shoulder seats on the plate and is its stop; it counts the six windows in the flywheel web"
   sketch stud_plan on xy(-7 mm) { stud = circle(d: 6 mm) }
   stud = extrude(stud_plan, 7 mm)
   sketch post_plan on xy { post = circle(d: 10 mm) }

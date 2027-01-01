@@ -6,9 +6,6 @@ part "Magnet yoke ring" {
   // why: a steel ring behind the eight poles closes the magnetic circuit, which the aluminium plate cannot.
   sketch half on xy { half = polygon([[36 mm, 106 mm], [41 mm, 106 mm], [41 mm, 141 mm], [36 mm, 141 mm]]) }
   body = revolve(half, axis: x)
-  // Four notches clear the magnet pods' locknuts.
-  sketch notch_plan on yz { notches = repeat(circle(r: 22 mm), at: [[-82.474 mm, -38.458 mm], [38.458 mm, -82.474 mm], [82.474 mm, 38.458 mm], [-38.458 mm, 82.474 mm]]) }
-  notches = cut(notch_plan)
   // why: the poles are spaced evenly, so their pull on the flywheel is a straight push with no tilt.
   core_holes = hole(body.left.near([36 mm, 122 mm, 0]), at: ring(center: [0, 0], d: 244 mm, count: 8, start: -2.5 deg), d: 6.5 mm, countersink_d: 12.4 mm)
   frame core_seats = axis(core_holes, at: body.right.near([41 mm, 122 mm, 0]))

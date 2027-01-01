@@ -9,10 +9,10 @@
  ],
  "partMaterial": "7075-T6",
  "madeFor": {
-  "loads": "source=d12lzyxs2166136261;axis=z;parts=067zc,6,1 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,1 1yam6,1,0 3eopd,1,0 4e1o2,1,0 7upt2,1,0 9fep7,1,0 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,1 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,76,8 e3jlq,1,0 eoixh,1,0 gzcab,12,0 h1tgr,6,0 h2ka9,8,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,1 k3jhm,1,0 kp6z4,1,1 lns2y,1,0 mc2u2,1,1 mkokk,1,0 muh6a,4,0 nayqt,8,0 nxde6,1,1 o8i8n,1,0 p5cyg,1,0 pia79,1,0 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,1 uzcx9,7,0 ve4w3,1,0 w0lkz,1,0 w55aa,1,0 w67ba,1,1 xabsh,1,0 xcg13,1,0 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,1;067zc:contact=-3,21,-1,19 -141.8,141.8,-19,19 -141.7,141.7,-19,19;11md9:contact=-3,21,-3,-3 -141.8,141.8,-15.5,15.5 -141.7,141.7,-15.5,15.5;bd1yz:contact=-3,21,-1.5,19.5 -141.8,141.8,-141.8,141.8 -141.7,141.7,-141.7,141.7;czyni:contact=-3,21,-3,-2,-2,-2,-2,-2,-2,16,0,20,20,20,20,20,20,21 -141.8,141.8,-120,-118,-51,-28.5,-28.5,16.5,16.5,39,-106,-104,-39,-16.5,-16.5,28.5,28.5,51 -141.7,141.7,-121,-119,-45,-45,-6,-6,33,33,-107,-105,-33,-33,6,6,45,45;jlj5t:contact=-3,21,-3,21 -141.8,141.8,-141.8,141.8 -141.7,141.7,-141.7,141.7;kp6z4:contact=-3,21,-3,20.5 -141.8,141.8,-54.9,55 -141.7,141.7,-55,55;mc2u2:contact=-3,21,-3,21 -141.8,141.8,54.2,94.2 -141.7,141.7,-141.7,-137.9;nxde6:contact=-3,21,-3,21 -141.8,141.8,-15.5,15.5 -141.7,141.7,-15.5,15.5;uojy0:contact=-3,21,-3,21 -141.8,141.8,-120,-104 -141.7,141.7,-121,-105;w67ba:contact=-3,21,7.5,21 -141.8,141.8,-141.8,141.8 -141.7,141.7,-141.7,-89.4;zecnj:contact=-3,21,19.5,21 -141.8,141.8,-15,15 -141.7,141.7,-15,15;jlj5t:material=Polycarbonate;czyni:material=4140 steel;kp6z4:material=42CrMo4 +QT;bd1yz:material=Carbon-cord polyurethane belt;470 N·m @  @ 470000=470000;belt.mass @ belt.mass:g1:81.61903 @ belt.mass=81.61903;jlj5t:layout=168000,0,9,53.2,-31.3,24,283.6,283.3;bd1yz:layout=109000,0,9,42.9,0,24,283.6,283.3;making=13q5vtj;weighed=17dhas4,qhhciq;#=1dt9b3l",
-  "touches": "0=1;0:jlj5t=1;0:czyni=1;0:kp6z4=1;0:bd1yz=1;1=1;1:jlj5t=1;1:bd1yz=1",
+  "loads": "source=d1owzf7w2166136261;axis=z;parts=067zc,4,1 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,1 1oi2p,6,6 1yam6,1,0 225c2,1,0 3eopd,1,0 4e1o2,1,0 7upt2,1,0 7zc61,1,1 80wc9,1,0 9fep7,1,0 9n1a6,35,1 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,1 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,46,1 e3jlq,1,0 eipm4,1,0 eoixh,1,0 gzcab,11,0 h1tgr,6,0 h2ka9,8,0 hin90,1,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,1 k3jhm,1,0 keeg5,1,0 kp6z4,1,1 lns2y,1,0 lwesj,1,0 mc2u2,1,1 mkokk,1,0 muh6a,4,0 nayqt,8,0 ncekq,1,0 noook,3,1 nxde6,1,1 o8i8n,1,0 p5cyg,1,0 pia79,1,0 qetxd,1,0 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 sitvm,1,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,1 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,0 w55aa,1,0 w67ba,1,1 xabsh,1,0 xcg13,1,0 xid74,2,0 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,1;067zc:contact=-3,21,21,21 -141.8,141.8,-40,40 -141.7,141.7,-40,40;11md9:contact=-3,21,-3,-3 -141.8,141.8,-15.5,15.5 -141.7,141.7,-15.5,15.5;1oi2p:contact=-3,21,-2,-2,-2,-2,-2,-2,17,17,17,17,17,17 -141.8,141.8,-51,-28.5,-28.5,16.5,16.5,39,-39,-16.5,-16.5,28.5,28.5,51 -141.7,141.7,-45,-45,-6,-6,33,33,-33,-33,6,6,45,45;7zc61:contact=-3,21,19.5,21 -141.8,141.8,-52,52 -141.7,141.7,-52,52;9n1a6:contact=-3,21,16,21 -141.8,141.8,-120,-104 -141.7,141.7,-121,-105;bd1yz:contact=-3,21,-1.5,19.5 -141.8,141.8,-141.8,141.8 -141.7,141.7,-141.7,141.7;czyni:contact=-3,21,-3,0 -141.8,141.8,-118,-106 -141.7,141.7,-119,-107;jlj5t:contact=-3,21,-3,21 -141.8,141.8,-141.8,141.8 -141.7,141.7,-141.7,141.7;kp6z4:contact=-3,21,-3,21 -141.8,141.8,-54.9,55 -141.7,141.7,-55,55;mc2u2:contact=-3,21,-3,21 -141.8,141.8,54.2,94.2 -141.7,141.7,-141.7,-137.9;noook:contact=-3,21,-1,19 -141.8,141.8,-19,19 -141.7,141.7,-19,19;nxde6:contact=-3,21,-3,21 -141.8,141.8,-15.5,15.5 -141.7,141.7,-15.5,15.5;uojy0:contact=-3,21,-3,21 -141.8,141.8,-120,-104 -141.7,141.7,-121,-105;w67ba:contact=-3,21,7.5,21 -141.8,141.8,-141.8,141.8 -141.7,141.7,-141.7,-89.4;zecnj:contact=-3,21,19.5,21 -141.8,141.8,-15,15 -141.7,141.7,-15,15;jlj5t:material=Polycarbonate;kp6z4:material=42CrMo4 +QT;1oi2p:material=4140 steel;bd1yz:material=Carbon-cord polyurethane belt;470 N·m @  @ 470000=470000;belt.mass @ belt.mass:g1:81.61903 @ belt.mass=81.61903;jlj5t:layout=168000,0,9,53.2,-31.3,24,283.6,283.3;bd1yz:layout=109000,0,9,42.9,0,24,283.6,283.3;making=jognzx;weighed=17dhas4,qhhciq;#=1d6bq6j",
+  "touches": "0=1;0:jlj5t=1;0:kp6z4=1;0:1oi2p=1;0:bd1yz=1;1=1;1:jlj5t=1;1:bd1yz=1",
   "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d12lzyxs2166136261;axis=z;solid=2740046830;strength=1972152198;up=[0,0,1];asked=3005339211;seconds=4"
+  "answer": "source=d6ny5l62166136261;axis=z;solid=4184289466;strength=1972152198;up=[0,0,1];asked=2143409842;seconds=10"
  },
  "partBox": [
   [-3,-141.8,-141.8],
@@ -24,12 +24,12 @@
   {
    "name": "Six screws",
    "faces": [
-    "screw_holes hole [-1,0,0] from [7,41,-4] to [12,49,4] 0t7z-kgop-196-qhp1-furq-@n9sv",
-    "screw_holes hole [-1,0,0] from [7,18.5,34.97] to [12,26.5,42.97] 0t7z-izjl-196-vqfg-5iv2-@p148",
-    "screw_holes hole [-1,0,0] from [7,-26.5,34.97] to [12,-18.5,42.97] 0t7z-r4h7-196-ka89-qhp1-@g325",
-    "screw_holes hole [-1,0,0] from [7,-49,-4] to [12,-41,4] 0t7z-9r7u-196-5iv2-wk7z-@uvt2",
-    "screw_holes hole [-1,0,0] from [7,-26.5,-42.97] to [12,-18.5,-34.97] 0t7z-mj7b-196-ka89-furq-@ksmb",
-    "screw_holes hole [-1,0,0] from [7,18.5,-42.97] to [12,26.5,-34.97] 0t7z-rn25-196-vqfg-wk7z-@yy3g"
+    "screw_holes hole [1,0,0] from [7,41,-4] to [12,49,4] 0t7z-f49e-196-vqfg-furq-@n9sv",
+    "screw_holes hole [1,0,0] from [7,18.5,34.97] to [12,26.5,42.97] 0t7z-0lcp-196-qhp1-vqfg-@p148",
+    "screw_holes hole [1,0,0] from [7,-26.5,34.97] to [12,-18.5,42.97] 0t7z-8d3p-196-5iv2-ka89-@g325",
+    "screw_holes hole [1,0,0] from [7,-49,-4] to [12,-41,4] 0t7z-1ub3-196-ka89-wk7z-@uvt2",
+    "screw_holes hole [1,0,0] from [7,-26.5,-42.97] to [12,-18.5,-34.97] 0t7z-c259-196-wk7z-ka89-@ksmb",
+    "screw_holes hole [1,0,0] from [7,18.5,-42.97] to [12,26.5,-34.97] 0t7z-2l6p-196-furq-vqfg-@yy3g"
    ]
   }
  ],
@@ -37,7 +37,7 @@
   {
    "name": "Belt",
    "faces": [
-    "body convex [1,0,0] from [-3,-141.8,-141.8] to [21,141.8,141.8] 0t7z-lpm3-27-@d40b"
+    "body convex [1,0,0] from [-3,-141.8,-141.8] to [21,141.8,141.8] 0t7z-m3x4-27-wb8x-@rzkl"
    ],
    "torque": ["470000 N·mm",0,0]
   }

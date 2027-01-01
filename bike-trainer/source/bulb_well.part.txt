@@ -1,0 +1,14 @@
+partdown 3
+part "Thermometer pocket" {
+  material "304 stainless"
+  color "#c3c7ca"
+  made by turn then thread as "Turned from bar: 10 mm tube with a closed end, 16 mm flange, M10 x 1 thread under the flange"
+  // why: a closed pocket with a flange. The flange stops the pocket at the plate and the closed end stops the bulb 6 mm short of the flywheel, so neither can be pushed into it.
+  sketch flange_plan on yz(24 mm) { flange = circle(d: 16 mm, center: [270.294 mm, 251.601 mm]) - circle(d: 8.3 mm, center: [270.294 mm, 251.601 mm]) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch tube_plan on yz(26 mm) { tube = circle(d: 10 mm, center: [270.294 mm, 251.601 mm]) - circle(d: 8.3 mm, center: [270.294 mm, 251.601 mm]) }
+  tube = extrude(tube_plan, 45 mm)
+  sketch tip_plan on yz(71 mm) { tip = circle(d: 10 mm, center: [270.294 mm, 251.601 mm]) }
+  tip = extrude(tip_plan, 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

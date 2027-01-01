@@ -1,0 +1,17 @@
+partdown 3
+part "Needle roller bearing" {
+  material "52100 steel" (density: 7810 kg/m3)
+  color "#b9bdc1"
+  bought
+  param bore: length = 17 mm "Bore"
+  param od: length = 40 mm "Outside diameter"
+  param wide: length = 12 mm "Width"
+  designation "Needle roller bearing without inner ring, {bore:mm} x {od:mm} x {wide:mm} mm, sealed, running on the hardened axle"
+  let t = (od - bore) / 2
+  sketch plan on yz { inner = circle(d: bore + t * 0.55) - circle(d: bore + 0.02 mm)
+    outer = circle(d: od) - circle(d: od - t * 0.55) }
+  rings = extrude(plan, wide)
+  sketch seal_plan on yz(0.6 mm) { seal = circle(d: od - t * 0.4) - circle(d: bore + t * 0.4) }
+  seals = extrude(seal_plan, wide - 1.2 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

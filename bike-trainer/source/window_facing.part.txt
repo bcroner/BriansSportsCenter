@@ -1,0 +1,11 @@
+partdown 3
+part "Plate facing, front pocket" {
+  material "Agglomerated cork, 120 degC grade" (density: 250 kg/m3)
+  color "#b08d5b"
+  bought
+  designation "Cork sheet 3 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the pocket's shape less 1 mm all round, sealed with varnish"
+  // why: lines the floor of the front pocket, under the bikes' brake caliper; 3 mm is what the caliper leaves.
+  sketch plan on yz(29 mm) { sheet = offset(move(((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)) & polygon([[0, 0], [-200 mm, 200 mm], [-200 mm, -200 mm]])), by: [0, 345 mm]), -1 mm) }
+  sheet = extrude(plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

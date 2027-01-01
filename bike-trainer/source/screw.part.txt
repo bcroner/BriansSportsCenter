@@ -5,15 +5,16 @@ part "Screw" {
   bought
   param d: length = 8 mm "Thread"
   param long: length = 25 mm "Length under the head"
-  param flat: count = 0 in 0..1 "1 is a countersunk head"
   param key: length = 6 mm "Hexagon key"
-  designation "{d:mm} mm x {long:mm} mm screw, metric coarse; the parts list gives each one's class and head"
-  let hd = [1.5 * d, 2 * d][flat]
-  let hh = [d, 0.5 * d][flat]
+  param cls: count = 0 in 0..2 "Property class: 0 is 8.8, 1 is 10.9, 2 is 12.9"
+  designation "{d:mm} mm x {long:mm} mm socket cap screw ISO 4762, metric coarse, class {grade}"
+  let grade = [8.8, 10.9, 12.9][cls]
+  let hd = 1.5 * d
+  let hh = d
   // The origin is the bearing face of a cap head, or the flush top of a flat head.
-  sketch half on xz { half = polygon([[0, -long], [d / 2, -long], [d / 2, [0, 0 - hh][flat]], [hd / 2, [0, -0.1 mm][flat]], [hd / 2, [hh, 0][flat]], [0, [hh, 0][flat]]]) }
+  sketch half on xz { half = polygon([[0, -long], [d / 2, -long], [d / 2, 0], [hd / 2, 0], [hd / 2, hh], [0, hh]]) }
   body = revolve(half, axis: y)
-  sketch key_plan on xy([hh, 0 mm][flat]) { hexagon = ngon(6, across: key) }
+  sketch key_plan on xy(hh) { hexagon = ngon(6, across: key) }
   socket = cut(key_plan, depth: d * 0.4)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

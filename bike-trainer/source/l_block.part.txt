@@ -2,16 +2,21 @@ partdown 3
 part "Leg block" {
   material "6061-T6"
   color "#1f4e5a"
-  made by mill then drill then coat as "Milled from 60 x 60 mm bar, anodized"
+  made by mill then drill then coat as "Milled from 80 x 60 mm bar, anodized"
   // why: ties each plate down to the main leg 58 mm out from the centre, so rocking is carried by a wide base and not by screws on the centre line.
+  // why: it sits astride the leg, with a cheek down each side and one bolt through both cheeks and the leg at mid-height.
   param side: count = 0 in 0..1 "0 is the brake side"
   let x0 = [36 mm, -20 mm][side]
   let way = [1, -1][side]
   sketch profile on xz(-50 mm) { outline = polygon([[x0, 42 mm], [x0 + way * 50 mm, 42 mm], [x0 + way * 50 mm, 52 mm], [x0 + way * 10 mm, 52 mm], [x0 + way * 10 mm, 112 mm], [x0, 112 mm]], corner: [0, 2 mm, 4 mm, 2 mm, 4 mm, 0]) }
   block = extrude(profile, 60 mm)
+  sketch cheek_a_plan on xz(-60 mm) { cheek = polygon([[x0 + way * 14 mm, 17 mm], [x0 + way * 50 mm, 17 mm], [x0 + way * 50 mm, 52 mm], [x0 + way * 14 mm, 52 mm]], corner: [3 mm, 3 mm, 0, 0]) }
+  cheek_a = extrude(cheek_a_plan, 10 mm)
+  sketch cheek_b_plan on xz(10 mm) { cheek = polygon([[x0 + way * 14 mm, 17 mm], [x0 + way * 50 mm, 17 mm], [x0 + way * 50 mm, 52 mm], [x0 + way * 14 mm, 52 mm]], corner: [3 mm, 3 mm, 0, 0]) }
+  cheek_b = extrude(cheek_b_plan, 10 mm)
   sketch bolt_plan on yz { holes = repeat(circle(d: 8.4 mm), at: [[5 mm, 62 mm], [35 mm, 62 mm], [5 mm, 100 mm], [35 mm, 100 mm]]) }
   bolt_holes = cut(bolt_plan)
-  sketch screw_plan on xy { holes = repeat(circle(d: 8.4 mm), at: [[x0 + way * 32 mm, 5 mm], [x0 + way * 32 mm, 35 mm]]) }
-  screw_holes = cut(screw_plan)
+  sketch cross_plan on xz { holes = circle(d: 8.4 mm, center: [x0 + way * 32 mm, 27 mm]) }
+  cross_holes = cut(cross_plan)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,12 @@
+partdown 3
+part "Bearing retainer ring, brake side" {
+  material "304 stainless"
+  color "#a4a8ad"
+  made by turn then drill
+  // Keeps the second sleeve bearing's outer ring in the brake-side plate. The bearing stands 4 mm out of the plate, so the ring is a cup: its flange lies on the plate and its lip holds the bearing.
+  sketch half on xy { half = polygon([[19.5 mm, 37 mm], [22 mm, 37 mm], [22 mm, 40.2 mm], [26 mm, 40.2 mm], [26 mm, 52 mm], [23.5 mm, 52 mm], [23.5 mm, 42.7 mm], [19.5 mm, 42.7 mm]]) }
+  body = revolve(half, axis: x)
+  screw_holes = hole(body.left.near([23.5 mm, 47.5 mm, 0]), at: ring(center: [0, 0], d: 95 mm, count: 3, start: 30 deg), d: 4.5 mm, countersink_d: 8.2 mm)
+  frame screw_seats = axis(screw_holes, at: body.left.near([23.5 mm, 47.5 mm, 0]))
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,11 +1,12 @@
 partdown 3
-part "Leg nut bar" {
-  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
-  color "#9ea3a7"
-  made by laser then thread then coat
-  // why: four threads on one bar inside the main leg, slid in from its end, so the leg needs no access holes where it bends most (the holes failed the rocking test at 1.39 against 1.5).
-  sketch plan on xy(32 mm) { bar = rect(144 mm, 44 mm, center: [8 mm, 20 mm], corner: 3 mm) }
-  bar = extrude(plan, 6 mm)
-  taps = hole(bar.top, at: [[68 mm, 5 mm, 38 mm], [68 mm, 35 mm, 38 mm], [-52 mm, 5 mm, 38 mm], [-52 mm, 35 mm, 38 mm]], thread: "M8")
+part "Leg crush block" {
+  material "6061-T6"
+  color "#b9bdc1"
+  made by mill then drill
+  // why: fills the leg between the two cross bolts, so tightening them cannot squeeze the leg's side walls in. It slides in from the leg's end.
+  sketch plan on xy(16.5 mm) { block = rect(30 mm, 51.6 mm, center: [68 mm, 20 mm]) + rect(30 mm, 51.6 mm, center: [-52 mm, 20 mm]) + rect(100 mm, 16 mm, center: [8 mm, 20 mm]) }
+  block = extrude(plan, 21 mm)
+  sketch cross_plan on xz { holes = circle(d: 8.4 mm, center: [68 mm, 27 mm]) + circle(d: 8.4 mm, center: [-52 mm, 27 mm]) }
+  cross_holes = cut(cross_plan)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

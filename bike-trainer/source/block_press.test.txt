@@ -1,0 +1,44 @@
+{
+ "title": "Leg block, pressing",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "block_l",
+ "inputs": [
+  "(250 N·m + 400 N * 345 mm) / 120 mm",
+  "2158 N / 2",
+  "main_leg.zmax"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=dwdf5bg2166136261;axis=z;parts=067zc,4,0 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1oi2p,6,0 1yam6,1,0 225c2,1,0 3eopd,1,0 4e1o2,1,0 7upt2,1,1 7zc61,1,0 80wc9,1,0 9fep7,1,0 9n1a6,35,0 9wvoo,1,0 ahr7f,1,0 ba2s8,1,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,46,5 e3jlq,1,0 eipm4,1,0 eoixh,1,1 gzcab,11,1 h1tgr,6,0 h2ka9,8,0 hin90,1,0 i3627,2,0 i51pu,1,0 ivrnk,1,1 izt90,1,1 j841z,1,0 jlj5t,1,0 k3jhm,1,0 keeg5,1,0 kp6z4,1,0 lns2y,1,1 lwesj,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 ncekq,1,0 noook,3,0 nxde6,1,0 o8i8n,1,1 p5cyg,1,0 pia79,1,0 qetxd,1,0 r5k0f,1,0 re4yu,1,1 s5nhg,6,0 sitvm,1,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,1 w55aa,1,0 w67ba,1,1 xabsh,1,0 xcg13,1,0 xid74,2,0 xn2uk,1,1 xogg9,1,0 yud2a,1,0 zecnj,1,0;7upt2:contact=36,86,36,86 -20,60,-10,50 17,112,17,42;czyni:contact=36,86,36,36,36,36,62,54,54,54,54,74 -20,60,-20,-1,-1,29,29,11,11,41,41,60 17,112,21,56,56,94,94,33,68,68,106,106;eoixh:contact=36,86,40,86 -20,60,2.3,60 17,112,53.6,112;gzcab:contact=36,86,60.5,75.5 -20,60,-20,-20 17,112,20.5,33.5;ivrnk:contact=36,86,36,83 -20,60,-5.8,45.8 17,112,17,37.5;izt90:contact=36,86,72,86 -20,60,60,60 17,112,111.6,112;lns2y:contact=36,86,36,36 -20,60,-20,60 17,112,42,112;o8i8n:contact=36,86,68,86 -20,60,20.1,60 17,112,86.4,112;re4yu:contact=36,86,72,73 -20,60,60,60 17,112,112,112;w0lkz:contact=36,86,36,68 -20,60,45.3,60 17,112,96.6,112;w67ba:contact=36,86,36,86 -20,60,-20,60 17,112,42,112;xn2uk:contact=36,86,36,41 -20,60,59.3,60 17,112,110.7,112;czyni:material=4140 steel;eoixh:material=5052-H32 aluminium, perforated;w67ba:material=Stainless steel and glass;(250 N·m + 400 N * 345 mm) / 120 mm @  @ (250000+400*345)/120=3233.333;2158 N / 2 @  @ 2158/2=1079;main_leg.zmax @ main_leg.zmax:mm1:42 @ main_leg.zmax=42;7upt2:layout=43200,0,9,20,27,50,80,95;w67ba:layout=210000,0,67,-218.4,148.8,50,80,95;#=7eb7p8",
+  "touches": "0=1;0:czyni=1;0:eoixh=0.62;0:w67ba=1;1=1;1:7upt2=1;1:w67ba=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=dwdf5bg2166136261;axis=z;solid=354880893;strength=3673184331;up=[0,0,1];asked=3530472251;seconds=2"
+ },
+ "partBox": [
+  [36,-20,17],
+  [86,60,112]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Four plate bolts",
+   "faces": [
+    "bolt_holes hole [-1,0,0] from [36,0.8,57.8] to [46,9.2,66.2] 0t7z-lbb2-314-8m2r-qgyi-@1frs",
+    "bolt_holes hole [-1,0,0] from [36,30.8,57.8] to [46,39.2,66.2] 0t7z-bkrc-314-xlpt-8u8s-@5rxb",
+    "bolt_holes hole [-1,0,0] from [36,0.8,95.8] to [46,9.2,104.2] 0t7z-c520-314-8u8s-xlpt-@0h6m",
+    "bolt_holes hole [-1,0,0] from [36,30.8,95.8] to [46,39.2,104.2] 0t7z-kr0e-314-qgyi-8m2r-@jlp9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leg pushes up",
+   "faces": [
+    "block flat [0,0,-1] from [36,-10,42] to [84,50,42] 0t7z-lpm3-100-@u009"
+   ],
+   "force": [0,0,"4166 N"]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ part "Flywheel bearing carrier, brake side" {
   color "#b9bdc1"
   made by turn then drill
   // why: the lip is on the outside, so the bearing goes on the shaft first and the carrier slides over it through the plate.
-  sketch half on xy { half = polygon([[26 mm, 23.5 mm], [42 mm, 23.5 mm], [42 mm, 15 mm], [44 mm, 15 mm], [44 mm, 28 mm], [40 mm, 28 mm], [40 mm, 42 mm], [36 mm, 42 mm], [36 mm, 28 mm], [26 mm, 28 mm]]) }
+  sketch half on xy { half = polygon([[26 mm, 26 mm], [43 mm, 26 mm], [43 mm, 15 mm], [45 mm, 15 mm], [45 mm, 30 mm], [40 mm, 30 mm], [40 mm, 42 mm], [36 mm, 42 mm], [36 mm, 30 mm], [26 mm, 30 mm]]) }
   body = revolve(half, axis: x)
   screw_holes = hole(body.right.near([40 mm, 35 mm, 0]), at: ring(center: [0, 0], d: 70 mm, count: 4, start: 45 deg), d: 6.6 mm)
   frame screw_seats = axis(screw_holes, at: body.right.near([40 mm, 35 mm, 0]))

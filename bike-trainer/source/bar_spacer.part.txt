@@ -1,0 +1,23 @@
+partdown 3
+part "Carry bar bush" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#1b1b1b"
+  made by turn then drill as "Turned from glass-filled nylon bar (150 degC grade), cross-drilled"
+  // why: nylon between the bar and both plates, so little of the plates' heat reaches the grips. One bolt through it and the bar keeps the bar from sliding or turning.
+  sketch section on yz(-20 mm) { ring = circle(d: 27 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.4 mm, center: [70.000 mm, 545.000 mm]) }
+  sleeve = extrude(section, 56 mm)
+  // why: it touches each plate on two narrow lands only, to pass less heat.
+  sketch land_a on yz(-20 mm) { ring = circle(d: 29.8 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.4 mm, center: [70.000 mm, 545.000 mm]) }
+  land_1 = extrude(land_a, 3 mm)
+  sketch land_b on yz(-11 mm) { ring = circle(d: 29.8 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.4 mm, center: [70.000 mm, 545.000 mm]) }
+  land_2 = extrude(land_b, 3 mm)
+  sketch land_c on yz(26 mm) { ring = circle(d: 29.8 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.4 mm, center: [70.000 mm, 545.000 mm]) }
+  land_3 = extrude(land_c, 3 mm)
+  sketch land_d on yz(33 mm) { ring = circle(d: 29.8 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.4 mm, center: [70.000 mm, 545.000 mm]) }
+  land_4 = extrude(land_d, 3 mm)
+  sketch collar_plan on yz(-7.8 mm) { ring = circle(d: 40 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.4 mm, center: [70.000 mm, 545.000 mm]) }
+  collar = extrude(collar_plan, 33.6 mm)
+  sketch pin_plan on xy { hole = circle(d: 5.3 mm, center: [9 mm, 70.0 mm]) }
+  pin_hole = cut(pin_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

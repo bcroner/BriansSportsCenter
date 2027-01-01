@@ -5,7 +5,7 @@ part "Axle spacer" {
   made by turn
   
   // Holds the needle bearing's inner ring against the cone.
-  sketch half on xy { half = polygon([[19.5 mm, 12.55 mm], [22.8 mm, 12.55 mm], [22.8 mm, 15 mm], [19.5 mm, 15 mm]]) }
+  sketch half on xy { half = polygon([[19.5 mm, 12.55 mm], [28.3 mm, 12.55 mm], [28.3 mm, 15 mm], [19.5 mm, 15 mm]]) }
   body = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

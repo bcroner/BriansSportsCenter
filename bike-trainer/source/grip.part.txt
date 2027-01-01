@@ -1,0 +1,11 @@
+partdown 3
+part "Carry grip" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1b1b1b"
+  bought
+  designation "Handlebar grip for a 22.2 mm bar, 105 mm long, 32 mm outside, open end, glued on"
+  param at_x = 105 mm "Where it starts"
+  sketch section on yz(at_x) { ring = circle(d: 32 mm, center: [70.000 mm, 545.000 mm]) - circle(d: 22.2 mm, center: [70.000 mm, 545.000 mm]) }
+  ring = extrude(section, 105 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

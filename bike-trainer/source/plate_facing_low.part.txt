@@ -1,0 +1,12 @@
+partdown 3
+part "Plate facing, below the axle" {
+  material "Agglomerated cork, 120 degC grade" (density: 250 kg/m3)
+  color "#b08d5b"
+  bought
+  designation "Cork sheet 4 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the drawn shape, sealed with varnish"
+  // why: the bare plate round the axle is heated through the metal by the guard; 4 mm of cork keeps the touched surface cooler (estimate; to be measured).
+  // why: one piece above and one below the axle. Ahead of the axle the bikes' brake caliper and left chainstay lie against the plate and leave no room for cork.
+  sketch plan on yz(36 mm) { sheet = ((slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm)) - move(circle(r: 201 mm) - turn(rect(400 mm, 400 mm, center: [383.5 mm, 0]), 155 deg), by: [200.294 mm, 251.601 mm]) - circle(r: 56.5 mm, center: [0.000 mm, 345.000 mm])) & move(polygon([[0.00 mm, 0.00 mm], [-252.16 mm, -197.01 mm], [-214.12 mm, -237.81 mm], [-169.57 mm, -271.38 mm], [-119.87 mm, -296.70 mm], [-66.53 mm, -313.01 mm], [-11.17 mm, -319.81 mm], [44.54 mm, -316.89 mm], [98.89 mm, -304.34 mm], [150.23 mm, -282.54 mm], [160.00 mm, -277.13 mm]]), by: [0, 345 mm]) }
+  sheet = extrude(plan, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

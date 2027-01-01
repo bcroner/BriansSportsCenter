@@ -3,13 +3,13 @@ part "Dial thermometer" {
   material "Stainless steel and glass" (density: 3000 kg/m3)
   color "#f2c14e"
   bought
-  designation "Capillary dial thermometer, 63 mm dial, 0 to 120 degC, 8 x 48 mm bulb, 1.5 m armoured capillary, M10 x 1 gland; red sector painted on the dial from 70 degC up"
+  designation "Capillary dial thermometer, 63 mm dial, 0 to 120 degC, 8 x 48 mm bulb, 1.5 m armoured capillary, compression gland that clamps it in the stainless pocket; red sector painted on the dial from 70 degC up"
   mass 250 g
   // why: it needs no power, and its dial lies face-up on the front foot where the rider sees it from the saddle.
   sketch dial_plan on xy(42 mm) { dial = circle(d: 63 mm, center: [95 mm, -680 mm]) }
   dial = extrude(dial_plan, 22 mm)
-  sketch bulb_plan on yz(18 mm) { bulb = circle(d: 8 mm, center: [270.294 mm, 251.601 mm]) }
-  bulb = extrude(bulb_plan, 56 mm)
-  capillary = tube(along: [[20 mm, 270.294 mm, 251.601 mm], [20 mm, 270.294 mm, 120 mm], [9 mm, 240 mm, 110.5 mm], [9 mm, -640 mm, 110.5 mm], [40 mm, -680 mm, 110.5 mm], [40 mm, -680 mm, 46 mm], [90 mm, -680 mm, 46 mm]], d: 3 mm, bend: 8 mm)
+  sketch bulb_plan on yz(12 mm) { bulb = circle(d: 8 mm, center: [270.294 mm, 251.601 mm]) }
+  bulb = extrude(bulb_plan, 58.8 mm)
+  capillary = tube(along: [[11 mm, 270.294 mm, 251.601 mm], [11 mm, 270.294 mm, 120 mm], [9 mm, 240 mm, 110.5 mm], [9 mm, -640 mm, 110.5 mm], [40 mm, -680 mm, 110.5 mm], [40 mm, -680 mm, 46 mm], [90 mm, -680 mm, 46 mm]], d: 3 mm, bend: 8 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

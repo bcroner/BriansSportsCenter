@@ -6,8 +6,9 @@ part "Main cross leg" {
   // why: directly under the axle and 720 mm wide: rocking goes from both plates straight down into this leg, with no twist through the spine.
   sketch section on yz(-351 mm) { outline = rect(60 mm, 30 mm, center: [20 mm, 27 mm], corner: 4 mm) - rect(52 mm, 22 mm, center: [20 mm, 27 mm], corner: 1 mm) }
   tube = extrude(section, 720 mm)
-  sketch top_plan on xy(42 mm) { holes = circle(d: 8.4 mm, center: [68 mm, 5 mm]) + circle(d: 8.4 mm, center: [68 mm, 35 mm]) + circle(d: 8.4 mm, center: [-52 mm, 5 mm]) + circle(d: 8.4 mm, center: [-52 mm, 35 mm]) }
-  top_holes = cut(top_plan, depth: 4.5 mm)
+  // why: the blocks are bolted through the side walls at mid-height, where bending puts no stress, and the top wall has no holes. Screw holes in the top wall failed the rocking test at 1.32 against 1.5.
+  sketch cross_plan on xz { holes = circle(d: 8.4 mm, center: [68 mm, 27 mm]) + circle(d: 8.4 mm, center: [-52 mm, 27 mm]) }
+  cross_holes = cut(cross_plan)
   // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
   sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 8.2 mm, center: [-326 mm, 20 mm]) + circle(d: 8.2 mm, center: [-326 mm, 20 mm]) + circle(d: 8.2 mm, center: [344 mm, 20 mm]) }
   bottom_holes = cut(bottom_plan, depth: 4.5 mm)
