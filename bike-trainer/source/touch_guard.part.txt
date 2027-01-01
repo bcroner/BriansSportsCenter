@@ -1,0 +1,19 @@
+partdown 3
+part "Touch guard" {
+  material "5052-H32 aluminium, perforated" (density: 2680 kg/m3, modulus: 70 GPa, yield: 190 MPa)
+  color "#d7d9db"
+  made by laser then form then coat as "1.5 mm sheet, 9 mm holes, face and rim spun or rolled and riveted, powder coated"
+  // why: stands 10 mm off the fins and 20 mm off the band, so a shin or hand meets a cool, smooth screen and not the hot guard or a fin edge.
+  // why: a flat toward the axle, so the guard stays 49 mm clear of the bike's left axle end.
+  let shape = formula(is: circle(r: 185 mm) - turn(rect(400 mm, 400 mm, center: [372 mm, 0]), 155 deg))
+  sketch face_plan on yz(131 mm) { face = shape() - repeat(circle(d: 9 mm), at: spread(circle(r: 160 mm), step: 17 mm, margin: 5 mm, stagger: true)) }
+  face = extrude(face_plan, 1.5 mm)
+  sketch rim_plan on yz(40 mm) { rim = shape() - offset(shape(), -1.5 mm) }
+  rim = extrude(rim_plan, 91 mm)
+  sketch vent_plan on xy { vents = repeat(rect(6 mm, 30 mm, corner: 2.9 mm), at: grid(center: [85 mm, 0], count: [7, 24], step: [11 mm, 48.2 mm])) }
+  vents = cut(vent_plan, depth: 2 mm, wrap: rim.sides.near([85 mm, 185 mm, 0]))
+  screw_holes = hole(face.right, at: ring(center: [0, 0], d: 310 mm, count: 6, start: 30 deg), d: 6.6 mm)
+  frame screw_seats = axis(screw_holes, at: face.right)
+  frame standoff_seats = axis(screw_holes, at: face.left)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

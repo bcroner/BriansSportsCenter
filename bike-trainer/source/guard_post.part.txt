@@ -1,0 +1,9 @@
+partdown 3
+part "Guard post" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#9ea3a7"
+  made by turn
+  sketch plan on xy { outline = circle(d: 16 mm) - circle(d: 8.5 mm) }
+  post = extrude(plan, 32 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

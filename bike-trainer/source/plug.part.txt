@@ -1,0 +1,13 @@
+partdown 3
+part "Tube end plug" {
+  material "PE" (density: 950 kg/m3)
+  color "#1b1b1b"
+  bought
+  designation "Round-nosed plug for 60 x 30 x 4 mm box section"
+  param at_x = 369 mm "End of the tube"
+  param yc = -680 mm "Tube centre"
+  param way: count = 1 in 0..1 "1 points to the brake side"
+  sketch plan on yz(at_x - [6 mm, 0 mm][way]) { outline = rect(60 mm, 30 mm, center: [yc, 27 mm], corner: 8 mm) }
+  plug = extrude(plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

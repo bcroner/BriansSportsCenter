@@ -1,0 +1,12 @@
+partdown 3
+part "Jack block" {
+  material "6061-T6"
+  color "#b9bdc1"
+  made by mill then drill then thread
+  sketch plan on yz { block = rect(24 mm, 14 mm, corner: 2 mm) }
+  block = extrude(plan, 24 mm)
+  screw_holes = hole(block.right, at: [[24 mm, -8 mm, 0], [24 mm, 8 mm, 0]], d: 4.4 mm)
+  frame screw_seats = axis(screw_holes, at: block.right)
+  jack_tap = hole(block.bottom, at: [18 mm, 0, -7 mm], thread: "M6")
+  frame back = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

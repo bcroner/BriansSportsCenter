@@ -1,0 +1,13 @@
+partdown 3
+part "Nut" {
+  material "4140 steel"
+  color "#9ea3a7"
+  bought
+  param d: length = 8 mm "Thread"
+  param across: length = 13 mm "Across flats"
+  param high: length = 6.5 mm "Height"
+  designation "Nut for a {d:mm} mm thread, {across:mm} mm across flats, self-locking where the parts list says so"
+  sketch plan on xy { outline = ngon(6, across: across) - circle(d: d) }
+  body = extrude(plan, high)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

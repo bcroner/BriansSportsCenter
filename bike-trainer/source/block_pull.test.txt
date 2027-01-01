@@ -1,0 +1,44 @@
+{
+ "title": "Leg block, rocking",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "block_l",
+ "inputs": [
+  "(250 N·m + 400 N * 345 mm) / 120 mm",
+  "2158 N / 2"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d1f9t9s02166136261;axis=z;parts=067zc,6,0 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1yam6,1,0 3eopd,1,0 4e1o2,1,0 7upt2,1,1 9fep7,1,0 9wvoo,1,0 ahr7f,1,0 ba2s8,1,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,76,6 e3jlq,1,0 eoixh,1,1 gzcab,12,0 h1tgr,6,0 h2ka9,8,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,0 kp6z4,1,0 lns2y,1,1 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 nxde6,1,0 o8i8n,1,1 p5cyg,1,0 pia79,1,0 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 w0lkz,1,1 w55aa,1,0 w67ba,1,1 xabsh,1,0 xcg13,1,0 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,0;7upt2:contact=36,86,36,86 -10,50,-10,50 42,112,42,42;czyni:contact=36,86,36,36,36,36,62,62,54,54,54,54,74,74 -10,50,-1,-1,-1,29,29,29,11,11,11,41,41,41 42,112,42,42,56,56,94,94,60,60,68,68,106,106;eoixh:contact=36,86,40,86 -10,50,15.3,50 42,112,66.6,112;lns2y:contact=36,86,36,36 -10,50,-10,50 42,112,42,112;o8i8n:contact=36,86,68,86 -10,50,20.1,50 42,112,86.4,112;w0lkz:contact=36,86,36,68 -10,50,45.3,50 42,112,96.6,112;w67ba:contact=36,86,36,86 -10,50,-10,50 42,112,42,112;czyni:material=4140 steel;w67ba:material=Stainless steel and glass;(250 N·m + 400 N * 345 mm) / 120 mm @  @ (250000+400*345)/120=3233.333;2158 N / 2 @  @ 2158/2=1079;czyni:layout=25300,170.2,28.8,116.4,223.8,50,60,70;w67ba:layout=210000,0,67,-218.4,148.8,50,60,70;#=zladpg",
+  "touches": "0=1;0:czyni=1;0:w67ba=1;1=1;1:czyni=1;1:w67ba=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d1f9t9s02166136261;axis=z;solid=3324472340;strength=3673184331;up=[0,0,1];asked=3384193166;seconds=4"
+ },
+ "partBox": [
+  [36,-10,42],
+  [86,50,112]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Four plate bolts",
+   "faces": [
+    "bolt_holes hole [-1,0,0] from [36,0.8,57.8] to [46,9.2,66.2] 0t7z-lbb2-314-8m2r-qgyi-@1frs",
+    "bolt_holes hole [-1,0,0] from [36,30.8,57.8] to [46,39.2,66.2] 0t7z-bkrc-314-xlpt-8u8s-@5rxb",
+    "bolt_holes hole [-1,0,0] from [36,0.8,95.8] to [46,9.2,104.2] 0t7z-c520-314-8u8s-xlpt-@0h6m",
+    "bolt_holes hole [-1,0,0] from [36,30.8,95.8] to [46,39.2,104.2] 0t7z-kr0e-314-qgyi-8m2r-@jlp9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leg screws",
+   "faces": [
+    "screw_holes hole [0,0,-1] from [63.8,0.8,42] to [72.2,9.2,52] 0t7z-m3x4-314-yrr0-@gp37",
+    "screw_holes hole [0,0,-1] from [63.8,30.8,42] to [72.2,39.2,52] 0t7z-o4ff-314-c5tm-@mavg"
+   ],
+   "force": [0,0,"-2315 N"]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Rear skid" {
+  material "6061-T6"
+  color "#2b2f33"
+  made by saw then drill then coat as "60 x 30 x 4 mm box section, sawn, drilled, anodized"
+  // why: stops the trainer tipping backward when no bike is on it; it carries little in use.
+  sketch section on yz(-121 mm) { outline = rect(60 mm, 30 mm, center: [350 mm, 27 mm], corner: 4 mm) - rect(52 mm, 22 mm, center: [350 mm, 27 mm], corner: 1 mm) }
+  tube = extrude(section, 260 mm)
+  sketch top_plan on xy(42 mm) { holes = circle(d: 8.4 mm, center: [9 mm, 335 mm]) + circle(d: 8.4 mm, center: [9 mm, 365 mm]) }
+  top_holes = cut(top_plan, depth: 4.5 mm)
+  // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
+  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 15 mm, center: [9 mm, 335 mm]) + circle(d: 15 mm, center: [9 mm, 365 mm]) + circle(d: 8.2 mm, center: [-96 mm, 350 mm]) + circle(d: 8.2 mm, center: [114 mm, 350 mm]) }
+  bottom_holes = cut(bottom_plan, depth: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

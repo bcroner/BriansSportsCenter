@@ -1,0 +1,11 @@
+partdown 3
+part "Brake coil" {
+  material "Copper winding on a PPS bobbin" (density: 6500 kg/m3)
+  color "#b5651d"
+  bought
+  designation "Wound to order: about 500 turns of 0.63 mm class H (180 degC) enamelled wire on a PPS bobbin 24.4 mm bore, 50 mm outside, 22.5 mm long; about 3 ohm cold; two strings of four in series on 24 V, about 2 A a string at full brake. Turns and wire size are a first estimate: wind one and measure."
+  mass 195 g
+  sketch plan on xy(2 mm) { outline = circle(d: 50 mm) - circle(d: 24.4 mm) }
+  coil = extrude(plan, 22.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

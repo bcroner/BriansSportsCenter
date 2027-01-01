@@ -1,13 +1,12 @@
 partdown 3
-part "Middle shaft and small sprocket" {
+part "Flywheel shaft" {
   material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
   color "#8a8f94"
-  made by turn then mill then heat_treat then grind as "Turned, keyway milled, journals hardened and ground"
-  // One piece, so the small sprocket can't slip on the shaft. Poly Chain 8MGT, 22 teeth.
-  // why: the 12 mm end beyond the lock nut drives the fluid brake, on the pedalling side of the one-way clutch. So the flywheel cannot be driven faster than this brake allows, and coasting is not slowed by it.
-  sketch half on xy { half = polygon([[-16.6 mm, 0 mm], [110 mm, 0 mm], [110 mm, 6 mm], [94 mm, 6 mm], [94 mm, 8 mm], [82 mm, 8 mm], [82 mm, 10 mm], [21 mm, 10 mm], [21 mm, 13 mm], [20.3 mm, 13 mm], [20.3 mm, 32 mm], [18.8 mm, 32 mm], [18.8 mm, 27.211 mm], [-2.8 mm, 27.211 mm], [-2.8 mm, 32 mm], [-4.3 mm, 32 mm], [-4.3 mm, 13 mm], [-5 mm, 13 mm], [-5 mm, 10 mm], [-16.6 mm, 10 mm]]) }
-  shaft = revolve(half, axis: x)
-  sketch key_plan on xy(10 mm) { slot = rect(36 mm, 6 mm, center: [60 mm, 0], corner: 2.9 mm) }
-  key_way = cut(key_plan, depth: 3.5 mm)
+  made by turn then mill then grind
+  
+  // Two 6 mm keyways (not drawn) for the bushes; an M8 thread in the flywheel end for the end washer.
+  // why: the shoulder toward the cassette side takes the magnets' pull on the flywheel into the bearing there.
+  sketch half on xy { half = polygon([[-23 mm, 0], [95 mm, 0], [95 mm, 10 mm], [28 mm, 10 mm], [28 mm, 12.5 mm], [-8 mm, 12.5 mm], [-8 mm, 10 mm], [-23 mm, 10 mm]]) }
+  body = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

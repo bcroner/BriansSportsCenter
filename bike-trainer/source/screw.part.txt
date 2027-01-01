@@ -7,7 +7,7 @@ part "Screw" {
   param long: length = 25 mm "Length under the head"
   param flat: count = 0 in 0..1 "1 is a countersunk head"
   param key: length = 6 mm "Hexagon key"
-  designation "{d:mm} mm x {long:mm} mm class 8.8 screw, metric coarse"
+  designation "{d:mm} mm x {long:mm} mm screw, metric coarse; the parts list gives each one's class and head"
   let hd = [1.5 * d, 2 * d][flat]
   let hh = [d, 0.5 * d][flat]
   // The origin is the bearing face of a cap head, or the flush top of a flat head.

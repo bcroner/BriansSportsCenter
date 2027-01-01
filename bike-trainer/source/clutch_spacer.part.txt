@@ -1,9 +1,0 @@
-partdown 3
-part "Clutch spacer" {
-  material "4140 steel"
-  color "#8a8f94"
-  made by turn
-  sketch plan on yz(58 mm) { outline = circle(d: 46 mm) - circle(d: 40.1 mm) }
-  ring = extrude(plan, 1 mm)
-  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-}

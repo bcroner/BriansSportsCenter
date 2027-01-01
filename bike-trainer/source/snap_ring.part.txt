@@ -6,7 +6,7 @@ part "Retaining ring" {
   param inner: length = 37 mm "Inside diameter"
   param outer: length = 47 mm "Outside diameter"
   param thick: length = 1.75 mm "Thickness"
-  designation "Retaining ring, {inner:mm} x {outer:mm} x {thick:mm} mm: DIN 471 for a 40 mm shaft or DIN 472 for an 80 mm bore"
+  designation "Retaining ring for a 55 mm shaft, DIN 471, {thick:mm} mm thick"
   sketch plan on yz { outline = circle(d: outer) - circle(d: inner) - rect(8 mm, outer, center: [0, outer / 2]) }
   ring = extrude(plan, thick)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])

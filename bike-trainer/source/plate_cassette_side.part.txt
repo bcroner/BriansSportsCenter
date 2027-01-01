@@ -2,50 +2,26 @@ partdown 3
 part "Side plate, cassette side" {
   material "6061-T6"
   color "#1f4e5a"
-  made by waterjet then machine then coat as "Waterjet, bored, hard anodized"
+  made by waterjet then machine then thread then coat as "Waterjet, bored, tapped, hard anodized"
   or made by laser then machine
-  // The outline covers the whole belt, so the two plates are also its guard.
-  let body = formula(is: path([-80 mm, 57 mm], line([167 mm, 57 mm]), line([167.000 mm, 200.000 mm]), line([133.789 mm, 402.588 mm]), arc([126.069 mm, 413.817 mm], center: [118 mm, 400 mm], way: ccw), line([62.027 mm, 451.215 mm]), arc([-121.560 mm, 326.235 mm], center: [0, 345 mm], way: ccw)))
-  sketch plan on yz(-18 mm) {
-    // why: the tongue carries a tie bar to the other plate, which keeps the flywheel square to its belt.
-    outline = body() + polygon([[150 mm, 150 mm], [232 mm, 150 mm], [290 mm, 212 mm], [290 mm, 262 mm], [240 mm, 262 mm], [215 mm, 250 mm], [150 mm, 250 mm]], corner: 10 mm) - repeat(circle(d: 13 mm), at: [[255.9542 mm, 214.4454 mm], [216.2222 mm, 182.8411 mm], [222.3441 mm, 252.1125 mm], [177.2319 mm, 226.0670 mm]])
+  // why: 12 mm, so the wide bearing (11 mm) sits wholly inside it behind a lip.
+  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm) + circle(r: 14 mm, center: [0, 505 mm]))
+  sketch plan on yz(-20 mm) {
+    outline = body() - move((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)), by: [0, 345 mm])
   }
-  plate = extrude(plan, 10 mm)
-  // The wide wheel bearing goes in from inside, against a 1.5 mm lip.
-  sketch axle_plan on yz { bore = circle(d: 84 mm, center: [0, 345 mm]) }
-  axle_bore = cut(axle_plan)
-  sketch axle_seat_plan on yz(-8 mm) { seat = circle(d: 90 mm, center: [0, 345 mm]) }
-  axle_seat = cut(axle_seat_plan, depth: 8.5 mm)
-  // The shaft's bearing carrier slides in this window to tighten the belt.
-  sketch window_plan on yz(-8 mm) { window = polygon([[18.9303 mm, 200.6023 mm], [38.8092 mm, 137.1430 mm], [86.7138 mm, 152.1492 mm], [66.8350 mm, 215.6085 mm]], corner: 6 mm) }
-  window = cut(window_plan)
-  // Slots for the three clamp screws.
-  sketch clamp_plan on yz(-8 mm) {
-    s0 = slot(from: [94.5745 mm, 163.5189 mm], to: [96.0691 mm, 158.7475 mm], width: 9 mm)
-    s1 = slot(from: [25.8667 mm, 141.9960 mm], to: [27.3613 mm, 137.2246 mm], width: 9 mm)
-    s2 = slot(from: [37.8008 mm, 224.3281 mm], to: [39.2955 mm, 219.5567 mm], width: 9 mm)
-  }
-  clamp_slots = cut(clamp_plan)
-  // The jacking screw's head sits in this pocket and pulls the carrier away from the wheel.
-  sketch pocket_plan on yz(-8 mm) { pocket = polygon([[58.1166 mm, 132.7119 mm], [65.8887 mm, 107.9008 mm], [81.1571 mm, 112.6836 mm], [73.3850 mm, 137.4948 mm]], corner: 1.5 mm) }
-  pocket = cut(pocket_plan)
-  frame jack = place(origin: [-13 mm, 65.7508 mm, 135.1033 mm], z: [0, 0.298930, -0.954275], x: [0, 0.954275, 0.298930])
-  sketch jack_plan on jack { hole = circle(d: 6.6 mm) }
-  jack_hole = cut(jack_plan, depth: 12 mm)
-  // The belt cover sits in a groove in both plates, so no screw has to hold it.
-  sketch groove_plan on yz(-8 mm) {
-    ring = offset(body(), -2 mm) - offset(body(), -4 mm)
-    above = rect(400 mm, 420 mm, center: [0, 274 mm])
-    outline = ring & above
-  }
-  cover_groove = cut(groove_plan, depth: 2 mm)
-  // Flush screws into the spacers and the foot block. Nothing stands proud beside the largest cog.
-  screw_holes = hole(plate.left, at: [[65 mm, 226 mm], [-138 mm, 272 mm], [-118 mm, 400 mm], [55 mm, 78 mm], [-10 mm, 87 mm], [-75 mm, 87 mm], [-135 mm, 78 mm], [-150 mm, 215 mm], [-130 mm, 300 mm], [-192 mm, 178 mm], [-267.1 mm, 241.4 mm]], d: 8.4 mm, countersink_d: 16.6 mm)
-  frame screw_seats = axis(screw_holes, at: plate.left)
-  // The control box is screwed on from outside.
-  box_screws = hole(plate.left, at: [[-112.0000 mm, 92.0000 mm], [-159.0000 mm, 92.0000 mm], [-112.0000 mm, 183.0000 mm], [-159.0000 mm, 183.0000 mm]], thread: "M4")
-  frame box_seat = axis(box_screws, at: plate.left)
-  // Wires cross the case inside a fixed tube, clear of the belt.
-  wire_way = hole(plate.left, at: [-152.0000 mm, 158.0000 mm], d: 13.1 mm)
+  plate = extrude(plan, 12 mm)
+  sketch bore_plan on yz { bores = circle(d: 82 mm, center: [0.000 mm, 345.000 mm]) + circle(d: 56 mm, center: [200.294 mm, 251.601 mm]) + circle(d: 10.2 mm, center: [115.405 mm, 130.367 mm]) + slot(from: [74.2 mm, 179.1 mm], to: [74.2 mm, 195.1 mm], width: 12.4 mm) }
+  bores = cut(bore_plan)
+  // why: the bearing goes in from between the plates against a 1 mm lip, and a ring screwed on inside keeps it there.
+  sketch seat_plan on yz(-8 mm) { seat = circle(d: 90 mm, center: [0.000 mm, 345.000 mm]) }
+  bearing_seat = cut(seat_plan, depth: 11 mm)
+  bolt_holes = hole(plate.left, at: [[-20 mm, -105.000 mm, 62.000 mm], [-20 mm, -105.000 mm, 100.000 mm], [-20 mm, 5.000 mm, 62.000 mm], [-20 mm, 5.000 mm, 100.000 mm], [-20 mm, 35.000 mm, 62.000 mm], [-20 mm, 35.000 mm, 100.000 mm]], d: 8.4 mm)
+  frame nut_seats = axis(bolt_holes, at: plate.left)
+  spacer_holes = hole(plate.left, at: [[-20 mm, -112.000 mm, 232.000 mm], [-20 mm, 60.000 mm, 140.000 mm], [-20 mm, 0.000 mm, 505.000 mm]], d: 8.4 mm)
+  frame spacer_seats = axis(spacer_holes, at: plate.left)
+  carrier_taps = hole(plate.left, at: [[-20 mm, 225.043 mm, 276.350 mm], [-20 mm, 175.545 mm, 276.350 mm], [-20 mm, 175.545 mm, 226.853 mm], [-20 mm, 225.043 mm, 226.853 mm]], thread: "M6")
+  box_taps = hole(plate.left, at: [[-20 mm, 112.000 mm, 92.000 mm], [-20 mm, 159.000 mm, 92.000 mm], [-20 mm, 112.000 mm, 183.000 mm], [-20 mm, 159.000 mm, 183.000 mm]], thread: "M4")
+  retainer_taps = hole(plate.right, at: [[-8 mm, 0.000 mm, 394.500 mm], [-8 mm, -42.868 mm, 320.250 mm], [-8 mm, 42.868 mm, 320.250 mm]], thread: "M4")
+  jack_taps = hole(plate.left, at: [[-20 mm, 66.200 mm, 161.100 mm], [-20 mm, 82.200 mm, 161.100 mm]], thread: "M4")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

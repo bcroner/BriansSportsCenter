@@ -1,80 +1,49 @@
 {
- "title": "Flywheel web",
+ "title": "Flywheel, brake and magnet pull",
  "format": "5.163",
  "target": 2,
- "maxDeflection": "0.1 mm",
- "body": "flywheel_web",
+ "body": "flywheel",
  "inputs": [
-  "1.5 * 115 kg * gravity * 170 mm * 52 / 32 * 1.3 * 22 / 90 * 28 mm / 71.3 mm",
-  "2 * 764 N",
-  "flywheel.mass + brake_ring.mass + fan_ring.mass",
-  "flywheel_web.xsize"
+  "470 N·m * 22 / 112",
+  "1163 N"
  ],
- "partMaterial": "17-4PH stainless, H1025",
+ "partMaterial": "S355J2 steel",
  "madeFor": {
-  "loads": "source=d186jhht2166136261;axis=z;parts=067zc,10,1 0qeec,1,0 1oi2p,6,0 40t0x,1,0 4a94r,2,0 4gt8c,1,0 4iv5w,12,0 4kuhi,1,0 54lit,1,1 58bse,1,0 6iirs,1,0 7djj0,2,1 90txs,1,0 97019,1,0 9wvoo,1,0 ac20g,1,1 aea3m,2,0 bd1yz,1,0 bf0vd,1,0 bi9ql,1,0 ci7w9,4,0 cie9w,2,0 czyni,129,18 d2bv1,1,0 dl2g8,2,0 e5lky,2,0 eb8kq,1,0 fhvh1,1,0 fnzsq,1,0 fy5xm,2,0 g30ly,1,0 gjp8y,1,0 ibfhz,1,0 iwler,1,0 izt90,1,1 j1yyp,2,0 jcpaa,1,0 jhg7j,4,0 jyo05,14,0 kh9fx,1,0 kp6z4,1,0 ljwk0,1,0 lnq9n,1,0 lns2y,1,0 mfo5i,1,0 mkokk,1,0 ms9qm,1,1 npji3,1,0 nw0la,1,0 nxde6,1,0 ojxsz,1,0 ow00m,1,0 pia79,1,0 praq2,1,0 r2okv,4,0 r5k0f,2,0 rmrnb,1,0 skgpn,1,1 t58sj,2,0 tcgj7,1,0 tdowt,1,0 tno38,1,0 tykl8,1,0 uojy0,7,0 urof8,1,0 ve4w3,1,0 vr09n,6,0 wfc6a,1,0 whyh9,1,0 wpyis,1,1 x5hs6,1,0 xabsh,1,0 xbxdn,1,0 xcg13,1,0 xcl3s,1,0 xogg9,1,0 yud2a,3,0 z8ivv,1,0 zpir7,1,0 zs22g,1,0 ztp37,1,0;067zc:contact=69,79,78,79 -61.9,62,-18.5,18.5 -62,62,-18.5,18.5;54lit:contact=69,79,69,79 -61.9,62,-40,40 -62,62,-40,40;7djj0:contact=69,79,69,78 -61.9,62,-12.5,12.5 -62,62,-12.5,12.5;ac20g:contact=69,79,69,79 -61.9,62,-61.9,62 -62,62,-62,62;czyni:contact=69,79,69,69,79,79 -61.9,62,-61.5,-3.5,3.5,61.5 -62,62,-61.5,-3.5,3.5,61.5;izt90:contact=69,79,69,79 -61.9,62,-61.9,62 -62,62,-62,62;ms9qm:contact=69,79,69,79 -61.9,62,-24,44.5 -62,62,-42.9,42.9;skgpn:contact=69,79,69,69 -61.9,62,-52.5,52.5 -62,62,-48.5,48.5;wpyis:contact=69,79,79,79 -61.9,62,-49,48.9 -62,62,-49,49;czyni:material=4140 steel;ms9qm:material=42CrMo4 +QT;54lit:material=42CrMo4 +QT;izt90:material=S355 steel;ac20g:material=S700MC steel;1.5 * 115 kg * gravity * 170 mm * 52 / 32 * 1.3 * 22 / 90 * 28 mm / 71.3 mm @  @ ((1.5*115000*9806.65*170*52/32*1.3*22/90*28/71.3)/1000000)=58318.2;2 * 764 N @  @ 2*764=1528;flywheel.mass + brake_ring.mass + fan_ring.mass @ flywheel.mass:g1:2394.931 brake_ring.mass:g1:168.1227 fan_ring.mass:g1:135.9202 @ flywheel.mass+brake_ring.mass+fan_ring.mass=2698.974;flywheel_web.xsize @ flywheel_web.xsize:mm1:10 @ flywheel_web.xsize=10;urof8:layout=35300,0,86.8,0,0,10,123.9,124;izt90:layout=36100,0,72,0,0,10,123.9,124;eb8kq:layout=36100,0,62.4,0,0,10,123.9,124;ac20g:layout=107000,0,68,-54.1,-26.6,10,123.9,124;making=1pouvuz;weighed=2rtou9,qhhciq 109cagt,qhhciq q0uxdb,qhhciq;#=8hzcel",
-  "touches": "0=1;0:czyni=1;0:ms9qm=1;0:54lit=1;0:izt90=1;0:ac20g=1;1=1;1:czyni=1;1:ms9qm=1;1:54lit=1;1:izt90=1;1:ac20g=1;2=1;2:czyni=1;2:ms9qm=1;2:54lit=1;2:izt90=1;2:ac20g=1;3=1;3:czyni=1;3:54lit=1;3:izt90=1;3:ac20g=1;4=1;4:czyni=1;4:ms9qm=1;4:54lit=1;4:izt90=1;4:ac20g=1;5=1;5:czyni=1;5:ms9qm=1;5:54lit=1;5:izt90=1;5:ac20g=1;6=1;6:izt90=1;6:ac20g=1;7=1;7:izt90=1;7:ac20g=1",
-  "strength": "formed=heat_treat as cut from 10 mm plate by waterjet or 1ffe305;settings=1o5yncp;layers=;figures=3138961815;yield=1000",
-  "answer": "source=d1ipjxf22166136261;axis=z;solid=3988357938;strength=2194901434;up=[0,0,1];asked=2388349336;seconds=10"
+  "loads": "source=d12lzyxs2166136261;axis=z;parts=067zc,6,0 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1yam6,1,0 3eopd,1,0 4e1o2,1,0 7upt2,1,0 9fep7,1,0 9wvoo,1,1 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,76,15 e3jlq,1,0 eoixh,1,1 gzcab,12,0 h1tgr,6,0 h2ka9,8,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,1 kp6z4,1,0 lns2y,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,4 nayqt,8,8 nxde6,1,0 o8i8n,1,1 p5cyg,1,1 pia79,1,0 r5k0f,1,0 re4yu,1,1 s5nhg,6,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,1 tcgj7,1,0 tlgz9,1,1 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 w0lkz,1,0 w55aa,1,0 w67ba,1,1 xabsh,1,0 xcg13,1,0 xn2uk,1,0 xogg9,1,0 yud2a,1,1 zecnj,1,0;9wvoo:contact=72,95,72,95 -139.9,140,-12.5,12.5 -140,140,-12.5,12.5;czyni:contact=72,95,72,78,85.8,95 -139.9,140,-138.7,-4.7,4.7,138.7 -140,140,-140,-4.4,4.4,140;eoixh:contact=72,95,72,95 -139.9,140,-139.9,140 -140,140,-140,140;k3jhm:contact=72,95,72,72 -139.9,140,-13.5,13.5 -140,140,-13.5,13.5;muh6a:contact=72,95,72,72,72,72,72,72,72,72 -139.9,140,-96,-52,25,69,-69,-25,52,96 -140,140,-96,-51.9,25,69,-69,-25,51.9,96;nayqt:contact=72,95,72,72,72,72,72,72,72,72,72,72,72,72,72,72,72,72 -139.9,140,-138.9,-106.9,-99.4,-22.3,-11.7,65.4,73,104.9,-104.9,-72.9,-65.4,11.7,22.3,99.4,106.9,138.9 -140,140,-138.9,-106.9,-99.4,-22.3,-11.7,65.4,73,104.9,-104.9,-73,-65.4,11.7,22.3,99.4,106.9,138.9;o8i8n:contact=72,95,72,95 -139.9,140,-139.9,140 -140,140,-140,140;p5cyg:contact=72,95,72,95 -139.9,140,-28.5,28.5 -140,140,-28.5,28.5;re4yu:contact=72,95,72,73 -139.9,140,-139.4,139.5 -140,140,-139.5,139.5;t9pjq:contact=72,95,95,95 -139.9,140,-20,20 -140,140,-20,20;tlgz9:contact=72,95,72,75 -139.9,140,-103.4,103.5 -140,140,-103.5,103.5;w67ba:contact=72,95,72,95 -139.9,140,-139.9,74 -140,140,-140,4;yud2a:contact=72,95,72,76 -139.9,140,50.2,62.2 -140,140,-32.2,-20.2;p5cyg:material=Cast iron;o8i8n:material=S700MC steel;eoixh:material=5052-H32 aluminium, perforated;w67ba:material=Stainless steel and glass;470 N·m * 22 / 112 @  @ 470000*22/112=92321.43;1163 N @  @ 1163=1163;re4yu:layout=77800,0,72.5,0.1,0,23,279.9,279.9;tlgz9:layout=42800,0,73.5,0,0,23,279.9,279.9;nayqt:layout=9240,122,56.1,0,0,23,279.9,279.9;o8i8n:layout=119000,0,86,0.1,0,23,279.9,279.9;eoixh:layout=137000,0,86.3,0,0,23,279.9,279.9;w67ba:layout=210000,0,67,-418.7,-102.8,23,279.9,279.9;#=a9h2aq",
+  "touches": "0=1;0:p5cyg=1;0:o8i8n=1;0:eoixh=1;0:w67ba=0.56;1=1;1:o8i8n=1;1:eoixh=1;1:w67ba=0.35;2=1;2:re4yu=1;2:tlgz9=0.35;2:nayqt=0.39;2:o8i8n=1;2:eoixh=1;2:w67ba=0.36",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1227169534;yield=345",
+  "answer": "source=d12lzyxs2166136261;axis=z;solid=1720022457;strength=3147804581;up=[0,0,1];asked=1946545766;seconds=26"
  },
  "partBox": [
-  [69,-62,-62],
-  [79,62,62]
+  [72,-140,-140],
+  [95,140,140]
  ],
  "partUp": [0,0,1],
- "down": [0,0,0],
+ "down": [0,0,-1],
  "clamps": [
   {
-   "name": "Hub screw 1",
+   "name": "Taper bush",
    "faces": [
-    "screws hole [-1,0,0] from [69,28.8,-3.2] to [79,35.2,3.2] 0t7z-kgop-314-qka3-noys-@p8lg"
-   ]
-  },
-  {
-   "name": "Hub screw 2",
-   "faces": [
-    "screws hole [-1,0,0] from [69,12.8,24.51] to [79,19.2,30.91] 0t7z-izjl-314-zs9b-83yn-@qtuz"
-   ]
-  },
-  {
-   "name": "Hub screw 3",
-   "faces": [
-    "screws hole [-1,0,0] from [69,-19.2,24.51] to [79,-12.8,30.91] 0t7z-r4h7-314-noys-666q-@pldu"
-   ]
-  },
-  {
-   "name": "Hub screw 4",
-   "faces": [
-    "screws hole [-1,0,0] from [69,-35.2,-3.2] to [79,-28.8,3.2] 0t7z-9r7u-314-83yn-tg1e-@nujd"
-   ]
-  },
-  {
-   "name": "Hub screw 5",
-   "faces": [
-    "screws hole [-1,0,0] from [69,-19.2,-30.91] to [79,-12.8,-24.51] 0t7z-mj7b-314-qka3-666q-@3dlc"
-   ]
-  },
-  {
-   "name": "Hub screw 6",
-   "faces": [
-    "screws hole [-1,0,0] from [69,12.8,-30.91] to [79,19.2,-24.51] 0t7z-rn25-314-zs9b-tg1e-@4yzr"
+    "body hole [1,0,0] from [72,-28.5,-28.5] to [95,28.5,28.5] 0t7z-vq3e-127-j0bz-j0bz-@xnnb"
    ]
   }
  ],
  "forces": [
   {
-   "name": "Rim held back",
+   "name": "Brake torque",
    "faces": [
-    "web convex [1,0,0] from [69,-62,-62] to [79,62,62] 0t7z-evsu-25-aull-2got-@akyw"
+    "body convex [1,0,0] from [72,-140,-140] to [89,140,140] 0t7z-em1k-19-ue75-5u8n-@rzkl"
    ],
-   "torque": ["-60000 N·mm",0,0]
+   "torque": ["92000 N·mm",0,0],
+   "supports": false
   },
   {
-   "name": "Magnets' pull, twice",
+   "name": "Magnet pull",
    "faces": [
-    "web convex [1,0,0] from [69,-62,-62] to [79,62,62] 0t7z-evsu-25-aull-2got-@akyw"
+    "body flat [-1,0,0] from [73,-139.5,-139.5] to [73,139.5,139.5] 0t7z-vbsd-34-w7ok-w7ok-@48d4"
    ],
-   "force": ["-1530 N",0,0]
+   "force": ["-1163 N",0,0],
+   "supports": false
   }
  ]
 }

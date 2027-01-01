@@ -1,0 +1,16 @@
+partdown 3
+part "Front cross foot" {
+  material "6061-T6"
+  color "#2b2f33"
+  made by saw then drill then coat as "60 x 30 x 4 mm box section, sawn, drilled, anodized"
+  // why: 680 mm ahead of the axle, so a hard pedal push cannot pitch the trainer forward, and ahead of where feet come down at a dismount.
+  // why: it hangs on one bolt over a rubber seat, so it can rock a little and both pads always share the load.
+  sketch section on yz(-151 mm) { outline = rect(60 mm, 30 mm, center: [-680 mm, 27 mm], corner: 4 mm) - rect(52 mm, 22 mm, center: [-680 mm, 27 mm], corner: 1 mm) }
+  tube = extrude(section, 320 mm)
+  sketch top_plan on xy(42 mm) { holes = circle(d: 10.5 mm, center: [9 mm, -680 mm]) }
+  top_holes = cut(top_plan, depth: 4.5 mm)
+  // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
+  sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 24 mm, center: [9 mm, -680 mm]) + circle(d: 8.2 mm, center: [-126 mm, -680 mm]) + circle(d: 8.2 mm, center: [144 mm, -680 mm]) }
+  bottom_holes = cut(bottom_plan, depth: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

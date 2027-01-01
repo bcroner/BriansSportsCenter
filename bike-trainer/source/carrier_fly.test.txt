@@ -1,0 +1,52 @@
+{
+ "title": "Flywheel bearing carrier",
+ "format": "5.163",
+ "target": 2,
+ "body": "carrier_right",
+ "inputs": [
+  "611 N·m / 142.6 mm * 1.06 / 2",
+  "1163 N"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d12lzyxs2166136261;axis=z;parts=067zc,6,1 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1yam6,1,0 3eopd,1,0 4e1o2,1,0 7upt2,1,0 9fep7,1,0 9wvoo,1,1 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,76,4 e3jlq,1,0 eoixh,1,0 gzcab,12,0 h1tgr,6,0 h2ka9,8,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,1 k3jhm,1,0 kp6z4,1,0 lns2y,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 nxde6,1,0 o8i8n,1,0 p5cyg,1,0 pia79,1,1 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 siwhw,1,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,3,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 w0lkz,1,0 w55aa,1,0 w67ba,1,0 xabsh,1,0 xcg13,1,0 xn2uk,1,0 yud2a,1,0 zecnj,1,0;067zc:contact=-24,-8,-22,-8 -42,42,-23.5,23.5 -42,42,-23.5,23.5;9wvoo:contact=-24,-8,-23,-8 -42,42,-12.5,12.5 -42,42,-12.5,12.5;czyni:contact=-24,-8,-24,-24,-24,-24,-12,-12,-12,-12 -42,42,-29.2,-29.2,20.2,20.2,-20.2,-20.2,29.2,29.2 -42,42,-29.2,-29.2,20.2,20.2,-20.2,-20.2,29.2,29.2;jlj5t:contact=-24,-8,-8,-8 -42,42,-42,42 -42,42,-42,42;pia79:contact=-24,-8,-20,-8 -42,42,-42,42 -42,42,-42,42;pia79:material=6061-T6;czyni:material=4140 steel;611 N·m / 142.6 mm * 1.06 / 2 @  @ 611000/142.6*1.06/2=2270.898;1163 N @  @ 1163=1163;pia79:layout=196000,0,-14,-147.1,28.9,16,84,84;067zc:layout=15300,102.3,-12.3,-133.5,62.3,16,84,84;#=1vfan75",
+  "touches": "0=1;0:pia79=0.26;0:czyni=1;1=1;1:pia79=0.92;1:067zc=1;2=1;2:067zc=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d12lzyxs2166136261;axis=z;solid=2344869323;strength=3673184331;up=[0,0,1];asked=2412205378;seconds=6"
+ },
+ "partBox": [
+  [-24,-42,-42],
+  [-8,42,42]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Four screws",
+   "faces": [
+    "screw_holes hole [1,0,0] from [-24,21.45,21.45] to [-20,28.05,28.05] 0t7z-kr0e-190-1hx8-h9hm-@p148",
+    "screw_holes hole [1,0,0] from [-24,-28.05,21.45] to [-20,-21.45,28.05] 0t7z-c520-190-vq8v-cdff-@n9sv",
+    "screw_holes hole [1,0,0] from [-24,-28.05,-28.05] to [-20,-21.45,-21.45] 0t7z-lbb2-190-h9hm-1hx8-@uvt2",
+    "screw_holes hole [1,0,0] from [-24,21.45,-28.05] to [-20,28.05,-21.45] 0t7z-bkrc-190-cdff-vq8v-@g325"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bearing, belt pull",
+   "faces": [
+    "body hole [1,0,0] from [-22,-23.5,-23.5] to [-8,23.5,23.5] 0t7z-s0yb-94-j0bz-@xnnb"
+   ],
+   "force": [0,"-2058 N","960 N"],
+   "supports": false
+  },
+  {
+   "name": "Magnet pull",
+   "faces": [
+    "body flat [1,0,0] from [-22,-23.5,-23.5] to [-22,23.5,23.5] 0t7z-kx01-46-fqqk-4w93-@i0eo"
+   ],
+   "force": ["-1163 N",0,0],
+   "supports": false
+  }
+ ]
+}

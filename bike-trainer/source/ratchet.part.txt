@@ -1,0 +1,11 @@
+partdown 3
+part "Star ratchet ring" {
+  material "Case-hardened steel" (density: 7850 kg/m3)
+  color "#6d7378"
+  bought
+  designation "DT Swiss star ratchet, 36 teeth, from the Ratchet System service kit (two rings, two springs, special grease)"
+  // rough: sizes from memory (about 32 mm across, 22 mm bore); take them from DT Swiss before cutting the cup and sleeve.
+  sketch half on xy { half = polygon([[0, 11 mm], [5.5 mm, 11 mm], [5.5 mm, 16 mm], [0, 16 mm]]) }
+  body = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,34 +1,12 @@
 partdown 3
-part "Belt-tension carrier, cassette side" {
+part "Flywheel bearing carrier, cassette side" {
   material "6061-T6"
-  color "#c9ccce"
-  made by mill
-  // The block slides in the side plate's window. Its flange inside closes the gap round it.
-  sketch block_plan on yz(-18 mm) { block = polygon([[20.6699 mm, 195.3836 mm], [38.0078 mm, 140.0357 mm], [85.7216 mm, 154.9822 mm], [68.3836 mm, 210.3301 mm]], corner: 5 mm) }
-  block = extrude(block_plan, 10 mm)
-  sketch flange_plan on yz(-8 mm) {
-    main = polygon([[9.7475 mm, 203.4892 mm], [33.0640 mm, 129.0558 mm], [96.0461 mm, 148.7851 mm], [72.7296 mm, 223.2186 mm]], corner: 5 mm)
-    ears = polygon([[13.7830 mm, 147.1180 mm], [20.3595 mm, 126.1240 mm], [108.1528 mm, 153.6255 mm], [101.5763 mm, 174.6195 mm]], corner: 9 mm)
-    tongue = polygon([[26.0161 mm, 228.4958 mm], [33.4894 mm, 204.6390 mm], [52.5749 mm, 210.6176 mm], [45.1016 mm, 234.4744 mm]], corner: 9 mm)
-    outline = main + ears + tongue
-  }
-  flange = extrude(flange_plan, 3 mm)
-  sketch boss_plan on yz(-8 mm) {
-    b0 = circle(d: 18 mm, center: [95.3218 mm, 161.1332 mm])
-    b1 = circle(d: 18 mm, center: [26.6140 mm, 139.6103 mm])
-    b2 = circle(d: 18 mm, center: [38.5482 mm, 221.9424 mm])
-  }
-  bosses = extrude(boss_plan, 10 mm)
-  // Pressed-in bearing, from the belt side.
-  sketch seat_plan on yz(-5 mm) { seat = circle(d: 42 mm, center: [52.0 mm, 179.0 mm]) }
-  seat = cut(seat_plan, depth: 12 mm)
-  clamps = hole(block.left, at: [[-95.3218 mm, 161.1332 mm], [-26.6140 mm, 139.6103 mm], [-38.5482 mm, 221.9424 mm]], thread: "M8")
-  frame clamp0 = place(origin: [-18 mm, 95.3218 mm, 161.1332 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame clamp1 = place(origin: [-18 mm, 26.6140 mm, 139.6103 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame clamp2 = place(origin: [-18 mm, 38.5482 mm, 221.9424 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame edge = place(origin: [-13 mm, 61.8647 mm, 147.5089 mm], z: [0, 0.298930, -0.954275], x: [1, 0, 0])
-  sketch tap_plan on edge { tap = circle(d: 5 mm) }
-  // rough: this hole is tapped M6; its thread is not drawn.
-  jack_thread = cut(tap_plan, depth: 9 mm)
-  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  color "#b9bdc1"
+  made by turn then drill
+  // why: the lip is on the outside, so the bearing goes on the shaft first and the carrier slides over it through the plate.
+  sketch half on xy { half = polygon([[-8 mm, 23.5 mm], [-22 mm, 23.5 mm], [-22 mm, 15 mm], [-24 mm, 15 mm], [-24 mm, 42 mm], [-20 mm, 42 mm], [-20 mm, 28 mm], [-8 mm, 28 mm]]) }
+  body = revolve(half, axis: x)
+  screw_holes = hole(body.left.near([-24 mm, 35 mm, 0]), at: ring(center: [0, 0], d: 70 mm, count: 4, start: 45 deg), d: 6.6 mm)
+  frame screw_seats = axis(screw_holes, at: body.left.near([-24 mm, 35 mm, 0]))
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

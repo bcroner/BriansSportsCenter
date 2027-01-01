@@ -1,22 +1,15 @@
 partdown 3
-part "Flywheel rim" {
-  material "S355 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
-  color "#b3541e"
-  made by turn then drill then coat as "Turned, drilled and tapped, painted; balanced to G6.3 at 8450 rpm as a unit with its web, copper ring and fan ring"
-  param r_out: length = 95 mm in 85..95 mm "Outside radius"
-  // why: the rim is a separate ring. It reaches the hub only through the thin stainless web, so the heat made in the copper ring is slow to reach the hub, its bearings and the belt.
-  sketch half on xy { half = polygon([[63 mm, 55.5 mm], [69 mm, 55.5 mm], [69 mm, 62 mm], [81 mm, 62 mm], [81 mm, r_out], [63 mm, r_out]], corner: [0, 0, 0, 0, 1.5 mm, 1.5 mm]) }
-  wheel = revolve(half, axis: x)
-  // The web sits on the lip and is held by twelve screws.
-  web_taps = hole(wheel.right.near([69 mm, 58.5 mm, 0]), at: ring(center: [0, 0], d: 117 mm, count: 12), thread: "M3")
-  fan_taps = hole(wheel.right.near([81 mm, 79 mm, 0]), at: ring(center: [0, 0], d: 158 mm, count: 6), thread: "M4", depth: 8 mm)
-  // why: 28 screws hold the copper ring as well as its adhesive, so a failed bond is not meant to let the ring lift into the 0.8 mm gap.
-  ring_taps_in = hole(wheel.left.near([63 mm, 67 mm, 0]), at: ring(center: [0, 0], d: 134 mm, count: 12), thread: "M3", depth: 6 mm)
-  ring_taps_out = hole(wheel.left.near([63 mm, 90 mm, 0]), at: ring(center: [0, 0], d: 180 mm, count: 16), thread: "M3", depth: 6 mm)
-  frame ring_seats_in = axis(ring_taps_in, at: wheel.left.near([63 mm, 67 mm, 0]))
-  frame ring_seats_out = axis(ring_taps_out, at: wheel.left.near([63 mm, 90 mm, 0]))
-  // The screws' countersinks run on 0.5 mm into the steel.
-  sketch sink_plan on yz(63.5 mm) { sinks = spin(circle(d: 4.2 mm, center: [67 mm, 0]), count: 12) + spin(circle(d: 4.2 mm, center: [90 mm, 0]), count: 16) }
-  sinks = cut(sink_plan, depth: 0.5 mm)
+part "Flywheel" {
+  material "S355J2 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 345 MPa)
+  color "#4a5054"
+  made by plasma then turn then drill then coat as "Cut from 25 mm plate, turned all over, balanced to G6.3, black oxide"
+  // why: one piece, 280 mm across, so nothing in it is joined but the two face rings.
+  // why: its mass and radius give about 18 kg of coasting weight at the tyre through the single 5.09 to 1 belt stage.
+  sketch half on xy { half = polygon([[72 mm, 28.5 mm], [95 mm, 28.5 mm], [95 mm, 42 mm], [84 mm, 42 mm], [84 mm, 82 mm], [89 mm, 82 mm], [89 mm, 140 mm], [72 mm, 140 mm], [72 mm, 139.5 mm], [73 mm, 139.5 mm], [73 mm, 105 mm], [72 mm, 105 mm], [72 mm, 103.5 mm], [75 mm, 103.5 mm], [75 mm, 82 mm], [78 mm, 82 mm], [78 mm, 42 mm], [72 mm, 42 mm]]) }
+  body = revolve(half, axis: x)
+  // why: six windows let the wheel draw cooling air in at the middle; they are also the speed sensor's marks.
+  windows = hole(body.left.near([78 mm, 62 mm, 0]), at: ring(center: [0, 0], d: 124 mm, count: 6), d: 30 mm)
+  ring_taps = hole(body.left.near([75 mm, 92 mm, 0]), at: ring(center: [0, 0], d: 184 mm, count: 8), thread: "M4", depth: 8 mm)
+  frame ring_seats = axis(ring_taps, at: body.left.near([75 mm, 92 mm, 0]))
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,13 +1,9 @@
 partdown 3
-part "Spacer bar" {
+part "Plate spacer" {
   material "6061-T6"
-  color "#c9ccce"
-  made by turn
-  param grip: count = 0 in 0..1 "1 has a side hole for the handle"
-  sketch plan on yz(-16 mm) { outline = circle(d: 20 mm) }
-  bar = extrude(plan, 32 mm)
-  ends = hole(bar.right, at: [0, 0], thread: "M8")
-  frame side = place(origin: [0, 10 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
-  handle_hole = hole(side, at: [0, 0], d: [2 mm, 6.8 mm][grip], depth: 10 mm)
+  color "#b9bdc1"
+  made by turn then thread
+  sketch half on xy { half = polygon([[-17 mm, 3.4 mm], [17 mm, 3.4 mm], [17 mm, 8 mm], [-17 mm, 8 mm]]) }
+  body = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

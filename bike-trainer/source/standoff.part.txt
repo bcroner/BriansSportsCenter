@@ -1,0 +1,11 @@
+partdown 3
+part "Guard standoff" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#1b1b1b"
+  bought
+  designation "Spacer tube 12 mm outside, 6.4 mm bore, 24 mm long, glass-filled nylon (150 degC)"
+  // why: nylon, so little heat reaches the touch guard through its fixings.
+  sketch plan on xy { outline = circle(d: 12 mm) - circle(d: 6.4 mm) }
+  tube = extrude(plan, 24 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
