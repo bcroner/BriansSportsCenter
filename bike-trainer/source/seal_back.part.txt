@@ -1,0 +1,14 @@
+partdown 3
+part "Edge seal, back cover" {
+  material "Silicone rubber on a steel clip" (density: 900 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "Push-on edge trim with a side bulb: U-section with steel clip for a 2 mm sheet edge, hollow silicone bulb 10.0 mm high (200 degC), cut to the cover's edge length and butt-joined"
+  // why: closes the 10 mm gap under the back cover's inner edges: without it a child's finger could reach the hot plate and the magnet pods from the edge (safety check 8 asked for the child finger probes). Its steel clip grips the sheet; nothing is glued.
+  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm))
+  let shape = formula(is: offset(offset(circle(r: 198 mm, center: [200.294 mm, 251.601 mm]) - move(turn(rect(400 mm, 400 mm, center: [380.5 mm, 0]), 155 deg), by: [200.294 mm, 251.601 mm]), -12 mm), 12 mm))
+  // why: on the cover's edges only where the plate lies behind them (along the belt case, the lower edge, round the two spacers); beyond the plate's edge the rim closes the cover.
+  sketch plan on yz(16.0 mm) { band = (((offset(offset(shape() - offset(body(), 3 mm) - rect(500 mm, 122 mm, center: [200 mm, 50 mm]) - circle(r: 11 mm, center: [155.668 mm, 409.719 mm]) - circle(r: 11 mm, center: [206.906 mm, 348.281 mm]), -4 mm), 4 mm) - circle(r: 11 mm, center: [270.294 mm, 251.601 mm])) - offset((offset(offset(shape() - offset(body(), 3 mm) - rect(500 mm, 122 mm, center: [200 mm, 50 mm]) - circle(r: 11 mm, center: [155.668 mm, 409.719 mm]) - circle(r: 11 mm, center: [206.906 mm, 348.281 mm]), -4 mm), 4 mm) - circle(r: 11 mm, center: [270.294 mm, 251.601 mm])), -2.5 mm)) & circle(r: 162 mm, center: [200.294 mm, 251.601 mm])) }
+  band = extrude(plan, 10.0 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

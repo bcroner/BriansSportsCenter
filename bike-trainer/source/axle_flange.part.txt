@@ -2,15 +2,18 @@ partdown 3
 part "Axle flange" {
   material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
   color "#8a8f94"
-  made by turn then mill then drill then coat as "Turned, one side milled away, five countersunk holes, zinc plated"
+  made by turn then mill then drill then thread then coat as "Turned, one side milled away, seven countersunk holes, two reamed dowel holes, zinc plated"
   // why: holds the fixed axle on the outside of the brake-side plate, so the plate's bore is free for the sleeve's second bearing.
-  // why: its rim centres in the plate's bore and keeps the bearing's outer ring in.
+  // why: its rim keeps the bearing's outer ring in. The 24 mm bore is a close sliding fit on the axle's plain ground seat; the axle's thread begins only outside this flange, under the nut.
   sketch half on xy { half = polygon([[31 mm, 12.05 mm], [31 mm, 17 mm], [36 mm, 17 mm], [36 mm, 36.6 mm], [35 mm, 36.6 mm], [35 mm, 40 mm], [36 mm, 40 mm], [36 mm, 55 mm], [42 mm, 55 mm], [42 mm, 12.05 mm]]) }
   body = revolve(half, axis: x)
   // why: cut back on the side where the bikes' brake caliper sits, 45 mm from the axle.
   sketch room_plan on yz(42 mm) { room = (circle(r: 60 mm) - circle(r: 41.5 mm)) & polygon([[0.00 mm, 0.00 mm], [-51.42 mm, 61.28 mm], [-61.28 mm, 51.42 mm], [-69.28 mm, 40.00 mm], [-75.18 mm, 27.36 mm], [-78.78 mm, 13.89 mm], [-80.00 mm, 0.00 mm], [-78.78 mm, -13.89 mm], [-75.18 mm, -27.36 mm]]) }
   caliper_room = cut(room_plan, depth: 7 mm)
-  screw_holes = hole(body.right.near([42 mm, 47.5 mm, 0]), at: [[42 mm, -33.588 mm, -33.588 mm], [42 mm, 12.294 mm, -45.881 mm], [42 mm, 45.881 mm, -12.294 mm], [42 mm, 33.588 mm, 33.588 mm], [42 mm, -12.294 mm, 45.881 mm]], d: 6.6 mm, countersink_d: 12.6 mm)
+  screw_holes = hole(body.right.near([42 mm, 47.5 mm, 0]), at: [[42 mm, -33.588 mm, -33.588 mm], [42 mm, 12.294 mm, -45.881 mm], [42 mm, 33.588 mm, -33.588 mm], [42 mm, 45.881 mm, -12.294 mm], [42 mm, 45.881 mm, 12.294 mm], [42 mm, 33.588 mm, 33.588 mm], [42 mm, -12.294 mm, 45.881 mm]], d: 6.6 mm, countersink_d: 12.6 mm)
+  // why: two 6 mm dowels, a press fit in the flange and in the plate, locate the flange so that no load, in either direction, can slide it; the screws only clamp.
+  dowel_holes = hole(body.right.near([42 mm, 47.5 mm, 0]), at: [[42 mm, -12.294 mm, -45.881 mm], [42 mm, 12.294 mm, 45.881 mm]], d: 6 mm)
+  cover_taps = hole(body.right.near([42 mm, 47.5 mm, 0]), at: [[42 mm, 8.541 mm, 31.876 mm], [42 mm, -8.541 mm, -31.876 mm]], thread: "M4")
   frame screw_seats = axis(screw_holes, at: body.right.near([42 mm, 47.5 mm, 0]))
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

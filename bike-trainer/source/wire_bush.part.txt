@@ -1,0 +1,13 @@
+partdown 3
+part "Wire bush" {
+  material "PA66, 125 degC" (density: 1140 kg/m3)
+  color "#1b1b1b"
+  bought
+  designation "Snap bush for a 7.5 mm hole, 5.5 mm bore, 10 mm flange"
+  // why: the harness passes the plate through a smooth bush, not a bare drilled edge.
+  sketch flange_plan on xy { flange = circle(d: 10 mm) - circle(d: 5.5 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  sketch neck_plan on xy(-2.8 mm) { neck = circle(d: 7.4 mm) - circle(d: 5.5 mm) }
+  neck = extrude(neck_plan, 2.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

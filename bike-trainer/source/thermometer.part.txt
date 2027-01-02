@@ -3,13 +3,13 @@ part "Dial thermometer" {
   material "Stainless steel and glass" (density: 3000 kg/m3)
   color "#f2c14e"
   bought
-  designation "Capillary dial thermometer, 63 mm dial, 0 to 120 degC, 8 x 48 mm bulb, 1.5 m armoured capillary, compression gland that clamps it in the stainless pocket; red sector painted on the dial from 70 degC up"
+  designation "Capillary dial thermometer, 63 mm dial with a three-hole back flange, 0 to 120 degC, 8 x 48 mm bulb, 1.5 m armoured capillary, compression gland that clamps it in the stainless pocket; red sector painted on the dial from 60 degC up; three M4 x 8 screws"
   mass 250 g
-  // why: it needs no power, and its dial lies face-up on the front foot where the rider sees it from the saddle.
-  sketch dial_plan on xy(42 mm) { dial = circle(d: 63 mm, center: [95 mm, -680 mm]) }
+  // why: it needs no power. Its dial is screwed face-up to the front foot 105 mm left of the bike's centre line (safety check 8 found it stuck on, nearer the middle, where the frame hides it): the rider's line of sight from above the handlebar stem passes about 40 mm left of the middle of the top tube and 70 mm left of the middle of the down tube (sum in the estimates; to be checked on the bike).
+  sketch dial_plan on xy(42 mm) { dial = circle(d: 63 mm, center: [100 mm, -680 mm]) }
   dial = extrude(dial_plan, 22 mm)
   sketch bulb_plan on yz(12 mm) { bulb = circle(d: 8 mm, center: [270.294 mm, 251.601 mm]) }
   bulb = extrude(bulb_plan, 58.8 mm)
-  capillary = tube(along: [[11 mm, 270.294 mm, 251.601 mm], [11 mm, 270.294 mm, 120 mm], [9 mm, 240 mm, 110.5 mm], [9 mm, -640 mm, 110.5 mm], [40 mm, -680 mm, 110.5 mm], [40 mm, -680 mm, 46 mm], [90 mm, -680 mm, 46 mm]], d: 3 mm, bend: 8 mm)
+  capillary = tube(along: [[11 mm, 270.294 mm, 251.601 mm], [11 mm, 270.294 mm, 120 mm], [9 mm, 240 mm, 110.5 mm], [9 mm, -640 mm, 110.5 mm], [40 mm, -680 mm, 110.5 mm], [40 mm, -680 mm, 46 mm], [56 mm, -700 mm, 46 mm], [76 mm, -703 mm, 46 mm]], d: 3 mm, bend: 8 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

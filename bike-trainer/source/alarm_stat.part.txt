@@ -1,0 +1,14 @@
+partdown 3
+part "Alarm thermostat" {
+  material "Phenolic and steel" (density: 2500 kg/m3)
+  color "#f2c14e"
+  bought
+  designation "Bimetal snap thermostat, normally open, closes at 50 degC, resets itself at about 40 degC, M4 stud, rated 10 A 250 V"
+  // why: it closes a 9 V battery onto the buzzer, so there is a loud warning of heat with the plug out and the electronics dead, when only the magnets are braking (safety check 8: unplugged, the only protection was a dial on the floor).
+  // why: 50 degC, on the plate behind the flywheel: with the vents open that plate is estimated at 30 to 36 degC in hard use, and with them blocked its bare edge passes 60 degC about a quarter of an hour after it passes 50 (estimates; heat tests 7 and 8 settle the figure).
+  sketch plan on xy { outline = circle(d: 16 mm) }
+  body = extrude(plan, 8 mm)
+  sketch stud_plan on xy(-6 mm) { stud = circle(d: 4 mm) }
+  stud = extrude(stud_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

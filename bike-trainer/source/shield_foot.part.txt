@@ -1,0 +1,17 @@
+partdown 3
+part "Cover foot" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#1b1b1b"
+  bought
+  param tall: length = 5 mm "Height"
+  param panel: length = 2 mm "Thickness of the sheet it snaps into"
+  designation "Push-in foot, 10 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 5 mm hole in a {panel:mm} mm panel"
+  // why: props the cover between its screws, and where the plate is only a 3 mm skin and cannot take a thread; it snaps into the cover and rests on the plate, so a hand or foot on the cover presses on the plate and does not bend the sheet (the covers failed a 250 N push at 0.2 to 0.5 as thin sheets on their screws alone).
+  sketch plan on xy { outline = circle(d: 10 mm) }
+  foot = extrude(plan, tall)
+  sketch stem_plan on xy(tall) { stem = circle(d: 4.9 mm) }
+  stem = extrude(stem_plan, panel)
+  sketch head_plan on xy(tall + panel) { head = circle(d: 6.5 mm) }
+  head = extrude(head_plan, 0.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

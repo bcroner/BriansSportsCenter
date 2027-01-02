@@ -1,0 +1,12 @@
+partdown 3
+part "O-ring" {
+  material "FKM rubber" (density: 1850 kg/m3)
+  color "#1b1b1b"
+  bought
+  param inner: length = 16.5 mm "Inside diameter"
+  designation "O-ring {inner:mm} x 1 mm, FKM 75 Shore A (200 degC)"
+  // why: the detent that keeps an end cap on the axle.
+  sketch half on xy { ring = circle(d: 1 mm, center: [0, inner / 2 + 0.5 mm]) }
+  ring = revolve(half, axis: x)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

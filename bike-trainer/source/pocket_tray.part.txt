@@ -1,0 +1,13 @@
+partdown 3
+part "Pocket tray, under the brake caliper" {
+  material "304 stainless"
+  color "#c3c7ca"
+  made by laser then form as "0.5 mm sheet, laser cut, rim folded up 2.5 mm, four barbs lanced in the rim"
+  // why: lines the front pocket in place of 3 mm of stuck-on cork: its face stands 2.5 mm off the pocket's floor on its own folded rim, which is sprung into the pocket and bites its wall with four barbs, so nothing but the tray's spring holds it and no adhesive is needed. The caliper needs the room above it.
+  let pock = formula(is: ((circle(r: 115 mm) - circle(r: 62 mm) - turn(rect(400 mm, 34 mm) + rect(34 mm, 400 mm), 45 deg)) & polygon([[0, 0], [-200 mm, 200 mm], [-200 mm, -200 mm]])))
+  sketch floor_plan on yz(31.5 mm) { sheet = move(offset(pock(), -0.3 mm), by: [0, 345 mm]) }
+  face = extrude(floor_plan, 0.5 mm)
+  sketch rim_plan on yz(29 mm) { rim = move(offset(pock(), -0.3 mm) - offset(pock(), -0.8 mm), by: [0, 345 mm]) }
+  rim = extrude(rim_plan, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

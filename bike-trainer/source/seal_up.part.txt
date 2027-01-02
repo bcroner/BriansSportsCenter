@@ -1,0 +1,11 @@
+partdown 3
+part "Edge seal, above the axle" {
+  material "Silicone rubber on a steel clip" (density: 900 kg/m3)
+  color "#3a3d3f"
+  bought
+  designation "Push-on edge trim with a side bulb: U-section with steel clip for a 2 mm sheet edge, hollow silicone bulb 5.0 mm high (200 degC), cut to the cover's edge length and butt-joined"
+  // why: closes the gap under the cover's edge all round, so that neither a child's finger (5.6 or 8.6 mm pin) nor lint can get behind the cover to the hot plate, and props the edge. Its steel clip grips the sheet; nothing is glued.
+  sketch plan on yz(36 mm) { band = (offset(offset(((slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm)) - move(circle(r: 201 mm) - turn(rect(400 mm, 400 mm, center: [383.5 mm, 0]), 155 deg), by: [200.294 mm, 251.601 mm]) - circle(r: 61 mm, center: [0.000 mm, 345.000 mm])) & move(polygon([[0.00 mm, 0.00 mm], [183.54 mm, 262.13 mm], [135.24 mm, 290.02 mm], [82.82 mm, 309.10 mm], [27.89 mm, 318.78 mm], [-27.89 mm, 318.78 mm], [-82.82 mm, 309.10 mm], [-135.24 mm, 290.02 mm], [-169.57 mm, 271.38 mm]]), by: [0, 345 mm]), -3 mm), 2 mm)) - offset(offset(offset(((slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm)) - move(circle(r: 201 mm) - turn(rect(400 mm, 400 mm, center: [383.5 mm, 0]), 155 deg), by: [200.294 mm, 251.601 mm]) - circle(r: 61 mm, center: [0.000 mm, 345.000 mm])) & move(polygon([[0.00 mm, 0.00 mm], [183.54 mm, 262.13 mm], [135.24 mm, 290.02 mm], [82.82 mm, 309.10 mm], [27.89 mm, 318.78 mm], [-27.89 mm, 318.78 mm], [-82.82 mm, 309.10 mm], [-135.24 mm, 290.02 mm], [-169.57 mm, 271.38 mm]]), by: [0, 345 mm]), -3 mm), 2 mm), -2.5 mm) }
+  band = extrude(plan, 5.0 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

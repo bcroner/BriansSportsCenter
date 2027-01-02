@@ -1,0 +1,11 @@
+partdown 3
+part "Heat alarm buzzer" {
+  material "ABS V-0" (density: 1100 kg/m3)
+  color "#e4572e"
+  bought
+  designation "Piezo buzzer, 85 dB at 30 cm, 3 to 28 V, 30 mm flange with two 3 mm holes; with it a 9 V battery holder and a push-to-test button inside the control box"
+  // why: sounded by the alarm thermostat from its own 9 V battery (plug out or in), and by the control board whenever it cuts the coils for heat or a lost watchdog. It sits on the control box's outer face, below its vents; the test button is pressed before each ride (Build it, last step).
+  sketch plan on yz(-68 mm) { body = circle(d: 24 mm, center: [135.5 mm, 101 mm]) }
+  body = extrude(plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

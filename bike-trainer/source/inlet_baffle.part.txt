@@ -1,12 +1,13 @@
 partdown 3
 part "Inlet baffle" {
-  material "304 stainless"
+  material "5052-H32 aluminium" (density: 2680 kg/m3, modulus: 70 GPa, yield: 190 MPa)
   color "#c3c7ca"
-  made by laser as "1.5 mm sheet, laser cut"
-  // why: solid in front of the shaft end; its own 4 mm slots sit further out than the cover's, so there is no straight path from outside to anything that turns.
-  sketch plan on yz(102.5 mm) { disc = circle(r: 80 mm) - turn(spin(slot(from: [52 mm, 0], to: [64 mm, 0], width: 4 mm), count: 24), 7.5 deg) }
-  disc = extrude(plan, 1.5 mm)
-  screw_holes = hole(disc.left, at: ring(center: [0, 0], d: 144 mm, count: 4, start: 45 deg), d: 4.5 mm)
+  made by laser as "1.2 mm sheet, laser cut"
+  // why: aluminium, 1.2 mm: it carries nothing, and steel here would add 0.3 kg.
+  // why: solid out to 80 mm in front of the shaft end and the flywheel's web; its thirty 8 mm slots lie between 80 and 100 mm radius, outside the cover's holes (within 70 mm), so there is no straight path from outside to anything that turns. It also shrouds the inner ends of the fan vanes.
+  sketch plan on yz(102.8 mm) { disc = circle(r: 112 mm) - spin(slot(from: [84 mm, 0], to: [96 mm, 0], width: 8 mm), count: 30) }
+  disc = extrude(plan, 1.2 mm)
+  screw_holes = hole(disc.left, at: ring(center: [0, 0], d: 212 mm, count: 6, start: 0 deg), d: 4.5 mm)
   frame screw_seats = axis(screw_holes, at: disc.left)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

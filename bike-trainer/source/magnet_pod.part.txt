@@ -6,7 +6,7 @@ part "Magnet pod" {
   // why: permanent magnets need no power, so there is drag that rises with speed even with the plug out or the electronics dead.
   // why: each magnet sits in its own steel cup behind a lip, so a failed bond cannot let it reach the flywheel.
   // why: it screws in from the cassette side until its shoulder meets the plate. That is the closest it can ever come: 1.5 mm from the ring. Slotted shims under the shoulder back it off to set the drag, and tightening the hexagon locks it, all from behind with the flywheel in place.
-  // rough: magnet 22 mm across and 10 mm thick, grade N42SH (150 degC); the cup is drawn solid.
+  // rough: magnet 22 mm across and 10 mm thick, grade N42UH (rated to 180 degC; the rating is from memory and depends on the magnet's shape: confirm with the maker). Stage 12: N42SH, rated 150, was estimated at 127 degC with the vents blocked against the 120 allowed for it; the same 30 K in hand now gives 150. N42UH has the same strength as N42SH, so the drag and the shims are as they were; the cup is drawn solid.
   mass 125 g
   sketch plan on xy(-10 mm) { outline = circle(d: 27 mm) }
   pod = extrude(plan, 44.5 mm)

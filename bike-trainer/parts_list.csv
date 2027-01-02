@@ -1,8 +1,8 @@
 Name in the model,Part,Count,Material,Made or bought,Mass each (kg),Mass total (kg),Head,Standard,Property class,Tighten to,Order by / notes
-plate_l,"Side plate, brake side",1,6061-T6,"made: waterjet then machine then thread then coat as ""Waterjet, bored, tapped, hard anodized""",4.388,4.388,,,,,
+plate_l,"Side plate, brake side",1,6061-T6,"made: waterjet then machine then thread then coat as ""Waterjet, bored, tapped, hard anodized""",4.38,4.38,,,,,
 plate_r,"Side plate, cassette side",1,6061-T6,"made: waterjet then machine then thread then coat as ""Waterjet, bored, tapped, hard anodized""",3.796,3.796,,,,,
 edge_guard,Belt edge guard,1,"301 stainless, quarter hard","made: laser then bend as ""1.5 mm strip 36.8 mm wide, bent to the drawn outline""",0.455,0.455,,,,,
-spine,Centre spine,1,6061-T6,"made: saw then drill then coat as ""30 x 60 x 4 mm box section, sawn, drilled, anodized""",1.91,1.91,,,,,
+spine,Centre spine,1,6061-T6,"made: saw then drill then coat as ""30 x 60 x 4 mm box section, sawn, drilled, anodized""",1.909,1.909,,,,,
 shims,Spine shim,1,6061-T6,made: laser,0.06,0.06,,,,,
 shim_l,Spine shim,1,6061-T6,made: laser,0.06,0.06,,,,,
 front_foot,Front cross foot,1,6061-T6,"made: saw then drill then coat as ""60 x 30 x 4 mm box section, sawn, drilled, anodized""",0.55,0.55,,,,,
@@ -36,11 +36,13 @@ spine_bolts,Screw,2,4140 steel,bought,0.032,0.064,socket cap,ISO 4762,10.9,20 N.
 block_bolts,Screw,4,4140 steel,bought,0.04,0.159,socket cap,ISO 4762,10.9,20 N.m,"M8 x 85 socket cap screw ISO 4762, class 10.9"
 spine_nuts,Nut,6,4140 steel,bought,0.005,0.029,"hexagon, self-locking (all-metal)",ISO 7042,10,,"M8 self-locking nut ISO 7042, class 10"
 bumpers,Guard bumper,7,PA66 GF30,bought,0.004,0.025,,,,,"Push-in bumper, 14 mm across, 15 mm high, glass-filled nylon (150 degC), for a 9 mm hole in a 3 mm panel"
-axle,Fixed hollow axle,1,34CrNiMo6 +QT,"made: turn then heat_treat then grind as ""Turned, one induction-hardened zone at 58 HRC from the 20 mm journal through the cone and along the 25 mm journal, ground""",0.261,0.261,,,,,
+axle,Fixed hollow axle,1,34CrNiMo6 +QT,"made: turn then heat_treat then grind as ""Turned, one induction-hardened zone at 58 HRC from the 20 mm journal through the cone and along the 25 mm journal, ground; a plain ground 24 mm seat from the collar to 41.5 mm, M24 x 1.5 thread only from there to the end of the 24 mm length (under the nut); two 0.3 mm detent grooves""",0.26,0.26,,,,,
 axle_nut,Axle locknut,1,4140 steel,bought,0.031,0.031,"hexagon, self-locking",,8,80 N.m,"Locknut M24 x 1.5, self-locking (all-metal), 7 mm high"
 axle_spacer,Axle spacer,1,6061-T6,made: turn,0.005,0.005,,,,,
-cap_l,Axle end cap,1,304 stainless,made: turn,0.022,0.022,,,,,
-cap_r,Axle end cap,1,304 stainless,made: turn,0.022,0.022,,,,,
+cap_l,Axle end cap,1,304 stainless,made: turn,0.021,0.021,,,,,
+cap_r,Axle end cap,1,304 stainless,made: turn,0.021,0.021,,,,,
+cap_ring_l,O-ring,1,FKM rubber,bought,0.0,0.0,,,,,"O-ring {inner:mm} x 1 mm, FKM 75 Shore A (200 degC)"
+cap_ring_r,O-ring,1,FKM rubber,bought,0.0,0.0,,,,,"O-ring {inner:mm} x 1 mm, FKM 75 Shore A (200 degC)"
 sleeve,Wheel sleeve,1,42CrMo4 +QT,made: turn then thread then heat_treat then grind,1.245,1.245,,,,,
 carrier,Cassette carrier,1,42CrMo4 +QT,"made: turn then mill then heat_treat then grind as ""Turned, splines cut, hardened and ground""",0.172,0.172,,,,,
 ratchets,Star ratchet ring,2,Case-hardened steel,bought,0.018,0.037,,,,,"DT Swiss star ratchet, 36 teeth, from the Ratchet System service kit (two rings, two springs, special grease)"
@@ -68,7 +70,7 @@ idler_spacer,Idler spacer,1,304 stainless,made: turn,0.003,0.003,,,,,
 jack_r,Jack block,1,6061-T6,made: mill then drill then thread,0.031,0.031,,,,,
 jack_screw,Screw,1,4140 steel,bought,0.008,0.008,socket cap,ISO 4762,8.8,as the belt tension needs,"M6 x 25 socket cap screw ISO 4762, class 8.8"
 jack_fix_r,Screw,2,4140 steel,bought,0.004,0.007,socket cap,ISO 4762,8.8,2.5 N.m,"M4 x 30 socket cap screw ISO 4762, class 8.8"
-fly_shaft,Flywheel shaft,1,42CrMo4 +QT,made: turn then mill then grind,0.343,0.343,,,,,
+fly_shaft,Flywheel shaft,1,"17-4PH stainless, H1025",made: turn then mill then grind,0.341,0.341,,,,,
 shaft_bearing_r,Rolling bearing,1,52100 steel,bought,0.204,0.204,,,,,"Deep-groove ball bearing 6304-2RS C3, 20 x 52 x 15, heat-stabilised, 150 degC grease"
 shaft_bearing_l,Rolling bearing,1,52100 steel,bought,0.204,0.204,,,,,"Deep-groove ball bearing 6304-2RS C3, 20 x 52 x 15, heat-stabilised, 150 degC grease"
 carrier_left,"Flywheel bearing carrier, brake side",1,6061-T6,made: turn then drill,0.072,0.072,,,,,
@@ -77,49 +79,73 @@ carrier_screws_l,Screw,4,4140 steel,bought,0.005,0.021,socket cap,ISO 4762,8.8,"
 carrier_screws_r,Screw,4,4140 steel,bought,0.006,0.024,socket cap,ISO 4762,8.8,"9 N.m, thread lock","M6 x 16 socket cap screw ISO 4762, class 8.8"
 small_sprocket,"Small sprocket, 22 teeth",1,Steel,bought,0.264,0.264,,,,,"Gates Poly Chain 8MX-22S-21 sprocket with flanges, for taper bush 1108"
 bush_small,Taper bush 1108,1,Cast iron,bought,0.102,0.102,,,,,"Taper bush 1108, 25 mm bore with keyway, two grub screws"
-fly_spacer,Flywheel spacer,1,304 stainless,made: turn then grind,0.059,0.059,,,,,
-flywheel,Flywheel,1,S355J2 steel,"made: plasma then turn then drill then coat as ""Cut from 25 mm plate, turned all over, balanced to G6.3, black oxide""",5.965,5.965,,,,,
+fly_spacer,Flywheel spacer,1,304 stainless,made: turn then grind,0.032,0.032,,,,,
+flywheel,Flywheel,1,S355J2 steel,"made: plasma then turn then mill then drill then coat as ""Cut from 25 mm plate, turned all over, the rim face milled away between twelve vanes, balanced to G6.3, black oxide""",6.089,6.089,,,,,
 bush_fly,Taper bush 1610,1,Cast iron,bought,0.37,0.37,,,,,"Taper bush 1610, 20 mm bore with keyway, two grub screws"
 copper_ring,Copper brake ring,1,"Copper, Cu-ETP","made: laser then braze as ""Laser cut, silver brazed into the flywheel's recess""",0.237,0.237,,,,,
 stainless_ring,Stainless drag ring,1,304 stainless,made: laser then drill,0.316,0.316,,,,,
 ring_screws,Countersunk screw,8,4140 steel,bought,0.001,0.008,countersunk socket,ISO 10642,10.9,"2.5 N.m, thread lock","M4 x 8 countersunk socket screw ISO 10642, class 10.9"
 end_washer,End washer,1,304 stainless,made: turn,0.045,0.045,,,,,
 end_screw,Countersunk screw,1,4140 steel,bought,0.009,0.009,countersunk socket,ISO 10642,10.9,"20 N.m, thread lock","M8 x 20 countersunk socket screw ISO 10642, class 10.9"
-yoke,Magnet yoke ring,1,Mild steel,made: laser then drill then thread then coat,1.046,1.046,,,,,
+yoke,Magnet yoke ring,1,Mild steel,"made: laser then drill then thread then coat as ""Laser cut from 5 mm plate, drilled, tapped, zinc plated""",1.045,1.045,,,,,
 cores,Pole core,8,Mild steel,made: turn then thread then coat,0.119,0.955,,,,,
 coils,Brake coil,8,Copper winding on a PPS bobbin,bought,0.195,1.56,,,,,"Wound to order: about 500 turns of 0.63 mm class H (180 degC) enamelled wire on a PPS bobbin 24.4 mm bore, 50 mm outside, 22.5 mm long; about 3 ohm cold; two strings of four in series on 24 V, about 2 A a string at full brake. Turns and wire size are a first estimate: wind one and measure."
 core_screws,Countersunk screw,8,4140 steel,bought,0.004,0.03,countersunk socket,ISO 10642,10.9,"8 N.m, thread lock","M6 x 14 countersunk socket screw ISO 10642, class 10.9"
 yoke_screws,Countersunk screw,4,4140 steel,bought,0.003,0.01,countersunk socket,ISO 10642,10.9,5 N.m,"M5 x 14 countersunk socket screw ISO 10642, class 10.9"
 pods,Magnet pod,4,Steel cup with a neodymium magnet,"made: turn then thread then mill then glue as ""Turned steel plug, M27 x 1.5, 30 mm hexagon shoulder, magnet bonded in and held by a rolled lip""",0.125,0.5,30 mm hexagon shoulder,made,,40 N.m on its shims,
-skirt,Guard skirt,1,304 stainless,"made: laser then form as ""1 mm sheet, slots laser cut, rolled to a ring and spot welded""",0.223,0.223,,,,,
+skirt,Guard skirt,1,304 stainless,"made: laser then form as ""1 mm sheet, slots laser cut, rolled to a ring and spot welded""",0.192,0.192,,,,,
 band,Flywheel guard band,1,S700MC steel,"made: bend then weld then machine then coat as ""14 mm plate rolled to a ring, butt welded, six lugs welded on, faced, tapped, powder coated""",4.014,4.014,,,,,
 posts,Guard post,6,Mild steel,made: turn,0.036,0.218,,,,,
 band_screws,Screw,6,4140 steel,bought,0.026,0.156,socket cap,ISO 4762,10.9,"25 N.m, paint-marked","M8 x 50 socket cap screw ISO 4762, class 10.9"
-cover,Finned guard cover,1,6061-T6,"made: machine then coat as ""Machined from 20 mm plate, anodized black""",1.587,1.587,,,,,
+cover,Finned guard cover,1,6061-T6,"made: machine then coat as ""Machined from 20 mm plate, anodized black""",1.558,1.558,,,,,
 cover_screws,Screw,6,4140 steel,bought,0.012,0.075,socket cap,ISO 4762,8.8,9 N.m,"M6 x 45 socket cap screw ISO 4762, class 8.8"
 rim_bumpers,Rim bumper,11,PA66 GF30,bought,0.007,0.081,,,,,"Push-in spacer bumper, 14 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 9 mm square hole in a 2 mm panel"
 flat_bumpers,Rim bumper,2,PA66 GF30,bought,0.004,0.007,,,,,"Push-in spacer bumper, 14 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 9 mm square hole in a 2 mm panel"
-touch_guard,Touch guard,1,"5052-H32 aluminium, perforated","made: laser then form then coat as ""Perforated sheet, 9 mm holes: face 3 mm, rim 2 mm rolled and riveted to it, powder coated""",1.307,1.307,,,,,
+touch_guard,Touch guard,1,"5052-H32 aluminium, perforated","made: laser then form then coat then ""laser mark"" as ""Perforated sheet, 5 mm holes: face 3 mm, rim 2 mm rolled and riveted to it, powder coated; the warnings laser marked on the face""",1.331,1.331,,,,,
 standoffs,Guard standoff,6,PA66 GF30,bought,0.003,0.019,,,,,"Spacer tube 12 mm outside, 6.4 mm bore, 29 mm long, glass-filled nylon (150 degC)"
-thermostats,Thermostat,2,Phenolic and steel,bought,0.004,0.008,,,,,"Bimetal snap thermostat, normally closed, opens at 90 degC, resets itself at about 70 degC, M4 stud, rated 10 A 250 V"
+thermostats,Thermostat,2,Phenolic and steel,bought,0.004,0.008,,,,,"Bimetal snap thermostat, normally closed, opens at 70 degC, resets itself at about 55 degC, M4 stud, rated 10 A 250 V"
 speed_sensor,Flywheel sensor,1,PA66,bought,0.005,0.005,,,,,"Gear-tooth Hall speed sensor rated for a 3 mm gap, one piece with its M6 stud and 10 mm shoulder, {tall:mm} mm tall; the shoulder seats on the plate and is its stop; it counts the six windows in the flywheel web"
-thermometer,Dial thermometer,1,Stainless steel and glass,bought,0.25,0.25,,,,,"Capillary dial thermometer, 63 mm dial, 0 to 120 degC, 8 x 48 mm bulb, 1.5 m armoured capillary, compression gland that clamps it in the stainless pocket; red sector painted on the dial from 70 degC up"
+thermometer,Dial thermometer,1,Stainless steel and glass,bought,0.25,0.25,,,,,"Capillary dial thermometer, 63 mm dial with a three-hole back flange, 0 to 120 degC, 8 x 48 mm bulb, 1.5 m armoured capillary, compression gland that clamps it in the stainless pocket; red sector painted on the dial from 60 degC up; three M4 x 8 screws"
 wire_tube,Wire tube,1,"PA6, 105 degC",bought,0.002,0.002,,,,,"Rigid conduit 10 mm outside, 7 mm bore, 49.8 mm long; a snap bush in each plate's 7.5 mm hole"
 box,Control box,1,PC/ABS V-0,made: injection_mold,0.057,0.057,,,,,
-axle_flange,Axle flange,1,42CrMo4 +QT,"made: turn then mill then drill then coat as ""Turned, one side milled away, five countersunk holes, zinc plated""",0.4,0.4,,,,,
-flange_screws,Countersunk screw,5,4140 steel,bought,0.004,0.019,countersunk socket,ISO 10642,10.9,"12 N.m, thread lock","M6 x 14 countersunk socket screw ISO 10642, class 10.9"
+axle_flange,Axle flange,1,42CrMo4 +QT,"made: turn then mill then drill then thread then coat as ""Turned, one side milled away, seven countersunk holes, two reamed dowel holes, zinc plated""",0.391,0.391,,,,,
+flange_screws,Countersunk screw,7,4140 steel,bought,0.005,0.038,countersunk socket,ISO 10642,12.9,"13 N.m, thread lock, star pattern, again after ten minutes","M6 x 22 countersunk socket screw ISO 10642, class 12.9"
+dowels,Dowel pin,2,Hardened steel,bought,0.004,0.007,,,,,"Dowel pin ISO 8734, 6 m6 x 16, hardened and ground"
 nose_bearing,Rolling bearing,1,52100 steel,bought,0.258,0.258,,,,,"Deep-groove ball bearing 61911-2RS, 55 x 80 x 13 (second sleeve bearing)"
-retainer_b,"Bearing retainer ring, brake side",1,304 stainless,made: turn then drill,0.102,0.102,,,,,
-retainer_b_screws,Countersunk screw,3,4140 steel,bought,0.001,0.003,countersunk socket,ISO 10642,10.9,2.5 N.m,"M4 x 8 countersunk socket screw ISO 10642, class 10.9"
-baffle,Inlet baffle,1,304 stainless,"made: laser as ""1.5 mm sheet, laser cut""",0.221,0.221,,,,,
-baffle_screws,Screw,4,4140 steel,bought,0.002,0.006,socket cap,ISO 4762,8.8,"2.5 N.m, thread lock","M4 x 8 socket cap screw ISO 4762, class 8.8"
+retainer_b,"Bearing retainer ring, brake side",1,42CrMo4 +QT,"made: turn then drill then thread then coat as ""Turned, seven M6 and three countersunk holes, zinc plated""",0.213,0.213,,,,,
+retainer_b_screws,Countersunk screw,3,4140 steel,bought,0.001,0.004,countersunk socket,ISO 10642,10.9,2.5 N.m,"M4 x 12 countersunk socket screw ISO 10642, class 10.9"
+baffle,Inlet baffle,1,5052-H32 aluminium,"made: laser as ""1.2 mm sheet, laser cut""",0.112,0.112,,,,,
+baffle_screws,Low-head screw,6,4140 steel,bought,0.001,0.006,low socket cap,DIN 7984,8.8,"2.5 N.m, thread lock","M4 x 5 low socket cap screw DIN 7984, class 8.8"
 bulb_well,Thermometer pocket,1,304 stainless,"made: turn then thread as ""Turned from bar: 10 mm tube with a closed end, 16 mm flange, M10 x 1 thread under the flange""",0.012,0.012,,,,,
-plate_facing,"Plate facing, above the axle",1,"Agglomerated cork, 120 degC grade",bought,0.012,0.012,,,,,"Cork sheet 4 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the drawn shape, sealed with varnish"
-flange_facing,Flange facing,1,"Agglomerated cork, 120 degC grade",bought,0.007,0.007,,,,,"Cork 4 mm, same sheet as the plate facing, cut to the flange's shape with a 44 mm hole"
-back_facing,"Plate facing, behind the flywheel",1,"Agglomerated cork, 120 degC grade",bought,0.037,0.037,,,,,"Cork sheet 5 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the drawn shape, sealed with varnish"
-window_facing,"Plate facing, front pocket",1,"Agglomerated cork, 120 degC grade",bought,0.004,0.004,,,,,"Cork sheet 3 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the pocket's shape less 1 mm all round, sealed with varnish"
-strip_facing,"Touch sheet, ahead of the axle",1,Silicone rubber,bought,0.005,0.005,,,,,"Silicone rubber sheet 0.4 mm, 200 degC grade, with a high-temperature acrylic adhesive backing, cut to the four drawn shapes"
-plate_facing_low,"Plate facing, below the axle",1,"Agglomerated cork, 120 degC grade",bought,0.009,0.009,,,,,"Cork sheet 4 mm, 120 degC grade, with 150 degC acrylic adhesive backing, cut to the drawn shape, sealed with varnish"
+strip_facing,"Touch coating, ahead of the axle",1,Silicone rubber,"made: coat as ""Silicone rubber coating 0.4 mm, 200 degC grade, sprayed over its primer on the anodized plate within the four drawn outlines and oven cured""",0.005,0.005,,,,,
+shield_up,"Plate cover, above the axle",1,5052-H32 aluminium,"made: laser then form then coat as ""2.5 mm sheet, laser cut, dimpled 90 degrees at each screw, edges deburred, powder coated outside and left bright inside""",0.071,0.071,,,,,
+shield_low,"Plate cover, below the axle",1,5052-H32 aluminium,"made: laser then form then coat as ""2.5 mm sheet, laser cut, dimpled 90 degrees at each screw, edges deburred, powder coated outside and left bright inside""",0.056,0.056,,,,,
+seal_up,"Edge seal, above the axle",1,Silicone rubber on a steel clip,bought,0.005,0.005,,,,,"Push-on edge trim with a side bulb: U-section with steel clip for a 2 mm sheet edge, hollow silicone bulb 5.0 mm high (200 degC), cut to the cover's edge length and butt-joined"
+seal_low,"Edge seal, below the axle",1,Silicone rubber on a steel clip,bought,0.004,0.004,,,,,"Push-on edge trim with a side bulb: U-section with steel clip for a 2 mm sheet edge, hollow silicone bulb 5.0 mm high (200 degC), cut to the cover's edge length and butt-joined"
+shield_spacers,Cover spacer,6,PA66 GF30,bought,0.0,0.003,,,,,"Spacer 10 mm outside, 4.3 mm bore, {tall:mm} mm high, 90 degree countersunk top, glass-filled nylon (150 degC)"
+shield_screws,Plastic countersunk screw,6,PEEK,bought,0.0,0.001,,,,,"{d:mm} mm x {long:mm} mm countersunk slotted screw DIN 963, PEEK (250 degC)"
+shield_feet,Cover foot,19,PA66 GF30,bought,0.001,0.012,,,,,"Push-in foot, 10 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 5 mm hole in a {panel:mm} mm panel"
+shield_back,"Back cover and rim, behind the flywheel",1,5052-H32 aluminium,"made: laser then form then ""rivet"" then coat as ""2 mm sheet, laser cut, dimpled 90 degrees at each screw; rim rolled from 2 mm strip and riveted to the flat through a turned-in flange; edges deburred, powder coated outside; inside left bright over the plate and coated dark beyond the plate's edge and inside the rim""",0.349,0.349,,,,,
+seal_back,"Edge seal, back cover",1,Silicone rubber on a steel clip,bought,0.012,0.012,,,,,"Push-on edge trim with a side bulb: U-section with steel clip for a 2 mm sheet edge, hollow silicone bulb 10.0 mm high (200 degC), cut to the cover's edge length and butt-joined"
+back_spacers,Cover spacer,5,PA66 GF30,bought,0.001,0.004,,,,,"Spacer 10 mm outside, 4.3 mm bore, {tall:mm} mm high, 90 degree countersunk top, glass-filled nylon (150 degC)"
+back_screws,Plastic countersunk screw,5,PEEK,bought,0.0,0.002,,,,,"{d:mm} mm x {long:mm} mm countersunk slotted screw DIN 963, PEEK (250 degC)"
+back_feet,Cover foot,21,PA66 GF30,bought,0.001,0.025,,,,,"Push-in foot, 10 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 5 mm hole in a {panel:mm} mm panel"
+pod_feet,Cover foot,4,PA66 GF30,bought,0.0,0.002,,,,,"Push-in foot, 10 mm across, {tall:mm} mm high, glass-filled nylon (150 degC), for a 5 mm hole in a {panel:mm} mm panel"
+pocket_tray,"Pocket tray, under the brake caliper",1,304 stainless,"made: laser then form as ""0.5 mm sheet, laser cut, rim folded up 2.5 mm, four barbs lanced in the rim""",0.025,0.025,,,,,
+axle_shroud,Flange cover and axle shroud,1,PA66 GF30,"made: turn then mill as ""Turned from glass-filled nylon bar (150 degC), one side and one sector milled away, two countersunk holes""",0.029,0.029,,,,,
+shroud_screws,Plastic countersunk screw,2,PEEK,bought,0.0,0.0,,,,,"{d:mm} mm x {long:mm} mm countersunk slotted screw DIN 963, PEEK (250 degC)"
+harness,Lead harness,1,Silicone-insulated copper wire in glass-fibre sleeving,bought,0.066,0.066,,,,,"Harness made to the drawn route: eight coil leads (16 AWG, 200 degC silicone), three thermostat pairs and the speed sensor's cable (22 AWG), bundled in 5 mm glass-fibre sleeving"
+lead_clips,Lead clip,8,304 stainless,bought,0.002,0.015,,,,,"Saddle clip for a 5 mm bundle, 0.8 mm stainless strap 8 mm wide with a silicone liner, one 3.4 mm hole 6.5 mm from the bundle, and a {tall:mm} mm spacer sleeve under the hole"
+yoke_clips,Lead clip,4,304 stainless,bought,0.002,0.008,,,,,"Saddle clip for a 5 mm bundle, 0.8 mm stainless strap 8 mm wide with a silicone liner, one 3.4 mm hole 6.5 mm from the bundle, and a {tall:mm} mm spacer sleeve under the hole"
+clip_screws,Screw,12,4140 steel,bought,0.001,0.011,socket cap,ISO 4762,8.8,"1 N.m, thread lock","M3 x 10 socket cap screw ISO 4762, class 8.8"
+wire_bush_l,Wire bush,1,"PA66, 125 degC",bought,0.0,0.0,,,,,"Snap bush for a 7.5 mm hole, 5.5 mm bore, 10 mm flange"
+wire_bush_r,Wire bush,1,"PA66, 125 degC",bought,0.0,0.0,,,,,"Snap bush for a 7.5 mm hole, 5.5 mm bore, 10 mm flange"
+alarm_stat,Alarm thermostat,1,Phenolic and steel,bought,0.004,0.004,,,,,"Bimetal snap thermostat, normally open, closes at 50 degC, resets itself at about 40 degC, M4 stud, rated 10 A 250 V"
+buzzer,Heat alarm buzzer,1,ABS V-0,bought,0.005,0.005,,,,,"Piezo buzzer, 85 dB at 30 cm, 3 to 28 V, 30 mm flange with two 3 mm holes; with it a 9 V battery holder and a push-to-test button inside the control box"
+lamp,Warning lamp,1,Polycarbonate,bought,0.005,0.005,,,,,"Red LED indicator, 24 V, 20 mm dome, surface mounting with two M3 screws, 1.2 m of two-core 105 degC cable"
+sill,"Sill, on the spine under the plate",1,PA66 GF30,"made: mill as ""Milled from 15 mm glass-filled nylon plate (150 degC grade): an arc 15 mm wide, three counterbored holes""",0.055,0.055,,,,,
+sill_screws,Low-head screw,3,4140 steel,bought,0.003,0.01,low socket cap,DIN 7984,8.8,,"M5 x 16 low socket cap screw DIN 7984, class 8.8"
+ear_boot,"Ear boot, by the carry bar",1,PA66 GF30,"made: mill as ""Milled from glass-filled nylon plate (150 degC grade): outside, then the slot for the plate with its stand-off pads left standing""",0.044,0.044,,,,,
 carry_bar,Carry bar,1,6061-T6,"made: saw then drill then coat as ""22.2 x 3 mm tube, sawn, cross-drilled, anodized""",0.165,0.165,,,,,
 bar_spacer,Carry bar bush,1,PA66 GF30,"made: turn then drill as ""Turned from glass-filled nylon bar (150 degC grade), cross-drilled""",0.046,0.046,,,,,
 grip_l,Carry grip,1,Rubber,bought,0.05,0.05,,,,,"Lock-on handlebar grip for a 22.2 mm bar, 105 mm long, 32 mm outside, open end, with one clamp collar and M3 pinch bolt"
@@ -127,4 +153,4 @@ grip_r,Carry grip,1,Rubber,bought,0.05,0.05,,,,,"Lock-on handlebar grip for a 22
 bar_bolt,Screw,1,4140 steel,bought,0.009,0.009,socket cap,ISO 4762,8.8,4 N.m,"M5 x 50 socket cap screw ISO 4762, class 8.8"
 bar_nut,Nut,1,4140 steel,bought,0.001,0.001,"hexagon, self-locking (all-metal)",ISO 7042,10,,"M5 self-locking nut ISO 7042, class 10"
 box_screws,Screw,4,4140 steel,bought,0.005,0.021,socket cap,ISO 4762,8.8,1.5 N.m,"M4 x 45 socket cap screw ISO 4762, class 8.8"
-TOTAL,,262,,,,41.3,,,,,Includes the rider's cassette (0.5 kg). Hand estimates; a qualified engineer should check the design before it is built or used.
+TOTAL,,376,,,,42.12,,,,,Includes the rider's cassette (0.5 kg). Hand estimates; a qualified engineer should check the design before it is built or used.

@@ -1,10 +1,11 @@
 partdown 3
 part "Flywheel shaft" {
-  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  material "17-4PH stainless, H1025" (density: 7800 kg/m3, modulus: 196 GPa, yield: 1000 MPa)
   color "#8a8f94"
   made by turn then mill then grind
   
   // Two 6 mm keyways (not drawn) for the bushes; an M8 thread in the flywheel end for the end washer.
+  // why: stage 12. Precipitation-hardened stainless in place of alloy steel: it conducts heat less than half as well (about 18 against 42 W/m.K), so less of the flywheel's heat reaches the belt sprocket, whose polyurethane belt is rated to 85 degC; and it is stronger. Figures from memory: confirm from the mill certificate.
   // why: the shoulder toward the cassette side takes the magnets' pull on the flywheel into the bearing there.
   sketch half on xy { half = polygon([[-24 mm, 0], [95 mm, 0], [95 mm, 10 mm], [28 mm, 10 mm], [28 mm, 12.5 mm], [-8 mm, 12.5 mm], [-8 mm, 10 mm], [-24 mm, 10 mm]]) }
   body = revolve(half, axis: x)

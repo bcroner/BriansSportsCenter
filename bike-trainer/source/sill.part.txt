@@ -1,0 +1,15 @@
+partdown 3
+part "Sill, on the spine under the plate" {
+  material "PA66 GF30" (density: 1360 kg/m3, modulus: 4 GPa, yield: 70 MPa)
+  color "#1b1b1b"
+  made by mill as "Milled from 15 mm glass-filled nylon plate (150 degC grade): an arc 15 mm wide, three counterbored holes"
+  // why: stage 12. Under the plate, beside the spine, the back cover cannot reach: there was a slot 16 mm wide between the spine's side and the touch guard's rim, with the plate's edge, the skirt and the band behind it. This arc stands on the spine's side and fills that slot to 1 mm from the guard's rim, in line with the rim.
+  // why: nylon, on the spine, which is the coolest metal near: it carries almost no heat, and a hand or shin meets plastic. A thin strip on the back cover was tried first and bent away under a push.
+  let body = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm))
+  sketch plan on yz(24 mm) { arc = ((circle(r: 198 mm, center: [200.294 mm, 251.601 mm]) - circle(r: 183 mm, center: [200.294 mm, 251.601 mm])) & rect(500 mm, 300 mm, center: [200 mm, -37.5 mm])) - offset(body(), 3 mm) - (circle(d: 5.5 mm, center: [167.214 mm, 63.995 mm]) + circle(d: 5.5 mm, center: [246.380 mm, 66.760 mm]) + circle(d: 5.5 mm, center: [313.608 mm, 98.467 mm])) }
+  arc = extrude(plan, 15 mm)
+  // why: the screw heads lie 0.4 mm below the face, in counterbores.
+  sketch bore_plan on yz(39 mm) { bores = circle(d: 9.5 mm, center: [167.214 mm, 63.995 mm]) + circle(d: 9.5 mm, center: [246.380 mm, 66.760 mm]) + circle(d: 9.5 mm, center: [313.608 mm, 98.467 mm]) }
+  bores = cut(bore_plan, depth: 3.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -15,7 +15,11 @@
   "12 mm jointed test finger on a 30 N push gauge",
   "50 mm flat disc on a 250 N push gauge",
   "Blind rivet nut setting tool, M8",
-  "Non-magnetic (brass or plastic) wedge for handling the magnet pods"
+  "Non-magnetic (brass or plastic) wedge for handling the magnet pods",
+  "5.6 mm and 8.6 mm child finger pins",
+  "Vane anemometer and a short duct for the skirt",
+  "Flat screwdriver for the plastic screws, used by hand only",
+  "Fish scale or push-pull gauge for the 10 N lead check"
  ],
  "buy": [
   {
@@ -35,11 +39,19 @@
    "count": 1
   },
   {
-   "name": "Buzzer, 24 V piezo, 85 dB, and a red 24 V panel lamp",
+   "name": "9 V battery holder, 9 V alkaline battery and a push-to-test button for the heat alarm (the buzzer and the red lamp are drawn parts)",
    "count": 1
   },
   {
-   "name": "Blade fuse holders with fast fuses: two of 2 A for the coil strings, 1 A for sensors, 0.5 A for buzzer and lamp",
+   "name": "Flyback diodes, 3 A 100 V, one across each coil string",
+   "count": 2
+  },
+  {
+   "name": "Capacitor module 0.47 F, 27 V (ten 2.7 V 5 F cells in series with balancing), with a 10 ohm 10 W charging resistor and a bypass diode, for the 3 s fade when the supply is lost",
+   "count": 1
+  },
+  {
+   "name": "Fuse holders with fuses: two time-lag 3.15 A for the coil strings, fast 1 A for sensors, fast 0.5 A for buzzer and lamp",
    "count": 4
   },
   {
@@ -53,10 +65,6 @@
   {
    "name": "Steel thread inserts, M8, for a 10 mm plate",
    "count": 6
-  },
-  {
-   "name": "Steel thread inserts, M6, for a 10 mm plate (axle flange)",
-   "count": 5
   },
   {
    "name": "Slotted (horseshoe) shims for the M27 magnet pods, stainless, 0.1, 0.2 and 0.5 mm",
@@ -88,22 +96,37 @@
    "name": "Medium thread lock"
   },
   {
-   "name": "Labels: hot surface, two (the band, and the strip of plate ahead of the axle); rider 115 kg, rider and bike 160 kg; 41 kg, two people, lift by the bar only; do not run with the guard off; red sector for the dial from 70 degC",
+   "name": "Markings, engraved or laser marked on the parts, not stuck on (see the touch guard's making step and the wiring step): do not cover; keep the screen clear of lint; hot; strong magnets and implants; keep children and pets away; replace a dented guard; seat the dropouts; caliper 40 mm; rider 115 kg, rider and bike 160 kg; 42 kg, two people, lift by the bar only; red sector on the dial from 60 degC; on the back cover's rim: do not cover, hot behind",
    "count": 1
   },
   {
    "name": "Factory test gear: drive motor with torque transducer, spin pit time, thermocouples or an infrared camera, sonic belt tension meter, torque arm to 940 N\u00b7m",
    "note": "For the tests in the last step; hire or use a test house"
+  },
+  {
+   "name": "Child finger pins for the guard checks: 5.6 mm x 44 mm and 8.6 mm x 100 mm, rigid",
+   "count": 1
+  },
+  {
+   "name": "Screw-on saddle clips for the lamp's cable, as for the capillary",
+   "note": "Six, shared with the capillary's where they fit"
+  },
+  {
+   "name": "Neodymium magnets 22 x 10 mm, grade N42UH (180 degC), nickel plated, with the maker's data sheet",
+   "count": 4
   }
  ],
  "making": [
   {
    "parts": [
     "plate_brake_side.part",
-    "plate_cassette_side.part"
+    "plate_cassette_side.part",
+    "strip_facing.part"
    ],
    "inputs": [
-    "method = Waterjet, bored, tapped, hard anodized"
+    "plate_brake_side.method = Waterjet, bored, tapped, hard anodized",
+    "plate_cassette_side.method = Waterjet, bored, tapped, hard anodized",
+    "strip_facing.method = Silicone rubber coating 0 4 mm, 200 degC"
    ],
    "mark": false,
    "steps": [
@@ -115,7 +138,7 @@
     },
     {
      "title": "Bore, pocket and tap both plates",
-     "note": "Bore both to one datum so the axle and flywheel lines agree within 0.03 mm. Flywheel bores 60 H7; carry-bar holes 30 H9.\nCassette side: wide bearing seat 90 N7, 11 mm deep from the inside face, leaving a 1 mm lip. Four light pockets 9 mm deep from the inside face: a 3 mm skin must remain.\nBrake side: bearing bore 80 N7 right through; the top pocket 7 mm deep from the inside face and the front pocket 7 mm deep from the OUTSIDE face, each leaving a 3 mm skin; on the outside face also the 4 mm relief for the brake caliper and the 3 and 6.5 mm reliefs for the chainstay, as drawn; idler pocket 6.5 mm deep in the inside face; countersink the yoke and spacer holes.\nBoth plates: the groove for the belt's edge guard in the inside face, 1.7 mm wide and 1.5 mm deep, its outer wall 1.9 mm inside the belt case's outline, from the spine's top at the front right round to the spine's top at the back, as drawn; it must take a 1.5 mm strip by hand. Wire hole 7.5 mm through, counterbored 10.2 mm from the inside face, 7 mm deep (brake side) and 9 mm deep (cassette side). Five spacer holes in each plate.\nTap the marked holes: four M27 x 1.5, one M10 x 1, five M6 and three M4 round the bearing bore. Fit steel thread inserts in the six M8 guard holes and the five M6 flange holes.",
+     "note": "Bore both to one datum so the axle and flywheel lines agree within 0.03 mm. Flywheel bores 60 H7; carry-bar holes 30 H9.\nCassette side: wide bearing seat 90 N7, 11 mm deep from the inside face, leaving a 1 mm lip. Four light pockets 9 mm deep from the inside face: a 3 mm skin must remain.\nBrake side: bearing bore 80 N7 right through; the top pocket 7 mm deep from the inside face and the front pocket 7 mm deep from the OUTSIDE face, each leaving a 3 mm skin; on the outside face also the 4 mm relief for the brake caliper and the 3 and 6.5 mm reliefs for the chainstay, as drawn; idler pocket 6.5 mm deep in the inside face; countersink the yoke and spacer holes.\nBoth plates: the groove for the belt's edge guard in the inside face, 1.7 mm wide and 1.5 mm deep, its outer wall 1.9 mm inside the belt case's outline, from the spine's top at the front right round to the spine's top at the back, as drawn; it must take a 1.5 mm strip by hand. Wire hole 7.5 mm through, counterbored 10.2 mm from the inside face, 7 mm deep (brake side) and 9 mm deep (cassette side). Five spacer holes in each plate.\nRound the brake-side bearing bore, on a 95 mm circle: seven plain 6.6 mm holes for the flange screws, two holes reamed 6 H7 for the dowels (ream them together with the flange, clamped in place, so the dowels enter both without force or play), and three M4.\nTap the marked holes: four M27 x 1.5, one M10 x 1, three M4 round the bearing bore, one M4 for the alarm thermostat. Blind threads, none deeper than drawn: six M4 x 6.5 deep in the outside face and five in the inside face for the covers, eight M3 x 5.5 deep in the outside face round the pole ring for the lead clips. Fit steel thread inserts in the six M8 guard holes.",
      "outsourced": true,
      "do": [
       {
@@ -132,6 +155,14 @@
      "note": "Mask the bearing seats and the axle bore.",
      "outsourced": true,
      "do": "dip_tank"
+    },
+    {
+     "title": "Coat the strip ahead of the axle",
+     "note": "After anodizing, on the brake-side plate only: mask everything but the four drawn outlines ahead of the axle (the caliper relief, the plate's face round it, and the two chainstay reliefs). Prime, spray 0.4 mm of 200 degC silicone rubber and oven cure it. It must not lift at any edge when picked with a fingernail. Nothing else may be stuck or coated here: the bikes' caliper and chainstay pass 3.1 mm from it.",
+     "outsourced": true,
+     "do": {
+      "tool": "none"
+     }
     }
    ]
   },
@@ -146,13 +177,13 @@
    "steps": [
     {
      "title": "Turn the axle",
-     "note": "34CrNiMo6 quenched and tempered, bar no thicker than 40 mm, yield at least 900 MPa: ask for the mill certificate.\nLeave 0.3 mm on the 20 and 25 mm journals. Cut the M24 x 1.5 thread. Blend the cone into both journals with 16 mm radii; no tool marks across it.",
+     "note": "34CrNiMo6 quenched and tempered, bar no thicker than 40 mm, yield at least 900 MPa: ask for the mill certificate.\nLeave 0.3 mm on the 20 and 25 mm journals. The 24 mm length is a plain seat, left 0.3 mm over for grinding, from the collar to 41.5 mm from the axle's middle datum (the flange sits on it); cut the M24 x 1.5 thread only outside that, under the nut, with its run-out inside the nut. Turn the two detent grooves, 0.3 mm deep with 0.3 mm slopes, 3 mm from each end of the journals the end caps sit on. Blend the cone into both journals with 16 mm radii; no tool marks across it.",
      "outsourced": true,
      "do": "cnc_lathe"
     },
     {
      "title": "Harden and grind the journals",
-     "note": "Induction harden ONE unbroken zone to 58 HRC, about 1 mm deep: the 20 mm journal, the cone with both its blends, and the 25 mm journal to within 5 mm of the relief groove. The zone must not start or stop on the cone or its blends: that is where the axle bends most.\nGrind to 20 h5 and 25 k5, the blends polished along the axle. Crack test the whole zone. Nickel plate or oil.",
+     "note": "Induction harden ONE unbroken zone to 58 HRC, about 1 mm deep: the 20 mm journal, the cone with both its blends, and the 25 mm journal to within 5 mm of the relief groove. The zone must not start or stop on the cone or its blends: that is where the axle bends most.\nGrind to 20 h5 and 25 k5, the flange seat to 24 h6, the blends polished along the axle. Crack test the whole zone. Nickel plate or oil.",
      "outsourced": true,
      "do": [
       {
@@ -257,16 +288,17 @@
     "flywheel.part"
    ],
    "inputs": [
-    "method = Cut from 25 mm plate, turned all over, b"
+    "method = Cut from 25 mm plate, turned all over, t"
    ],
    "mark": false,
    "steps": [
     {
      "title": "Cut and turn the flywheel",
-     "note": "S355J2 plate 25 mm thick, ultrasonically tested. Plasma or waterjet the blank, then turn all over.\nBore the taper for a 1610 bush to the bush maker's drawing.\nRecess 1.0 mm deep for the copper ring and 3.0 mm for the stainless ring.\nDrill the six windows and tap eight M4.",
+     "note": "S355J2 plate 25 mm thick, ultrasonically tested. Plasma or waterjet the blank, then turn all over.\nBore the taper for a 1610 bush to the bush maker's drawing.\nRecess 1.0 mm deep for the copper ring and 3.0 mm for the stainless ring.\nDrill the six windows and tap eight M4.\nLeave the rim 6 mm thick on the cover side, then mill it away between twelve vanes 5 mm wide, from 94 to 138 mm radius, with 1 mm corner radii at their roots. They are the fan: do not add or bolt on anything in their place.",
      "outsourced": true,
      "do": [
       "cnc_lathe",
+      "cnc_mill",
       {
        "tool": "tap",
        "on": "ring_taps"
@@ -275,7 +307,7 @@
     },
     {
      "title": "Balance and blacken",
-     "note": "Balance with both rings fitted to G6.3 at 5400 rpm by drilling the rim's outer face. Black oxide.",
+     "note": "Balance with both rings fitted to G6.3 at 5400 rpm by drilling the rim's plate-side face outside the copper ring; never by cutting a vane. Black oxide.",
      "outsourced": true,
      "do": {
       "tool": "none"
@@ -294,7 +326,7 @@
    "steps": [
     {
      "title": "Laser cut and tap the yoke",
-     "note": "5 mm mild steel. Countersink eight holes for M6 on the plate side; tap four M5. Zinc plate.",
+     "note": "5 mm mild steel. Countersink eight holes for M6 on the plate side; tap four M5, and four M3 between the coils for the lead clips. Zinc plate.",
      "outsourced": true,
      "do": [
       "laser_cutter",
@@ -401,7 +433,6 @@
     "copper_ring.part",
     "stainless_ring.part",
     "retainer.part",
-    "inlet_baffle.part",
     "spine_shim.part"
    ],
    "inputs": [
@@ -410,8 +441,8 @@
    "mark": false,
    "steps": [
     {
-     "title": "Laser cut the flat rings, the baffle and the shims",
-     "note": "Copper ring from 1.0 mm Cu-ETP sheet, stainless ring from 3 mm 304, yoke from 5 mm mild steel, retainer from 2.5 mm 304, inlet baffle from 1.5 mm 304 with slots 4 mm wide and no wider, shims from 2 mm 6061.\nDrill, countersink and tap as drawn. Zinc plate the yoke.",
+     "title": "Laser cut the flat rings and the shims",
+     "note": "Copper ring from 1.0 mm Cu-ETP sheet, stainless ring from 3 mm 304, yoke from 5 mm mild steel, retainer from 2.5 mm 304, shims from 2 mm 6061.\nDrill, countersink and tap as drawn. Zinc plate the yoke.",
      "outsourced": true,
      "do": "laser_cutter"
     }
@@ -429,8 +460,7 @@
     "carrier_right.part",
     "idler_pin.part",
     "bulb_well.part",
-    "bar_spacer.part",
-    "retainer_b.part"
+    "bar_spacer.part"
    ],
    "inputs": [
     "fly_shaft.method = machine",
@@ -443,14 +473,13 @@
     "carrier_right.method = Turn",
     "idler_pin.method = Turn",
     "bulb_well.method = Turned from bar 10 mm tube with a close",
-    "bar_spacer.method = Turned from glass-filled nylon bar 150",
-    "retainer_b.method = Turn"
+    "bar_spacer.method = Turned from glass-filled nylon bar 150"
    ],
    "mark": false,
    "steps": [
     {
      "title": "Turn the small round parts",
-     "note": "Flywheel shaft from 42CrMo4: journals 20 k5 and 25 h6, two 6 mm keyways, M8 thread 22 mm deep in the flywheel end.\nFlywheel spacer from 304: leave it 0.5 mm long, to be ground at assembly.\nCarriers: bearing pocket 52 H7; the cassette-side carrier has a closed end.\nThermometer pocket from 304 bar: 8.3 mm bore, closed end 1 mm thick, M10 x 1 under a 16 mm flange.\nBrake-side bearing retainer from 304: a cup with a 2.5 mm lip and a 2.5 mm flange, three countersunk holes for M4.\nCarry bar bush from glass-filled nylon: 22.4 mm bore, two 3 mm lands of 29.8 mm for each plate.",
+     "note": "Flywheel shaft from 42CrMo4: journals 20 k5 and 25 h6, two 6 mm keyways, M8 thread 22 mm deep in the flywheel end.\nFlywheel spacer from 304: leave it 0.5 mm long, to be ground at assembly.\nCarriers: bearing pocket 52 H7; the cassette-side carrier has a closed end.\nThermometer pocket from 304 bar: 8.3 mm bore, closed end 1 mm thick, M10 x 1 under a 16 mm flange.\nCarry bar bush from glass-filled nylon: 22.4 mm bore, two 3 mm lands of 29.8 mm for each plate.\nFlywheel shaft: 17-4PH stainless, H1025. Flywheel spacer: 304, waisted to 23.1 mm outside between two 27 mm ends 3 mm long (1 mm chamfers into the waist).",
      "outsourced": true,
      "do": "cnc_lathe"
     }
@@ -467,13 +496,17 @@
    "steps": [
     {
      "title": "Turn and drill the axle flange",
-     "note": "42CrMo4 quenched and tempered. Bore 24 H7 square to the plate face within 0.02 mm; rim 80 h7 to centre in the plate's bore. Mill the flange back to 41.5 mm radius over the 70 degrees that face the brake caliper. Five holes countersunk for M6. Zinc plate.",
+     "note": "42CrMo4 quenched and tempered. Bore 24 H7 square to the plate face within 0.02 mm: a close sliding fit on the axle's plain ground seat. Its rim only keeps the bearing in; the two dowels locate it. Mill the flange back to 41.5 mm radius over the 70 degrees that face the brake caliper. Seven holes countersunk for M6. Two holes reamed 6 H7 for the dowels, together with the plate. Two M4 threads for the flange cover. Zinc plate.",
      "outsourced": true,
      "do": [
       "cnc_lathe",
       {
        "tool": "drill_press",
        "on": "screw_holes"
+      },
+      {
+       "tool": "tap",
+       "on": "cover_taps"
       }
      ]
     }
@@ -550,13 +583,13 @@
    ],
    "inputs": [
     "skirt.method = 1 mm sheet, slots laser cut, rolled to a",
-    "touch_guard.method = Perforated sheet, 9 mm holes face 3 mm,"
+    "touch_guard.method = Perforated sheet, 5 mm holes face 3 mm,"
    ],
    "mark": false,
    "steps": [
     {
      "title": "Cut and roll the skirt and the touch guard",
-     "note": "Skirt: 1 mm 304, slots 4 mm wide, rolled to 319.8 mm outside and spot welded: it must slip inside the six guard posts without play.\nTouch guard: 5052-H32 perforated with 9 mm holes. Face 3 mm, with seven plain 9 mm round holes in solid patches at the drawn bumper places. Rim 2 mm, rolled with 12 mm bends at the ends of the flat, six rows of slots (none in the 23 mm next to the free edge), and thirteen 9 mm square punched holes for the rim bumpers: eleven on the lands between slots and two in the flat. Rivet the rim to the face, powder coat. Deburr every edge a hand can reach.",
+     "note": "Skirt: 1 mm 304, three rows of thirty-six slots 4 mm wide and 18 mm long, rolled to 319.8 mm outside and spot welded: it must slip inside the six guard posts without play.\nTouch guard: 5052-H32. Face 3 mm, laser cut with 5 mm holes on a 9.5 mm staggered pitch out to 166 mm radius, none within 15 mm of the seven bumper places or 9 mm of the six screw holes; seven plain 9 mm round holes for the bumpers. Rim 2 mm, rolled with 12 mm bends at the ends of the flat, six rows of slots 5 mm wide and no wider (none in the 23 mm next to the free edge), and thirteen 8 x 9 mm punched holes with 1.5 mm corners for the rim bumpers: eleven on the lands between slots and two in the flat. Rivet the rim to the face, powder coat. No hole may pass a 5.6 mm pin. Deburr every edge a hand can reach.\nLaser mark on the face, letters 8 mm high: DO NOT COVER. KEEP THIS SCREEN CLEAR OF LINT: BRUSH OR VACUUM IT MONTHLY. HOT BEHIND THIS SCREEN. STRONG MAGNETS INSIDE: KEEP PACEMAKERS AND IMPLANTS 30 cm AWAY. KEEP CHILDREN AND PETS AWAY. IF THIS GUARD IS DENTED, REPLACE IT BEFORE RIDING.",
      "outsourced": true,
      "do": [
       {
@@ -582,7 +615,7 @@
    "steps": [
     {
      "title": "Mill the finned cover",
-     "note": "6061-T6 from 20 mm plate: base 4.5 mm, fins 2.5 mm thick, fully rounded tops. The middle 152 mm is raised 6 mm, with a chamber 136 mm across and 6 mm deep milled behind it. Inlet slots 4 mm wide, no wider. Four M4, 8 mm deep, in the inside face for the baffle. Anodize black.",
+     "note": "6061-T6 from 20 mm plate: base 4.5 mm, fins 2.5 mm thick, fully rounded tops. The middle 216 mm is raised 6 mm, with a chamber 200 mm across and 6 mm deep milled behind it. Inlets: 191 holes of 5 mm, no larger, in rows between the fins, all within 70 mm of the middle. Six M4, 4 mm deep, on a 212 mm circle in the inside face for the baffle. Anodize black.",
      "outsourced": true,
      "do": [
       {
@@ -613,11 +646,21 @@
    "steps": [
     {
      "title": "Saw and drill the four tubes",
-     "note": "6061-T6 box section: spine 30 x 60 x 4, the other three 60 x 30 x 4. Deburr. Anodize.",
+     "note": "6061-T6 box section: spine 30 x 60 x 4, the other three 60 x 30 x 4. Deburr. Anodize. Front foot: three M4 and two M3 threads in the top wall for the dial and the lamp, as drawn. Spine: three M5 threads in the brake-side wall for the sill, as drawn (tap through the 4 mm wall).",
      "outsourced": true,
-     "do": {
-      "tool": "none"
-     }
+     "do": [
+      {
+       "tool": "none"
+      },
+      {
+       "tool": "tap",
+       "on": "dial_taps"
+      },
+      {
+       "tool": "tap",
+       "on": "sill_taps"
+      }
+     ]
     }
    ]
   },
@@ -636,7 +679,7 @@
    "steps": [
     {
      "title": "Mill the blocks; make the magnet pods",
-     "note": "Leg blocks from 6061-T6 bar 80 x 60 mm: each sits astride the leg with a cheek down each side and one 8.4 mm cross hole; inside corner radius 2 mm, no sharper.\nMagnet pods: turn the steel plug with its 30 mm hexagon shoulder, thread M27 x 1.5. The magnet's face must lie 34.5 mm from the shoulder, no more: gauge every pod. Bond in a 22 x 10 mm N42SH magnet with 200 degC epoxy, north pole out on two pods and south on two, then roll the lip over it.",
+     "note": "Leg blocks from 6061-T6 bar 80 x 60 mm: each sits astride the leg with a cheek down each side and one 8.4 mm cross hole; inside corner radius 2 mm, no sharper.\nMagnet pods: turn the steel plug with its 30 mm hexagon shoulder, thread M27 x 1.5. The magnet's face must lie 34.5 mm from the shoulder, no more: gauge every pod. Bond in a 22 x 10 mm N42SH magnet with 200 degC epoxy, north pole out on two pods and south on two, then roll the lip over it.\nMagnets: grade N42UH, 22 x 10 mm, with the maker's sheet showing a working temperature of 180 degC or more at this shape. Not N42SH.",
      "outsourced": true,
      "do": {
       "tool": "cnc_mill"
@@ -684,7 +727,9 @@
    "parts": [
     "idler_cover.part"
    ],
-   "inputs": ["method = laser"],
+   "inputs": [
+    "method = laser"
+   ],
    "mark": false,
    "steps": [
     {
@@ -699,7 +744,9 @@
    "parts": [
     "idler_spacer.part"
    ],
-   "inputs": ["method = Turn"],
+   "inputs": [
+    "method = Turn"
+   ],
    "mark": false,
    "steps": [
     {
@@ -707,6 +754,123 @@
      "note": "304 stainless ring, 12.2 mm bore, 18 mm outside, 2.8 mm long.",
      "outsourced": true,
      "do": "cnc_lathe"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "retainer_b.part"
+   ],
+   "inputs": [
+    "method = Turned, seven M6 and three countersunk h"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn, drill and tap the brake-side retainer ring",
+     "note": "42CrMo4 quenched and tempered, yield at least 750 MPa: a cup with a 2.5 mm lip and a flange 6.5 mm thick and 108 mm across. Seven M6 threads right through the flange, drilled and tapped from the plate's own flange holes as a jig so that all seven screws enter freely; three countersunk holes for M4. Zinc plate. The axle flange's screws pull on these threads: no stainless, no thinner flange.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      {
+       "tool": "tap",
+       "on": "flange_taps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "inlet_baffle.part",
+    "shield_up.part",
+    "shield_low.part",
+    "shield_back.part"
+   ],
+   "inputs": [
+    "inlet_baffle.method = laser",
+    "shield_up.method = 2 5 mm sheet, laser cut, dimpled 90 degr",
+    "shield_low.method = 2 5 mm sheet, laser cut, dimpled 90 degr",
+    "shield_back.method = 2 mm sheet, laser cut, dimpled 90 degree"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the baffle and the three stand-off covers",
+     "note": "Inlet baffle: 1.2 mm 5052-H32, 224 mm across, thirty slots 8 mm wide between 80 and 100 mm radius, solid inside 80 mm; six 4.5 mm holes on a 212 mm circle.\nThree covers: 5052-H32, 2.5 mm for the two beside the axle and 2 mm for the one behind the flywheel, laser cut to the drawn outlines with 8.4 mm holes at the screws and 5 mm holes for the push-in feet. Dimple each screw hole 90 degrees toward the plate so an M4 countersunk head lies flush. Break every edge to 0.5 mm. Powder coat the outside only; leave the inside bright.\nBack cover, stage 12: its flat now runs out to the touch guard's outline (198 mm radius, with the same flat toward the axle), cut away along the belt case and 115 mm above the floor. Roll the rim from 2 mm strip, 24 mm high, to that outline and rivet it to the flat through a turned-in flange, rivets flush outside, every 40 mm. The flat stops 3 mm above the spine; beside the spine there is no flat and no rim on this cover (the nylon sill on the spine closes that part). Eight more 5 mm holes for push-in feet on a 154 mm circle. No gap between flat and rim may pass a 4 mm rod. Inside, coat the flat beyond the plate's edge and the inside of the rim dark (the same powder coat); leave the rest bright. Deburr every edge a hand can reach to 0.5 mm.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pocket_tray.part"
+   ],
+   "inputs": [
+    "method = 0 5 mm sheet, laser cut, rim folded up 2"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut and fold the pocket tray",
+     "note": "0.5 mm 304, half hard. Cut to the front pocket's outline less 0.3 mm, fold the rim up 2.5 mm all round, and lance four barbs in the rim, pointing out of the pocket. Pressed in, it must need a hook to pull it out.",
+     "outsourced": true,
+     "do": "laser_cutter"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "axle_shroud.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn and mill the flange cover and axle shroud",
+     "note": "PA66 with 30 % glass, 150 degC grade, from 120 mm bar. Turn the disc, the rim, the tube round the nut and the sleeve round the end cap as drawn; the sleeve's length depends on the axle caps in use (57, 63, 66 or 59.5 mm from the datum). Mill the disc and rim back to 41.5 mm over the caliper's sector, flush with the flange, and cut the whole cover off flat 38 mm toward the flywheel. Two 4.4 mm holes countersunk for M4 on 33 mm radius, over the two bosses.",
+     "outsourced": true,
+     "do": [
+      "cnc_lathe",
+      "cnc_mill"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ear_boot.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill the ear boot",
+     "note": "PA66 with 30 % glass, 150 degC grade, from 25 mm plate. Mill the outside to the drawn outline, 21 mm thick. Mill the 16 mm slot for the plate from the open lower edge with a slitting cutter or a long end mill, leaving the stand-off pads 3 mm proud (four of 5 mm on the outer wall; one of 5 mm and two of 3 mm on the inner), so the boot grips the 10 mm plate lightly on its pads. Slot the inner wall 41 mm wide up to the carry bar's bore and 17 mm wide up to the spacer, both open downward; bore 23.2 mm through the outer wall in line with the bar. Break every outside edge to 1 mm.",
+     "outsourced": true,
+     "do": "cnc_mill"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sill.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mill the sill",
+     "note": "PA66 with 30 % glass, 150 degC grade, 15 mm plate: an arc 15 mm wide on a 198 mm outside radius, ends as drawn (one follows the belt case 3 mm off, the other is level, 112 mm above the floor). Three 5.5 mm holes counterbored 9.5 mm, 3.5 mm deep. Break every edge to 1 mm.",
+     "outsourced": true,
+     "do": "cnc_mill"
     }
    ]
   }
@@ -768,11 +932,16 @@
   },
   {
    "title": "Dress the brake-side plate",
-   "note": "First the one plate spacer that will lie under the yoke (the lower of the two on the top rear edge): M8 x 20 countersunk from the outside face, thread lock, 20 N\u00b7m. It cannot be reached once the yoke is on.\nScrew the yoke on from the inside face with four M5 countersunk screws, 5 N\u00b7m.\nScrew the four magnet pods in from the inside face, each with one 0.5 mm slotted shim under its shoulder, until the shoulder is tight: 40 N\u00b7m on the 30 mm hexagon. The shoulder is the stop: a pod cannot go further in. Keep steel tools and fingers clear: each pod pulls hard.\nScrew the thermometer pocket in from the same side until its flange seats. Fit the two thermostats and the speed sensor from the other side: the sensor's shoulder seats on the plate.\nScrew the bearing retainer to the inside face, three M4 countersunk, then press the 55 x 80 x 13 bearing into the bore from the outside until it meets the retainer.\nStick the 5 mm cork to the inside face behind where the flywheel will be, round the four pod hexagons and the two spacers; seal its cut edges with varnish. It cannot go on after the plates are closed.",
+   "note": "First the one plate spacer that will lie under the yoke (the lower of the two on the top rear edge): M8 x 20 countersunk from the outside face, thread lock, 20 N\u00b7m. It cannot be reached once the yoke is on.\nScrew the yoke on from the inside face with four M5 countersunk screws, 5 N\u00b7m.\nScrew the four magnet pods in from the inside face, each with one 0.5 mm slotted shim under its shoulder, until the shoulder is tight: 40 N\u00b7m on the 30 mm hexagon. The shoulder is the stop: a pod cannot go further in. Keep steel tools and fingers clear: each pod pulls hard.\nScrew the thermometer pocket in from the same side until its flange seats. Fit the two thermostats and the speed sensor from the other side: the sensor's shoulder seats on the plate.\nScrew the steel bearing retainer ring to the inside face, three M4 x 12 countersunk, then press the 55 x 80 x 13 bearing into the bore from the outside until it meets the retainer.\nFit the alarm thermostat (yellow, closes at 50 degC) beside them, and push the snap bush into the wire hole from the outside face.\nLEADS. Lay the harness on the outside face: its ring outside the coils and inside where the skirt will stand, its two branches round inside the magnet pods to the thermostats and the speed sensor and out over the yoke between two coils. Join each coil's two leads to the ring where they leave the bobbin. Screw down all twelve clips: eight on the plate, four on the yoke, M3 x 10, thread lock, 1 N\u00b7m. Pass the tail through the bush. CHECK, and write it on the build sheet: no lead stands more than 12 mm off the plate anywhere (the copper ring will pass 36 mm off the plate, so that leaves 24 mm; the rule is 15 mm or more); then pull every lead with 10 N at the middle of each free length between two clips: none may come within 15 mm of where the ring will run, and no clip may move.\nThe coating on the strip ahead of the axle came with the plate.",
    "moves": [
     {
      "on": "plate_l",
      "up": "+x"
+    },
+    {
+     "add": "strip_facing",
+     "on": "plate_l",
+     "from": "+x"
     },
     {
      "add": "spacers[4]",
@@ -845,9 +1014,39 @@
      "by": "press"
     },
     {
-     "add": "back_facing",
+     "add": "alarm_stat",
      "on": "plate_l",
-     "from": "-x"
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "wire_bush_l",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "harness",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "lead_clips",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "yoke_clips",
+     "on": "yoke",
+     "from": "+x"
+    },
+    {
+     "add": "clip_screws",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
@@ -927,7 +1126,7 @@
   },
   {
    "title": "Build the flywheel shaft",
-   "note": "Key and taper bush for the small sprocket: tighten the bush's two screws to its maker's torque.\nPress a 6304 bearing (20 x 52 x 15, heat-stabilised S0, C3, 150 degC grease) on each journal. No other bearing size fits the carriers.",
+   "note": "Key and taper bush for the small sprocket: tighten the bush's two screws to its maker's torque.\nPress a 6304 bearing (20 x 52 x 15, heat-stabilised S0, C3, 150 degC grease) on each journal. No other bearing size fits the carriers.\nStage 12: the shaft is 17-4PH stainless in condition H1025 (yield at least 1000 MPa, mill certificate kept), not alloy steel, and the stainless spacer between the bearing and the flywheel is waisted to a 1.5 mm wall between its two 3 mm ends. Both are there to pass less heat to the belt: do not substitute.",
    "moves": [
     {
      "on": "fly_shaft",
@@ -1091,7 +1290,7 @@
   },
   {
    "title": "Fit the axle",
-   "note": "Slide the spacer onto the axle and push the axle in from the brake side, through the sleeve's needle bearing.\nSlide the flange over the axle's threaded end until its rim enters the plate's bore. Five M6 x 14 countersunk class 10.9 into the plate's thread inserts, thread lock, 12 N\u00b7m, in a star pattern.\nThen the locknut, M24 x 1.5, 80 N\u00b7m: it draws the axle's shoulder against the flange. The sleeve must still turn freely by hand.",
+   "note": "Slide the spacer onto the axle and push the axle in from the brake side, through the sleeve's needle bearing.\nSlide the flange over the axle's plain seat until it lies on the plate. Press the two 6 x 16 dowels through the flange into the plate until they are flush: they, not the screws, keep the flange from sliding. Then seven M6 x 22 countersunk class 12.9 (M6 x 25 shortened to 22 mm if 22 is not to be had) through the plate into the steel retainer ring behind it, thread lock, 13 N\u00b7m, in a star pattern, and again after ten minutes. No screw end may stand out of the ring toward the sprocket.\nThen the locknut, M24 x 1.5, 80 N\u00b7m: it draws the axle's shoulder against the flange. The sleeve must still turn freely by hand.",
    "moves": [
     {
      "add": "axle_spacer",
@@ -1107,6 +1306,12 @@
      "add": "axle_flange",
      "on": "plate_l",
      "from": "+x"
+    },
+    {
+     "add": "dowels",
+     "on": "axle_flange",
+     "from": "+x",
+     "by": "press"
     },
     {
      "add": "flange_screws",
@@ -1125,33 +1330,63 @@
    ]
   },
   {
-   "title": "Stick on the cork facings",
-   "note": "Degrease the plate. Stick the two 4 mm cork pieces to the outside of the brake-side plate above and below the axle, the 3 mm piece into the front pocket and the cork on the axle flange. Seal the cut edges with varnish. (The 5 mm cork behind the flywheel went on when the plate was dressed.)\nThe cork is what a hand meets on the hot plate: do not leave it off. The strip ahead of the axle has no room for cork, because a bike's brake caliper and chainstay lie within 3.5 mm of it: stick the four pieces of 0.4 mm silicone sheet there instead (on the caliper relief, on the plate's face round it, and on the two chainstay reliefs), and the hot-surface label on top. The sheet does not make that strip cool: it only slows the heat into a hand that brushes it.",
+   "title": "Fit the covers round the axle",
+   "note": "Nothing is stuck on any more. Press the stainless tray into the front pocket, rim first, until its face is level all round and its barbs bite: it must not pull out by hand.\nThe two covers on the outside of the brake-side plate, above and below the axle: push the rubber edge seal onto the cover's edge all round, bulb toward the plate, and butt its ends; snap the push-in feet into the 5 mm holes, stand a nylon spacer on each threaded hole, lay the cover on and fix it with plastic (PEEK) M4 x 12 countersunk screws, 0.4 N\u00b7m: three above, three below. Every foot must touch the plate, and the seal's bulb must touch it all round: try the 5.6 mm pin along the whole edge.\nThe nylon flange cover over the axle's end: it must stand clear of the flange screws and the nut all round; two PEEK M4 x 10 countersunk screws into the flange, 0.4 N\u00b7m. Use the cover whose sleeve suits your axle caps: it must end 4.5 mm short of the bike's dropout.\nThese covers are what a hand meets near the hot plate: do not ride without them, and do not use metal screws in them. The strip ahead of the axle has no room for a cover, because a bike's brake caliper and chainstay lie within 3.5 mm of it: it carries only its thin rubber coating, which does not make it cool.",
    "moves": [
     {
-     "add": "window_facing",
+     "add": "pocket_tray",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "shield_feet",
      "on": "plate_l",
      "from": "+x"
     },
     {
-     "add": "plate_facing",
+     "add": "shield_spacers",
      "on": "plate_l",
      "from": "+x"
     },
     {
-     "add": "plate_facing_low",
+     "add": "seal_up",
      "on": "plate_l",
      "from": "+x"
     },
     {
-     "add": "flange_facing",
+     "add": "seal_low",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "shield_up",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "shield_low",
+     "on": "plate_l",
+     "from": "+x"
+    },
+    {
+     "add": "shield_screws",
+     "on": "plate_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "axle_shroud",
      "on": "axle_flange",
      "from": "+x"
     },
     {
-     "add": "strip_facing",
-     "on": "plate_l",
-     "from": "+x"
+     "add": "shroud_screws",
+     "on": "axle_flange",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
@@ -1411,7 +1646,7 @@
   },
   {
    "title": "Fit the flywheel and set the gap",
-   "note": "The magnets pull the flywheel toward the plate with about 260 N as it goes on: guide it with both hands and keep fingers out of the gap.\nSpacer, then flywheel on its taper bush and key; tighten the bush's screws to its maker's torque.\nGap between pole shoes and copper ring: 0.8 mm all round by feeler gauge, within 0.1 mm. Grind the spacer or shim it to get there.\nEnd washer and M8 countersunk screw, thread lock, 20 N\u00b7m.",
+   "note": "The magnets pull the flywheel toward the plate with about 260 N as it goes on: guide it with both hands and keep fingers out of the gap.\nSpacer, then flywheel on its taper bush and key; tighten the bush's screws to its maker's torque.\nGap between pole shoes and copper ring: 0.8 mm all round by feeler gauge, within 0.1 mm. Grind the spacer or shim it to get there.\nEnd washer and M8 countersunk screw, thread lock, 20 N\u00b7m.\nBefore going on: look through the gap all round with a lamp. Every lead must lie under its clips, none nearer than 15 mm to the copper ring.\nThe back cover and its rim go on last, after the drag has been set in test 6 (the pods are shimmed from this side): the rubber edge seal pushed onto the cover's edge all round, every push-in foot snapped into the cover (the four short ones over the pod heads), a nylon spacer on each of the five threaded holes, then five PEEK M4 x 16 countersunk screws, 0.4 N\u00b7m. It must stand 4 mm clear of the four pod hexagons, and its seal must touch the plate all round: try the 5.6 mm pin along the whole edge. For tests 5 and 6 it is off; it must be on for tests 7 and 8 and for every ride.\nWith the back cover on and the touch guard closed (next step): the cover's rim must end 2 mm from the touch guard's rim all round; under the plate the sill must stand 1 mm from the touch guard's rim and in line with it. Try the 5.6 mm pin along both gaps: it must not enter. Push the rim toward the flywheel's centre with the 250 N disc at its free edge: it must not reach the plate's lugs and must spring back.",
    "moves": [
     {
      "add": "fly_spacer",
@@ -1439,13 +1674,57 @@
      "from": "+x",
      "by": "screw",
      "with": "hex_key"
+    },
+    {
+     "add": "back_feet",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "pod_feet",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "back_spacers",
+     "on": "plate_l",
+     "from": "-x"
+    },
+    {
+     "add": "seal_back",
+     "on": "plate_l",
+     "from": "+y"
+    },
+    {
+     "add": "shield_back",
+     "on": "plate_l",
+     "from": "+y"
+    },
+    {
+     "add": "back_screws",
+     "on": "plate_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
   {
    "title": "Close the guard",
-   "note": "Six posts, then the skirt inside them (the posts centre it: it must not rattle), then the band: six M8 x 50 class 10.9 into the plate's thread inserts, 25 N\u00b7m, paint-marked.\nScrew the baffle to the inside of the cover first: four M4 x 8, thread lock, 2.5 N\u00b7m. Never fit the cover without it.\nCover with its fins outside; six standoffs, seven bumpers snapped into the touch guard's seven plain holes until each head shows outside, then the touch guard: six M6 x 45 class 8.8, 9 N\u00b7m. Before it goes on, snap the thirteen rim bumpers into its rim from the inside (the two short ones in the flat): each must stand 0.5 mm off the band when the guard is on, and none may be left out. Press the silicone edge trim onto the touch guard's rim where it faces the plate.\nProbe every opening on the whole machine with the 4.5 mm rod, and push on every guard with the 30 N finger and the 250 N disc, as the last step says.",
+   "note": "SILL first: screw the nylon sill to the spine's side under the plate, three M5 x 16 low-head screws, thread lock, 3 N\u00b7m (nylon under the heads: no more). It cannot be fitted once the touch guard is on.\nSix posts, then the skirt inside them (the posts centre it: it must not rattle), then the band: six M8 x 50 class 10.9 into the plate's thread inserts, 25 N\u00b7m, paint-marked.\nScrew the baffle to the inside of the cover first: six M4 x 5 low-head screws, thread lock, 2 N\u00b7m. Never fit the cover without it: it is what keeps a rod or hair from the flywheel, and it feeds the fan. Turn the flywheel by hand: its vanes must pass the baffle and its screw heads by 4 mm or more.\nCover with its fins outside; six standoffs, seven bumpers snapped into the touch guard's seven plain holes until each head shows outside, then the touch guard: six M6 x 45 class 8.8, 9 N\u00b7m. Before it goes on, snap the thirteen rim bumpers into its rim from the inside (the two short ones in the flat): each must stand 0.5 mm off the band when the guard is on, and none may be left out. Press the silicone edge trim onto the touch guard's rim where it faces the plate.\nProbe every opening on the whole machine with the 4.5 mm rod and the two child finger pins (5.6 and 8.6 mm), and push on every guard with the 30 N finger and the 250 N disc, as the last step says.",
    "moves": [
+    {
+     "add": "sill",
+     "on": "spine",
+     "from": "+x"
+    },
+    {
+     "add": "sill_screws",
+     "on": "spine",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
     {
      "add": "posts",
      "on": "plate_l",
@@ -1521,7 +1800,7 @@
   },
   {
    "title": "Wire it and fit the thermometer",
-   "note": "Push a snap bush into each plate's 7.5 mm wire hole. Coil and thermostat leads through the wire tube into the control box: 16 AWG to the coils, 22 AWG for the rest, a 2 A fast fuse in each coil string.\nThe two thermostats go in series in the brake driver's enable line, and nowhere else: they do not carry the coil current. When either opens, the driver fades the coils and the supply relay opens 5 s later.\nPush the thermometer bulb into its pocket until it meets the closed end, and tighten the gland; fix the capillary along the top of the spine with six screw-on saddle clips (2.5 mm holes, M3 thread-forming screws); stick the dial on the front foot, face up.\nLabels: hot surface on the band; rider 115 kg, rider and bike 160 kg; 41 kg, two people, lift by the bar only; park a long thru-axle lever pointing forward.",
+   "note": "The harness tail comes through the wire tube into the control box (snap bush in each plate's 7.5 mm hole): 16 AWG to the coils, 22 AWG for the rest.\nCoils: two strings of four. In each string a 3.15 A time-lag fuse (the string draws 2 A: a fuse is never run at its rating) and a flyback diode across the string at the driver.\nThe two red thermostats (open at 70 degC) go in series in the brake driver's enable line, and nowhere else: they do not carry the coil current. When either opens, or the controller's watchdog pulse stops, the enable line's 3 s RC fade lets the coils down gently and the supply relay opens 5 s later. A 0.47 F 27 V capacitor module across the coil supply, charged through its 10 ohm resistor, does the same if the plug is pulled or the supply fails: the coils die away over about 3 s, not at once.\nHEAT ALARM, independent of all the rest: the yellow thermostat (closes at 50 degC), the 9 V battery and the buzzer in one loop, with the push-to-test button across the thermostat. It sounds with the plug out. The control board also sounds the buzzer, and lights the red lamp, whenever it has cut the coils for heat or a lost watchdog; the lamp flashes while they fade. Screw the buzzer to the control box's outer face, below the vents.\nPush the thermometer bulb into its pocket until it meets the closed end, and tighten the gland; fix the capillary along the top of the spine with six screw-on saddle clips (2.5 mm holes, M3 thread-forming screws). Screw the dial, face up, to the front foot's left end with three M4 x 8 screws through its back flange, and the red lamp beside it with two M3 x 8; the lamp's cable follows the capillary in the same clips, with a slack loop at the front foot's pivot. From the saddle the rider must see both without leaning: check it on the bike, and move neither under the frame.\nMarkings, engraved or laser marked, not stuck on: on the touch guard as its maker's step says; on the brake-side plate above the axle cover: HOT. SEAT BOTH DROPOUTS FULLY ON THE END CAPS BEFORE TIGHTENING THE AXLE. BRAKE CALIPER: 40 mm OR MORE FROM THE BIKE'S CENTRE LINE, MEASURE FIRST; rider 115 kg, rider and bike 160 kg; 42 kg, two people, lift by the bar only; park a long thru-axle lever pointing forward.",
    "moves": [
     {
      "add": "box",
@@ -1539,13 +1818,34 @@
      "add": "thermometer",
      "on": "plate_l",
      "from": "-x"
+    },
+    {
+     "add": "wire_bush_r",
+     "on": "plate_r",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "buzzer",
+     "on": "box",
+     "from": "-x"
+    },
+    {
+     "add": "lamp",
+     "on": "front_foot",
+     "from": "+z"
     }
    ]
   },
   {
    "title": "Fit the carry bar",
-   "note": "Push the bar through the nylon bush in the plates' top holes. One M5 x 50 down through bush and bar, self-locking nut, 4 N\u00b7m. Slide a lock-on grip on each end and tighten its collar's pinch bolt to 3 N\u00b7m: glue alone is not allowed, because two people lift the whole trainer by these grips. Pull on each grip with 300 N: it must not move. The short bare length is on the brake side.\nTwo people carry the trainer by the bar, one each side. Never lift it by the guard, the front foot or the cassette.",
+   "note": "EAR BOOT first. Drop the nylon boot over the two ears at the top of the brake-side plate (the carry bar's ear and the spacer's ear beside it), its slotted wall between the plates, until its hole lines up with the bar's bore. It must sit on its pads without rocking.\nPush the bar through the nylon bush in the plates' top holes. One M5 x 50 down through bush and bar, self-locking nut, 4 N\u00b7m. Slide a lock-on grip on each end and tighten its collar's pinch bolt to 3 N\u00b7m: glue alone is not allowed, because two people lift the whole trainer by these grips. Pull on each grip with 300 N: it must not move. The short bare length is on the brake side.\nTwo people carry the trainer by the bar, one each side. Never lift it by the guard, the front foot or the cassette.\nThe bar now passes through the boot and keeps it on. Pull up on the boot with 50 N: it must not lift.",
    "moves": [
+    {
+     "add": "ear_boot",
+     "on": "plate_l",
+     "from": "+z"
+    },
     {
      "add": "carry_bar",
      "on": "bar_spacer",
@@ -1579,7 +1879,7 @@
   },
   {
    "title": "Fit the ratchet and the cassette",
-   "note": "Grease the two star ratchets with DT Swiss's special grease only. Spring, ratchet, ratchet, spring, as in DT Swiss's hub manual.\nPress the two needle bearings into the carrier and slide it on over the axle.\nChain guard disc, cassette and lockring (40 N\u00b7m), then the two end caps for your bike's axle.\nTo change to XDR or XD: pull the cap and the carrier off by hand and push the other carrier on.",
+   "note": "Grease the two star ratchets with DT Swiss's special grease only. Spring, ratchet, ratchet, spring, as in DT Swiss's hub manual.\nPress the two needle bearings into the carrier and slide it on over the axle.\nChain guard disc, cassette and lockring (40 N\u00b7m), then the two end caps for your bike's axle, each with its 1 mm O-ring in its bore: push until the ring snaps into the axle's groove. Tilt the trainer cassette-side down: cap, carrier and cassette must stay on.\nTo change to XDR or XD: pull the cap off past its detent (about 20 N) and the carrier off by hand and push the other carrier on.",
    "moves": [
     {
      "add": "ratchet_springs[1]",
@@ -1634,6 +1934,16 @@
      "from": "-x"
     },
     {
+     "add": "cap_ring_l",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "cap_ring_r",
+     "on": "axle",
+     "from": "-x"
+    },
+    {
      "add": "cap_l",
      "on": "axle",
      "from": "+x"
@@ -1647,7 +1957,7 @@
   },
   {
    "title": "Test it before anyone rides",
-   "note": "These tests can throw parts. Run every spinning test behind a barrier, with no one in the plane of the flywheel.\nNone of the figures below has been measured yet; they are hand estimates that could be half or double. A qualified engineer should check the design before it is built or used.\nORDER. Do not change it. Nothing is ever turned with the skirt, band, cover, baffle or touch guard off, or with any opening wider than 4 mm.\nROD RULE, for the whole machine and not only the flywheel guard. With everything fitted, push a 4.5 mm rod straight into every opening: it must never touch a part that turns. Check both side plates (no windows), the belt edge guard all round (no gap at either groove), the idler slot on the cassette side at both ends of its cover, both flywheel bearing carriers (the cassette-side one is closed), the cover's inlets (the rod must stop on the baffle), the skirt's slots, and the gap between touch guard and plate. The only turning parts left open are the cassette, its carrier and lockring, which the chain needs. Repeat after any repair.\nPUSH RULE, with nothing turning, on every guard: the thin pockets of both side plates, the belt edge guard all round and above all on its top rear edge, the idler slot cover, both bearing carriers, the finned cover, the skirt (through the touch guard's rim slots, finger only), and the touch guard's face and rim. Push the 12 mm test finger with 30 N, then the 50 mm disc (a palm or a foot) with 250 N, square to the guard at its weakest places, midway between its supports. Under either push a guard must not touch a part that turns, must not come out of its groove or off its fixings, must open no gap wider than 4 mm, and must spring back. The touch guard's face may move at most 3 mm and its rim at most 10 mm under the 250 N disc (the cover's fins and the band's lugs are 15 mm behind), every one of its twenty bumpers must be in place, and nothing may stay dented. Repeat after any repair.\n1. Standing still. Clamp the frame to a test bed and pin the flywheel. TOOTH JUMP: set the belt to the lowest tension allowed, 1600 N a span, and paint a line across belt and small sprocket. Put 940 N\u00b7m on the cassette: the belt must not ride up or jump a tooth. If it does, stop: the tension rule is wrong for this belt and the maker must be asked.\nThen, at 1700 N, put 940 N\u00b7m on the cassette for one minute, both on the HG, XDR and XD carriers you will use: the ratchet, its threaded ring, the six sprocket screws, the belt, both taper bushes and their keys must not slip, crack or take a set. (The ratchet cup, the M34 thread and the keyed bushes are unproven here until this passes.)\n2. Standing still, on the floor, with a bike and 115 kg of weights placed 0.65 m ahead of the axle: apply 705 N\u00b7m at the cassette. The main leg's pads must stay down. Then 2158 N down at the axle with 400 N sideways at axle height and 250 N\u00b7m: no pad may lift. Then 1000 N by foot on the band and 1000 N on the cover: nothing may touch the flywheel.\nCarry bar: hang the trainer by one grip with 41 kg added for one minute: no set in the bar, its bush or the plates.\n3. Burst test, in a spin pit, flywheel alone with both rings: 6400 rpm for two minutes (1.2 times the highest speed estimated for a sprinter with one magnet lost). Check it for growth, cracks and a moved copper ring.\n4. Guard test, in a spin pit or behind a barrier rated for it, on a second band, posts and plate: release a flywheel from its shaft at 5320 rpm. The band, its lugs and six screws must keep it in. Until tests 3 and 4 have passed, nothing is run above 30 km/h (1240 rpm).\n5. Before turning anything, measure three gaps with feelers or a depth gauge: each magnet pod to the ring 1.5 mm or more with no shim; the thermometer pocket's end 6 mm from the flywheel web; the speed sensor 3 mm from it. Then run in at up to 30 km/h with a motor on the cassette: pole gap 0.8 mm all round, nothing rubbing, belt tracking, ratchet freewheeling when the motor stops. Measure vibration. Check the belt tension again after ten minutes.\n6. Drag, unplugged, motor driven: set the drag with shims under the four pods' shoulders until the magnets take 261 W at 40 km/h (accept 248 to 274 W), then tighten each pod to 40 N\u00b7m and paint-mark it. This is done from the cassette side with the flywheel in place. Record 20 to 120 km/h: the power must keep rising as the square of speed, within 10 %. With one pod removed it must still take at least 185 W at 40 km/h.\n7. Heat, unplugged, 22 degC room, slots open: 250 W for an hour. Limits set beforehand: rim 110 degC, flywheel-side bearing 100, belt sprocket 70, band, cover and touch guard 60; cork facings, the plate's edges, the axle nut and end cap, and the touch guard's rim where it meets the plate 60; carry bar grips 45. The dial must stay below its red sector.\n8. Heat, unplugged, every slot and inlet taped: 250 W until steady or two hours. Limits: rim and rings 180 degC, magnets 120, bearing 150, sprocket 85, touch guard 60, cork facings 60, bare carry bar 60 and its grips 45. Also record the axle nut, end cap and plate edges: they are not covered and are expected above 60 degC here. The band and cover are expected near 90 degC here: that is why the touch guard and the hot label are there. The dial must be in its red sector before any limit is reached. Stop if a limit is reached: that is a failed test, not a reason to move the limit.\n9. Powered: at 6.6 km/h the brake must hold at least 88 N\u00b7m at the cassette cold and 44 N\u00b7m with the rim at 100 degC. 1800 W at 40 km/h for ten seconds. Hold the guard's air at 90 degC: the coils must fade out over about 3 s and their relay open 5 s later. Stop the controller's watchdog pulse: the coils must go off. Short each fused branch in turn: its fuse must open.\n10. Only then a rider, from low power up, with the dial in view.",
+   "note": "These tests can throw parts. Run every spinning test behind a barrier, with no one in the plane of the flywheel.\nNone of the figures below has been measured yet; they are hand estimates that could be half or double. A qualified engineer should check the design before it is built or used.\nORDER. Do not change it. Nothing is ever turned with the skirt, band, cover, baffle or touch guard off, or with any opening wider than 5 mm.\nCHILD PINS. Try a rigid 5.6 mm pin, 44 mm long, and an 8.6 mm pin, 100 mm long (the small-child and child finger probes), with 10 N at every hole and slot of the touch guard, at the gap between its rim and the plate, and along the whole edge of each of the three stand-off covers: neither may enter anywhere.\nLEADS. With the skirt off, before the flywheel goes on and again at every service: every lead under its clips, none within 15 mm of the copper ring, each pulled with 10 N.\nROD RULE, for the whole machine and not only the flywheel guard. With everything fitted, push a 4.5 mm rod straight into every opening: it must never touch a part that turns. Check both side plates (no windows), the belt edge guard all round (no gap at either groove), the idler slot on the cassette side at both ends of its cover, both flywheel bearing carriers (the cassette-side one is closed), the cover's inlet holes (the rod must stop on the baffle, at every angle the hole allows), the skirt's slots, and the gap between touch guard and plate. The only turning parts left open are the cassette, its carrier and lockring, which the chain needs. Repeat after any repair.\nPUSH RULE, with nothing turning, on every guard and cover: the thin pockets of both side plates, the belt edge guard all round and above all on its top rear edge, the idler slot cover, both bearing carriers, the finned cover, the skirt (through the touch guard's rim slots, finger only), the touch guard's face and rim, the three stand-off covers, the back cover's rim, the sill, the ear boot, and the flange cover. Push the 12 mm test finger with 30 N, then the 50 mm disc (a palm or a foot) with 250 N, square to the guard at its weakest places, midway between its supports. Under either push a guard must not touch a part that turns, must not come out of its groove or off its fixings, must open no gap wider than 5 mm, and must spring back. A stand-off cover must not be pushed onto the plate or the pod heads by the 250 N disc. The touch guard's face may move at most 3 mm and its rim at most 10 mm under the 250 N disc (the cover's fins and the band's lugs are 15 mm behind), every one of its twenty bumpers must be in place, and nothing may stay dented. Repeat after any repair.\n1. Standing still. Clamp the frame to a test bed and pin the flywheel. TOOTH JUMP: set the belt to the lowest tension allowed, 1600 N a span, and paint a line across belt and small sprocket. Put 940 N\u00b7m on the cassette: the belt must not ride up or jump a tooth. If it does, stop: the tension rule is wrong for this belt and the maker must be asked.\nThen, at 1700 N, put 940 N\u00b7m on the cassette for one minute, both on the HG, XDR and XD carriers you will use: the ratchet, its threaded ring, the six sprocket screws, the belt, both taper bushes and their keys must not slip, crack or take a set. (The ratchet cup, the M34 thread and the keyed bushes are unproven here until this passes.)\n2. Standing still, on the floor, with a bike and 115 kg of weights placed 0.65 m ahead of the axle: apply 705 N\u00b7m at the cassette. The main leg's pads must stay down. Then 2158 N down at the axle with 400 N sideways at axle height and 250 N\u00b7m: no pad may lift. Then 1000 N by foot on the band and 1000 N on the cover: nothing may touch the flywheel.\nCarry bar: hang the trainer by one grip with 41 kg added for one minute: no set in the bar, its bush or the plates.\n3. Burst test, in a spin pit, flywheel alone with both rings: 6400 rpm for two minutes (1.2 times the highest speed estimated for a sprinter with one magnet lost). Check it for growth, cracks and a moved copper ring.\n4. Guard test, in a spin pit or behind a barrier rated for it, on a second band, posts and plate: release a flywheel from its shaft at 5320 rpm. The band, its lugs and six screws must keep it in. Until tests 3 and 4 have passed, nothing is run above 30 km/h (1240 rpm).\n5. Before turning anything, measure three gaps with feelers or a depth gauge: each magnet pod to the ring 1.5 mm or more with no shim; the thermometer pocket's end 6 mm from the flywheel web; the speed sensor 3 mm from it. Then run in at up to 30 km/h with a motor on the cassette: pole gap 0.8 mm all round, nothing rubbing, belt tracking, ratchet freewheeling when the motor stops. Measure vibration. Check the belt tension again after ten minutes.\n6. Drag, unplugged, motor driven: set the drag with shims under the four pods' shoulders until the magnets take 261 W at 40 km/h (accept 248 to 274 W), then tighten each pod to 40 N\u00b7m and paint-mark it. This is done from the cassette side with the flywheel in place. Record 20 to 120 km/h: the power must keep rising as the square of speed, within 10 %. With one pod removed it must still take at least 185 W at 40 km/h.\n7. Heat, unplugged, 22 degC room, vents open. First measure the air: a vane anemometer in a duct over the skirt's slots at 20, 30 and 40 km/h. The estimate is 9, 14 and 18 L/s; below 6, 9 and 12 L/s the fan is not doing its work: stop and find out why. Then 261 W (40 km/h, magnets alone) for an hour, and 400 W at 35 km/h plugged for 30 minutes. Limits set beforehand: rim 110 degC, flywheel-side bearing 100, belt sprocket 70; everything a hand or a child's finger can reach 60: touch guard, the three stand-off covers, the pocket tray, the flange cover and axle shroud, the coated strip ahead of the axle, the plate's edges, the ear boot by the carry bar, the back cover's rim, the bare plate below the belt case and the leg blocks, the cassette-side plate; carry bar grips 45. The alarm must stay silent and the dial below its red sector (60 degC). Settle the thermostats' opening temperature here: they must not open in this test, and must open before any touched surface passes 60 degC in test 8.\n8. Heat, unplugged, the cover's inlets and the skirt's slots taped: 261 W until steady or until a limit is reached. Limits: rim and rings 180 degC, magnets 150 (grade N42UH), bearing 150, sprocket 85; every touched surface 60, as in test 7. THE ESTIMATE SAYS THIS TEST IS NOT PASSED AT 261 W, by a little (stage 12): every covered surface is estimated under 60 degC, but the bare plate below the belt case, with the leg blocks bolted to it, is estimated at about 63 degC, and the plate's edges and the axle flange's edge round the axle at about 60; the rim is estimated between 156 and 179 degC against 180. Measure the bare plate 20, 50 and 100 mm below the belt case's lower edge, both leg blocks, the spine beside them, the plate's edges round the axle, the flange's edge, the back cover's rim and the ear boot. Record the time and the power at which the first limit is reached, and the temperatures of the alarm thermostat's seat and the dial's bulb at that moment. The alarm must sound, and the dial be in its red sector, at least five minutes before any touched surface reaches 60 degC and before any limit is reached; if not, lower the alarm thermostat's setting or move it. Then repeat at 240 W (the magnets at 38 km/h), which the estimate says can be held: no limit may be reached. Stop if a limit is reached: that is a failed test, not a reason to move the limit.\n9. Powered: at 6.6 km/h the brake must hold at least 88 N\u00b7m at the cassette cold and 44 N\u00b7m with the rim at 100 degC. 1800 W at 40 km/h for ten seconds. Hold the guard's air at 70 degC: the coils must fade out over about 3 s and their relay open 5 s later, the lamp flashing and then lit, the buzzer sounding. Stop the controller's watchdog pulse: the same fade, not a sudden cut. Pull the plug at full brake: the coils must die away over 2 s or more (scope the coil current). Short each fused branch in turn: its fuse must open. Run each string at 2 A for an hour: its 3.15 A fuse must stay cool.\nHEAT ALARM: warm the yellow thermostat to 50 degC with the plug out: the buzzer must sound. Press the test button: it must sound.\n10. Only then a rider, from low power up, with the dial and the lamp in view.\nBEFORE EVERY RIDE: press the alarm's test button; look at the screen for lint; see that both dropouts are fully seated on the end caps before tightening the bike's axle (a dropout that is not seated can pull out); on a bike not yet tried on this trainer, measure first that the brake caliper's inner face is 40 mm or more from the bike's centre line and no part of it nearer than 45 mm to the axle's centre. Never cover the trainer while riding. Children and pets stay out of the room: the cassette and chain are open, and the magnets are never off. Change the alarm's battery every year.",
    "show": [
     "flywheel",
     "band",
@@ -1664,6 +1974,10 @@
  ],
  "flexible": [
   "belt",
+  "harness",
+  "seal_back",
+  "seal_low",
+  "seal_up",
   "thermometer"
  ]
 }

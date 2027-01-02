@@ -13,10 +13,12 @@ part "Axle end cap" {
   // why: the skirt keeps the carrier's outer needle bearing in place.
   let inner = [56 mm, 56 mm, 54.15 mm][wide]
   // rough: check that the cap's face suits your frame's dropout.
-  sketch half on xy { half = polygon([[inner, seat], [62.05 mm, seat], [62.05 mm, bore / 2], [face, bore / 2], [face, 10.5 mm], [62.05 mm, 10.5 mm], [62.05 mm, skirt], [inner, skirt]]) }
+  // why: a groove for a 1 mm O-ring, which snaps into the shallow groove on the axle: the cap stays on when the trainer is tilted, and still pulls off by hand.
+  sketch half on xy { half = polygon([[inner, seat], [58.3 mm, seat], [58.3 mm, seat + 0.75 mm], [59.7 mm, seat + 0.75 mm], [59.7 mm, seat], [62.05 mm, seat], [62.05 mm, bore / 2], [face, bore / 2], [face, 10.5 mm], [62.05 mm, 10.5 mm], [62.05 mm, skirt], [inner, skirt]]) }
   cap = revolve(half, axis: x)
   // Quick-release caps have a stub that sits in the open dropout.
   sketch stub_plan on yz(face - 0.5 mm) { stub = circle(d: [9.9 mm, 20.9 mm, 20.9 mm, 9.9 mm][fit]) - circle(d: bore) }
   stub = extrude(stub_plan, [4.5 mm, 0.4 mm, 0.4 mm, 4.5 mm][fit])
+  frame ring_seat = place(origin: [59 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

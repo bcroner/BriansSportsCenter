@@ -1,19 +1,20 @@
 {
- "title": "Axle flange, sprint",
+ "title": "Axle flange, dowels alone",
  "format": "5.163",
  "target": 2,
  "body": "axle_flange",
  "inputs": [
   "160 kg * gravity * 0.6 * 2 * (36.5 mm + 73 mm) / (36.5 mm - 9 mm)",
   "1.5 * 115 kg * gravity * 170 mm / 64.7 mm",
-  "flange_screws.xsize"
+  "flange_screws.xsize",
+  "dowels.xsize"
  ],
  "partMaterial": "42CrMo4 +QT",
  "madeFor": {
-  "loads": "source=d92x7b2166136261;axis=z;parts=067zc,4,1 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1oi2p,6,0 1yam6,1,0 225c2,1,0 2f8ca,6,0 3eopd,1,0 4e1o2,1,0 4n9lj,1,1 7k0me,13,0 7upt2,1,0 7zc61,1,0 80wc9,1,0 9fep7,1,0 9n1a6,37,8 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 cie9w,6,0 cmtbu,1,0 czyni,48,0 dc1ym,1,0 e3jlq,1,0 eoixh,1,1 ftvpf,1,0 gzcab,11,0 h1tgr,6,0 h2ka9,8,0 hin90,1,0 i3627,2,0 i51pu,1,1 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,0 keeg5,1,1 kp6z4,1,1 lns2y,1,1 lwesj,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 ncekq,1,1 noook,3,0 nxde6,1,1 o8i8n,1,0 p5cyg,1,0 pia79,1,0 qetxd,1,0 r5k0f,1,0 re4yu,1,0 s5nhg,6,0 sitvm,1,1 siwhw,1,0 t37eo,2,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,5,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,1 w55aa,1,0 w67ba,1,0 xabsh,1,0 xcg13,1,0 xid74,2,0 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,0;067zc:contact=31,42,31,35 -51.7,55,-40,40 -55,55,-40,40;4n9lj:contact=31,42,31,36.4 -51.7,55,-51.7,-27.6 -55,55,-55,55;9n1a6:contact=31,42,31,31,31,31,31,31,31,31,31.5,31.5,31.5,42,42,42,42,42 -51.7,55,-45.1,-39.6,-18.3,-4,6.3,27.6,37.1,39.9,-37.1,-27.6,-6.3,4,18.3,39.6,45.1,51.9 -55,55,-51.9,-51.5,-39.6,-18.3,19.8,19.8,27.6,39.9,-43.5,-39.9,-27.6,-6.3,27.7,27.7,39.6,51.9;eoixh:contact=31,42,40,42 -51.7,55,2.3,55 -55,55,-55,55;i51pu:contact=31,42,42,42 -51.7,55,-18,18 -55,55,-18,18;keeg5:contact=31,42,36,40 -51.7,55,-51.7,55 -55,55,46.3,55;kp6z4:contact=31,42,31,35.3 -51.7,55,-51.7,55 -55,55,-54.9,54.9;lns2y:contact=31,42,31,36 -51.7,55,-51.7,55 -55,55,-55,55;ncekq:contact=31,42,36,40 -51.7,55,-51.7,16.1 -55,55,-55,-34.8;nxde6:contact=31,42,31,42 -51.7,55,-15.5,15.5 -55,55,-15.5,15.5;sitvm:contact=31,42,42,42 -51.7,55,-51,55 -55,55,-55,55;w0lkz:contact=31,42,36,42 -51.7,55,40.5,55 -55,55,-55,55;lns2y:material=6061-T6;9n1a6:material=4140 steel;ncekq:material=Agglomerated cork, 120 degC grade;160 kg * gravity * 0.6 * 2 * (36.5 mm + 73 mm) / (36.5 mm - 9 mm) @  @ ((160000*9806.65*0.6*2*(36.5+73)/(36.5-9))/1000000)=7497.273;1.5 * 115 kg * gravity * 170 mm / 64.7 mm @  @ ((1.5*115000*9806.65*170/64.7)/1000000)=4444.822;flange_screws.xsize @ flange_screws.xsize:mm1:14 @ flange_screws.xsize=14;lns2y:layout=279000,0,31,114.5,-40.5,11,106.7,109.9;9n1a6:layout=5560,138.4,41.4,123.3,-55.8,11,106.7,109.9;nxde6:layout=3840,0,-5,0,0,11,106.7,109.9;kp6z4:layout=12100,0,5.4,0,0,11,106.7,109.9;067zc:layout=19900,112.9,8.8,100.2,-46.7,11,106.7,109.9;#=gz98ym",
-  "touches": "0=1;0:lns2y=0.34;0:9n1a6=1;0:ncekq=0.3;1=1;1:lns2y=0.55;1:nxde6=1;1:kp6z4=0.5;1:067zc=0.47",
+  "loads": "source=df85hua2166136261;axis=z;parts=067zc,4,1 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1oi2p,15,0 1yam6,1,0 225c2,1,0 2dh3z,1,1 2f8ca,6,0 3eopd,1,0 3pyn6,1,0 4e1o2,1,0 4n9lj,1,1 7k0me,13,0 7upt2,1,0 7zc61,1,0 80wc9,1,0 822bg,44,0 85m6x,1,0 9bk84,1,1 9fep7,1,0 9n1a6,39,10 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 ci4er,2,2 cie9w,6,0 cmtbu,1,0 czyni,56,0 dc1ym,1,0 e3jlq,1,0 e6oh6,2,0 eh6pj,1,0 eoixh,1,1 eqv0b,1,0 ftvpf,1,0 gzcab,11,0 h1tgr,6,0 h2ka9,8,0 h8w8k,1,1 hfzdu,1,0 i3627,2,0 i51pu,1,1 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,0 kp6z4,1,1 kyh8o,1,1 lns2y,1,1 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 noook,3,0 nxde6,1,1 o8i8n,1,0 p5cyg,1,0 pia79,1,0 pm5xf,1,1 qe8po,1,0 qetxd,1,0 r5k0f,1,0 r8s8s,13,2 re4yu,1,0 ri9bk,11,0 rq5nh,12,1 ru5mw,2,0 s5nhg,6,0 s97w3,1,1 siwhw,1,0 t37eo,2,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,5,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,1 w4jc9,1,0 w55aa,1,0 w67ba,1,0 xabsh,1,0 xcg13,1,0 xid74,2,0 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,0 zjryw,1,0;067zc:contact=31,42,31,35 -51.7,55,-40,40 -55,55,-40,40;2dh3z:contact=31,42,36,42 -51.7,55,46.4,55 -55,55,-55,55;4n9lj:contact=31,42,31,36.4 -51.7,55,-51.7,-27.6 -55,55,-55,55;9bk84:contact=31,42,36,41 -51.7,55,-51.7,10.5 -55,55,-55,-39.8;9n1a6:contact=31,42,31,31,38.9,42 -51.7,55,-45.1,7.1,17.9,51.9 -55,55,-51.9,-8.8,2,51.9;ci4er:contact=31,42,31,31,42,42 -51.7,55,-15.3,9.3,-9.3,15.3 -55,55,-48.9,42.9,-42.9,48.9;eoixh:contact=31,42,40,42 -51.7,55,2.3,55 -55,55,-55,55;h8w8k:contact=31,42,41,42 -51.7,55,-51.7,10.5 -55,55,-55,-39.8;i51pu:contact=31,42,42,42 -51.7,55,-18,18 -55,55,-18,18;kp6z4:contact=31,42,31,35.3 -51.7,55,-51.7,55 -55,55,-54.9,54.9;kyh8o:contact=31,42,37,42 -51.7,55,-51.7,53.2 -55,55,-55,55;lns2y:contact=31,42,31,36 -51.7,55,-51.7,55 -55,55,-55,55;nxde6:contact=31,42,31,42 -51.7,55,-15.5,15.5 -55,55,-15.5,15.5;pm5xf:contact=31,42,41,42 -51.7,55,-51.7,55 -55,55,52.1,55;r8s8s:contact=31,42,36.5,36.5,42,42 -51.7,55,-12.5,4.5,-4.5,12.5 -55,55,-35.9,27.9,-27.9,35.9;rq5nh:contact=31,42,36,41.8 -51.7,55,50,55 -55,55,-49.4,-35.4;s97w3:contact=31,42,36,41 -51.7,55,-51.7,55 -55,55,52.1,55;w0lkz:contact=31,42,36,42 -51.7,55,40.5,55 -55,55,-55,55;ci4er:material=Hardened steel;9bk84:material=Silicone rubber on a steel clip;kyh8o:material=PA66 GF30;lns2y:material=6061-T6;9n1a6:material=4140 steel;kp6z4:material=42CrMo4 +QT;067zc:material=52100 steel;160 kg * gravity * 0.6 * 2 * (36.5 mm + 73 mm) / (36.5 mm - 9 mm) @  @ ((160000*9806.65*0.6*2*(36.5+73)/(36.5-9))/1000000)=7497.273;1.5 * 115 kg * gravity * 170 mm / 64.7 mm @  @ ((1.5*115000*9806.65*170/64.7)/1000000)=4444.822;flange_screws.xsize @ flange_screws.xsize:mm1:22 @ flange_screws.xsize=22;dowels.xsize @ dowels.xsize:mm1:16 @ dowels.xsize=16;lns2y:layout=279000,0,31,114.5,-40.5,11,106.7,109.9;9n1a6:layout=6660,136,40.2,119,-53.5,11,106.7,109.9;nxde6:layout=3840,0,-5,0,0,11,106.7,109.9;kp6z4:layout=12100,0,5.4,0,0,11,106.7,109.9;067zc:layout=19900,112.9,8.8,100.2,-46.7,11,106.7,109.9;ci4er:layout=192,47.5,34,0,0,11,106.7,109.9;kyh8o:layout=12600,0,49.3,-0.9,0,11,106.7,109.9;#=ayg6bt",
+  "touches": "0=1;0:ci4er=1;0:9bk84=0.5;0:kyh8o=1;1=1;1:lns2y=1;1:9n1a6=0.32;1:kp6z4=1;1:067zc=0.38;1:kyh8o=1;2=1;2:lns2y=0.55;2:nxde6=1;2:kp6z4=0.5;2:067zc=0.47;2:kyh8o=0.54",
   "strength": "formed=;settings=1o5yncp;layers=;figures=954178706;yield=750",
-  "answer": "source=d1owzf7w2166136261;axis=z;solid=3787702817;strength=1099006937;up=[0,0,1];asked=2541098762;seconds=7"
+  "answer": "source=denfah92166136261;axis=z;solid=965066624;strength=1099006937;up=[0,0,1];asked=922704963;seconds=9"
  },
  "partBox": [
   [31,-51.68,-54.97],
@@ -23,14 +24,18 @@
  "down": [0,0,-1],
  "clamps": [
   {
-   "name": "Five screws",
+   "name": "Two dowels",
    "faces": [
-    "screw_holes hole [1,0,0] from [36,-36.89,-36.89] to [39,-30.29,-30.29] 0t7z-am7g-143-xa1o-yalk-@n9sv",
-    "screw_holes hole [1,0,0] from [36,8.99,-49.18] to [39,15.59,-42.58] 0t7z-8sm5-143-yalk-0yj3-@p148",
-    "screw_holes hole [1,0,0] from [36,42.58,-15.59] to [39,49.18,-8.99] 0t7z-7ia9-143-xa1o-jt9d-@g325",
-    "screw_holes hole [1,0,0] from [36,30.29,30.29] to [39,36.89,36.89] 0t7z-i1if-143-yalk-r9jm-@uvt2",
-    "screw_holes hole [1,0,0] from [36,-15.59,42.58] to [39,-8.99,49.18] 0t7z-ris8-143-jt9d-yalk-@ksmb"
+    "dowel_holes hole [-1,0,0] from [36,-15.29,-48.88] to [42,-9.29,-42.88] 0t7z-m3x4-314-2ffh-@8jow",
+    "dowel_holes hole [-1,0,0] from [36,9.29,42.88] to [42,15.29,48.88] 0t7z-n300-314-01th-@p96v"
    ]
+  },
+  {
+   "name": "Plate face",
+   "faces": [
+    "body flat [-1,0,0] from [36,-51.68,-54.97] to [36,54.98,54.99] 0t7z-uf2p-29-4nvw-itg2-@rzkl"
+   ],
+   "rests": true
   }
  ],
  "forces": [

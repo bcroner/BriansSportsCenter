@@ -2,7 +2,7 @@ partdown 3
 part "Magnet yoke ring" {
   material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
   color "#5f666b"
-  made by laser then drill then thread then coat
+  made by laser then drill then thread then coat as "Laser cut from 5 mm plate, drilled, tapped, zinc plated"
   // why: a steel ring behind the eight poles closes the magnetic circuit, which the aluminium plate cannot.
   sketch half on xy { half = polygon([[36 mm, 106 mm], [41 mm, 106 mm], [41 mm, 141 mm], [36 mm, 141 mm]]) }
   body = revolve(half, axis: x)
@@ -11,5 +11,7 @@ part "Magnet yoke ring" {
   frame core_seats = axis(core_holes, at: body.right.near([41 mm, 122 mm, 0]))
   frame core_screw_seats = axis(core_holes, at: body.left.near([36 mm, 122 mm, 0]))
   plate_taps = hole(body.left.near([36 mm, 122 mm, 0]), at: ring(center: [0, 0], d: 244 mm, count: 4, start: -70 deg), thread: "M5")
+  // why: four tapped points between the coils for the clips that hold the thermostat and sensor leads down where they cross the yoke.
+  clip_taps = hole(body.right.near([41 mm, 122 mm, 0]), at: [[41 mm, -43.133 mm, 107.879 mm], [41 mm, -50.740 mm, 124.192 mm], [41 mm, -107.879 mm, -43.133 mm], [41 mm, -124.192 mm, -50.740 mm]], thread: "M3")
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

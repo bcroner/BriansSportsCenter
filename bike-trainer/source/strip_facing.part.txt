@@ -1,10 +1,9 @@
 partdown 3
-part "Touch sheet, ahead of the axle" {
+part "Touch coating, ahead of the axle" {
   material "Silicone rubber" (density: 1200 kg/m3)
   color "#3a3d3f"
-  bought
-  designation "Silicone rubber sheet 0.4 mm, 200 degC grade, with a high-temperature acrylic adhesive backing, cut to the four drawn shapes"
-  // why: the strip of plate ahead of the axle has no room for cork: the bikes' brake caliper and chainstay come within 3.5 mm. A 0.4 mm rubber skin still leaves them 3 mm. It does not cool the surface; it only slows the heat into a hand that brushes it.
+  made by coat as "Silicone rubber coating 0.4 mm, 200 degC grade, sprayed over its primer on the anodized plate within the four drawn outlines and oven cured"
+  // why: the strip of plate ahead of the axle has no room for a stand-off cover: the bikes' brake caliper and chainstay come within 3.5 mm, and 0.4 mm of rubber still leaves them 3.1 mm (target 3). It is now a cured-on coating, not a stuck-on sheet (safety check 8), so it has no edge to lift and cannot come away in one piece; it is still a bond, and there is no room for a screw or an edge strip. It does not cool the surface; it only slows the heat into a hand that brushes it.
   let cal = formula(is: polygon([[0.00 mm, 0.00 mm], [-205.69 mm, 245.13 mm], [-245.13 mm, 205.69 mm], [-277.13 mm, 160.00 mm], [-300.70 mm, 109.45 mm], [-315.14 mm, 55.57 mm], [-320.00 mm, 0.00 mm], [-315.14 mm, -55.57 mm], [-300.70 mm, -109.45 mm]]))
   let stay = formula(is: polygon([[0.00 mm, 0.00 mm], [-316.89 mm, 44.54 mm], [-319.81 mm, -11.17 mm], [-313.01 mm, -66.53 mm], [-296.70 mm, -119.87 mm], [-282.54 mm, -150.23 mm]]))
   let bare = formula(is: polygon([[0, 0], [-171.94 mm, 269.89 mm], [-205.69 mm, 245.13 mm], [-245.13 mm, 205.69 mm], [-277.13 mm, 160.00 mm], [-300.70 mm, 109.45 mm], [-315.14 mm, 55.57 mm], [-320.00 mm, 0.00 mm], [-315.14 mm, -55.57 mm], [-300.70 mm, -109.45 mm], [-277.13 mm, -160.00 mm], [-253.87 mm, -194.80 mm]]))

@@ -11,5 +11,7 @@ part "Centre spine" {
   bolt_holes = cut(bolt_plan)
   sketch foot_plan on xy(52.5 mm) { holes = circle(d: 10.5 mm, center: [9 mm, -680 mm]) + circle(d: 8.4 mm, center: [9 mm, 335 mm]) + circle(d: 8.4 mm, center: [9 mm, 365 mm]) }
   foot_holes = cut(foot_plan, depth: 5 mm)
+  // why: three M5 threads in the side wall for the sill's screws (stage 12). They lie mid-height, away from the plate bolts and the top and bottom walls.
+  sill_taps = hole(tube.sides.near([24 mm, 250 mm, 78 mm]), at: [[24 mm, 167.214 mm, 63.995 mm], [24 mm, 246.380 mm, 66.760 mm], [24 mm, 313.608 mm, 98.467 mm]], thread: "M5", depth: 4 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

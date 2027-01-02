@@ -1,0 +1,16 @@
+partdown 3
+part "Lead clip" {
+  material "304 stainless"
+  color "#c3c7ca"
+  bought
+  param tall: length = 5 mm "Height of the strap over its seat"
+  designation "Saddle clip for a 5 mm bundle, 0.8 mm stainless strap 8 mm wide with a silicone liner, one 3.4 mm hole 6.5 mm from the bundle, and a {tall:mm} mm spacer sleeve under the hole"
+  // why: screwed, not stuck: a lead cannot lift toward the copper ring unless a screw comes out, and the next clip still holds it.
+  sketch strap_plan on xy(tall) { strap = rect(19 mm, 8 mm, center: [-3 mm, 0]) - circle(d: 3.4 mm, center: [-6.5 mm, 0]) }
+  strap = extrude(strap_plan, 0.8 mm)
+  sketch sleeve_plan on xy { sleeve = circle(d: 6 mm, center: [-6.5 mm, 0]) - circle(d: 3.4 mm, center: [-6.5 mm, 0]) }
+  sleeve = extrude(sleeve_plan, tall)
+  sketch leg_plan on xy { leg = rect(0.8 mm, 8 mm, center: [3.7 mm, 0]) }
+  leg = extrude(leg_plan, tall)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

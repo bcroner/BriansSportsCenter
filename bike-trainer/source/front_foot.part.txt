@@ -12,5 +12,8 @@ part "Front cross foot" {
   // why: nuts and screw heads go in through the larger holes underneath, so nothing sticks out of the tube.
   sketch bottom_plan on xy(16.5 mm) { holes = circle(d: 24 mm, center: [9 mm, -680 mm]) + circle(d: 11 mm, center: [-126 mm, -680 mm]) + circle(d: 11 mm, center: [144 mm, -680 mm]) }
   bottom_holes = cut(bottom_plan, depth: 4.5 mm)
+  // why: three M4 threads for the dial's flange and two M3 for the lamp, in the tube's 4 mm top wall.
+  dial_taps = hole(tube.sides.near([0, -680 mm, 42 mm]), at: [[100 mm, -656 mm, 42 mm], [79.2 mm, -692 mm, 42 mm], [120.8 mm, -692 mm, 42 mm]], thread: "M4", depth: 4 mm)
+  lamp_taps = hole(tube.sides.near([0, -680 mm, 42 mm]), at: [[147 mm, -668 mm, 42 mm], [147 mm, -692 mm, 42 mm]], thread: "M3", depth: 4 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

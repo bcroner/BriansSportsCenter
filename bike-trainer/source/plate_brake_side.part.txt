@@ -29,7 +29,9 @@ part "Side plate, brake side" {
   frame pod_seats = axis(pod_taps, at: plate.right)
   frame pod_backs = axis(pod_taps, at: plate.left)
   // why: a second bearing for the sleeve sits in this plate, so the sleeve is held in both plates and no bearing has to resist tilting.
-  flange_taps = hole(plate.right, at: [[36 mm, -33.588 mm, 311.412 mm], [36 mm, 12.294 mm, 299.119 mm], [36 mm, 45.881 mm, 332.706 mm], [36 mm, 33.588 mm, 378.588 mm], [36 mm, -12.294 mm, 390.881 mm]], thread: "M6")
+  // why: plain holes: the seven flange screws pass through and thread into the steel retainer ring behind, so the plate is clamped between two steel faces and both resist sliding (safety check 8). Two reamed holes take the dowels.
+  flange_holes = hole(plate.right, at: [[36 mm, -33.588 mm, 311.412 mm], [36 mm, 12.294 mm, 299.119 mm], [36 mm, 33.588 mm, 311.412 mm], [36 mm, 45.881 mm, 332.706 mm], [36 mm, 45.881 mm, 357.294 mm], [36 mm, 33.588 mm, 378.588 mm], [36 mm, -12.294 mm, 390.881 mm]], d: 6.6 mm)
+  dowel_holes = hole(plate.right, at: [[36 mm, -12.294 mm, 299.119 mm], [36 mm, 12.294 mm, 390.881 mm]], d: 6 mm)
   retainer_taps = hole(plate.left, at: [[26 mm, 41.136 mm, 368.750 mm], [26 mm, -41.136 mm, 368.750 mm], [26 mm, -0.000 mm, 297.500 mm]], thread: "M4")
   // why: the thermometer's pocket screws in here from the cassette side up to its flange.
   well_tap = hole(plate.left, at: [26 mm, 270.294 mm, 251.601 mm], thread: "M10x1")
@@ -60,5 +62,12 @@ part "Side plate, brake side" {
   let gb = formula(is: slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm) + polygon([[-125 mm, 300 mm], [-125 mm, 42 mm], [110 mm, 42 mm], [178 mm, 82 mm], [178 mm, 210 mm]], corner: 10 mm))
   sketch groove_plan on yz(27.5 mm) { groove = (offset(gb(), -1.9 mm) - offset(gb(), -3.6 mm)) & rect(900 mm, 600 mm, center: [0, 407.5 mm]) }
   guard_groove = cut(groove_plan, depth: 1.5 mm)
+  // why: blind M4 threads for the stand-off covers, all where the plate is its full 10 mm.
+  cover_taps = hole(plate.right, at: [[36 mm, 56.988 mm, 461.843 mm], [36 mm, 0.000 mm, 475.000 mm], [36 mm, -56.988 mm, 461.843 mm], [36 mm, -54.464 mm, 261.133 mm], [36 mm, -20.791 mm, 247.185 mm], [36 mm, -47.669 mm, 232.698 mm]], thread: "M4", depth: 6.5 mm)
+  back_taps = hole(plate.left, at: [[26 mm, 290.181 mm, 136.552 mm], [26 mm, 343.104 mm, 221.246 mm], [26 mm, 324.109 mm, 328.970 mm], [26 mm, 215.555 mm, 396.802 mm], [26 mm, 177.455 mm, 395.804 mm]], thread: "M4", depth: 6.5 mm)
+  // why: tapped points for the lead clips and the alarm thermostat.
+  clip_taps = hole(plate.right, at: [[36 mm, 75.576 mm, 176.663 mm], [36 mm, 150.530 mm, 114.876 mm], [36 mm, 261.785 mm, 119.734 mm], [36 mm, 337.019 mm, 201.837 mm], [36 mm, 332.162 mm, 313.092 mm], [36 mm, 250.058 mm, 388.327 mm], [36 mm, 125.356 mm, 376.319 mm], [36 mm, 63.569 mm, 301.365 mm]], thread: "M3", depth: 5.5 mm)
+  alarm_tap = hole(plate.right, at: [36 mm, 156.057 mm, 292.137 mm], thread: "M4")
+  frame alarm_seat = axis(alarm_tap, at: plate.right)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

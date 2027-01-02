@@ -1,12 +1,14 @@
 partdown 3
 part "Bearing retainer ring, brake side" {
-  material "304 stainless"
-  color "#a4a8ad"
-  made by turn then drill
+  material "42CrMo4 +QT" (density: 7850 kg/m3, modulus: 205 GPa, yield: 750 MPa)
+  color "#8a8f94"
+  made by turn then drill then thread then coat as "Turned, seven M6 and three countersunk holes, zinc plated"
   // Keeps the second sleeve bearing's outer ring in the brake-side plate. The bearing stands 4 mm out of the plate, so the ring is a cup: its flange lies on the plate and its lip holds the bearing.
-  sketch half on xy { half = polygon([[19.5 mm, 37 mm], [22 mm, 37 mm], [22 mm, 40.2 mm], [26 mm, 40.2 mm], [26 mm, 52 mm], [23.5 mm, 52 mm], [23.5 mm, 42.7 mm], [19.5 mm, 42.7 mm]]) }
+  // why: now steel, 6.5 mm thick and tapped: the seven axle flange screws thread into it, so the plate is clamped between the flange and this ring, and sliding is resisted on both of the plate's faces.
+  sketch half on xy { half = polygon([[19.5 mm, 37 mm], [22 mm, 37 mm], [22 mm, 40.2 mm], [26 mm, 40.2 mm], [26 mm, 54 mm], [19.5 mm, 54 mm]]) }
   body = revolve(half, axis: x)
-  screw_holes = hole(body.left.near([23.5 mm, 47.5 mm, 0]), at: ring(center: [0, 0], d: 95 mm, count: 3, start: 30 deg), d: 4.5 mm, countersink_d: 8.2 mm)
-  frame screw_seats = axis(screw_holes, at: body.left.near([23.5 mm, 47.5 mm, 0]))
+  screw_holes = hole(body.left.near([19.5 mm, 47.5 mm, 0]), at: ring(center: [0, 0], d: 95 mm, count: 3, start: 30 deg), d: 4.5 mm, countersink_d: 8.2 mm)
+  frame screw_seats = axis(screw_holes, at: body.left.near([19.5 mm, 47.5 mm, 0]))
+  flange_taps = hole(body.right.near([26 mm, 47.5 mm, 0]), at: [[26 mm, -33.588 mm, -33.588 mm], [26 mm, 12.294 mm, -45.881 mm], [26 mm, 33.588 mm, -33.588 mm], [26 mm, 45.881 mm, -12.294 mm], [26 mm, 45.881 mm, 12.294 mm], [26 mm, 33.588 mm, 33.588 mm], [26 mm, -12.294 mm, 45.881 mm]], thread: "M6")
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

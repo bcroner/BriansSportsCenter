@@ -1,0 +1,11 @@
+partdown 3
+part "Warning lamp" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#d7263d"
+  bought
+  designation "Red LED indicator, 24 V, 20 mm dome, surface mounting with two M3 screws, 1.2 m of two-core 105 degC cable"
+  // why: lit by the control board whenever it has cut the coils for heat or a lost watchdog, and flashing while the coils are fading. It stands beside the dial at the front foot's left end, 152 mm left of the bike's centre line, where the rider looks down past the top tube. Its cable follows the thermometer's capillary in the same clips.
+  sketch plan on xy(42 mm) { dome = circle(d: 20 mm, center: [147 mm, -680 mm]) }
+  dome = extrude(plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

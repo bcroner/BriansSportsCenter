@@ -1,0 +1,11 @@
+partdown 3
+part "Plate cover, below the axle" {
+  material "5052-H32 aluminium" (density: 2680 kg/m3, modulus: 70 GPa, yield: 190 MPa)
+  color "#d7d9db"
+  made by laser then form then coat as "2.5 mm sheet, laser cut, dimpled 90 degrees at each screw, edges deburred, powder coated outside and left bright inside"
+  // why: the same cover below the axle, on three screws and its push-in feet.
+  // why: aluminium sheet on nylon spacers with plastic screws: nothing joins it to the plate but plastic, and its bright inside takes up little radiant heat.
+  sketch plan on yz(41.0 mm) { sheet = offset(offset(((slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm)) - move(circle(r: 201 mm) - turn(rect(400 mm, 400 mm, center: [383.5 mm, 0]), 155 deg), by: [200.294 mm, 251.601 mm]) - circle(r: 61 mm, center: [0.000 mm, 345.000 mm])) & move(polygon([[0.00 mm, 0.00 mm], [-252.16 mm, -197.01 mm], [-214.12 mm, -237.81 mm], [-169.57 mm, -271.38 mm], [-119.87 mm, -296.70 mm], [-66.53 mm, -313.01 mm], [-11.17 mm, -319.81 mm], [44.54 mm, -316.89 mm], [98.89 mm, -304.34 mm], [150.23 mm, -282.54 mm], [160.00 mm, -277.13 mm]]), by: [0, 345 mm]), -3 mm), 2 mm) - (circle(d: 8.4 mm, center: [-54.464 mm, 261.133 mm]) + circle(d: 8.4 mm, center: [-20.791 mm, 247.185 mm]) + circle(d: 8.4 mm, center: [-47.669 mm, 232.698 mm])) - (circle(d: 5 mm, center: [-100.000 mm, 250.000 mm]) + circle(d: 5 mm, center: [-7.000 mm, 208.000 mm]) + circle(d: 5 mm, center: [-31.000 mm, 280.000 mm]) + circle(d: 5 mm, center: [-58.000 mm, 220.000 mm]) + circle(d: 5 mm, center: [-70.000 mm, 277.000 mm]) + circle(d: 5 mm, center: [-37.000 mm, 247.000 mm]) + circle(d: 5 mm, center: [-70.000 mm, 247.000 mm]) + circle(d: 5 mm, center: [-31.000 mm, 220.000 mm]) + circle(d: 5 mm, center: [-13.000 mm, 259.000 mm])) }
+  sheet = extrude(plan, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

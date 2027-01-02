@@ -1,0 +1,32 @@
+partdown 3
+part "Flange cover and axle shroud" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#1b1b1b"
+  made by turn then mill as "Turned from glass-filled nylon bar (150 degC), one side and one sector milled away, two countersunk holes"
+  param fit: count = 1 in 0..3 "Axle caps, as the trainer's: the sleeve ends 4.5 mm short of the bike's dropout"
+  // why: the steel axle flange, its screws, the axle nut and the end cap are where a hand goes to undo the bike's axle, and they run as hot as the plate (safety check 8). This one nylon piece stands 2.5 mm off the flange, 3 mm round the nut and 2 mm round the end cap, and ends 4.5 mm short of the bike's dropout, so the hand meets plastic with air behind it. It replaces the stuck-on cork and also keeps the two dowels in.
+  let far = [55.5 mm, 61.5 mm, 64.5 mm, 58 mm][fit]
+  sketch half on xy {
+    disc = polygon([[44.5 mm, 21 mm], [46.5 mm, 21 mm], [46.5 mm, 58.5 mm], [44.5 mm, 58.5 mm]])
+    rim = polygon([[37 mm, 56.5 mm], [46.5 mm, 56.5 mm], [46.5 mm, 58.5 mm], [37 mm, 58.5 mm]])
+    tube = polygon([[44.5 mm, 21 mm], [52 mm, 21 mm], [52 mm, 23 mm], [44.5 mm, 23 mm]])
+    wall = polygon([[50.5 mm, 12.5 mm], [52 mm, 12.5 mm], [52 mm, 23 mm], [50.5 mm, 23 mm]])
+    sleeve = polygon([[50.5 mm, 12.5 mm], [far, 12.5 mm], [far, 14 mm], [50.5 mm, 14 mm]])
+    half = disc + rim + tube + wall + sleeve
+  }
+  body = revolve(half, axis: x)
+  // why: cut back to 41.5 mm where the bikes' brake caliper sits, exactly like the flange under it: a lip round the flange's edge there stood 1.7 mm from the caliper (3 mm wanted), so that 6 mm edge of the flange stays bare under the caliper.
+  sketch room_plan on yz(46.5 mm) { room = (circle(r: 70 mm) - circle(r: 41.5 mm)) & polygon([[0.00 mm, 0.00 mm], [-51.42 mm, 61.28 mm], [-61.28 mm, 51.42 mm], [-69.28 mm, 40.00 mm], [-75.18 mm, 27.36 mm], [-78.78 mm, 13.89 mm], [-80.00 mm, 0.00 mm], [-78.78 mm, -13.89 mm], [-75.18 mm, -27.36 mm]]) }
+  caliper_room = cut(room_plan, depth: 12 mm)
+  // why: cut off 38 mm toward the flywheel, where the touch guard's flat already stands over the flange.
+  sketch flat_plan on yz(46.5 mm) { flat = turn(rect(200 mm, 300 mm, center: [138 mm, 0]), -25 deg) }
+  guard_side = cut(flat_plan, depth: 12 mm)
+  // Two bosses stand on the flange; a plastic screw through each holds the cover.
+  sketch boss_plan on yz(42 mm) { bosses = circle(d: 9 mm, center: [8.541 mm, 31.876 mm]) + circle(d: 9 mm, center: [-8.541 mm, -31.876 mm]) }
+  bosses = extrude(boss_plan, 2.5 mm)
+  sketch hole_plan on yz(46.5 mm) { holes = circle(d: 4.4 mm, center: [8.541 mm, 31.876 mm]) + circle(d: 4.4 mm, center: [-8.541 mm, -31.876 mm]) }
+  screw_holes = cut(hole_plan, depth: 5 mm)
+  sketch sink_plan on yz(46.5 mm) { sinks = circle(d: 8.4 mm, center: [8.541 mm, 31.876 mm]) + circle(d: 8.4 mm, center: [-8.541 mm, -31.876 mm]) }
+  sinks = cut(sink_plan, depth: 1.9 mm)
+  frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

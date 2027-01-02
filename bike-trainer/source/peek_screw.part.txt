@@ -1,0 +1,15 @@
+partdown 3
+part "Plastic countersunk screw" {
+  material "PEEK" (density: 1300 kg/m3)
+  color "#c9b38a"
+  bought
+  param d: length = 4 mm "Thread"
+  param long: length = 12 mm "Length with the head"
+  designation "{d:mm} mm x {long:mm} mm countersunk slotted screw DIN 963, PEEK (250 degC)"
+  // why: plastic, so a screw head in a cover is never a spot of hot metal, and a cover passes almost no heat through its fixings.
+  let hd = 2 * d
+  let hh = 0.5 * d
+  sketch half on xz { half = polygon([[0, -long], [d / 2, -long], [d / 2, 0 - hh], [hd / 2, -0.1 mm], [hd / 2, 0], [0, 0]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

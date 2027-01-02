@@ -1,0 +1,17 @@
+partdown 3
+part "Lead harness" {
+  material "Silicone-insulated copper wire in glass-fibre sleeving" (density: 2500 kg/m3)
+  color "#e0b64a"
+  bought
+  designation "Harness made to the drawn route: eight coil leads (16 AWG, 200 degC silicone), three thermostat pairs and the speed sensor's cable (22 AWG), bundled in 5 mm glass-fibre sleeving"
+  // why: safety check 8 found the leads free to lift into the copper ring, which passes at up to 46 m/s. The harness now lies on the plate, outside the coils and inside the skirt, under twelve screwed clips, and leaves through a bush in the plate.
+  // why: it stays at the level of the yoke: nothing is nearer than 26 mm to the copper ring or the flywheel. Each coil's two leads drop straight from its bobbin's plate-side cheek to the ring of harness 5 mm outside it (those 5 mm stubs are not drawn).
+  ring = tube(along: [[38.5 mm, 136.056 mm, 113.843 mm], [38.5 mm, 160.954 mm, 104.781 mm], [38.5 mm, 187.046 mm, 100.180 mm], [38.5 mm, 213.542 mm, 100.180 mm], [38.5 mm, 239.635 mm, 104.781 mm], [38.5 mm, 264.532 mm, 113.843 mm], [38.5 mm, 287.478 mm, 127.090 mm], [38.5 mm, 307.774 mm, 144.121 mm], [38.5 mm, 324.805 mm, 164.418 mm], [38.5 mm, 338.053 mm, 187.363 mm], [38.5 mm, 347.115 mm, 212.261 mm], [38.5 mm, 351.716 mm, 238.354 mm], [38.5 mm, 351.716 mm, 264.849 mm], [38.5 mm, 347.115 mm, 290.942 mm], [38.5 mm, 338.053 mm, 315.839 mm], [38.5 mm, 324.805 mm, 338.785 mm], [38.5 mm, 307.774 mm, 359.082 mm], [38.5 mm, 287.478 mm, 376.112 mm], [38.5 mm, 264.532 mm, 389.360 mm], [38.5 mm, 239.635 mm, 398.422 mm], [38.5 mm, 213.542 mm, 403.023 mm], [38.5 mm, 187.046 mm, 403.023 mm], [38.5 mm, 160.954 mm, 398.422 mm], [38.5 mm, 136.056 mm, 389.360 mm], [38.5 mm, 113.110 mm, 376.112 mm], [38.5 mm, 92.814 mm, 359.082 mm], [38.5 mm, 75.783 mm, 338.785 mm], [38.5 mm, 62.535 mm, 315.839 mm], [38.5 mm, 53.473 mm, 290.942 mm], [38.5 mm, 48.872 mm, 264.849 mm], [38.5 mm, 48.872 mm, 238.354 mm], [38.5 mm, 53.473 mm, 212.261 mm], [38.5 mm, 62.535 mm, 187.363 mm], [38.5 mm, 75.783 mm, 164.418 mm], [38.5 mm, 94.706 mm, 142.262 mm], [39.8 mm, 113.008 mm, 131.462 mm]], d: 5.0 mm, bend: 8 mm)
+  // The run from the first thermostat and the alarm thermostat: round inside the pods, then out over the yoke between two coils.
+  cross_a = tube(along: [[38.5 mm, 238.419 mm, 310.308 mm], [38.5 mm, 218.411 mm, 319.216 mm], [38.5 mm, 194.193 mm, 321.335 mm], [38.5 mm, 172.573 mm, 320.213 mm], [38.5 mm, 162.258 mm, 333.169 mm], [43.6 mm, 158.032 mm, 342.232 mm], [43.6 mm, 139.226 mm, 382.563 mm], [38.5 mm, 136.690 mm, 388.001 mm]], d: 5.0 mm, bend: 6 mm)
+  alarm_run = tube(along: [[38.5 mm, 155.299 mm, 305.224 mm], [38.5 mm, 163.794 mm, 314.821 mm], [38.5 mm, 171.380 mm, 319.719 mm]], d: 5.0 mm, bend: 6 mm)
+  // The run from the second thermostat and the speed sensor.
+  cross_b = tube(along: [[38.5 mm, 157.795 mm, 188.595 mm], [38.5 mm, 139.010 mm, 200.178 mm], [38.5 mm, 125.449 mm, 213.466 mm], [38.5 mm, 118.726 mm, 213.566 mm], [43.6 mm, 109.663 mm, 209.340 mm], [43.6 mm, 69.333 mm, 190.533 mm], [38.5 mm, 63.895 mm, 187.997 mm]], d: 5.0 mm, bend: 6 mm)
+  sensor_run = tube(along: [[38.5 mm, 260.916 mm, 216.601 mm], [38.5 mm, 246.575 mm, 196.446 mm], [38.5 mm, 224.235 mm, 185.823 mm], [38.5 mm, 197.851 mm, 181.644 mm], [38.5 mm, 182.829 mm, 169.437 mm], [38.5 mm, 157.294 mm, 177.123 mm], [38.5 mm, 137.870 mm, 195.394 mm]], d: 5.0 mm, bend: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Dowel pin" {
+  material "Hardened steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 1200 MPa)
+  color "#c3c7ca"
+  bought
+  designation "Dowel pin ISO 8734, 6 m6 x 16, hardened and ground"
+  // why: pressed through the flange into the plate; the retainer ring behind and the flange cover in front keep it from ever working out.
+  sketch plan on xy { outline = circle(d: 6 mm) }
+  pin = extrude(plan, 16 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

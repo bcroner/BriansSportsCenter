@@ -1,0 +1,27 @@
+partdown 3
+part "Ear boot, by the carry bar" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#1b1b1b"
+  made by mill as "Milled from glass-filled nylon plate (150 degC grade): outside, then the slot for the plate with its stand-off pads left standing"
+  or made by print(process: "SLS"), material "PA12 GF", warning "Only a grade rated for 150 degC; a plain PA12 softens at the temperature estimated here with the vents blocked"
+  // why: the brake-side plate's two ears above the belt case (the carry bar's and a spacer's) were bare, and estimated at about 76 degC with the vents blocked. The boot drops over them from above before the carry bar goes in; the bar then passes through it, so it cannot lift off, and nothing is glued.
+  // why: it touches the plate on seven small pads only, with 3 mm of air elsewhere, so its outside is estimated near 50 degC where the plate is 76.
+  let ear = formula(is: polygon([[44 mm, 455 mm], [96 mm, 455 mm], [90 mm, 545 mm], [50 mm, 545 mm]]) + circle(r: 22 mm, center: [70 mm, 545 mm]) + circle(r: 14 mm, center: [0, 505 mm]) + polygon([[0, 495 mm], [48 mm, 478 mm], [48 mm, 500 mm], [0, 517 mm]]))
+  sketch plan on yz(20.5 mm) { outline = offset(ear(), 5.5 mm) - circle(r: 153.5 mm, center: [0, 345 mm]) }
+  boot = extrude(plan, 21 mm)
+  // why: the slot for the plate, open downward: 16 mm wide for the 10 mm plate.
+  sketch slot_plan on yz(39 mm) { room = offset(ear(), 3 mm) }
+  plate_slot = cut(slot_plan, depth: 16 mm)
+  // why: the inner wall is slotted so the boot can come down over the carry bar's bush and the plate spacer.
+  sketch inner_plan on yz(23 mm) { slots = slot(from: [70 mm, 545 mm], to: [70 mm, 440 mm], width: 41 mm) + slot(from: [0, 505 mm], to: [0, 440 mm], width: 17 mm) }
+  inner_slots = cut(inner_plan, depth: 2.5 mm)
+  // why: the carry bar passes through this hole and keeps the boot on.
+  sketch bar_plan on yz(41.5 mm) { bar = circle(d: 23.2 mm, center: [70 mm, 545 mm]) }
+  bar_hole = cut(bar_plan, depth: 2.5 mm)
+  sketch pad_out on yz(36 mm) { pads = circle(d: 5 mm, center: [56.000 mm, 512.000 mm]) + circle(d: 5 mm, center: [84.000 mm, 512.000 mm]) + circle(d: 5 mm, center: [70.000 mm, 492.000 mm]) + circle(d: 5 mm, center: [0.000 mm, 517.000 mm]) }
+  pads_outer = extrude(pad_out, 3.3 mm)
+  // why: inside, the pads stand beside the two slots: one above the spacer and a small one each side of the bush.
+  sketch pad_in on yz(22.7 mm) { pads = circle(d: 5 mm, center: [0, 517 mm]) + circle(d: 3 mm, center: [47.9 mm, 490 mm]) + circle(d: 3 mm, center: [92.1 mm, 490 mm]) }
+  pads_inner = extrude(pad_in, 3.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

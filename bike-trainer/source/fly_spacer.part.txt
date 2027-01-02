@@ -6,7 +6,8 @@ part "Flywheel spacer" {
   
   // why: its length sets the 1 mm gap between the poles and the flywheel; grind it to suit at assembly.
   // why: stainless, a poor conductor, to slow heat from the hub to the bearing.
-  sketch half on xy { half = polygon([[43 mm, 10.05 mm], [72 mm, 10.05 mm], [72 mm, 13.5 mm], [43 mm, 13.5 mm]]) }
+  // why: stage 12. Waisted to a 1.5 mm wall between its two ends: a third of the metal for the heat to travel through, and still about twenty times the magnets' pull in hand.
+  sketch half on xy { half = polygon([[43 mm, 10.05 mm], [72 mm, 10.05 mm], [72 mm, 13.5 mm], [69 mm, 13.5 mm], [68 mm, 11.55 mm], [47 mm, 11.55 mm], [46 mm, 13.5 mm], [43 mm, 13.5 mm]]) }
   body = revolve(half, axis: x)
   frame c = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

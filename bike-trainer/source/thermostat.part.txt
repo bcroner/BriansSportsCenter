@@ -3,8 +3,9 @@ part "Thermostat" {
   material "Phenolic and steel" (density: 2500 kg/m3)
   color "#e4572e"
   bought
-  designation "Bimetal snap thermostat, normally closed, opens at 90 degC, resets itself at about 70 degC, M4 stud, rated 10 A 250 V"
+  designation "Bimetal snap thermostat, normally closed, opens at 70 degC, resets itself at about 55 degC, M4 stud, rated 10 A 250 V"
   // why: two in series in the brake driver's enable line (not in the coil current), in the guard's air: when either opens, the driver fades the coils and the supply relay opens 5 s later, with no help from firmware.
+  // why: 70 degC, not 90 (safety check 8): the coils are faded before anything a hand can reach passes about 60 degC. The figure is to be settled at heat test 7; with the vents open the air here is estimated at 30 to 45 degC in hard use.
   sketch plan on xy { outline = circle(d: 16 mm) }
   body = extrude(plan, 8 mm)
   sketch stud_plan on xy(-6 mm) { stud = circle(d: 4 mm) }

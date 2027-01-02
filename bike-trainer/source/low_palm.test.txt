@@ -1,0 +1,146 @@
+{
+ "title": "Cover below the axle, palm",
+ "format": "5.163",
+ "target": 1,
+ "maxDeflection": "5 mm",
+ "body": "shield_low",
+ "inputs": [
+  "250 N",
+  "abs(shield_low.xmin - plate_l.xmax - 5 mm) < 0.3 mm",
+  "shield_feet.mass",
+  "shield_spacers.mass"
+ ],
+ "partMaterial": "5052-H32 aluminium",
+ "madeFor": {
+  "loads": "source=df85hua2166136261;axis=z;parts=067zc,4,0 07xmx,1,0 0qeec,1,0 10pz4,1,0 11md9,2,0 1oi2p,15,0 1yam6,1,0 225c2,1,0 2dh3z,1,0 2f8ca,6,0 3eopd,1,0 3pyn6,1,0 4e1o2,1,0 4n9lj,1,0 7k0me,13,0 7upt2,1,0 7zc61,1,0 80wc9,1,0 822bg,44,9 85m6x,1,0 9bk84,1,1 9fep7,1,0 9n1a6,39,2 9wvoo,1,0 ahr7f,1,0 ba2s8,2,0 bd1yz,1,0 cdwt5,2,0 ci4er,2,1 cie9w,6,0 cmtbu,1,0 czyni,56,0 dc1ym,1,0 e3jlq,1,0 e6oh6,2,0 eh6pj,1,0 eipm4,1,1 eoixh,1,1 eqv0b,1,0 ftvpf,1,0 gzcab,11,0 h1tgr,6,0 h2ka9,8,0 hfzdu,1,0 i3627,2,0 i51pu,1,0 ivrnk,1,0 izt90,1,0 j841z,1,0 jlj5t,1,0 k3jhm,1,0 kp6z4,1,0 kyh8o,1,1 lns2y,1,0 mc2u2,1,0 mkokk,1,0 muh6a,4,0 nayqt,8,0 noook,3,0 nxde6,1,0 o8i8n,1,0 p5cyg,1,0 pia79,1,0 pm5xf,1,0 qe8po,1,0 qetxd,1,0 r5k0f,1,0 r8s8s,13,3 re4yu,1,0 ri9bk,11,3 rq5nh,12,0 ru5mw,2,0 s5nhg,6,0 s97w3,1,0 siwhw,1,0 t37eo,2,0 t58sj,2,0 t9llz,2,0 t9pjq,1,0 tcgj7,1,0 tlgz9,1,0 tno38,1,0 tw4aw,6,0 twlxl,1,0 u4mee,1,0 uojy0,5,0 us90x,1,0 uzcx9,7,0 ve4w3,1,0 vslv2,1,0 w0lkz,1,0 w4jc9,1,0 w55aa,1,0 w67ba,1,1 xabsh,1,0 xcg13,1,0 xid74,2,0 xn2uk,1,0 xogg9,1,0 yud2a,1,0 zecnj,1,0 zjryw,1,0;822bg:contact=41,43.5,41,41,43.5,43.5 -117.5,10.5,-105,-51.3,-41.3,-2 194,305.2,203,240.3,250.3,285;9bk84:contact=41,43.5,41,41 -117.5,10.5,-117.5,10.5 194,305.2,194,305.2;9n1a6:contact=41,43.5,41,41,42,42 -117.5,10.5,-39.6,6.3,-27.6,10.5 194,305.2,293.1,305.2,305.1,305.2;ci4er:contact=41,43.5,41,42 -117.5,10.5,-15.3,-9.3 194,305.2,296.1,302.1;eipm4:contact=41,43.5,41,42 -117.5,10.5,-51.7,10.5 194,305.2,290,305.2;eoixh:contact=41,43.5,41,43.5 -117.5,10.5,2.3,10.5 194,305.2,194,305.2;kyh8o:contact=41,43.5,41,43.5 -117.5,10.5,-55,10.5 194,305.2,286.6,305.2;r8s8s:contact=41,43.5,41,41,41,43.5,43.5,43.5 -117.5,10.5,-58.5,-51.7,-24.8,-50.5,-43.7,-16.8 194,305.2,228.7,243.2,257.1,236.7,251.2,265.1;ri9bk:contact=41,43.5,41,41,41,41,41,41 -117.5,10.5,-59.5,-52.7,-25.8,-49.5,-42.7,-15.8 194,305.2,227.7,242.2,256.1,237.7,252.2,266.1;w67ba:contact=41,43.5,41,43.5 -117.5,10.5,-117.5,10.5 194,305.2,194,255.6;w67ba:material=Stainless steel and glass;9bk84:material=Silicone rubber on a steel clip;ri9bk:material=PA66 GF30;r8s8s:material=PEEK;822bg:material=PA66 GF30;250 N @  @ 250=250;abs(shield_low.xmin - plate_l.xmax - 5 mm) < 0.3 mm @ shield_low.xmin:mm1:41 plate_l.xmax:mm1:36 @ abs(shield_low.xmin-plate_l.xmax-5) < 0.3=true;shield_feet.mass @ shield_feet.mass:g1:12.05149 @ shield_feet.mass=12.05149;shield_spacers.mass @ shield_spacers.mass:g1:2.509118 @ shield_spacers.mass=2.509118;ri9bk:layout=1100,183.1,30.5,111.6,329,2.5,128,111.2;822bg:layout=4990,183.3,28.1,152,295.6,2.5,128,111.2;kyh8o:layout=12600,0,49.3,-0.9,345,2.5,128,111.2;making=1u35hwq;weighed=x1mf45,1y85q8 1v6ewnm,nkc35d;#=169w3ml",
+  "touches": "0=1;0:w67ba=0.67;0:9bk84=0.38;0:ri9bk=0.38;0:r8s8s=1;1=1;1:w67ba=1;1:9bk84=1;1:822bg=1;2=1;2:w67ba=1;2:9bk84=1;2:822bg=1;3=1;3:9bk84=1;3:822bg=1;4=1;4:w67ba=1;4:9bk84=1;4:822bg=1;5=1;5:9bk84=1;5:822bg=1;6=1;6:w67ba=1;6:9bk84=1;6:822bg=1;7=1;7:w67ba=1;7:9bk84=1;7:822bg=1;8=1;8:w67ba=1;8:9bk84=1;8:822bg=1;9=1;9:w67ba=0.34;9:9bk84=1;9:822bg=1;10=1;10:kyh8o=1",
+  "strength": "formed=form as 2.5 mm sheet, laser cut, dimpled 90 degree13bz314;settings=1o5yncp;layers=;figures=4258654290;yield=190",
+  "answer": "source=denfah92166136261;axis=z;solid=49817605;strength=3391123679;up=[0,0,1];asked=381359177;seconds=13",
+  "edges": "quxvhk=y -106~-94 -117.54~10.48 middle min0:-102.5 max0:-97.5,z 244~256 194~305.27 middle min1:252.5 min0:247.5|sheet hole [1,0,0] from [41,-102.5,247.5] to [43.5,-97.5,252.5] 0t7z-40z8-157-9bxq-whu9-@vowa|sheet flat [0,-0.62,0.79] from [41,-116.77,252.5] to [43.5,-49.76,304.85] 0t7z-lpm3-6-@eq5c;1haqsun=y -13~-1 -117.54~10.48 middle min0:-9.5 max0:-4.5,z 202~214 194~305.27 middle min0:205.5 max0:210.5|sheet hole [1,0,0] from [41,-9.5,205.5] to [43.5,-4.5,210.5] 0t7z-krl7-157-x7a8-n02k-@val9;1nr561l=y -37~-25 -117.54~10.48 middle min0:-33.5 max0:-28.5,z 274~286 194~305.27 middle min0:277.5 max0:282.5|sheet hole [1,0,0] from [41,-33.5,277.5] to [43.5,-28.5,282.5] 0t7z-8e7m-157-r4zy-lxyi-@196o;tm9h47=y -64~-52 -117.54~10.48 middle min0:-60.5 max0:-55.5,z 214~226 194~305.27 middle min0:217.5 max0:222.5|sheet hole [1,0,0] from [41,-60.5,217.5] to [43.5,-55.5,222.5] 0t7z-8hhp-157-0zve-x7a8-@0uvn;wzn4sd=y -76~-64 -117.54~10.48 middle min0:-72.5 max0:-67.5,z 271~283 194~305.27 middle min0:274.5 max0:279.5|sheet hole [1,0,0] from [41,-72.5,274.5] to [43.5,-67.5,279.5] 0t7z-44lp-157-lxyi-9bxq-@erwh;1ge8tw1=y -43~-31 -117.54~10.48 middle min0:-39.5 max0:-34.5,z 241~253 194~305.27 middle min0:244.5 max0:249.5|sheet hole [1,0,0] from [41,-39.5,244.5] to [43.5,-34.5,249.5] 0t7z-3fst-157-n02k-0zve-@f67i;1lwlln3=y -76~-64 -117.54~10.48 middle min0:-72.5 max0:-67.5,z 241~253 194~305.27 middle min0:244.5 max0:249.5|sheet hole [1,0,0] from [41,-72.5,244.5] to [43.5,-67.5,249.5] 0t7z-z8j6-157-lxyi-0zve-@fkij;1uzgjnp=y -37~-25 -117.54~10.48 middle min0:-33.5 max0:-28.5,z 214~226 194~305.27 middle min0:217.5 max0:222.5|sheet hole [1,0,0] from [41,-33.5,217.5] to [43.5,-28.5,222.5] 0t7z-hxld-157-0zve-zctu-@fytk;2u4j4d=y -19~-7 -117.54~10.48 middle min0:-15.5 max0:-10.5,z 253~265 194~305.27 middle min0:256.5 max0:261.5|sheet hole [1,0,0] from [41,-15.5,256.5] to [43.5,-10.5,261.5] 0t7z-regm-157-n02k-kdsa-@d6od;1gdnc2n=x 43.5~43.5 43.5~43.5 near min:43.5 min:43.5,y -52~-52 -117.54~10.48 median max0:-49.76 max1:-67.5,z 292~292 194~305.27 median min2:283 max0:304.85|sheet flat [0,-0.62,0.79] from [41,-116.77,252.5] to [43.5,-49.76,304.85] 0t7z-lpm3-6-@eq5c|sheet hole [1,0,0] from [41,-72.5,274.5] to [43.5,-67.5,279.5] 0t7z-44lp-157-lxyi-9bxq-@erwh|sheet concave [1,0,0] from [41,-47.01,283] to [43.5,8.22,304.58] 0t7z-bqqz-13-hxxd-y65v-@xa4e"
+ },
+ "partBox": [
+  [41,-117.54,194],
+  [43.5,10.48,305.27]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Three screws",
+   "faces": [
+    "sheet hole [1,0,0] from [41,-58.66,256.93] to [43.5,-50.26,265.33] 0t7z-u83m-93-9bxq-whu9-@wvtd",
+    "sheet hole [1,0,0] from [41,-24.99,242.99] to [43.5,-16.59,251.38] 0t7z-v2gk-93-r4zy-kdsa-@whic",
+    "sheet hole [1,0,0] from [41,-51.87,228.5] to [43.5,-43.47,236.9] 0t7z-427d-93-96k8-kdsa-@w37b"
+   ]
+  },
+  {
+   "name": "Foot 1",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-106 mm","-94 mm"],
+    "z": ["244 mm","256 mm"]
+   }
+  },
+  {
+   "name": "Foot 2",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-13 mm","-1 mm"],
+    "z": ["202 mm","214 mm"]
+   }
+  },
+  {
+   "name": "Foot 3",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-37 mm","-25 mm"],
+    "z": ["274 mm","286 mm"]
+   }
+  },
+  {
+   "name": "Foot 4",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-64 mm","-52 mm"],
+    "z": ["214 mm","226 mm"]
+   }
+  },
+  {
+   "name": "Foot 5",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-76 mm","-64 mm"],
+    "z": ["271 mm","283 mm"]
+   }
+  },
+  {
+   "name": "Foot 6",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-43 mm","-31 mm"],
+    "z": ["241 mm","253 mm"]
+   }
+  },
+  {
+   "name": "Foot 7",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-76 mm","-64 mm"],
+    "z": ["241 mm","253 mm"]
+   }
+  },
+  {
+   "name": "Foot 8",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-37 mm","-25 mm"],
+    "z": ["214 mm","226 mm"]
+   }
+  },
+  {
+   "name": "Foot 9",
+   "faces": [
+    "sheet flat [-1,0,0] from [41,-117.54,194] to [41,10.48,305.27] 0t7z-lpm3-59-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-19 mm","-7 mm"],
+    "z": ["253 mm","265 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Palm",
+   "faces": [
+    "sheet flat [1,0,0] from [43.5,-117.54,194] to [43.5,10.48,305.27] 0t7z-lpm3-59-@an5r"
+   ],
+   "spot": ["43.5 mm","-52 mm","292 mm"],
+   "force": ["-250 N",0,0]
+  }
+ ]
+}

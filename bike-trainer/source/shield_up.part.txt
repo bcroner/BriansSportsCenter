@@ -1,0 +1,11 @@
+partdown 3
+part "Plate cover, above the axle" {
+  material "5052-H32 aluminium" (density: 2680 kg/m3, modulus: 70 GPa, yield: 190 MPa)
+  color "#d7d9db"
+  made by laser then form then coat as "2.5 mm sheet, laser cut, dimpled 90 degrees at each screw, edges deburred, powder coated outside and left bright inside"
+  // why: stands 5 mm off the brake-side plate above the axle, in place of the stuck-on cork (safety check 8: cork held by adhesive alone, and at its limit with blocked air). A hand meets the sheet, which the air gap keeps much cooler than the plate (estimate; heat tests 7 and 8 measure it).
+  // why: aluminium sheet on nylon spacers with plastic screws: nothing joins it to the plate but plastic, and its bright inside takes up little radiant heat.
+  sketch plan on yz(41.0 mm) { sheet = offset(offset(((slot(from: [0.000 mm, 345.000 mm], to: [200.294 mm, 251.601 mm], width: 304 mm, end_width: 116 mm)) - move(circle(r: 201 mm) - turn(rect(400 mm, 400 mm, center: [383.5 mm, 0]), 155 deg), by: [200.294 mm, 251.601 mm]) - circle(r: 61 mm, center: [0.000 mm, 345.000 mm])) & move(polygon([[0.00 mm, 0.00 mm], [183.54 mm, 262.13 mm], [135.24 mm, 290.02 mm], [82.82 mm, 309.10 mm], [27.89 mm, 318.78 mm], [-27.89 mm, 318.78 mm], [-82.82 mm, 309.10 mm], [-135.24 mm, 290.02 mm], [-169.57 mm, 271.38 mm]]), by: [0, 345 mm]), -3 mm), 2 mm) - (circle(d: 8.4 mm, center: [56.988 mm, 461.843 mm]) + circle(d: 8.4 mm, center: [0.000 mm, 475.000 mm]) + circle(d: 8.4 mm, center: [-56.988 mm, 461.843 mm])) - (circle(d: 5 mm, center: [-19.000 mm, 414.000 mm]) + circle(d: 5 mm, center: [71.000 mm, 465.000 mm]) + circle(d: 5 mm, center: [-13.000 mm, 483.000 mm]) + circle(d: 5 mm, center: [38.000 mm, 417.000 mm]) + circle(d: 5 mm, center: [-49.000 mm, 450.000 mm]) + circle(d: 5 mm, center: [26.000 mm, 462.000 mm]) + circle(d: 5 mm, center: [-7.000 mm, 447.000 mm]) + circle(d: 5 mm, center: [50.000 mm, 444.000 mm]) + circle(d: 5 mm, center: [8.000 mm, 423.000 mm]) + circle(d: 5 mm, center: [-43.000 mm, 477.000 mm])) }
+  sheet = extrude(plan, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
