@@ -1,6 +1,10 @@
 # Smart bike trainer, second version
 
-> **Do not build or use this version.** The faults its eighth safety check found (hot surfaces, unrouted wires, the axle joint, fuses) have been redesigned and a ninth check is running. Still open: with the vents blocked, two bare areas are estimated at about 60 to 63 °C against a 60 °C aim.
+> **Do not build or use this version.** Its ninth safety check found faults that are being redesigned:
+>
+> - the thermometer's capillary tube is drawn running loose through the belt case, where it could lift into the belt and jam or throw it
+> - with the air path blocked, bare metal at shin height is estimated at 60 to 63 °C, and that estimate could be half or double; nothing can switch the magnets' heat off
+> - the electrics are not designed: there is no circuit, and the control box is drawn empty and looks too small for its contents
 >
 > Every heat, speed and drag figure is a hand estimate that could be half or double. Until firmware exists every ride is an unpowered ride, so the heat runs come before any riding. Nothing here has been built. A qualified engineer must review the design, and a sample must pass its proof, stability, burst, guard and heat tests, in the order Build it gives, before anyone rides it.
 
